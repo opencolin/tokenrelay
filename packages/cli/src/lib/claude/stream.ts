@@ -16,6 +16,8 @@ import {
   NebiusSseIdleTimeoutError,
   NebiusSsePrematureCloseError,
   NebiusSseRetryResponseError,
+  newToolCallIndexState,
+  resolveToolCallIndex,
 } from "../nebius-stream.js";
 import { CostTracker } from "../cost.js";
 import {
@@ -622,6 +624,7 @@ async function collectNebiusStreamTurn(
   isOutputStarted: () => boolean = () => false,
 ): Promise<CollectedStreamTurn> {
   const toolCalls = new Map<number, CollectedStreamToolCall>();
+  const toolCallIndexState = newToolCallIndexState();
   let upstreamFinishReason: string | null = null;
   const turn: CollectedStreamTurn = {
     reasoning: "",
@@ -671,7 +674,7 @@ async function collectNebiusStreamTurn(
         }
         if (Array.isArray(delta.tool_calls)) {
           for (const chunk of delta.tool_calls) {
-            const index = typeof chunk.index === "number" ? chunk.index : 0;
+            const index = resolveToolCallIndex(toolCallIndexState, chunk);
             const existing = toolCalls.get(index) ?? { index, function: { arguments: "" } };
             if (chunk.id) {
               existing.id = chunk.id;
@@ -875,7 +878,7 @@ class StreamBlockManager {
     // later chunks carry arguments JSON fragments (possibly split mid-string).
     // We accumulate into one block keyed by Nebius's tool-call `index`; if
     // the index doesn't match the open tool_use block, start a new one.
-    const tcIndex = typeof toolCall.index === "number" ? toolCall.index : 0;
+    const tcIndex = resolveToolCallIndex(this.toolCallIndexState, toolCall);
     const name = toolCall.function?.name;
     const argsFragment = this.outputBudget.takeToolJson(toolCall.function?.arguments ?? "");
     // A tool_use block is open and matches this delta when the open block is a
@@ -972,6 +975,7 @@ class StreamBlockManager {
   }
 
   private currentToolCallIndex = -1;
+  private readonly toolCallIndexState = newToolCallIndexState();
 
   closeOpenBlock(): void {
     if (!this.openBlock) {

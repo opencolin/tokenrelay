@@ -524,6 +524,7 @@ async function fetchWithContextFit(
   fit: ContextFitConfig,
   doFetch: (body: string) => Promise<Response>,
 ): Promise<Response> {
+  applyRememberedRepairs(payload);
   let response = await doFetch(JSON.stringify(payload));
   const state = newContextFitState(payload);
   for (let attempt = 0; attempt < CONTEXT_FIT_MAX_ATTEMPTS; attempt += 1) {
@@ -531,7 +532,7 @@ async function fetchWithContextFit(
       return response;
     }
     const text = await response.text();
-    if (stripRejectedReasoningEffort(payload, text)) {
+    if (repairRejectedRequest(payload, text)) {
       response = await doFetch(JSON.stringify(payload));
       continue;
     }
@@ -586,6 +587,58 @@ export function stripRejectedReasoningEffort(
     markReasoningEffortRejected(payload.model);
   }
   return true;
+}
+
+const ALLOW_MISSING_THINKING_MODELS = new Set<string>();
+
+/**
+ * Some reasoning models (Reflection Beam, 2026-12-02) refuse an assistant turn
+ * that comes back without its reasoning. Codex history never carries Nebius
+ * reasoning (by design: it must not be persisted), so on that 400 opt the model
+ * out of the check via `chat_template_kwargs.allow_missing_thinking` - the only
+ * placement Nebius honours - and remember it for the rest of the process.
+ */
+export function allowMissingThinkingOnRejection(
+  payload: Record<string, unknown>,
+  errorBody: string,
+): boolean {
+  if (!/allow_missing_thinking/.test(errorBody)) {
+    return false;
+  }
+  const kwargs = asKwargs(payload.chat_template_kwargs);
+  if (kwargs.allow_missing_thinking === true) {
+    return false; // already set: retrying would loop
+  }
+  payload.chat_template_kwargs = { ...kwargs, allow_missing_thinking: true };
+  if (typeof payload.model === "string") {
+    ALLOW_MISSING_THINKING_MODELS.add(payload.model);
+  }
+  return true;
+}
+
+/** Apply each request repair a model has needed before. */
+function applyRememberedRepairs(payload: Record<string, unknown>): void {
+  if (typeof payload.model === "string" && ALLOW_MISSING_THINKING_MODELS.has(payload.model)) {
+    payload.chat_template_kwargs = {
+      ...asKwargs(payload.chat_template_kwargs),
+      allow_missing_thinking: true,
+    };
+  }
+}
+
+function asKwargs(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
+}
+
+/** Fix a request Nebius rejected for a model-specific parameter quirk. */
+export function repairRejectedRequest(
+  payload: Record<string, unknown>,
+  errorBody: string,
+): boolean {
+  return (
+    stripRejectedReasoningEffort(payload, errorBody) ||
+    allowMissingThinkingOnRejection(payload, errorBody)
+  );
 }
 
 function rebuildJsonResponse(body: string, status: number): Response {

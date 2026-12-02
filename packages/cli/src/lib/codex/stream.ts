@@ -13,6 +13,8 @@ import {
   NebiusSseIdleTimeoutError,
   NebiusSsePrematureCloseError,
   NebiusSseRetryResponseError,
+  newToolCallIndexState,
+  resolveToolCallIndex,
 } from "../nebius-stream.js";
 import { writeResponsesSse } from "./sse.js";
 import { parseJsonOrEmpty } from "./content-format.js";
@@ -219,6 +221,7 @@ async function streamNebiusTurn(
   }
 
   const toolCalls = new Map<number, PendingToolCall>();
+  const toolCallIndexState = newToolCallIndexState();
   let usage: ChatResponse["usage"] | undefined;
   let reasoningText = "";
   let text = "";
@@ -317,7 +320,7 @@ async function streamNebiusTurn(
         madeProgress = true;
         perf?.markOnce("first_delta", { kind: "tool_call" });
       }
-      const index = toolCall.index ?? 0;
+      const index = resolveToolCallIndex(toolCallIndexState, toolCall);
       const current = toolCalls.get(index) ?? {
         id: toolCall.id ?? `call_${randomUUID().replaceAll("-", "")}`,
         name: "",

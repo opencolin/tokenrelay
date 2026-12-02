@@ -46,6 +46,74 @@ describe("Claude proxy compatibility API", () => {
     ]);
   });
 
+  test("folds an id-less, name-less tool-call fragment on a new index into the previous tool_use", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.startsWith("http://127.0.0.1:")) {
+          return realFetch(url, init);
+        }
+        return sseResponse([
+          {
+            choices: [
+              {
+                delta: {
+                  tool_calls: [
+                    {
+                      index: 0,
+                      id: "chatcmpl-tool-split",
+                      type: "function",
+                      function: {
+                        name: "exec_command",
+                        arguments: '{\n  "cmd": "cat note.txt",\n  "max_output_tokens": 2000',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+          // Nebius streamed the closing brace under a NEW index with no id/name.
+          { choices: [{ delta: { tool_calls: [{ index: 1, function: { arguments: "\n}" } }] } }] },
+          { choices: [{ finish_reason: "tool_calls", delta: {} }] },
+        ]);
+      }),
+    );
+
+    const response = await callClaudeProxyRaw({
+      method: "POST",
+      url: "/v1/messages",
+      body: JSON.stringify({
+        model: GLM_5_2.anthropicAlias,
+        max_tokens: 256,
+        stream: true,
+        messages: [{ role: "user", content: "Read note.txt" }],
+        tools: [
+          {
+            name: "exec_command",
+            description: "Run a command.",
+            input_schema: { type: "object", properties: { cmd: { type: "string" } } },
+          },
+        ],
+      }),
+    });
+
+    const events = String(response.body)
+      .split("\n")
+      .filter((line) => line.startsWith("data: "))
+      .map((line) => JSON.parse(line.slice(6)) as Record<string, any>);
+    const toolStarts = events.filter(
+      (e) => e.type === "content_block_start" && e.content_block?.type === "tool_use",
+    );
+    expect(toolStarts).toHaveLength(1);
+    expect(toolStarts[0]?.content_block?.name).toBe("exec_command");
+    const json = events
+      .filter((e) => e.type === "content_block_delta" && e.delta?.type === "input_json_delta")
+      .map((e) => String(e.delta.partial_json))
+      .join("");
+    expect(JSON.parse(json)).toEqual({ cmd: "cat note.txt", max_output_tokens: 2000 });
+  });
+
   test("tells Claude Code the model's real context window, unless the user set one", () => {
     const base = {
       apiKey: "test-nebius-key",

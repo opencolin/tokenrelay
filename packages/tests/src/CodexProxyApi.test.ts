@@ -345,6 +345,70 @@ describe("Codex Responses proxy tool compatibility", () => {
     expect(response).toContain("response.completed");
   });
 
+  test("folds an id-less, name-less tool-call fragment on a new index into the previous call", async () => {
+    // Captured live from gpt-oss-120b behind Codex (2026-12-02).
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url.startsWith("http://127.0.0.1:")) {
+          return realFetch(url, init);
+        }
+        return sseResponse([
+          {
+            choices: [
+              {
+                delta: {
+                  tool_calls: [
+                    {
+                      index: 0,
+                      id: "chatcmpl-tool-split",
+                      type: "function",
+                      function: {
+                        name: "exec_command",
+                        arguments: '{\n  "cmd": "cat note.txt",\n  "max_output_tokens": 2000',
+                      },
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+          // Nebius streamed the closing brace under a NEW index with no id/name.
+          { choices: [{ delta: { tool_calls: [{ index: 1, function: { arguments: "\n}" } }] } }] },
+          { choices: [{ finish_reason: "tool_calls", delta: {} }] },
+        ]);
+      }),
+    );
+
+    const response = await postResponsesText({
+      model: GLM_5_2.id,
+      stream: true,
+      tools: [
+        {
+          type: "function",
+          name: "exec_command",
+          description: "Run a command.",
+          parameters: { type: "object", properties: { cmd: { type: "string" } } },
+        },
+      ],
+      input: [{ type: "message", role: "user", content: "Read note.txt" }],
+    });
+
+    const done = response
+      .split("\n")
+      .filter((line) => line.startsWith("data: "))
+      .map((line) => JSON.parse(line.slice(6)) as Record<string, unknown>)
+      .filter((event) => event.type === "response.output_item.done")
+      .map((event) => event.item as Record<string, unknown>)
+      .filter((item) => item.type === "function_call");
+    expect(done).toHaveLength(1);
+    expect(done[0]?.name).toBe("exec_command");
+    expect(JSON.parse(String(done[0]?.arguments))).toEqual({
+      cmd: "cat note.txt",
+      max_output_tokens: 2000,
+    });
+  });
+
   test("returns reasoning items that normal Codex can safely replay", async () => {
     vi.stubGlobal(
       "fetch",

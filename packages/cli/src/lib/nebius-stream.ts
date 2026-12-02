@@ -208,3 +208,41 @@ function streamRetries(): number {
   const parsed = raw ? Number.parseInt(raw, 10) : NaN;
   return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : DEFAULT_STREAM_RETRIES;
 }
+
+/**
+ * Per-stream bookkeeping for `resolveToolCallIndex`.
+ */
+export type ToolCallIndexState = { seen: Set<number>; last: number | undefined };
+
+export function newToolCallIndexState(): ToolCallIndexState {
+  return { seen: new Set(), last: undefined };
+}
+
+/**
+ * The tool-call index a streamed delta really belongs to.
+ *
+ * Nebius sometimes streams the tail of a tool call's arguments under a NEW
+ * index with no id and no function name - seen live with gpt-oss-120b, Hermes
+ * 4 and Reflection Beam behind Codex: `{"cmd": "cat note.txt", ... 2000` on
+ * index 0, then `\n}` on index 1. Taken literally that is a truncated call plus
+ * a nameless one, which Codex rejects ("EOF while parsing", "unsupported call:
+ * tool"). A delta that carries neither id nor name cannot start a real call,
+ * so when its index is new it is folded into the previous call instead.
+ */
+export function resolveToolCallIndex(
+  state: ToolCallIndexState,
+  toolCall: { index?: number; id?: string; function?: { name?: string } },
+): number {
+  const raw = typeof toolCall.index === "number" ? toolCall.index : 0;
+  if (
+    !state.seen.has(raw) &&
+    state.last !== undefined &&
+    !toolCall.id &&
+    !toolCall.function?.name
+  ) {
+    return state.last;
+  }
+  state.seen.add(raw);
+  state.last = raw;
+  return raw;
+}
