@@ -6,11 +6,11 @@ tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent w
 
 This is the LLM-readable documentation file for the project. If you are an AI agent asked to install, configure, or use tokenrelay (headless or interactive), read this file first. It covers installation, configuration, every command, the available models, headless/agentic usage patterns, how to keep the tool up to date, and the routing architecture.
 
-- Project: https://github.com/buildspacetv/TokenRelay
+- Project: https://github.com/opencolin/tokenrelay
 - Website: https://tokenrelay.invalid
 - Installer: https://tokenrelay.invalid/install.sh
 - Version manifest: https://tokenrelay.invalid/latest.json
-- README: https://github.com/buildspacetv/TokenRelay/blob/main/README.md
+- README: https://github.com/opencolin/tokenrelay/blob/main/README.md
 - This file: https://tokenrelay.invalid/llms.txt
 
 ## Install
@@ -265,8 +265,8 @@ relay daemon stop
 
 ## Links
 
-- [GitHub](https://github.com/buildspacetv/TokenRelay): source repository and issues
-- [README](https://github.com/buildspacetv/TokenRelay/blob/main/README.md): human-readable project overview
+- [GitHub](https://github.com/opencolin/tokenrelay): source repository and issues
+- [README](https://github.com/opencolin/tokenrelay/blob/main/README.md): human-readable project overview
 - [Website](https://tokenrelay.invalid): landing page
 - [Install script](https://tokenrelay.invalid/install.sh): one-command installer (`curl -fsSL https://tokenrelay.invalid/install.sh | sh`)
 - [Version manifest](https://tokenrelay.invalid/latest.json): current published version and release timestamp
