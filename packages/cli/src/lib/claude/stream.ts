@@ -18,6 +18,8 @@ import {
   NebiusSseRetryResponseError,
   newToolCallIndexState,
   resolveToolCallIndex,
+  settleToolArgumentsTail,
+  splitTrailingBraces,
 } from "../nebius-stream.js";
 import { CostTracker } from "../cost.js";
 import {
@@ -812,12 +814,23 @@ function parseStreamData(data: string): {
  * block and content_block_stop before the next opens. Indices are contiguous
  * starting at 0, in arrival order: thinking → text → tool_use(…).
  */
+type ToolUseBlock = {
+  type: "tool_use";
+  index: number;
+  id: string;
+  name: string;
+  /** Argument JSON already sent to the client. */
+  arguments: string;
+  /** Trailing closing braces held back until the call ends (see splitTrailingBraces). */
+  heldTail: string;
+};
+
 class StreamBlockManager {
   private nextIndex = 0;
   private openBlock:
     | { type: "thinking"; index: number; reasoning: string }
     | { type: "text"; index: number }
-    | { type: "tool_use"; index: number; id: string; name: string; arguments: string }
+    | ToolUseBlock
     | null = null;
   private blockCount = 0;
 
@@ -900,28 +913,21 @@ class StreamBlockManager {
     // tool_use variant for reuse.
     const open = this.openBlock;
     if (open && open.type === "tool_use" && this.currentToolCallIndex === tcIndex) {
-      if (argsFragment) {
-        open.arguments += argsFragment;
-        writeSse(this.res, "content_block_delta", {
-          type: "content_block_delta",
-          index: open.index,
-          delta: { type: "input_json_delta", partial_json: argsFragment },
-        });
-      }
+      this.appendToolArguments(open, argsFragment);
       return;
     }
 
     this.closeOpenBlock();
     const id = toolCall.id ?? `toolu_${randomUUID().replaceAll("-", "")}`;
     const toolName = name ?? "tool";
-    const block: { type: "tool_use"; index: number; id: string; name: string; arguments: string } =
-      {
-        type: "tool_use",
-        index: this.nextIndex,
-        id,
-        name: toolName,
-        arguments: "",
-      };
+    const block: ToolUseBlock = {
+      type: "tool_use",
+      index: this.nextIndex,
+      id,
+      name: toolName,
+      arguments: "",
+      heldTail: "",
+    };
     this.openBlock = block;
     this.currentToolCallIndex = tcIndex;
     writeSse(this.res, "content_block_start", {
@@ -933,14 +939,25 @@ class StreamBlockManager {
       content_block: { type: "tool_use", id, name: toolName, input: {} },
     });
     this.blockCount += 1;
-    if (argsFragment) {
-      block.arguments += argsFragment;
-      writeSse(this.res, "content_block_delta", {
-        type: "content_block_delta",
-        index: block.index,
-        delta: { type: "input_json_delta", partial_json: argsFragment },
-      });
+    this.appendToolArguments(block, argsFragment);
+  }
+
+  private appendToolArguments(block: ToolUseBlock, fragment: string): void {
+    const { body, tail } = splitTrailingBraces(block.heldTail + fragment);
+    block.heldTail = tail;
+    this.writeToolArguments(block, body);
+  }
+
+  private writeToolArguments(block: ToolUseBlock, partialJson: string): void {
+    if (!partialJson) {
+      return;
     }
+    block.arguments += partialJson;
+    writeSse(this.res, "content_block_delta", {
+      type: "content_block_delta",
+      index: block.index,
+      delta: { type: "input_json_delta", partial_json: partialJson },
+    });
   }
 
   emitNativeWebSearch(search: ClaudeNativeWebSearchRecord): void {
@@ -1003,6 +1020,12 @@ class StreamBlockManager {
         index: this.openBlock.index,
         delta: { type: "signature_delta", signature: thinkingSignature(this.openBlock.reasoning) },
       });
+    }
+    if (this.openBlock.type === "tool_use") {
+      const block = this.openBlock;
+      const tail = settleToolArgumentsTail(block.arguments, block.heldTail);
+      block.heldTail = "";
+      this.writeToolArguments(block, tail);
     }
     writeSse(this.res, "content_block_stop", {
       type: "content_block_stop",

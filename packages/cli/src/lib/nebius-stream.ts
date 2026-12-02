@@ -247,3 +247,44 @@ export function resolveToolCallIndex(
   state.last = raw;
   return raw;
 }
+
+/**
+ * Nebius's parser for some models (Hermes-4-405B, 2 of 3 live runs on
+ * 2026-12-02) ends a tool call's arguments with one closing brace too many:
+ * `{"command":"cat x"}}`. The harness rejects that as unparseable and the
+ * model burns a turn retrying. Since a streamed call cannot be un-sent, the
+ * trailing run of closing braces is held back until the call ends, then
+ * settled: emitted whole when the arguments parse, or minus the surplus
+ * braces when only that makes them parse. Valid arguments come out byte for
+ * byte the same, just with their final braces in the last fragment.
+ */
+export function splitTrailingBraces(text: string): { body: string; tail: string } {
+  const tail = /[}\s]*$/.exec(text)?.[0] ?? "";
+  return { body: text.slice(0, text.length - tail.length), tail };
+}
+
+/** The tail to emit once a tool call's arguments are complete. */
+export function settleToolArgumentsTail(body: string, tail: string): string {
+  if (!tail.includes("}") || parsesAsJson(body + tail)) {
+    return tail;
+  }
+  let candidate = tail;
+  while (candidate.includes("}")) {
+    const last = candidate.lastIndexOf("}");
+    candidate = candidate.slice(0, last) + candidate.slice(last + 1);
+    if (parsesAsJson(body + candidate)) {
+      return candidate;
+    }
+  }
+  // Nothing shorter parses either: pass the arguments through untouched.
+  return tail;
+}
+
+function parsesAsJson(text: string): boolean {
+  try {
+    JSON.parse(text);
+    return true;
+  } catch {
+    return false;
+  }
+}

@@ -277,7 +277,10 @@ export function toOpenAIMessages(
         messages.push({
           role: "tool",
           tool_call_id: block.tool_use_id,
-          content: formatToolResultContent(block.content, block.is_error),
+          content: labelToolResult(
+            formatToolResultContent(block.content, block.is_error),
+            targetModel,
+          ),
         });
       } else if (
         block.type === "web_search_tool_result" ||
@@ -286,7 +289,7 @@ export function toOpenAIMessages(
         messages.push({
           role: "tool",
           tool_call_id: block.tool_use_id ?? "web_search",
-          content: formatWebSearchToolResult(block),
+          content: labelToolResult(formatWebSearchToolResult(block), targetModel),
         });
       } else if (block.type === "tool_use" || block.type === "server_tool_use") {
         toolCalls.push({
@@ -308,58 +311,26 @@ export function toOpenAIMessages(
     }
   }
 
-  return foldMidConversationSystemMessages(messages);
+  return messages;
 }
 
 /**
- * Claude Code sends `system` messages in the middle of a conversation (the
- * deferred-tools notice after the first user turn, a token-budget note after
- * each tool result). Open-weight chat templates only expect `system` at the
- * top: Hermes-4-405B, given a tool result followed by such a note, re-issued
- * the same tool call on every turn until the session timed out (0 of 5
- * replays answered; 4 of 5 once folded, 2026-12-02), and eight other models
- * answered identically either way. So every system message after the first
- * non-system message is attached to the user or tool message before it, in
- * the `<system-reminder>` wrapper Claude Code itself uses for in-turn notes,
- * or becomes a user message when there is nothing suitable to attach to.
- *
- * Known trade-off: a note attached to a tool result shares a message with
- * untrusted tool output, which could imitate the wrapper. That is accepted
- * deliberately. A separate user message after the tool result sends Hermes
- * back into the loop (0 of 6 replays correct), and escaping the marker inside
- * tool output would corrupt real data such as file contents. It is also not a
- * new boundary: Claude Code already places its own `<system-reminder>` blocks
- * inside tool results, and the notes folded here are its housekeeping text.
+ * Models that need a tool result marked as one. Hermes-4-405B, handed the
+ * bare output Claude Code sends (`cat` of a file is just the file's text),
+ * does not treat it as the outcome and re-issues the same call until the
+ * session times out. Replays of two real looping requests (2026-12-02):
+ * bare, 0 of 18 answered; a one-line "Tool result:" prefix, 12 of 18; the
+ * enclosing tags below, 18 of 18. Codex rarely showed it because its results
+ * arrive framed ("Process exited with code 0 ... Output:"). The tags are
+ * fixed text written here; nothing from the conversation is moved into the
+ * tool output, and they carry no instruction.
  */
-export function foldMidConversationSystemMessages(messages: OpenAIMessage[]): OpenAIMessage[] {
-  const out: OpenAIMessage[] = [];
-  let pastLeadingSystem = false;
-  for (const message of messages) {
-    if (message.role !== "system") {
-      pastLeadingSystem = true;
-      out.push(message);
-      continue;
-    }
-    if (!pastLeadingSystem) {
-      out.push(message);
-      continue;
-    }
-    if (typeof message.content !== "string" || !message.content.trim()) {
-      continue;
-    }
-    const reminder = `<system-reminder>\n${message.content}\n</system-reminder>`;
-    const previous = out.at(-1);
-    if (
-      previous &&
-      (previous.role === "user" || previous.role === "tool") &&
-      typeof previous.content === "string"
-    ) {
-      out[out.length - 1] = { ...previous, content: `${previous.content}\n\n${reminder}` };
-    } else {
-      out.push({ role: "user", content: reminder });
-    }
-  }
-  return out;
+const WRAPPED_TOOL_RESULT_MODEL_IDS: ReadonlySet<string> = new Set(["NousResearch/Hermes-4-405B"]);
+
+export function labelToolResult(content: string, targetModel?: ModelDefinition): string {
+  return targetModel && WRAPPED_TOOL_RESULT_MODEL_IDS.has(targetModel.id)
+    ? `<tool_result>\n${content}\n</tool_result>`
+    : content;
 }
 
 function mergeLeadingSystemMessages(messages: OpenAIMessage[]): OpenAIMessage[] {

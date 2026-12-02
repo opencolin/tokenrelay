@@ -11,9 +11,14 @@ import {
   contextLengthOverflow,
   parseNebiusContextLengthMaxTokens,
 } from "../../cli/src/lib/context-fit.js";
-import { foldMidConversationSystemMessages } from "../../cli/src/lib/claude/translate-request.js";
+import { labelToolResult } from "../../cli/src/lib/claude/translate-request.js";
 import { nebiusFailureMessage } from "../../cli/src/lib/codex/nebius-call.js";
-import { newToolCallIndexState, resolveToolCallIndex } from "../../cli/src/lib/nebius-stream.js";
+import {
+  newToolCallIndexState,
+  resolveToolCallIndex,
+  settleToolArgumentsTail,
+  splitTrailingBraces,
+} from "../../cli/src/lib/nebius-stream.js";
 
 /**
  * Token Relay supports every chat model Nebius serves, not just a curated
@@ -210,32 +215,18 @@ describe("all Nebius models", () => {
     expect(explainToolOverflow(many, body)).toContain("338 tools");
   });
 
-  test("system messages after the conversation starts are folded into their neighbours", () => {
-    const folded = foldMidConversationSystemMessages([
-      { role: "system", content: "identity" },
-      { role: "user", content: "read the file" },
-      { role: "system", content: "deferred tools notice" },
-      { role: "assistant", content: null, tool_calls: [] },
-      { role: "tool", tool_call_id: "a", content: "FILE" },
-      { role: "system", content: "budget note" },
-      { role: "assistant", content: "done" },
-      { role: "system", content: "after assistant" },
-    ]);
-    // Only the leading system message keeps the role: Hermes re-issued its
-    // tool call forever when one trailed a tool result.
-    expect(folded.map((m) => m.role)).toEqual([
-      "system",
-      "user",
-      "assistant",
-      "tool",
-      "assistant",
-      "user",
-    ]);
-    expect(folded[1]?.content).toBe(
-      "read the file\n\n<system-reminder>\ndeferred tools notice\n</system-reminder>",
+  test("tool results are wrapped only for models that loop on a bare one", () => {
+    const hermes = SNAPSHOT_CATALOG.byId.get("NousResearch/Hermes-4-405B");
+    const glm = SNAPSHOT_CATALOG.byId.get("zai-org/GLM-5.4");
+    expect(hermes).toBeDefined();
+    expect(glm).toBeDefined();
+    // Hermes re-issued the same tool call forever on a bare result.
+    expect(labelToolResult("FILE CONTENTS", hermes)).toBe(
+      "<tool_result>\nFILE CONTENTS\n</tool_result>",
     );
-    expect(folded[3]?.content).toBe("FILE\n\n<system-reminder>\nbudget note\n</system-reminder>");
-    expect(folded[5]?.content).toBe("<system-reminder>\nafter assistant\n</system-reminder>");
+    // Everyone else gets the output byte for byte.
+    expect(labelToolResult("FILE CONTENTS", glm)).toBe("FILE CONTENTS");
+    expect(labelToolResult("FILE CONTENTS")).toBe("FILE CONTENTS");
   });
 
   test("only an error the relay built itself is shown without the upstream wrapper", () => {
@@ -253,5 +244,27 @@ describe("all Nebius models", () => {
         contextLengthOverflow('{"detail":"input length (40) exceeds the allowed 32 items"}', model),
       ).toBeUndefined();
     }
+  });
+
+  test("a surplus closing brace on tool arguments is dropped, valid ones are untouched", () => {
+    // Hermes via Nebius: {"command":"cat x"}} - one brace too many.
+    const extra = splitTrailingBraces('{"command":"cat x"}}');
+    expect(extra).toEqual({ body: '{"command":"cat x"', tail: "}}" });
+    expect(settleToolArgumentsTail(extra.body, extra.tail)).toBe("}");
+
+    // Valid nesting keeps every brace.
+    const nested = splitTrailingBraces('{"a":{"b":1}}');
+    expect(nested.body + settleToolArgumentsTail(nested.body, nested.tail)).toBe('{"a":{"b":1}}');
+
+    // Braces and spaces inside a value are only delayed, never lost.
+    const mid = splitTrailingBraces('{"command":"echo ${x} ');
+    expect(mid.tail).toBe("} ");
+    const next = splitTrailingBraces(`${mid.tail}done"}`);
+    expect(mid.body + next.body + settleToolArgumentsTail(mid.body + next.body, next.tail)).toBe(
+      '{"command":"echo ${x} done"}',
+    );
+
+    // Arguments that no amount of trimming fixes pass through as they came.
+    expect(settleToolArgumentsTail('{"command":"cat', "}")).toBe("}");
   });
 });
