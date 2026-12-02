@@ -1,0 +1,35 @@
+packages/cli/src/lib/claude/translate-request.ts
+  s_7c45f33f389bd5::t_9f45de1e810566 311-354
+packages/cli/src/lib/codex/nebius-call.ts
+  s_7c45f33f389bd5::t_dcf5035122697d 5-9,33,48-50,52-60,288
+packages/cli/src/lib/codex/stream.ts
+  s_7c45f33f389bd5::t_f77b22ceed130a 214-218
+packages/cli/src/lib/codex/wire-types.ts
+  s_7c45f33f389bd5::t_86fa3f36491d91 156-163
+packages/cli/src/lib/context-fit.ts
+  s_7c45f33f389bd5::t_4278a38728f7ea 79-83
+packages/cli/src/lib/nebius-client.ts
+  s_7c45f33f389bd5::t_d48b45c70271d8 565,590,595-605,791-808
+packages/tests/src/all-models.test.ts
+  s_7c45f33f389bd5::t_f9f7d7e1cd481b 14-15,212-256
+site/latest.json
+  s_7c45f33f389bd5::t_6a01be81f58a8e 4-5
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_fe00954853f515 3,5-6,8,10,13-16,24,32,37,43,49,61,73,78,80,83,87-89,92-95,97-98,101,103-104,106-107,109-113,115-118,120-122,124,126,129-132,136,156-157,163-165,167,170-172,174,179-182,215,257-259,263-267,270-274,276-277,304,306,309-310,316-318,322-323,327-332,334-339,345,353-355,357,359,361,394-396,429,431,441-443,445
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b613313e07596e6ac86f1ad966a4dbf6cb31b11f",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
