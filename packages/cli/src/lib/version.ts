@@ -16,7 +16,8 @@ import { readFileSync } from "node:fs";
  *
  * Both spellings are literals so a `--define` against either one substitutes.
  */
-export const VERSION: string = process.env.NEMOCODE_VERSION ?? readPackageVersion() ?? "0.0.0-dev";
+export const VERSION: string =
+  process.env.TOKENRELAY_VERSION ?? readPackageVersion() ?? "0.0.0-dev";
 
 function readPackageVersion(): string | undefined {
   try {

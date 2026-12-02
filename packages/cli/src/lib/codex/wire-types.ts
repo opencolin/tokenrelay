@@ -1,4 +1,4 @@
-import type { ModelDefinition } from "@nemocode/models";
+import type { ModelDefinition } from "@tokenrelay/models";
 
 export type ResponsesContentPart = {
   type?: string;

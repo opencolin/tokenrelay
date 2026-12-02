@@ -17,7 +17,7 @@ export function writeDebugLogLine(line: string): void {
     }
     warnedAboutDebugLogWrite = true;
     process.stderr.write(
-      `[nemocode debug] failed to append debug log: ${
+      `[tokenrelay debug] failed to append debug log: ${
         err instanceof Error ? err.message : String(err)
       }\n`,
     );

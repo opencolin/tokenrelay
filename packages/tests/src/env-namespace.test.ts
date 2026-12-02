@@ -3,39 +3,31 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { relayEnv, relayEnvFlag, relayEnvInt, relayEnvKey } from "../../cli/src/lib/env.js";
-import { nemocodeHome } from "../../cli/src/lib/paths.js";
+import { tokenrelayHome } from "../../cli/src/lib/paths.js";
 
 /**
- * The namespace has been renamed twice: KIMIRELAY_ -> NEMORELAY_ -> NEMOCODE_.
- * The older spellings have to keep working, because these variables are how an
- * already-installed user is configured and *_HOME points at the directory
- * holding their Nebius and Tavily keys. Honoring only the newest name would
- * silently relocate a working install and strand those credentials.
+ * Token Relay is a fork of nemocode. It reads only TOKENRELAY_* and only
+ * ~/.tokenrelay, so it never adopts a nemocode/kimirelay install's daemon,
+ * session database or keys when both tools are installed on one machine.
  */
 describe("env namespace", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
 
-  test("reads the current NEMOCODE_ spelling", () => {
-    vi.stubEnv("NEMOCODE_DEBUG", "1");
+  test("reads the current TOKENRELAY_ spelling", () => {
+    vi.stubEnv("TOKENRELAY_DEBUG", "1");
     expect(relayEnv("DEBUG")).toBe("1");
     expect(relayEnvFlag("DEBUG")).toBe(true);
   });
 
-  test("still reads both legacy spellings", () => {
-    vi.stubEnv("NEMORELAY_DEBUG", "1");
-    expect(relayEnv("DEBUG")).toBe("1");
-    vi.unstubAllEnvs();
-    vi.stubEnv("KIMIRELAY_DEBUG", "1");
-    expect(relayEnv("DEBUG")).toBe("1");
-  });
-
-  test("newest spelling wins over older ones", () => {
-    vi.stubEnv("KIMIRELAY_PORT", "1111");
+  test("ignores nemocode's namespaces", () => {
+    vi.stubEnv("NEMOCODE_PORT", "1111");
     vi.stubEnv("NEMORELAY_PORT", "2222");
-    vi.stubEnv("NEMOCODE_PORT", "3333");
-    expect(relayEnvInt("PORT")).toBe(3333);
+    vi.stubEnv("KIMIRELAY_PORT", "3333");
+    expect(relayEnvInt("PORT")).toBeUndefined();
+    vi.stubEnv("TOKENRELAY_PORT", "4444");
+    expect(relayEnvInt("PORT")).toBe(4444);
   });
 
   test("is undefined when nothing is set", () => {
@@ -45,7 +37,7 @@ describe("env namespace", () => {
   });
 
   test("relayEnvKey names the current spelling, for setting a child's env", () => {
-    expect(relayEnvKey("PORT")).toBe("NEMOCODE_PORT");
+    expect(relayEnvKey("PORT")).toBe("TOKENRELAY_PORT");
   });
 });
 
@@ -54,30 +46,24 @@ describe("home directory migration", () => {
     vi.unstubAllEnvs();
   });
 
-  test("an explicit override wins, in any spelling", () => {
+  test("only TOKENRELAY_HOME overrides the home", () => {
+    vi.stubEnv("NEMOCODE_HOME", "/tmp/nemocode-home");
     vi.stubEnv("KIMIRELAY_HOME", "/tmp/legacy-home");
-    expect(nemocodeHome()).toBe("/tmp/legacy-home");
-    vi.stubEnv("NEMOCODE_HOME", "/tmp/current-home");
-    expect(nemocodeHome()).toBe("/tmp/current-home");
+    expect(tokenrelayHome()).not.toBe("/tmp/nemocode-home");
+    expect(tokenrelayHome()).not.toBe("/tmp/legacy-home");
+    vi.stubEnv("TOKENRELAY_HOME", "/tmp/current-home");
+    expect(tokenrelayHome()).toBe("/tmp/current-home");
   });
 
-  test("a fresh machine gets .nemocode", () => {
+  test("a fresh machine gets .tokenrelay", () => {
     const base = mkdtempSync(join(tmpdir(), "home-fresh-"));
-    expect(nemocodeHome(base)).toBe(join(base, ".nemocode"));
+    expect(tokenrelayHome(base)).toBe(join(base, ".tokenrelay"));
   });
 
-  test("an existing .kimirelay install keeps its keys instead of being stranded", () => {
-    // The concrete regression: a user upgrading into the rebrand must not be
-    // pointed at an empty .nemocode while their API keys sit in .kimirelay.
-    const base = mkdtempSync(join(tmpdir(), "home-legacy-"));
-    mkdirSync(join(base, ".kimirelay"));
-    expect(nemocodeHome(base)).toBe(join(base, ".kimirelay"));
-  });
-
-  test(".nemocode takes over once it exists", () => {
-    const base = mkdtempSync(join(tmpdir(), "home-both-"));
+  test("an existing nemocode/kimirelay install is never adopted", () => {
+    const base = mkdtempSync(join(tmpdir(), "home-other-"));
     mkdirSync(join(base, ".kimirelay"));
     mkdirSync(join(base, ".nemocode"));
-    expect(nemocodeHome(base)).toBe(join(base, ".nemocode"));
+    expect(tokenrelayHome(base)).toBe(join(base, ".tokenrelay"));
   });
 });

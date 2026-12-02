@@ -12,7 +12,7 @@ export const SANDBOX_DEFAULT_TENKI_CPU = 2;
 export const SANDBOX_DEFAULT_TENKI_MEMORY_MB = 4096;
 
 /**
- * First match wins: explicit flag → NEMOCODE_SANDBOX_PROVIDER → tenki.
+ * First match wins: explicit flag → TOKENRELAY_SANDBOX_PROVIDER → tenki.
  * Deliberately no credential sniffing: credentials in the env never switch
  * providers on their own (2026-08-02 decision, see the PRD). Tenki is the
  * default (2026-08-02, Collin): open signup and CI-verified live, while
@@ -23,7 +23,7 @@ export function resolveSandboxProvider(
   flag: string | undefined,
   env: NodeJS.ProcessEnv = process.env,
 ): SandboxProviderName {
-  const requested = (flag ?? env.NEMOCODE_SANDBOX_PROVIDER)?.trim().toLowerCase();
+  const requested = (flag ?? env.TOKENRELAY_SANDBOX_PROVIDER)?.trim().toLowerCase();
   if (requested === "tenki" || requested === "contree") {
     return requested;
   }

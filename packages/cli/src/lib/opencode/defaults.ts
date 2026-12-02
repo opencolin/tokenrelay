@@ -4,7 +4,7 @@ import {
   getSelectableModels,
   getVisionPrimary,
   type ModelDefinition,
-} from "@nemocode/models";
+} from "@tokenrelay/models";
 
 export const OPENCODE_PROVIDER_ID = "nebius";
 

@@ -21,7 +21,7 @@ const GLM_5_2 = {
 
 export type TestDaemon = {
   url: string;
-  /** The daemon's isolated NEMOCODE_HOME. */
+  /** The daemon's isolated TOKENRELAY_HOME. */
   home: string;
   /**
    * The local-proxy token this daemon will accept on `/internal/*`. Seeded
@@ -36,14 +36,14 @@ export type TestDaemon = {
 };
 
 /** Must match INTERNAL_AUTH_HEADER in cli/src/lib/daemon/local-auth.ts. */
-const INTERNAL_AUTH_HEADER = "x-nemocode-internal";
+const INTERNAL_AUTH_HEADER = "x-tokenrelay-internal";
 
 export async function startTestDaemon(context: TestContext): Promise<TestDaemon> {
   const port = await findOpenPort();
   const home = await mkdtemp(path.join(context.tmpDir, "daemon-home-"));
   // Seed the shared local-proxy token so the test holds the same credential
   // the daemon will check /internal/* against.
-  const internalToken = `nemocode-local-test-${port}`;
+  const internalToken = `tokenrelay-local-test-${port}`;
   await writeFile(path.join(home, "local-proxy-token"), `${internalToken}\n`, {
     encoding: "utf8",
     mode: 0o600,
@@ -61,9 +61,9 @@ export async function startTestDaemon(context: TestContext): Promise<TestDaemon>
     cwd: context.repoRoot,
     env: {
       ...process.env,
-      NEMOCODE_DEBUG: "1",
-      NEMOCODE_HOME: home,
-      NEMOCODE_PORT: String(port),
+      TOKENRELAY_DEBUG: "1",
+      TOKENRELAY_HOME: home,
+      TOKENRELAY_PORT: String(port),
     },
     stdio: ["ignore", "pipe", "pipe"],
   });

@@ -1,7 +1,7 @@
 {
-  "name": "nemocode",
+  "name": "tokenrelay",
   "description": "This site's own CLI: run NVIDIA Nemotron inside Claude Code, Codex, OpenCode, and Pi Code via a local translating relay. One install, four harnesses, zero config edits.",
-  "url": "https://github.com/buildspacetv/NemoCode",
+  "url": "https://github.com/buildspacetv/TokenRelay",
   "author": "opencolin",
   "emoji": "🔀",
   "tags": ["cli", "relay", "agents"]

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { toOpenAIMessages } from "../../cli/src/lib/claude/translate-request.js";
-import type { ModelDefinition } from "@nemocode/models";
+import type { ModelDefinition } from "@tokenrelay/models";
 
 const NEMOTRON = {
   id: "nvidia/Nemotron-3-Ultra-550b-a55b",

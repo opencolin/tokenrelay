@@ -1,7 +1,7 @@
 import { chmodSync, existsSync, watch } from "node:fs";
 import { dirname, resolve } from "node:path";
 
-const binPath = resolve("dist/bin/nemocode.js");
+const binPath = resolve("dist/bin/tokenrelay.js");
 const binDir = dirname(binPath);
 
 function chmodBin() {

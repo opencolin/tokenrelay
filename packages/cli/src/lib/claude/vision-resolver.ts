@@ -253,5 +253,5 @@ function debugLog(
   label: string,
   value: unknown | (() => unknown),
 ): void {
-  writeProxyDebugLog("nemocode proxy", options, label, value);
+  writeProxyDebugLog("tokenrelay proxy", options, label, value);
 }

@@ -1,13 +1,7 @@
 import http from "node:http";
 import { asRecord } from "./json-lines.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import {
-  GLM_5_2,
-  MINIMAX_M3,
-  NEMOTRON_3_ULTRA,
-  QWEN_2_5_VL_72B,
-  QWEN_3_5_397B,
-} from "@nemocode/models";
+import { GLM_5_2, MINIMAX_M3, GLM_5_4, QWEN_2_5_VL_72B, QWEN_3_5_397B } from "@tokenrelay/models";
 import { handleCodexProxyRequest, type CodexProxyOptions } from "../../cli/src/lib/codex/proxy.js";
 
 const realFetch = globalThis.fetch.bind(globalThis);
@@ -229,9 +223,9 @@ describe("Codex Responses proxy tool compatibility", () => {
   });
 
   test("retries streamed Codex turns when Nebius never returns response headers", async () => {
-    vi.stubEnv("NEMOCODE_RESPONSE_HEADER_TIMEOUT_MS", "100");
-    vi.stubEnv("NEMOCODE_STREAM_RETRIES", "1");
-    vi.stubEnv("NEMOCODE_REQUEST_DIAGNOSTICS", "0");
+    vi.stubEnv("TOKENRELAY_RESPONSE_HEADER_TIMEOUT_MS", "100");
+    vi.stubEnv("TOKENRELAY_STREAM_RETRIES", "1");
+    vi.stubEnv("TOKENRELAY_REQUEST_DIAGNOSTICS", "0");
     let upstreamCalls = 0;
     vi.stubGlobal(
       "fetch",
@@ -567,8 +561,8 @@ describe("Codex Responses proxy tool compatibility", () => {
     const catalog = await getModels();
     const first = catalog.models?.[0] as Record<string, unknown> | undefined;
 
-    expect(first?.slug).toBe("nvidia/Nemotron-3-Ultra-550b-a55b");
-    expect(first?.display_name).toBe("Nemotron 3 Ultra 550B · default");
+    expect(first?.slug).toBe("zai-org/GLM-5.4");
+    expect(first?.display_name).toBe("GLM 5.4 · default");
     expect(first?.default_reasoning_level).toBe("minimal");
     expect(first?.default_reasoning_summary).toBe("auto");
     expect(first?.model_messages).toEqual(
@@ -580,7 +574,7 @@ describe("Codex Responses proxy tool compatibility", () => {
     expect(first?.web_search_tool_type).toBe("text_and_image");
     // Derived from the default model (the catalog's first row), not a literal, so
     // swapping the default model does not silently invalidate this assertion.
-    const expectedLimit = Math.floor(NEMOTRON_3_ULTRA.limit.context / 1.8);
+    const expectedLimit = Math.floor(GLM_5_4.limit.context / 1.8);
     expect(first?.truncation_policy).toEqual({
       mode: "tokens",
       limit: expectedLimit,
@@ -1035,8 +1029,8 @@ describe("Codex Responses proxy tool compatibility", () => {
 
   test("retries streamed Codex turns when upstream SSE goes idle before output", async () => {
     const requests: Array<{ body: any }> = [];
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_RETRIES", "1");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_RETRIES", "1");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -1410,8 +1404,8 @@ describe("Codex Responses proxy tool compatibility", () => {
   test("fails streamed native web_search completion when upstream SSE goes idle", async () => {
     const requests: Array<{ url: string; body: any }> = [];
     vi.stubEnv("TAVILY_API_KEY", "test-exa-key");
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_RETRIES", "1");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_RETRIES", "1");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -1455,8 +1449,8 @@ describe("Codex Responses proxy tool compatibility", () => {
 
   test("fails when upstream SSE keepalives make no Codex progress", async () => {
     const requests: Array<{ url: string; body: any }> = [];
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_IDLE_RETRIES", "1");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_TIMEOUT_MS", "100");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_IDLE_RETRIES", "1");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -1488,7 +1482,7 @@ describe("Codex Responses proxy tool compatibility", () => {
 
   test("fails when native stream emits reasoning but never final output", async () => {
     const requests: Array<{ url: string; body: any }> = [];
-    vi.stubEnv("NEMOCODE_CODEX_STREAM_TURN_TIMEOUT_MS", "100");
+    vi.stubEnv("TOKENRELAY_CODEX_STREAM_TURN_TIMEOUT_MS", "100");
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -1843,10 +1837,10 @@ describe("Codex Responses proxy tool compatibility", () => {
             {
               message: {
                 content: JSON.stringify({
-                  rollout_summary: "Captured NemoCode memory support investigation.",
-                  rollout_slug: "nemocode_codex_memory_support",
+                  rollout_summary: "Captured TokenRelay memory support investigation.",
+                  rollout_slug: "tokenrelay_codex_memory_support",
                   raw_memory:
-                    "NemoCode should route Codex memory extraction separately from the main coding model.",
+                    "TokenRelay should route Codex memory extraction separately from the main coding model.",
                 }),
               },
             },
@@ -1910,7 +1904,7 @@ describe("Codex Responses proxy tool compatibility", () => {
 
   test("allows Codex memory extraction model override from env", async () => {
     const requests: unknown[] = [];
-    vi.stubEnv("NEMOCODE_CODEX_MEMORY_MODEL", QWEN_2_5_VL_72B.id);
+    vi.stubEnv("TOKENRELAY_CODEX_MEMORY_MODEL", QWEN_2_5_VL_72B.id);
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -2261,7 +2255,7 @@ describe("Codex Responses proxy tool compatibility", () => {
     const retryMessages = requests[1]?.body?.messages;
     expect(retryMessages).toBeDefined();
     const hasTrimMarker = retryMessages.some(
-      (m: any) => typeof m.content === "string" && m.content.includes("[nemocode trimmed"),
+      (m: any) => typeof m.content === "string" && m.content.includes("[tokenrelay trimmed"),
     );
     expect(hasTrimMarker).toBe(true);
   });

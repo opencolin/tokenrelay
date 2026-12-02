@@ -15,8 +15,8 @@ const RECENT_SESSIONS_LIMIT = 10;
 
 async function dashboardSession() {
   return useSession<{ authed?: boolean }>({
-    name: "nemocode-dashboard",
-    password: process.env.DASHBOARD_SESSION_SECRET ?? "nemocode-dashboard-dev-secret-change-me",
+    name: "tokenrelay-dashboard",
+    password: process.env.DASHBOARD_SESSION_SECRET ?? "tokenrelay-dashboard-dev-secret-change-me",
     maxAge: 60 * 60 * 24 * 30,
     cookie: {
       path: "/",
@@ -125,7 +125,7 @@ function DashboardRoute() {
   if (!isAuthed) {
     return (
       <div className="mx-auto mt-24 max-w-sm px-6">
-        <h1 className="font-mono text-lg font-semibold text-ink">nemocode analytics</h1>
+        <h1 className="font-mono text-lg font-semibold text-ink">tokenrelay analytics</h1>
         <form
           className="mt-4 flex flex-col gap-2"
           onSubmit={async (e) => {
@@ -180,14 +180,14 @@ function DashboardRoute() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
       <header className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-mono text-lg font-semibold text-ink">nemocode analytics</h1>
+        <h1 className="font-mono text-lg font-semibold text-ink">tokenrelay analytics</h1>
         <RefreshStatus refreshing={refreshing} lastUpdated={lastUpdated} />
       </header>
 
       <div className="mb-6 rounded-md border border-line-strong bg-code px-4 py-3 text-sm text-muted">
         Scope: this dashboard only sees sessions launched through{" "}
-        <code className="font-mono text-ink">nemo claude</code> /{" "}
-        <code className="font-mono text-ink">nemo codex</code>, which route through our proxy.
+        <code className="font-mono text-ink">relay claude</code> /{" "}
+        <code className="font-mono text-ink">relay codex</code>, which route through our proxy.
         OpenCode sessions and any direct Nebius API key usage bypass the proxy entirely and are not
         counted here - so these numbers are a lower bound on total usage, not the whole picture.
       </div>

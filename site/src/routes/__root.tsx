@@ -9,14 +9,14 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "NemoCode.org - NVIDIA Nemotron for Claude Code, Codex, OpenCode & Pi Code",
+        title: "TokenRelay.org - NVIDIA Nemotron for Claude Code, Codex, OpenCode & Pi Code",
       },
       {
         name: "description",
         content:
           "A local relay that connects Claude Code, Codex, OpenCode, and Pi Code to NVIDIA Nemotron and other open models on Nebius Token Factory - short commands, zero edits to your real tool config.",
       },
-      { property: "og:title", content: "NemoCode.org" },
+      { property: "og:title", content: "TokenRelay.org" },
       {
         property: "og:description",
         content:
@@ -25,7 +25,7 @@ export const Route = createRootRoute({
       { property: "og:image", content: "/nebius-token-factory.png" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "NemoCode.org" },
+      { name: "twitter:title", content: "TokenRelay.org" },
       { name: "twitter:image", content: "/nebius-token-factory.png" },
     ],
     links: [

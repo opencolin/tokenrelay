@@ -1,6 +1,6 @@
 import { relayEnv } from "./env.js";
 import { randomUUID } from "node:crypto";
-import { findModelById, type ModelDefinition } from "@nemocode/models";
+import { findModelById, type ModelDefinition } from "@tokenrelay/models";
 import { resolveNebiusBaseUrl } from "./nebius-core.js";
 import { backoffMs, parseRetryAfter, sleep } from "./nebius-retry.js";
 import { persistRequestDiagnostic } from "./request-diagnostics.js";
@@ -46,7 +46,7 @@ const DEFAULT_STREAM_RETRIES = 1;
 // down. On failover the request is retried on the fallback model (see
 // withModelFallback), and the circuit breaker then routes subsequent turns
 // straight to the fallback, so this timeout is only paid once per outage.
-// Override with NEMOCODE_RESPONSE_HEADER_TIMEOUT_MS.
+// Override with TOKENRELAY_RESPONSE_HEADER_TIMEOUT_MS.
 const DEFAULT_RESPONSE_HEADER_TIMEOUT_MS = 45_000;
 
 // Automatic model fallback: when a request's target model returns no response
@@ -55,8 +55,8 @@ const DEFAULT_RESPONSE_HEADER_TIMEOUT_MS = 45_000;
 // an error - so a provider-side outage of one model (e.g. Nemotron 3 Ultra) doesn't
 // break sessions mid-flight. A short-lived per-model circuit breaker then skips
 // the dead model entirely for a cooldown window, so only the first failing turn
-// pays the timeout. Configure with NEMOCODE_FALLBACK_MODEL (set to
-// "off"/"none" to disable) and NEMOCODE_FALLBACK_COOLDOWN_MS.
+// pays the timeout. Configure with TOKENRELAY_FALLBACK_MODEL (set to
+// "off"/"none" to disable) and TOKENRELAY_FALLBACK_COOLDOWN_MS.
 const DEFAULT_FALLBACK_MODEL = "nvidia/nemotron-3-super-120b-a12b";
 const DEFAULT_FALLBACK_COOLDOWN_MS = 60_000;
 
@@ -535,7 +535,7 @@ async function fetchWithContextFit(
     }
     if (fit.debug) {
       process.stderr.write(
-        `[nemocode proxy] context-fit retry (${outcome.action}): ` +
+        `[tokenrelay proxy] context-fit retry (${outcome.action}): ` +
           `input ${outcome.inputTokens} tokens vs window ${outcome.contextWindow}\n`,
       );
     }

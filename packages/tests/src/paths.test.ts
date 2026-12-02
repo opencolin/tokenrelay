@@ -2,32 +2,32 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { nemocodeHome, isProcessAlive } from "@nemocode/cli/dist/lib/paths.js";
+import { tokenrelayHome, isProcessAlive } from "@tokenrelay/cli/dist/lib/paths.js";
 
 describe("paths.ts - single source of truth for home + liveness (#7)", () => {
-  test("nemocodeHome honors NEMOCODE_HOME env", () => {
-    const original = process.env.NEMOCODE_HOME;
-    process.env.NEMOCODE_HOME = "/tmp/nemocode-test-home-xyz";
+  test("tokenrelayHome honors TOKENRELAY_HOME env", () => {
+    const original = process.env.TOKENRELAY_HOME;
+    process.env.TOKENRELAY_HOME = "/tmp/tokenrelay-test-home-xyz";
     try {
-      expect(nemocodeHome()).toBe("/tmp/nemocode-test-home-xyz");
+      expect(tokenrelayHome()).toBe("/tmp/tokenrelay-test-home-xyz");
     } finally {
-      if (original === undefined) delete process.env.NEMOCODE_HOME;
-      else process.env.NEMOCODE_HOME = original;
+      if (original === undefined) delete process.env.TOKENRELAY_HOME;
+      else process.env.TOKENRELAY_HOME = original;
     }
   });
 
-  test("nemocodeHome falls back to .nemocode when env unset", () => {
-    const original = process.env.NEMOCODE_HOME;
-    delete process.env.NEMOCODE_HOME;
+  test("tokenrelayHome falls back to .tokenrelay when env unset", () => {
+    const original = process.env.TOKENRELAY_HOME;
+    delete process.env.TOKENRELAY_HOME;
     try {
       // Explicit base: the real home may carry a legacy .kimirelay directory,
-      // which nemocodeHome deliberately prefers so an existing install keeps
+      // which tokenrelayHome deliberately prefers so an existing install keeps
       // its stored keys (see the migration note in paths.ts). Asserting
       // against a clean base keeps this about the no-legacy default.
       const base = mkdtempSync(join(tmpdir(), "paths-home-"));
-      expect(nemocodeHome(base)).toBe(join(base, ".nemocode"));
+      expect(tokenrelayHome(base)).toBe(join(base, ".tokenrelay"));
     } finally {
-      if (original !== undefined) process.env.NEMOCODE_HOME = original;
+      if (original !== undefined) process.env.TOKENRELAY_HOME = original;
     }
   });
 

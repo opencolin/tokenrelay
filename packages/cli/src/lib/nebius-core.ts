@@ -1,10 +1,10 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { ensurePrivateDir } from "./paths.js";
-import { NEBIUS_BASE_URL as SHARED_NEBIUS_BASE_URL } from "@nemocode/models";
+import { NEBIUS_BASE_URL as SHARED_NEBIUS_BASE_URL } from "@tokenrelay/models";
 import type { HarnessContext } from "./harness-types.js";
 
-// Re-exported from the shared @nemocode/models manifest so the base URL
+// Re-exported from the shared @tokenrelay/models manifest so the base URL
 // stays in one place; kept here to preserve this module's existing import surface.
 export const NEBIUS_BASE_URL = SHARED_NEBIUS_BASE_URL;
 export const NEBIUS_API_KEY_ENV_REF = "{env:NEBIUS_API_KEY}";

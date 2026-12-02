@@ -4,7 +4,7 @@
  * when the live fetch fails or has not run yet, and as the deterministic
  * source for the named model constants the test-suite imports.
  *
- * Regenerate with: pnpm -F @nemocode/cli exec nemocode ... (see
+ * Regenerate with: pnpm -F @tokenrelay/cli exec tokenrelay ... (see
  * scripts/list-nebius-models.mjs) or re-run the capture in the models package.
  * Only the fields buildCatalog() reads are kept.
  *
@@ -186,6 +186,23 @@ export const CATALOG_SNAPSHOT: readonly NebiusApiModel[] = [
     description:
       "Zhipu AI's latest flagship multimodal model with strong bilingual (Chinese-English) reasoning, long-context understanding, advanced tool use, and agent-oriented capabilities.",
     context_length: 8000,
+    architecture: {
+      modality: "text->text",
+    },
+    pricing: {
+      prompt: "0.0000014",
+      completion: "0.0000044",
+      image: "0",
+    },
+  },
+  {
+    // Added by Token Relay from the Nebius GLM-5.4 cookbook (2026-12-02); not
+    // a live capture. Pricing: $1.40 in / $4.40 out per 1M tokens.
+    id: "zai-org/GLM-5.4",
+    name: "GLM-5.4",
+    description:
+      "Z.ai's GLM-5.4 flagship: hybrid reasoning, function calling, JSON mode and structured outputs, 1M context. Text input only on Token Factory.",
+    context_length: 1048576,
     architecture: {
       modality: "text->text",
     },

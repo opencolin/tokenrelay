@@ -8,14 +8,14 @@ export async function createTestContext(): Promise<TestContext> {
   await mkdir(artifactsDir, { recursive: true });
   await mkdir(tmpDir, { recursive: true });
   const suiteTmpDir = await mkdtemp(path.join(tmpDir, "suite-"));
-  const nemocodeHome = path.join(suiteTmpDir, "nemocode-home");
-  await mkdir(nemocodeHome, { recursive: true });
+  const tokenrelayHome = path.join(suiteTmpDir, "tokenrelay-home");
+  await mkdir(tokenrelayHome, { recursive: true });
   return {
     repoRoot,
     cliBin,
     artifactsDir,
     tmpDir: suiteTmpDir,
-    nemocodeHome,
+    tokenrelayHome,
     daemonPort: await findOpenPort(),
     results: [],
   };
@@ -25,8 +25,8 @@ export async function resetTmpDir(context: TestContext): Promise<void> {
   await stopContextDaemon(context);
   await rm(context.tmpDir, { recursive: true, force: true });
   await mkdir(context.tmpDir, { recursive: true });
-  if (context.nemocodeHome) {
-    await mkdir(context.nemocodeHome, { recursive: true });
+  if (context.tokenrelayHome) {
+    await mkdir(context.tokenrelayHome, { recursive: true });
   }
 }
 
@@ -48,10 +48,10 @@ async function findOpenPort(): Promise<number> {
 }
 
 async function stopContextDaemon(context: TestContext): Promise<void> {
-  if (!context.nemocodeHome) {
+  if (!context.tokenrelayHome) {
     return;
   }
-  const raw = await readFile(path.join(context.nemocodeHome, "daemon.pid"), "utf8").catch(
+  const raw = await readFile(path.join(context.tokenrelayHome, "daemon.pid"), "utf8").catch(
     () => undefined,
   );
   const pid = raw ? Number.parseInt(raw.trim(), 10) : NaN;

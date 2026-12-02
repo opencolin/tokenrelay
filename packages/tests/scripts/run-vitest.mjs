@@ -5,7 +5,7 @@ const pnpm = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 const forwardedArgs = process.argv.slice(2);
 const vitestArgs = forwardedArgs[0] === "--" ? forwardedArgs.slice(1) : forwardedArgs;
 
-const build = spawnSync(pnpm, ["-F", "@nemocode/cli", "build"], {
+const build = spawnSync(pnpm, ["-F", "@tokenrelay/cli", "build"], {
   stdio: "inherit",
 });
 

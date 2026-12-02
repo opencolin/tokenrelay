@@ -2,21 +2,16 @@
  * The CLI's environment-variable namespace.
  *
  * Every tunable is read through here rather than off `process.env` directly,
- * because the namespace has had three spellings. `NEMOCODE_*` is current;
- * `NEMORELAY_*` and `KIMIRELAY_*` are earlier names and are still honored.
- *
- * The fallbacks are not decoration. These variables are how an already
- * installed user is configured, and `*_HOME` points at the directory holding
- * their Nebius and Tavily keys - so honoring only the newest spelling would
- * silently relocate a working install and make its stored credentials look
- * like they had vanished. Newest name wins; older names keep working.
+ * so the prefix lives in one place. Token Relay is a fork of nemocode and
+ * deliberately does NOT read nemocode's NEMOCODE_/NEMORELAY_/KIMIRELAY_ names:
+ * sharing them would point both tools at the same home, daemon and keys.
  */
 
-/** Suffix after the namespace prefix, e.g. "HOME" for NEMOCODE_HOME. */
+/** Suffix after the namespace prefix, e.g. "HOME" for TOKENRELAY_HOME. */
 export type EnvName = string;
 
 /** Ordered most-current first. Everything after the first is legacy. */
-const PREFIXES = ["NEMOCODE_", "NEMORELAY_", "KIMIRELAY_"] as const;
+const PREFIXES = ["TOKENRELAY_"] as const;
 
 /** Read a namespaced variable, preferring the most current spelling. */
 export function relayEnv(name: EnvName, env: NodeJS.ProcessEnv = process.env): string | undefined {
@@ -53,4 +48,4 @@ export function relayEnvKey(name: EnvName): string {
 }
 
 /** Home directory names, newest first, matching the prefix order above. */
-export const HOME_DIR_NAMES = [".nemocode", ".kimirelay"] as const;
+export const HOME_DIR_NAMES = [".tokenrelay"] as const;

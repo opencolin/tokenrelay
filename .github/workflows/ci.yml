@@ -47,7 +47,7 @@ jobs:
         run: pnpm typecheck
 
       - name: Build CLI + models
-        run: pnpm exec turbo run build --filter @nemocode/models --filter @nemocode/cli
+        run: pnpm exec turbo run build --filter @tokenrelay/models --filter @tokenrelay/cli
 
       - name: Offline tests
         run: pnpm test:offline

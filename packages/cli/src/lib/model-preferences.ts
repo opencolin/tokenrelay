@@ -1,5 +1,5 @@
 import path from "node:path";
-import { nemocodeHome } from "./paths.js";
+import { tokenrelayHome } from "./paths.js";
 import { readJsonIfExists, writeJsonAtomic } from "./nebius-core.js";
 
 /**
@@ -18,11 +18,11 @@ type PreferencesFile = {
   models?: Record<string, string>;
 };
 
-// nemocodeHome() is the one home both the daemon and the launcher resolve
-// (via NEMOCODE_HOME or ~/.nemocode), so the daemon's writes and the
+// tokenrelayHome() is the one home both the daemon and the launcher resolve
+// (via TOKENRELAY_HOME or ~/.tokenrelay), so the daemon's writes and the
 // launcher's reads always hit the same file.
 function preferencesPath(): string {
-  return path.join(nemocodeHome(), "preferences.json");
+  return path.join(tokenrelayHome(), "preferences.json");
 }
 
 // Debounce disk writes: the daemon only writes when the model actually changes.

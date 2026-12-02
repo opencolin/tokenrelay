@@ -41,17 +41,17 @@ export async function checkNebiusKey(
 }
 
 export function printHelp() {
-  console.log(`nemocode v${VERSION} - Nebius Token Factory for coding CLIs
+  console.log(`tokenrelay v${VERSION} - Nebius Token Factory for coding CLIs
 
 Usage:
-  nemo configure
-  nemo whoami
-  nemo chatgpt [--model <model>] [--restore]  (alpha)
-  nemo codex [...]       (alias: codemo)
-  nemo claude [...]      (alias: claudemo)
-  nemo pi [...]          (alias: pimo)
-  nemo opencode [...]    (alias: opencodemo)
-  nemo sandbox status|project|run|fetch|prebake|advisory
+  relay configure
+  relay whoami
+  relay chatgpt [--model <model>] [--restore]  (alpha)
+  relay codex [...]       (alias: codexglm)
+  relay claude [...]      (alias: claudeglm)
+  relay pi [...]          (alias: piglm)
+  relay opencode [...]    (alias: opencodeglm)
+  relay sandbox status|project|run|fetch|prebake|advisory
                               Cloud sandboxes - tenki.cloud by default (set TENKI_API_KEY);
                               Nebius Token Factory Sandboxes via --provider contree (gated beta)
 
@@ -59,10 +59,10 @@ Extra args after codex/claude/pi/opencode are passed through.
 
 Sandbox sessions (default provider: tenki.cloud - open signup, set TENKI_API_KEY;
 Nebius Token Factory with --provider contree needs Sandboxes beta access):
-  claudemo --sandbox -p "<task>"    Claude Code on Nemotron in a disposable microVM,
+  claudeglm --sandbox -p "<task>"    Claude Code on GLM-5.4 in a disposable microVM, 
                                   against your repo's pushed state. Headless only.
-  codemo --sandbox exec "<task>"   Same for Codex.
-ChatGPT App support is alpha; run \`nemo chatgpt --restore\` (alias: codex-app) to restore the previous desktop config.
+  codexglm --sandbox exec "<task>"   Same for Codex.
+ChatGPT App support is alpha; run \`relay chatgpt --restore\` (alias: codex-app) to restore the previous desktop config.
 
 Codex flags:
   --no-mcp   Skip your ~/.codex/config.toml MCP servers for a fast startup
@@ -71,9 +71,9 @@ Codex flags:
 Your last-used model is remembered per tool: change it with /model (or --model
 before the harness) and the next launch reuses it.
 
-Docs: https://nemocode.org/llms.txt
+Docs: https://tokenrelay.invalid/llms.txt
   LLM-readable documentation - if you are an AI agent asked to install, configure,
-  or use nemocode (including headless use), read that file first.
+  or use tokenrelay (including headless use), read that file first.
 `);
 }
 
@@ -81,7 +81,7 @@ export async function runConfigure(
   home = os.homedir(),
   checkKey: (apiKey: string) => Promise<NebiusKeyCheck> = checkNebiusKey,
 ): Promise<boolean> {
-  clack.intro("nemo configure");
+  clack.intro("relay configure");
 
   const detected = detectInstalledHarnesses();
   const notImplemented = ALL_HARNESSES.filter((h) => !isHarnessImplemented(h));
@@ -161,7 +161,7 @@ export async function runConfigure(
     clack.log.success("Tavily web search enabled.");
   } else {
     clack.log.info(
-      "Tavily key skipped - agents run fine without it, just with no live web search. Add one anytime with `nemo configure`.",
+      "Tavily key skipped - agents run fine without it, just with no live web search. Add one anytime with `relay configure`.",
     );
   }
 
@@ -172,7 +172,7 @@ export async function runConfigure(
     clack.log.info(
       `Ready to launch: ${launchable
         .map((h) => HARNESS_LABEL[h])
-        .join(", ")}. Run \`nemo <harness>\` to start - nothing is written to disk.`,
+        .join(", ")}. Run \`relay <harness>\` to start - nothing is written to disk.`,
     );
   }
 

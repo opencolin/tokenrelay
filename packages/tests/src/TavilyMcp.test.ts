@@ -25,7 +25,7 @@ describe("shouldInjectTavilyMcp", () => {
     expect(
       shouldInjectTavilyMcp([], {
         ...withKey,
-        NEMOCODE_DISABLE_TAVILY_MCP: "1",
+        TOKENRELAY_DISABLE_TAVILY_MCP: "1",
       } as NodeJS.ProcessEnv),
     ).toBe(false);
   });

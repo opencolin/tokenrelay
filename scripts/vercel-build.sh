@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the nemocode site (landing page, install.sh, nemocode.js bundle,
+# Builds the tokenrelay site (landing page, install.sh, tokenrelay.js bundle,
 # latest.json, llms.txt). Telemetry is opt-in in this fork and its Convex
 # backend is not part of the deploy, so every environment uses the standalone
 # build with no Convex deploy key required. To run the telemetry backend, set

@@ -53,7 +53,7 @@ describe("harness invocation parsing", () => {
     expect(invocation.flags.passthroughSeparator).toBeUndefined();
   });
 
-  test("keeps nemocode flags before the harness", () => {
+  test("keeps tokenrelay flags before the harness", () => {
     const parsed = parseArgs([
       "--main",
       "nebius-nemotron-3-nano",
@@ -68,7 +68,7 @@ describe("harness invocation parsing", () => {
     expect(invocation.flags.passthrough).toEqual(["--resume", "session-id"]);
   });
 
-  test("passes known nemocode flags through after the harness", () => {
+  test("passes known tokenrelay flags through after the harness", () => {
     const parsed = parseArgs(["claude", "--main", "real-claude-value"]);
     const invocation = resolveHarnessInvocation(parsed.positional, parsed.flags);
 

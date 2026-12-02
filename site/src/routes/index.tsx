@@ -11,7 +11,7 @@ import {
   tavilyKeysUrl,
 } from "../components/SiteChrome";
 
-const installCommand = "curl -fsSL https://nemocode.org/install.sh | sh";
+const installCommand = "curl -fsSL https://tokenrelay.invalid/install.sh | sh";
 
 type Agent = {
   name: string;
@@ -25,7 +25,7 @@ type Agent = {
 const agents: Agent[] = [
   {
     name: "Claude Code",
-    command: "claudemo",
+    command: "claudeglm",
     pill: "claude",
     status: "Stable",
     mark: <ClaudeMark />,
@@ -34,7 +34,7 @@ const agents: Agent[] = [
   },
   {
     name: "Codex CLI",
-    command: "codemo",
+    command: "codexglm",
     pill: "codex",
     status: "Stable",
     mark: <CodexMark />,
@@ -43,7 +43,7 @@ const agents: Agent[] = [
   },
   {
     name: "OpenCode",
-    command: "opencodemo",
+    command: "opencodeglm",
     pill: "opencode",
     status: "Stable",
     mark: <OpenCodeMark />,
@@ -52,7 +52,7 @@ const agents: Agent[] = [
   },
   {
     name: "Pi Code",
-    command: "pimo",
+    command: "piglm",
     pill: "pi",
     status: "Stable",
     mark: <PiMark />,
@@ -66,8 +66,8 @@ const steps = [
     title: "Install once",
     body: (
       <>
-        Run the one-liner. It drops <code>nemocode</code> plus <code>claudemo</code>,{" "}
-        <code>codemo</code>, <code>opencodemo</code>, and <code>pimo</code> onto your PATH and
+        Run the one-liner. It drops <code>tokenrelay</code> plus <code>claudeglm</code>,{" "}
+        <code>codexglm</code>, <code>opencodeglm</code>, and <code>piglm</code> onto your PATH and
         installs Bun if you don&apos;t have it.
       </>
     ),
@@ -76,7 +76,7 @@ const steps = [
     title: "Add your keys",
     body: (
       <>
-        On first run, <code>nemo configure</code> asks for your{" "}
+        On first run, <code>relay configure</code> asks for your{" "}
         <a className="link" href={nebiusApiKeysUrl} target="_blank" rel="noopener noreferrer">
           Nebius Token Factory
         </a>{" "}
@@ -92,8 +92,8 @@ const steps = [
     title: "Launch an agent",
     body: (
       <>
-        Type <code>claudemo</code> or <code>codemo</code> and keep working. The Relay injects Nebius
-        settings for that run only. Nothing is written to your real agent config.
+        Type <code>claudeglm</code> or <code>codexglm</code> and keep working. The Relay injects
+        Nebius settings for that run only. Nothing is written to your real agent config.
       </>
     ),
   },
@@ -567,7 +567,9 @@ function Home() {
             className="inline-flex items-center gap-2.5 rounded-xl bg-ink px-5 py-3 font-mono text-[13.5px] text-surface shadow-[0_1px_2px_rgba(10,10,10,.14),0_16px_40px_-20px_rgba(10,15,30,.6)] transition hover:brightness-110 active:scale-[.98]"
           >
             <span className="text-lime-ink">$</span>
-            <span className="max-[520px]:hidden">curl -fsSL nemocode.org/install.sh | sh</span>
+            <span className="max-[520px]:hidden">
+              curl -fsSL tokenrelay.invalid/install.sh | sh
+            </span>
             <span className="hidden max-[520px]:inline">curl … | sh</span>
             <span className="ml-1 text-surface/60">{copyState === "copied" ? "✓" : "⧉"}</span>
           </button>

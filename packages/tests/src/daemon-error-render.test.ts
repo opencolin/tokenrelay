@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { type ServerResponse } from "node:http";
-import { renderDaemonError } from "@nemocode/cli/dist/lib/daemon/server.js";
-import type { NebiusApiError } from "@nemocode/cli/dist/lib/claude/wire-types.js";
+import { renderDaemonError } from "@tokenrelay/cli/dist/lib/daemon/server.js";
+import type { NebiusApiError } from "@tokenrelay/cli/dist/lib/claude/wire-types.js";
 
 // A minimal ServerResponse stub: capture statusCode + the JSON body written.
 function mockRes(): { res: ServerResponse; statusCode: number | undefined; body: string } {

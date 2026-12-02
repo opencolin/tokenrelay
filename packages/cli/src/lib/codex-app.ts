@@ -18,7 +18,7 @@ import type { RegisterSessionRequest } from "./daemon/state.js";
 import type { HarnessContext, HarnessResult } from "./harness-types.js";
 import { derivedSessionId, sendTelemetryEvent } from "./telemetry.js";
 import { resolveNebiusApiKey } from "./nebius-core.js";
-import { isProcessAlive, nemocodeHome } from "./paths.js";
+import { isProcessAlive, tokenrelayHome } from "./paths.js";
 import {
   removeManagedBlock as tomlRemoveManagedBlock,
   removeTomlSections,
@@ -43,8 +43,8 @@ import {
 } from "./codex-app/process.js";
 
 const CODEX_APP_PROVIDER_ID = `${CODEX_PROVIDER_ID}_codex_app`;
-const CODEX_APP_CONFIG_MARKER_START = "# >>> nemo codex-app alpha >>>";
-const CODEX_APP_CONFIG_MARKER_END = "# <<< nemo codex-app alpha <<<";
+const CODEX_APP_CONFIG_MARKER_START = "# >>> relay codex-app alpha >>>";
+const CODEX_APP_CONFIG_MARKER_END = "# <<< relay codex-app alpha <<<";
 const CODEX_APP_REQUIRES_OPENAI_AUTH_WORKAROUND = true;
 const BACKUP_MANIFEST = "latest.json";
 
@@ -76,7 +76,7 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
   });
   if (!apiKey) {
     throw new Error(
-      "No Nebius API key found. Pass --api-key, run `nemo configure`, or set NEBIUS_API_KEY.",
+      "No Nebius API key found. Pass --api-key, run `relay configure`, or set NEBIUS_API_KEY.",
     );
   }
 
@@ -107,7 +107,7 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
   // This command exits after configuring, so no launcher stays alive to
   // re-register the session. Persist the register body so the daemon can
   // rebuild the session on demand (restart, idle reap) from disk.
-  await writeAppRegistration(registration, nemocodeHome(ctx.home));
+  await writeAppRegistration(registration, tokenrelayHome(ctx.home));
 
   const configPath = codexConfigPath(ctx.home);
   const backup = await backupCodexAppConfig(ctx.home, configPath);
@@ -115,7 +115,7 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
   const next = buildCodexAppConfig(existing ?? "", {
     modelId: selectedModel.definition.id,
     providerId: CODEX_APP_PROVIDER_ID,
-    providerName: "NemoCode",
+    providerName: "TokenRelay",
     baseUrl: `${agentProxyUrl}/v1`,
     bearerToken: authToken,
     catalogPath,
@@ -157,10 +157,10 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
     },
   });
   const intro = [
-    "ChatGPT App profile changed to NemoCode. (alpha)",
+    "ChatGPT App profile changed to TokenRelay. (alpha)",
     `Model: ${selectedModel.definition.name}`,
     "Start a task or open a repository in ChatGPT App as usual.",
-    "Restore your previous ChatGPT App profile with: nemo chatgpt --restore",
+    "Restore your previous ChatGPT App profile with: relay chatgpt --restore",
     `Backup: ${backup}`,
     codexAppLaunchMessage(launch),
   ]
@@ -210,21 +210,21 @@ export function buildCodexAppConfig(
     "openai_base_url",
     "profile",
     // Strip legacy global context-window overrides that were emitted by early
-    // versions of the nemocode managed config. They become stale the
+    // versions of the tokenrelay managed config. They become stale the
     // moment the user switches models inside ChatGPT Desktop.
     "model_context_window",
     "model_auto_compact_token_limit",
   ]);
   const providerBlock = [
     CODEX_APP_CONFIG_MARKER_START,
-    "# nemo codex-app configures a dedicated alpha provider for ChatGPT Desktop.",
+    "# relay codex-app configures a dedicated alpha provider for ChatGPT Desktop.",
     `[model_providers.${options.providerId}]`,
     `name = ${tomlString(options.providerName)}`,
     `base_url = ${tomlString(options.baseUrl)}`,
     'wire_api = "responses"',
     "# ChatGPT Desktop currently gates its model picker on provider auth state.",
     "# Setting this true is a Desktop workaround for custom providers; the",
-    "# actual model requests still go to the local NemoCode base_url above.",
+    "# actual model requests still go to the local TokenRelay base_url above.",
     "# See https://github.com/openai/codex/issues/10867",
     `requires_openai_auth = ${CODEX_APP_REQUIRES_OPENAI_AUTH_WORKAROUND ? "true" : "false"}`,
     CODEX_APP_CONFIG_MARKER_END,
@@ -258,9 +258,9 @@ async function restoreCodexApp(home: string): Promise<HarnessResult> {
   await rm(appSessionLockPath(home), { force: true });
   // Drop the persisted registration so the daemon stops lazily resurrecting
   // the codex-app session after the user restores their original profile.
-  await clearAppRegistration(nemocodeHome(home));
+  await clearAppRegistration(tokenrelayHome(home));
   // Restore should also drop the models cache: a stale OpenAI-only cache left
-  // behind by a nemocode session would make Codex show "Unknown model"
+  // behind by a tokenrelay session would make Codex show "Unknown model"
   // warnings for the user's real (restored) model until the cache expires.
   await bustStaleModelsCache(home);
 
@@ -365,11 +365,11 @@ function sleep(ms: number): Promise<void> {
 }
 
 function backupDir(home: string): string {
-  return path.join(relayEnv("HOME") || path.join(home, ".nemocode"), "backup", "codex-app");
+  return path.join(relayEnv("HOME") || path.join(home, ".tokenrelay"), "backup", "codex-app");
 }
 
 function modelCatalogPath(home: string): string {
-  return path.join(home, ".codex", "nemocode-codex-app-models.json");
+  return path.join(home, ".codex", "tokenrelay-codex-app-models.json");
 }
 
 /**

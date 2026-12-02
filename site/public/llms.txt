@@ -1,77 +1,77 @@
-# nemocode
+# tokenrelay
 
-> Use Nebius Token Factory models in the coding-agent CLIs you already run - OpenCode, Claude Code, Codex CLI, and Pi Code. nemocode injects Nebius settings for a single run so your normal tool configs stay untouched.
+> Use Nebius Token Factory models in the coding-agent CLIs you already run - OpenCode, Claude Code, Codex CLI, and Pi Code. tokenrelay injects Nebius settings for a single run so your normal tool configs stay untouched.
 
-nemocode is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`codemo`, `claudemo`, `opencodemo`, `pimo`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from nemocode.org. nemocode is a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
+tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`codexglm`, `claudeglm`, `opencodeglm`, `piglm`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from tokenrelay.invalid. tokenrelay is a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
 
-This is the LLM-readable documentation file for the project. If you are an AI agent asked to install, configure, or use nemocode (headless or interactive), read this file first. It covers installation, configuration, every command, the available models, headless/agentic usage patterns, how to keep the tool up to date, and the routing architecture.
+This is the LLM-readable documentation file for the project. If you are an AI agent asked to install, configure, or use tokenrelay (headless or interactive), read this file first. It covers installation, configuration, every command, the available models, headless/agentic usage patterns, how to keep the tool up to date, and the routing architecture.
 
-- Project: https://github.com/buildspacetv/NemoCode
-- Website: https://nemocode.org
-- Installer: https://nemocode.org/install.sh
-- Version manifest: https://nemocode.org/latest.json
-- README: https://github.com/buildspacetv/NemoCode/blob/main/README.md
-- This file: https://nemocode.org/llms.txt
+- Project: https://github.com/buildspacetv/TokenRelay
+- Website: https://tokenrelay.invalid
+- Installer: https://tokenrelay.invalid/install.sh
+- Version manifest: https://tokenrelay.invalid/latest.json
+- README: https://github.com/buildspacetv/TokenRelay/blob/main/README.md
+- This file: https://tokenrelay.invalid/llms.txt
 
 ## Install
 
-One command installs the `nemo`, `claudemo`, `opencodemo`, `codemo`, and `pimo` commands to `~/.nemocode/bin/` and installs Bun for you if it isn't already present:
+One command installs the `relay`, `claudeglm`, `opencodeglm`, `codexglm`, and `piglm` commands to `~/.tokenrelay/bin/` and installs Bun for you if it isn't already present:
 
 ```
-curl -fsSL https://nemocode.org/install.sh | sh
+curl -fsSL https://tokenrelay.invalid/install.sh | sh
 ```
 
 After install, restart your shell (or run the `export PATH=...` line it prints) so the commands are on PATH. The install:
 
-- Downloads the self-contained JS bundle to `~/.nemocode/bin/nemocode.js`.
-- Writes shell wrappers (`nemo`, `codemo`, `claudemo`, `opencodemo`, `pimo`) that run the bundle with `bun`.
+- Downloads the self-contained JS bundle to `~/.tokenrelay/bin/tokenrelay.js`.
+- Writes shell wrappers (`relay`, `codexglm`, `claudeglm`, `opencodeglm`, `piglm`) that run the bundle with `bun`.
 - Links them into a writable directory on your PATH.
-- Does NOT install the underlying agent CLIs. If a tool is missing, nemocode prints its official install command and exits.
+- Does NOT install the underlying agent CLIs. If a tool is missing, tokenrelay prints its official install command and exits.
 
-To verify: `nemo --version`.
+To verify: `relay --version`.
 
 ## Configure
 
 Before the first launch you need a Nebius API key (get one at https://tokenfactory.nebius.com/?modals=create-api-key):
 
 ```
-nemo configure
+relay configure
 ```
 
-This stores your Nebius API key in `~/.nemocode/` and optionally a Tavily API key (https://app.tavily.com) that powers web-search emulation in Claude Code and Codex. Web search is optional - without it, searches return a clear "TAVILY_API_KEY not set" error instead of failing silently. When a Tavily key is configured, `claudemo`, `codemo`, and `opencodemo` auto-inject Tavily's remote MCP server per session (ephemeral, nothing durable written; skipped with `--strict-mcp-config` on claudemo or `--no-mcp` on codemo; disable everywhere with `NEMOCODE_DISABLE_TAVILY_MCP=1`), adding explicit `tavily_search` / `tavily_extract` tools. For opencodemo this is the only live-web path. pimo is excluded: pi has no MCP support by design.
+This stores your Nebius API key in `~/.tokenrelay/` and optionally a Tavily API key (https://app.tavily.com) that powers web-search emulation in Claude Code and Codex. Web search is optional - without it, searches return a clear "TAVILY_API_KEY not set" error instead of failing silently. When a Tavily key is configured, `claudeglm`, `codexglm`, and `opencodeglm` auto-inject Tavily's remote MCP server per session (ephemeral, nothing durable written; skipped with `--strict-mcp-config` on claudeglm or `--no-mcp` on codexglm; disable everywhere with `TOKENRELAY_DISABLE_TAVILY_MCP=1`), adding explicit `tavily_search` / `tavily_extract` tools. For opencodeglm this is the only live-web path. piglm is excluded: pi has no MCP support by design.
 
 You can also set the key non-interactively:
 
 ```
 export NEBIUS_API_KEY=...
-nemo configure        # stores it (skip prompts with the env present)
+relay configure        # stores it (skip prompts with the env present)
 ```
 
 The API key is required to actually route traffic; the installer lets you skip it (press Enter) and add it later.
 
 ## Commands
 
-Running `nemo` with no arguments opens an interactive launcher (requires a TTY) that lets you pick a tool. Run a tool directly with a subcommand:
+Running `relay` with no arguments opens an interactive launcher (requires a TTY) that lets you pick a tool. Run a tool directly with a subcommand:
 
 ```
-nemo configure                      # set API keys
-nemo whoami                         # print your anonymous install id
-nemo --version | -v                 # print the version
-nemo help | --help | -h             # print this usage
+relay configure                      # set API keys
+relay whoami                         # print your anonymous install id
+relay --version | -v                 # print the version
+relay help | --help | -h             # print this usage
 
-nemo codex [...]        # alias: codemo   (Codex CLI)
-nemo claude [...]       # alias: claudemo  (Claude Code)
-nemo pi [...]           # alias: pimo      (Pi Code)
-nemo opencode [...]     # alias: opencodemo (OpenCode)
+relay codex [...]        # alias: codexglm   (Codex CLI)
+relay claude [...]       # alias: claudeglm  (Claude Code)
+relay pi [...]           # alias: piglm      (Pi Code)
+relay opencode [...]     # alias: opencodeglm (OpenCode)
 
-nemo chatgpt [--model <model>] [--restore]   # alpha: ChatGPT Desktop (alias: codex-app)
+relay chatgpt [--model <model>] [--restore]   # alpha: ChatGPT Desktop (alias: codex-app)
 
-nemo daemon stop                   # stop the background proxy daemon
+relay daemon stop                   # stop the background proxy daemon
 ```
 
-Any arguments after the harness name are passed straight through to the underlying agent CLI. For example, `codemo exec "fix the typo"` runs `codex exec` with nemocode routing.
+Any arguments after the harness name are passed straight through to the underlying agent CLI. For example, `codexglm exec "fix the typo"` runs `codex exec` with tokenrelay routing.
 
-Recognized nemocode flags (parsed before the passthrough):
+Recognized tokenrelay flags (parsed before the passthrough):
 
 - `--api-key <key>` - use this Nebius API key for the run.
 - `--main <model>` / `--model <model>` - select the model for this run.
@@ -82,31 +82,31 @@ Recognized nemocode flags (parsed before the passthrough):
 
 ### ChatGPT Desktop App (alpha)
 
-`nemo chatgpt` persistently patches the ChatGPT Desktop config so the desktop app routes through Nebius. Unlike the CLI wrappers, this change stays active until you restore it:
+`relay chatgpt` persistently patches the ChatGPT Desktop config so the desktop app routes through Nebius. Unlike the CLI wrappers, this change stays active until you restore it:
 
 ```
-nemo chatgpt                     # configure (patches config)
-nemo chatgpt --restore           # restore your OpenAI profile
-nemo chatgpt --model <model>     # use a specific model
+relay chatgpt                     # configure (patches config)
+relay chatgpt --restore           # restore your OpenAI profile
+relay chatgpt --model <model>     # use a specific model
 ```
 
-Backups of your original config live under `~/.nemocode/backup/codex-app/`.
+Backups of your original config live under `~/.tokenrelay/backup/codex-app/`.
 
 ## Models
 
-The model list is fetched live from Nebius (`GET /v1/models?verbose=true`) at startup, so every model Nebius serves is available and each model's vision support (modality) comes straight from the API, not a hand-maintained list. Results are cached in `~/.nemocode/model-catalog.json` and fall back to a bundled snapshot when offline. The default for Codex and Claude Code is Nemotron 3 Ultra 550B.
+The model list is fetched live from Nebius (`GET /v1/models?verbose=true`) at startup, so every model Nebius serves is available and each model's vision support (modality) comes straight from the API, not a hand-maintained list. Results are cached in `~/.tokenrelay/model-catalog.json` and fall back to a bundled snapshot when offline. The default for Codex and Claude Code is Nemotron 3 Ultra 550B.
 
 ### Selecting a model (flag order matters)
 
-Put `--model` (or `--main` for Claude) BEFORE the harness subcommand - nemocode consumes it there and routes to that model:
+Put `--model` (or `--main` for Claude) BEFORE the harness subcommand - tokenrelay consumes it there and routes to that model:
 
 ```
-nemo --model nvidia/Cosmos3-Super-Reasoner codex exec "task"
-nemo --model nvidia/Cosmos3-Super-Reasoner claude -p "task"
-nemo --main nebius-nemotron-3-nano claude -p "task"   # Claude matches alias OR id
+relay --model nvidia/Cosmos3-Super-Reasoner codex exec "task"
+relay --model nvidia/Cosmos3-Super-Reasoner claude -p "task"
+relay --main nebius-nemotron-3-nano claude -p "task"   # Claude matches alias OR id
 ```
 
-Do NOT put `--model` after the harness (e.g. `codemo --model X` or `claudemo --model X`). The short aliases expand to `nemo <harness> ...`, so the flag lands after the harness name, goes to the agent's passthrough, and is then stripped - it is silently ignored and the run uses the default (Nemotron 3 Ultra 550B), not the model you asked for. Always use the long form with the flag first.
+Do NOT put `--model` after the harness (e.g. `codexglm --model X` or `claudeglm --model X`). The short aliases expand to `relay <harness> ...`, so the flag lands after the harness name, goes to the agent's passthrough, and is then stripped - it is silently ignored and the run uses the default (Nemotron 3 Ultra 550B), not the model you asked for. Always use the long form with the flag first.
 
 Featured flagship models (any live Nebius id also works with `--model`):
 
@@ -125,26 +125,26 @@ Vision-capable models (those whose API modality includes image input, e.g. Cosmo
 
 ## Headless & agentic usage
 
-Both Claude Code and Codex CLI run headlessly (no TTY), so you can delegate code changes to an AI agent from scripts, CI, or another orchestrating agent. The patterns below were verified against the installed `codemo` and `claudemo` (v0.5.26) and apply to both. They differ in the headless subcommand and in how permissions are handled; the stdin, banner, and model-selection behavior is identical.
+Both Claude Code and Codex CLI run headlessly (no TTY), so you can delegate code changes to an AI agent from scripts, CI, or another orchestrating agent. The patterns below were verified against the installed `codexglm` and `claudeglm` (v0.5.26) and apply to both. They differ in the headless subcommand and in how permissions are handled; the stdin, banner, and model-selection behavior is identical.
 
 ### The working invocation pattern
 
 Both wrappers spawn the agent pointed at the local Nebius proxy and pass your flags through to the underlying binary. Always close stdin and capture stderr. To run a non-default model, put `--model <id>` before the harness (see Models above).
 
-### Prefer native subagents for delegated nemocode runs
+### Prefer native subagents for delegated tokenrelay runs
 
-If you are an orchestrating agent running inside Claude Code, Codex, or another CLI that has its own native subagent/delegation tool, prefer this pattern for non-trivial nemocode work:
+If you are an orchestrating agent running inside Claude Code, Codex, or another CLI that has its own native subagent/delegation tool, prefer this pattern for non-trivial tokenrelay work:
 
 1. Spawn a native subagent first.
-2. Tell that subagent to run the needed `nemo` command itself (`codemo`, `claudemo`, `opencodemo`, or `pimo`) with a tight task, explicit files, `< /dev/null`, and the guardrails below.
-3. Have the subagent wait for the delegated nemocode run, inspect its result/diff, and report only the useful summary back to you.
+2. Tell that subagent to run the needed `relay` command itself (`codexglm`, `claudeglm`, `opencodeglm`, or `piglm`) with a tight task, explicit files, `< /dev/null`, and the guardrails below.
+3. Have the subagent wait for the delegated tokenrelay run, inspect its result/diff, and report only the useful summary back to you.
 
-Do this instead of having the main orchestrating agent call `codemo`/`claudemo` directly for every delegated edit. It keeps the main agent's context and inference budget focused on coordination/review, lets the native subagent own the details of launching and monitoring nemocode, and works especially well when Claude Code delegates to a subagent that then uses Codex through `codemo`.
+Do this instead of having the main orchestrating agent call `codexglm`/`claudeglm` directly for every delegated edit. It keeps the main agent's context and inference budget focused on coordination/review, lets the native subagent own the details of launching and monitoring tokenrelay, and works especially well when Claude Code delegates to a subagent that then uses Codex through `codexglm`.
 
 Codex CLI - non-interactive `exec` (the `-s workspace-write` sandbox grants write access; `exec` never prompts interactively):
 
 ```
-nemo codex exec -s workspace-write -C /abs/repo "<tight, single-concern task with explicit files + guardrails>" < /dev/null 2>&1
+relay codex exec -s workspace-write -C /abs/repo "<tight, single-concern task with explicit files + guardrails>" < /dev/null 2>&1
 ```
 
 If the working directory isn't a git repo, codex refuses to start ("Not inside a trusted directory"); add `--skip-git-repo-check`, or run inside a git repo.
@@ -152,7 +152,7 @@ If the working directory isn't a git repo, codex refuses to start ("Not inside a
 Claude Code - print mode `-p` (runs once and exits). Add `--dangerously-skip-permissions` so a headless subagent never blocks on a permission prompt:
 
 ```
-nemo claude -p "<tight, single-concern task with explicit files + guardrails>" --dangerously-skip-permissions --output-format json < /dev/null 2>&1
+relay claude -p "<tight, single-concern task with explicit files + guardrails>" --dangerously-skip-permissions --output-format json < /dev/null 2>&1
 ```
 
 Run it in the background, health-check at ~60s, review the diff, run lint, then commit. One file or one concern per task gives the cleanest reviews.
@@ -200,22 +200,22 @@ Per-task cost varies a lot with how verbose the agent is. Mechanical, well-scope
 5. Review the diff + re-run lint yourself before committing.
 6. To select a model, put `--model` (or `--main` for Claude) before the harness subcommand - after the harness it is silently ignored and the default runs.
 7. For Claude `-p`, pass `--dangerously-skip-permissions` so a headless subagent never blocks on a permission prompt. Codex `exec` is non-interactive by design; use `-s workspace-write` for edits and `--skip-git-repo-check` outside a git repo.
-8. If your current CLI has native subagents, delegate nemocode launches to one of those subagents and let it return the result, instead of spending the main orchestrator's context on the full `codemo`/`claudemo` run.
+8. If your current CLI has native subagents, delegate tokenrelay launches to one of those subagents and let it return the result, instead of spending the main orchestrator's context on the full `codexglm`/`claudeglm` run.
 
 ## Sandboxes (beta)
 
-Two providers: tenki.cloud (the default; open signup, `TENKI_API_KEY`) and Nebius Token Factory Sandboxes (gated beta, `NEBIUS_API_KEY`; select with `--provider contree` or `NEMOCODE_SANDBOX_PROVIDER=contree`; some accounts also need `nemo sandbox project <id>`).
+Two providers: tenki.cloud (the default; open signup, `TENKI_API_KEY`) and Nebius Token Factory Sandboxes (gated beta, `NEBIUS_API_KEY`; select with `--provider contree` or `TOKENRELAY_SANDBOX_PROVIDER=contree`; some accounts also need `relay sandbox project <id>`).
 
 Token Factory Sandboxes support (disposable microVMs on the same Nebius key):
 
 ```
-nemo sandbox status            # check Sandboxes access for your key
-nemo sandbox run <command...>  # one shell command in a disposable sandbox
-nemo sandbox advisory --write  # append the sandbox-preference advisory to
+relay sandbox status            # check Sandboxes access for your key
+relay sandbox run <command...>  # one shell command in a disposable sandbox
+relay sandbox advisory --write  # append the sandbox-preference advisory to
                                     # ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
-claudemo --sandbox -p "<task>"        # headless Claude Code session in a sandbox,
+claudeglm --sandbox -p "<task>"        # headless Claude Code session in a sandbox,
                                     # cloned from your repo's pushed origin state
-codemo --sandbox exec "<task>"       # same for Codex
+codexglm --sandbox exec "<task>"       # same for Codex
 ```
 
 Sandboxes is a Nebius beta behind an access request
@@ -224,50 +224,50 @@ commands fail with a message pointing at the request form. Sandbox harness
 sessions are headless-only and run against pushed git state - local
 uncommitted changes do not travel.
 
-## Keeping nemocode up to date
+## Keeping tokenrelay up to date
 
-The installed binary self-updates automatically in the background. The check is throttled and bounded, never throws, and runs before argument parsing - so even `nemo help` keeps an install current. The update is pulled from https://nemocode.org/latest.json, which contains `version`, `url`, and `publishedAt`.
+The installed binary self-updates automatically in the background. The check is throttled and bounded, never throws, and runs before argument parsing - so even `relay help` keeps an install current. The update is pulled from https://tokenrelay.invalid/latest.json, which contains `version`, `url`, and `publishedAt`.
 
 To force a refresh, re-run the install one-liner:
 
 ```
-curl -fsSL https://nemocode.org/install.sh | sh
+curl -fsSL https://tokenrelay.invalid/install.sh | sh
 ```
 
-You can check the installed version with `nemo --version` and compare it against the published manifest at https://nemocode.org/latest.json.
+You can check the installed version with `relay --version` and compare it against the published manifest at https://tokenrelay.invalid/latest.json.
 
 ## Architecture (how routing works)
 
 There are two harness families behind the four tools:
 
-- **Proxied harnesses - Claude Code, Codex CLI.** `claudemo` and `codemo` spawn a shared local daemon and route the agent's `/v1/*` traffic through it. The daemon translates the agent's native wire format (Anthropic Messages for Claude, OpenAI Responses for Codex) to Nebius's chat-completions API and back. Per run: it resolves the model, ensures the daemon, registers a session with your token, prints a banner, spawns the agent pointed at the local proxy, tracks cost, and deregisters on exit. Nothing is written to your real agent config - close it and your setup is exactly as it was.
+- **Proxied harnesses - Claude Code, Codex CLI.** `claudeglm` and `codexglm` spawn a shared local daemon and route the agent's `/v1/*` traffic through it. The daemon translates the agent's native wire format (Anthropic Messages for Claude, OpenAI Responses for Codex) to Nebius's chat-completions API and back. Per run: it resolves the model, ensures the daemon, registers a session with your token, prints a banner, spawns the agent pointed at the local proxy, tracks cost, and deregisters on exit. Nothing is written to your real agent config - close it and your setup is exactly as it was.
 
-- **Spawned harnesses - OpenCode, Pi Code.** `opencodemo` and `pimo` spawn the agent binary directly. The binary talks to Nebius itself, using ephemeral config injected only for that launch (OpenCode) or a temporary `models.json` on disk (Pi). No daemon, no proxy.
+- **Spawned harnesses - OpenCode, Pi Code.** `opencodeglm` and `piglm` spawn the agent binary directly. The binary talks to Nebius itself, using ephemeral config injected only for that launch (OpenCode) or a temporary `models.json` on disk (Pi). No daemon, no proxy.
 
 The daemon is one persistent local process shared by all proxied sessions. If you ever need to stop it manually:
 
 ```
-nemo daemon stop
+relay daemon stop
 ```
 
-`nemo chatgpt` (alpha) is the exception: it persistently patches ChatGPT Desktop config to route through Nebius (instead of per-run injection), with backups under `~/.nemocode/backup/codex-app/`. Restore with `nemo chatgpt --restore`.
+`relay chatgpt` (alpha) is the exception: it persistently patches ChatGPT Desktop config to route through Nebius (instead of per-run injection), with backups under `~/.tokenrelay/backup/codex-app/`. Restore with `relay chatgpt --restore`.
 
 ## Troubleshooting
 
-- **"No Nebius API key found"** - run `nemo configure` or set `NEBIUS_API_KEY`.
-- **A tool command is not found** - nemocode does not install the agent CLIs for you. It prints the official install command (e.g. `npm install -g @openai/codex`) and the docs link when the tool is missing; install it, then re-run.
-- **Web search fails in Claude Code** - set a Tavily API key via `nemo configure`. Without it, searches return a clear "TAVILY_API_KEY not set" error.
+- **"No Nebius API key found"** - run `relay configure` or set `NEBIUS_API_KEY`.
+- **A tool command is not found** - tokenrelay does not install the agent CLIs for you. It prints the official install command (e.g. `npm install -g @openai/codex`) and the docs link when the tool is missing; install it, then re-run.
+- **Web search fails in Claude Code** - set a Tavily API key via `relay configure`. Without it, searches return a clear "TAVILY_API_KEY not set" error.
 - **Headless run hangs and produces no edits** - you forgot `< /dev/null`. Close stdin and relaunch; see the Headless usage section.
 - **Cost seems high for a small change** - the agent over-documented. Scope the task tighter and add a "don't over-explain" instruction.
-- **Want your normal config back** - stop using the wrappers. No agent config was saved, so your OpenCode / Claude Code / Codex CLI / Pi Code setup is untouched. For ChatGPT Desktop, run `nemo chatgpt --restore`.
+- **Want your normal config back** - stop using the wrappers. No agent config was saved, so your OpenCode / Claude Code / Codex CLI / Pi Code setup is untouched. For ChatGPT Desktop, run `relay chatgpt --restore`.
 
 ## Links
 
-- [GitHub](https://github.com/buildspacetv/NemoCode): source repository and issues
-- [README](https://github.com/buildspacetv/NemoCode/blob/main/README.md): human-readable project overview
-- [Website](https://nemocode.org): landing page
-- [Install script](https://nemocode.org/install.sh): one-command installer (`curl -fsSL https://nemocode.org/install.sh | sh`)
-- [Version manifest](https://nemocode.org/latest.json): current published version and release timestamp
-- [This LLM docs file](https://nemocode.org/llms.txt): the file you are reading now
+- [GitHub](https://github.com/buildspacetv/TokenRelay): source repository and issues
+- [README](https://github.com/buildspacetv/TokenRelay/blob/main/README.md): human-readable project overview
+- [Website](https://tokenrelay.invalid): landing page
+- [Install script](https://tokenrelay.invalid/install.sh): one-command installer (`curl -fsSL https://tokenrelay.invalid/install.sh | sh`)
+- [Version manifest](https://tokenrelay.invalid/latest.json): current published version and release timestamp
+- [This LLM docs file](https://tokenrelay.invalid/llms.txt): the file you are reading now
 - [Nebius Token Factory API keys](https://tokenfactory.nebius.com/?modals=create-api-key): get a key to route traffic
 - [llms.txt specification](https://llmstxt.org): the convention this file follows

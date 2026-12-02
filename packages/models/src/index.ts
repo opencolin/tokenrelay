@@ -1,5 +1,5 @@
 /**
- * Single source of truth for the Nebius models nemocode routes to:
+ * Single source of truth for the Nebius models tokenrelay routes to:
  * ids, capabilities, modalities, and per-token cost. Both harnesses (Claude
  * Code's local proxy and OpenCode's ephemeral config) import from here so the
  * facts can't drift between them.
@@ -125,6 +125,15 @@ type ModelOverride = {
 };
 
 const CURATED_OVERRIDES: Record<string, ModelOverride> = {
+  "zai-org/GLM-5.4": {
+    name: "GLM 5.4 · default",
+    anthropicAlias: "nebius-glm-5-4",
+    // The cookbook gives no output cap; reasoning tokens count against
+    // max_tokens, so allow a generous budget for agent loops.
+    outputLimit: 131_072,
+    minContext: 1_048_576, // 1M hosted context per the Nebius catalog
+    order: 0, // the Token Relay default model
+  },
   "zai-org/GLM-5.2": {
     name: "GLM 5.2",
     anthropicAlias: "nebius-glm-5-2",
@@ -133,11 +142,11 @@ const CURATED_OVERRIDES: Record<string, ModelOverride> = {
     order: 5, // was the default; Nebius removed it from the live catalog (2026-07-27)
   },
   "nvidia/Nemotron-3-Ultra-550b-a55b": {
-    name: "Nemotron 3 Ultra 550B · default",
+    name: "Nemotron 3 Ultra 550B",
     anthropicAlias: "nebius-nemotron-3-ultra",
     outputLimit: 131_072,
     minContext: 262_144, // API reports a placeholder 8000
-    order: 0, // the default model
+    order: 2, // nemocode's default; second in Token Relay's picker
   },
   "nvidia/Cosmos3-Super-Reasoner": {
     name: "Cosmos 3 Super Reasoner · vision",
@@ -186,11 +195,12 @@ const CURATED_OVERRIDES: Record<string, ModelOverride> = {
 };
 
 /**
- * The pinned default model id. Kept stable so both harnesses agree. The
- * Nemotron 3 Ultra since 2026-08-16, when the Moonshot Kimi models were
- * dropped in favour of NVIDIA's Nemotron (text) and Cosmos (vision) families.
+ * The pinned default model id. Kept stable so both harnesses agree. Token
+ * Relay defaults to Z.ai GLM-5.4 on Nebius Token Factory (nemocode, which this
+ * is forked from, defaults to Nemotron 3 Ultra). If Nebius ever drops it from
+ * the live catalog, buildCatalog() falls back to the first selectable model.
  */
-export const DEFAULT_MODEL_ID = "nvidia/Nemotron-3-Ultra-550b-a55b";
+export const DEFAULT_MODEL_ID = "zai-org/GLM-5.4";
 
 /**
  * Nebius model ids verified to accept the OpenAI `reasoning_effort` parameter.
@@ -200,6 +210,9 @@ export const DEFAULT_MODEL_ID = "nvidia/Nemotron-3-Ultra-550b-a55b";
  * the parameter, so it is only sent to ids in this set.
  */
 export const REASONING_EFFORT_MODEL_IDS: ReadonlySet<string> = new Set([
+  // Verified by the Nebius GLM-5.4 cookbook (2026-12-02): accepts
+  // none|low|medium|high|max and returns reasoning_content.
+  "zai-org/GLM-5.4",
   "zai-org/GLM-5.2",
   // UNVERIFIED: the ids below exist on Nebius (catalog read 2026-08-16), but
   // whether they accept `reasoning_effort` has not been confirmed with a live
@@ -222,7 +235,7 @@ const DEFAULT_CONTEXT = 131_072;
 /**
  * Capabilities string Claude Code reads from
  * ANTHROPIC_CUSTOM_MODEL_OPTION_SUPPORTED_CAPABILITIES. Mirrors what the
- * default model (Nemotron 3 Ultra) supports on Nebius: adjustable reasoning
+ * default model (GLM-5.4) supports on Nebius: adjustable reasoning
  * effort (incl. xhigh/max), thinking, adaptive thinking, and interleaved
  * thinking.
  */
@@ -400,6 +413,7 @@ function fromSnapshot(id: string): ModelDefinition {
  * fixtures (the test-suite imports them); production code that needs the live
  * catalog uses the getters below instead.
  */
+export const GLM_5_4: ModelDefinition = fromSnapshot("zai-org/GLM-5.4");
 export const GLM_5_2: ModelDefinition = fromSnapshot("zai-org/GLM-5.2");
 export const NEMOTRON_3_ULTRA: ModelDefinition = fromSnapshot("nvidia/Nemotron-3-Ultra-550b-a55b");
 export const NEMOTRON_3_SUPER: ModelDefinition = fromSnapshot("nvidia/nemotron-3-super-120b-a12b");

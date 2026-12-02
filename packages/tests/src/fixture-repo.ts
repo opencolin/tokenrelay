@@ -23,7 +23,7 @@ export async function createFixtureRepo(context: TestContext, owner: string): Pr
     path.join(root, "package.json"),
     `${JSON.stringify(
       {
-        name: `nemocode-fixture-${owner}`,
+        name: `tokenrelay-fixture-${owner}`,
         private: true,
         type: "module",
         scripts: { test: "node --test" },
@@ -37,7 +37,7 @@ export async function createFixtureRepo(context: TestContext, owner: string): Pr
     [
       "# Stats Fixture",
       "",
-      "This tiny repo is used by nemocode live agent tests.",
+      "This tiny repo is used by tokenrelay live agent tests.",
       "",
       "Implemented functions:",
       "- sum(numbers)",
@@ -84,10 +84,10 @@ export async function createFixtureRepo(context: TestContext, owner: string): Pr
     cwd: root,
     env: {
       ...process.env,
-      GIT_AUTHOR_NAME: "nemocode tests",
-      GIT_AUTHOR_EMAIL: "tests@nemocode.local",
-      GIT_COMMITTER_NAME: "nemocode tests",
-      GIT_COMMITTER_EMAIL: "tests@nemocode.local",
+      GIT_AUTHOR_NAME: "tokenrelay tests",
+      GIT_AUTHOR_EMAIL: "tests@tokenrelay.local",
+      GIT_COMMITTER_NAME: "tokenrelay tests",
+      GIT_COMMITTER_EMAIL: "tests@tokenrelay.local",
     },
   });
 

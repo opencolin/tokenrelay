@@ -25,7 +25,7 @@ export type TestContext = {
   cliBin: string;
   artifactsDir: string;
   tmpDir: string;
-  nemocodeHome?: string;
+  tokenrelayHome?: string;
   daemonPort?: number;
   results: TestResult[];
 };

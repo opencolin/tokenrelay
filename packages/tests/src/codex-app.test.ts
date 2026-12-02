@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { NEMOTRON_3_ULTRA } from "@nemocode/models";
+import { GLM_5_4 } from "@tokenrelay/models";
 import { buildCodexAppConfig, codexAppModelCatalogJson } from "../../cli/src/lib/codex-app.js";
 
 describe("Codex App alpha config", () => {
@@ -17,8 +17,8 @@ describe("Codex App alpha config", () => {
       ].join("\n"),
       {
         modelId: "zai-org/GLM-5.2",
-        providerId: "nemocode_codex_app",
-        providerName: "NemoCode",
+        providerId: "tokenrelay_codex_app",
+        providerName: "TokenRelay",
         baseUrl: "http://127.0.0.1:7878/session/local-secret/v1",
         bearerToken: "local-secret",
         catalogPath: "/tmp/models.json",
@@ -26,7 +26,7 @@ describe("Codex App alpha config", () => {
     );
 
     expect(config).toContain('model = "zai-org/GLM-5.2"');
-    expect(config).toContain('model_provider = "nemocode_codex_app"');
+    expect(config).toContain('model_provider = "tokenrelay_codex_app"');
     expect(config).toContain('model_catalog_json = "/tmp/models.json"');
     expect(config).not.toContain("approval_policy");
     expect(config).not.toContain("model_context_window");
@@ -34,39 +34,39 @@ describe("Codex App alpha config", () => {
     expect(config).not.toContain("model_reasoning_effort");
     expect(config).not.toContain("openai_base_url");
     expect(config).toContain('[projects."/repo"]');
-    expect(config).toContain("[model_providers.nemocode_codex_app]");
-    expect(config).toContain('name = "NemoCode"');
+    expect(config).toContain("[model_providers.tokenrelay_codex_app]");
+    expect(config).toContain('name = "TokenRelay"');
     expect(config).toContain('base_url = "http://127.0.0.1:7878/session/local-secret/v1"');
     expect(config).toContain('wire_api = "responses"');
     // Codex Desktop currently gates the model picker on provider auth state.
     // This keeps the picker visible for custom providers; actual model
-    // requests still go to NemoCode's local base_url.
+    // requests still go to TokenRelay's local base_url.
     expect(config).toContain("requires_openai_auth = true");
   });
 
   test("replaces an existing managed block instead of appending duplicates", () => {
     const first = buildCodexAppConfig("", {
       modelId: "zai-org/GLM-5.2",
-      providerId: "nemocode_codex_app",
-      providerName: "NemoCode",
+      providerId: "tokenrelay_codex_app",
+      providerName: "TokenRelay",
       baseUrl: "http://127.0.0.1:7878/session/old/v1",
       bearerToken: "old",
       catalogPath: "/tmp/old.json",
     });
     const second = buildCodexAppConfig(first, {
       modelId: "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
-      providerId: "nemocode_codex_app",
-      providerName: "NemoCode",
+      providerId: "tokenrelay_codex_app",
+      providerName: "TokenRelay",
       baseUrl: "http://127.0.0.1:7878/session/new/v1",
       bearerToken: "new",
       catalogPath: "/tmp/new.json",
     });
 
-    expect(second.match(/>>> nemo codex-app alpha >>>/g)).toHaveLength(1);
+    expect(second.match(/>>> relay codex-app alpha >>>/g)).toHaveLength(1);
     expect(second).not.toContain("/tmp/old.json");
     expect(second).not.toContain("/session/old/v1");
     expect(second).toContain('model = "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B"');
-    expect(second).toContain('model_provider = "nemocode_codex_app"');
+    expect(second).toContain('model_provider = "tokenrelay_codex_app"');
     expect(second.match(/approval_policy = "on-request"/g)).toHaveLength(1);
     expect(second.match(/sandbox_mode = "workspace-write"/g)).toHaveLength(1);
     expect(second.match(/approvals_reviewer = "auto_review"/g)).toHaveLength(1);
@@ -78,12 +78,12 @@ describe("Codex App alpha config", () => {
   test("removes legacy app profile and provider tables", () => {
     const config = buildCodexAppConfig(
       [
-        'profile = "nemocode_codex_app"',
+        'profile = "tokenrelay_codex_app"',
         "",
-        "[profiles.nemocode_codex_app]",
+        "[profiles.tokenrelay_codex_app]",
         'model = "stale"',
         "",
-        "[model_providers.nemocode_codex_app]",
+        "[model_providers.tokenrelay_codex_app]",
         'base_url = "http://old.invalid/v1"',
         "",
         '[projects."/repo"]',
@@ -92,17 +92,17 @@ describe("Codex App alpha config", () => {
       ].join("\n"),
       {
         modelId: "zai-org/GLM-5.2",
-        providerId: "nemocode_codex_app",
-        providerName: "NemoCode",
+        providerId: "tokenrelay_codex_app",
+        providerName: "TokenRelay",
         baseUrl: "http://127.0.0.1:7878/session/local-secret/v1",
         bearerToken: "local-secret",
         catalogPath: "/tmp/models.json",
       },
     );
 
-    expect(config).not.toContain('profile = "nemocode_codex_app"');
-    expect(config.match(/\[profiles\.nemocode_codex_app\]/g)).toBeNull();
-    expect(config.match(/\[model_providers\.nemocode_codex_app\]/g)).toHaveLength(1);
+    expect(config).not.toContain('profile = "tokenrelay_codex_app"');
+    expect(config.match(/\[profiles\.tokenrelay_codex_app\]/g)).toBeNull();
+    expect(config.match(/\[model_providers\.tokenrelay_codex_app\]/g)).toHaveLength(1);
     expect(config).not.toContain("http://old.invalid/v1");
     expect(config).toContain('[projects."/repo"]');
   });
@@ -114,8 +114,8 @@ describe("Codex App alpha config", () => {
       ),
       {
         modelId: "zai-org/GLM-5.2",
-        providerId: "nemocode_codex_app",
-        providerName: "NemoCode",
+        providerId: "tokenrelay_codex_app",
+        providerName: "TokenRelay",
         baseUrl: "http://127.0.0.1:7878/session/local-secret/v1",
         bearerToken: "local-secret",
         catalogPath: "/tmp/models.json",
@@ -134,7 +134,7 @@ describe("Codex App alpha config", () => {
     const first = catalog.models[0];
 
     expect(first).toBeDefined();
-    expect(first?.display_name).toBe("Nemotron 3 Ultra 550B · default");
+    expect(first?.display_name).toBe("GLM 5.4 · default");
     expect(first?.shell_type).toBe("shell_command");
     // Reasoning models expose effort levels; non-reasoning models use "none".
     // Default to "minimal" (proxy maps it to no reasoning) so trivial turns stay
@@ -164,7 +164,7 @@ describe("Codex App alpha config", () => {
     // server-side tokenizer rejects. See codex/catalog.ts.
     expect(first?.truncation_policy).toEqual({
       mode: "tokens",
-      limit: Math.floor(NEMOTRON_3_ULTRA.limit.context / 1.8),
+      limit: Math.floor(GLM_5_4.limit.context / 1.8),
     });
     expect(first?.comp_hash).toBeNull();
     // model_messages MUST be an object (not null) so Codex Desktop can resolve

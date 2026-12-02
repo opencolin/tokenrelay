@@ -1,6 +1,6 @@
 import path from "node:path";
-import { applyCatalog, buildCatalog, type NebiusApiModel } from "@nemocode/models";
-import { nemocodeHome } from "./global-config.js";
+import { applyCatalog, buildCatalog, type NebiusApiModel } from "@tokenrelay/models";
+import { tokenrelayHome } from "./global-config.js";
 import {
   readJsonIfExists,
   resolveNebiusApiKey,
@@ -13,7 +13,7 @@ import {
  *
  * The catalog (which models exist and, crucially, each model's modality) comes
  * from `GET /v1/models?verbose=true` so it always matches what Nebius serves -
- * no hand-maintained list. Results are cached to `~/.nemocode/
+ * no hand-maintained list. Results are cached to `~/.tokenrelay/
  * model-catalog.json` and reused for CACHE_TTL_MS so repeat launches don't
  * re-fetch, and a stale cache (or the bundled snapshot) is used when the
  * network is unavailable. This is best-effort: any failure leaves the existing
@@ -30,7 +30,7 @@ type CatalogCache = {
 };
 
 function cachePath(home?: string): string {
-  return path.join(nemocodeHome(home), "model-catalog.json");
+  return path.join(tokenrelayHome(home), "model-catalog.json");
 }
 
 let inFlight: Promise<void> | undefined;

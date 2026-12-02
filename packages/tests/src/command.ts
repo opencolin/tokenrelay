@@ -13,10 +13,10 @@ export async function runCommand(
   const cwd = options.cwd ?? context.repoRoot;
   const timeoutMs = options.timeoutMs ?? 120_000;
   const isolatedEnv =
-    context.nemocodeHome && context.daemonPort
+    context.tokenrelayHome && context.daemonPort
       ? {
-          NEMOCODE_HOME: context.nemocodeHome,
-          NEMOCODE_PORT: String(context.daemonPort),
+          TOKENRELAY_HOME: context.tokenrelayHome,
+          TOKENRELAY_PORT: String(context.daemonPort),
         }
       : {};
   const child = spawn(command, args, {
@@ -26,7 +26,7 @@ export async function runCommand(
       ...process.env,
       ...isolatedEnv,
       ...options.env,
-      NEMOCODE_DEBUG: "1",
+      TOKENRELAY_DEBUG: "1",
       CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY: "1",
       DISABLE_FEEDBACK_COMMAND: "1",
     },

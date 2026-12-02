@@ -6,10 +6,10 @@ import {
   upsertTopLevelTomlKeys,
   removeTopLevelTomlKeys,
   tomlString,
-} from "@nemocode/cli/dist/lib/codex-app/toml.js";
+} from "@tokenrelay/cli/dist/lib/codex-app/toml.js";
 
-const START = "# >>> nemo codex-app alpha >>>";
-const END = "# <<< nemo codex-app alpha <<<";
+const START = "# >>> relay codex-app alpha >>>";
+const END = "# <<< relay codex-app alpha <<<";
 
 describe("codex-app/toml.ts - pure TOML preamble manipulation (#4)", () => {
   test("removeManagedBlock strips a marked block cleanly", () => {
@@ -46,10 +46,10 @@ describe("codex-app/toml.ts - pure TOML preamble manipulation (#4)", () => {
     const preamble = 'model = "old"\nother = "keep"';
     const out = upsertTopLevelTomlKeys(preamble, {
       model: '"new"',
-      model_provider: '"nemocode"',
+      model_provider: '"tokenrelay"',
     });
     expect(out).toContain('model = "new"');
-    expect(out).toContain('model_provider = "nemocode"');
+    expect(out).toContain('model_provider = "tokenrelay"');
     expect(out).toContain('other = "keep"');
   });
 
@@ -62,7 +62,7 @@ describe("codex-app/toml.ts - pure TOML preamble manipulation (#4)", () => {
   });
 
   test("tomlString quotes a string value", () => {
-    expect(tomlString("nemocode")).toBe('"nemocode"');
+    expect(tomlString("tokenrelay")).toBe('"tokenrelay"');
     expect(tomlString('with "quotes"')).toBe('"with \\"quotes\\""');
   });
 

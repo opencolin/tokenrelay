@@ -1,3 +1,3 @@
 {
-  "ignorePatterns": ["site/nemocode.js", "site/src/routeTree.gen.ts", "site/convex/_generated/**"]
+  "ignorePatterns": ["site/tokenrelay.js", "site/src/routeTree.gen.ts", "site/convex/_generated/**"]
 }

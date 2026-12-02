@@ -29,7 +29,7 @@ importers:
       '@clack/prompts':
         specifier: ^0.8.2
         version: 0.8.2
-      '@nemocode/models':
+      '@tokenrelay/models':
         specifier: workspace:*
         version: link:../models
       '@tenkicloud/sandbox':
@@ -40,10 +40,10 @@ importers:
 
   packages/tests:
     devDependencies:
-      '@nemocode/cli':
+      '@tokenrelay/cli':
         specifier: workspace:*
         version: link:../cli
-      '@nemocode/models':
+      '@tokenrelay/models':
         specifier: workspace:*
         version: link:../models
       '@types/node':

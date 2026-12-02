@@ -14,7 +14,7 @@ describe("resolveTavilyMcpKey", () => {
     expect(
       resolveTavilyMcpKey({
         TAVILY_API_KEY: "tvly-x",
-        NEMOCODE_DISABLE_TAVILY_MCP: "1",
+        TOKENRELAY_DISABLE_TAVILY_MCP: "1",
       } as NodeJS.ProcessEnv),
     ).toBeUndefined();
   });

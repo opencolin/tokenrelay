@@ -14,25 +14,25 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 export const LAUNCHERS: ReadonlyArray<{ name: string; subcommand: string }> = [
-  // `nemo` is the command; `nemocode` stays as an alias so installs that
+  // `relay` is the command; `tokenrelay` stays as an alias so installs that
   // already have it on PATH keep working.
-  { name: "nemo", subcommand: "" },
-  { name: "nemocode", subcommand: "" },
-  { name: "claudemo", subcommand: "claude" },
-  { name: "opencodemo", subcommand: "opencode" },
-  { name: "codemo", subcommand: "codex" },
-  { name: "pimo", subcommand: "pi" },
+  { name: "relay", subcommand: "" },
+  { name: "tokenrelay", subcommand: "" },
+  { name: "claudeglm", subcommand: "claude" },
+  { name: "opencodeglm", subcommand: "opencode" },
+  { name: "codexglm", subcommand: "codex" },
+  { name: "piglm", subcommand: "pi" },
 ];
 
 export function launcherScript(binDir: string, subcommand: string): string {
-  const bundle = path.join(binDir, "nemocode.js");
+  const bundle = path.join(binDir, "tokenrelay.js");
   const args = subcommand ? ` ${subcommand}` : "";
   return `#!/usr/bin/env sh
-# nemocode launcher - runs the installed Bun-target JS bundle.
+# tokenrelay launcher - runs the installed Bun-target JS bundle.
 BUN_BIN="$(command -v bun 2>/dev/null || true)"
 [ -n "$BUN_BIN" ] || BUN_BIN="$HOME/.bun/bin/bun"
 if [ ! -x "$BUN_BIN" ]; then
-  echo "nemocode: the bun runtime was not found (looked on PATH and in ~/.bun/bin)." >&2
+  echo "tokenrelay: the bun runtime was not found (looked on PATH and in ~/.bun/bin)." >&2
   echo "Install it with: curl -fsSL https://bun.sh/install | bash" >&2
   exit 127
 fi

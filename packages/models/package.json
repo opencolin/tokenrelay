@@ -1,7 +1,7 @@
 {
-  "name": "@nemocode/models",
+  "name": "@tokenrelay/models",
   "version": "0.3.0",
-  "description": "Shared Nebius model definitions, capabilities, and pricing for nemocode harnesses",
+  "description": "Shared Nebius model definitions, capabilities, and pricing for tokenrelay harnesses",
   "license": "MIT",
   "files": [
     "dist"

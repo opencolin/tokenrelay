@@ -5,7 +5,7 @@ import {
   SELECTABLE_MODELS,
   resolveModelByKeys,
   type ModelDefinition,
-} from "@nemocode/models";
+} from "@tokenrelay/models";
 
 // Unit tests for the shared model-selection mechanism. The per-harness
 // wrappers (resolveClaudeModel / resolveCodexModel) are thin policy over this

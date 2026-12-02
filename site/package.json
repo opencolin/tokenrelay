@@ -1,5 +1,5 @@
 {
-  "name": "@nemocode/site",
+  "name": "@tokenrelay/site",
   "private": true,
   "type": "module",
   "scripts": {

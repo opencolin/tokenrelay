@@ -2,27 +2,27 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import type { RegisterSessionRequest } from "./state.js";
-import { nemocodeHome } from "../paths.js";
+import { tokenrelayHome } from "../paths.js";
 
 const REGISTRATION_FILE = "registration.json";
 
 /**
  * Persisted daemon registration for the codex-app integration.
  *
- * `nemo codex-app` configures the Codex desktop app once and exits, so
+ * `relay codex-app` configures the Codex desktop app once and exits, so
  * unlike the CLI launchers there is no long-lived process to re-register the
  * session when the daemon loses it (restart, idle reap, kill -9). The Codex
  * app keeps sending its stable token and gets 401s until the user re-runs
- * `nemo codex-app`. Persisting the full register body lets the daemon
+ * `relay codex-app`. Persisting the full register body lets the daemon
  * rebuild the session on demand instead.
  */
-export function appRegistrationPath(home = nemocodeHome()): string {
+export function appRegistrationPath(home = tokenrelayHome()): string {
   return path.join(home, "codex-app", REGISTRATION_FILE);
 }
 
 export async function writeAppRegistration(
   registration: RegisterSessionRequest,
-  home = nemocodeHome(),
+  home = tokenrelayHome(),
 ): Promise<void> {
   const file = appRegistrationPath(home);
   await mkdir(path.dirname(file), { recursive: true });
@@ -35,7 +35,7 @@ export async function writeAppRegistration(
   await rename(tmp, file);
 }
 
-export async function clearAppRegistration(home = nemocodeHome()): Promise<void> {
+export async function clearAppRegistration(home = tokenrelayHome()): Promise<void> {
   await rm(appRegistrationPath(home), { force: true });
 }
 
@@ -43,10 +43,10 @@ export async function clearAppRegistration(home = nemocodeHome()): Promise<void>
  * Read the persisted registration, validating the same fields the daemon's
  * register endpoint requires for a proxied agent so `buildSession` never sees
  * a half-formed body. A missing or malformed file resolves to undefined; the
- * next `nemo codex-app` run rewrites it.
+ * next `relay codex-app` run rewrites it.
  */
 export async function readAppRegistration(
-  home = nemocodeHome(),
+  home = tokenrelayHome(),
 ): Promise<RegisterSessionRequest | undefined> {
   let raw: string;
   try {

@@ -5,10 +5,10 @@ import { chmod, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 /**
- * Resolve the nemocode home directory - the one source of truth for where
+ * Resolve the tokenrelay home directory - the one source of truth for where
  * the pid file, the sqlite session database, the stored API keys, and the
  * codex-app registration file live. Replaces the four byte-identical
- * `resolveNemoCodeHome()` copies that previously lived in
+ * `resolveTokenRelayHome()` copies that previously lived in
  * `daemon/{storage,server,launch,app-registration}.ts` plus `daemon/state.ts`,
  * plus the cross-process-boundary `isAlive`/`isProcessAlive` duplicates in
  * `state.ts`/`launch.ts`/`codex-app.ts`.
@@ -17,29 +17,22 @@ import { existsSync } from "node:fs";
  * as duplicated logic: if one copy changed the resolution, the others would
  * break silently. One home, one liveness check.
  *
- * `NEMOCODE_HOME` names the `.nemocode` directory itself, matching
+ * `TOKENRELAY_HOME` names the `.tokenrelay` directory itself, matching
  * `scripts/install.sh` and `autoupdate.ts`. It MUST be honored here and
  * nowhere else: a second resolver that ignored it is what previously split a
  * custom-home install in two, sending the daemon's pid/sqlite/token to
- * `$NEMOCODE_HOME` while `config.json` - which holds the Nebius and Tavily
- * keys - was still read from `~/.nemocode`.
+ * `$TOKENRELAY_HOME` while `config.json` - which holds the Nebius and Tavily
+ * keys - was still read from `~/.tokenrelay`.
  *
  * `base` exists only so callers that already thread an explicit home through
  * their own signature (config, telemetry, codex-app, and their tests) can
  * reuse it. The environment override still wins, exactly as it does for the
  * zero-argument daemon callers.
  *
- * The rename to `.nemocode` needs a migration path, not just a new constant.
- * An install that predates it keeps its Nebius and Tavily keys, its session
- * database, and its local-proxy token in `~/.kimirelay`; pointing
- * unconditionally at `~/.nemocode` would present those users with an empty
- * home and an apparently-vanished API key on their next run. So when no
- * override is set and the new directory does not exist yet, an existing
- * legacy directory is used in place. A fresh machine has neither and gets
- * `.nemocode`; a migrated user who creates `.nemocode` moves over on their
- * own terms.
+ * There is deliberately no legacy-directory fallback: Token Relay is a fork of
+ * nemocode and must not adopt a `~/.nemocode` or `~/.kimirelay` install.
  */
-export function nemocodeHome(base = os.homedir()): string {
+export function tokenrelayHome(base = os.homedir()): string {
   const override = relayEnv("HOME");
   if (override) {
     return override;
@@ -62,7 +55,7 @@ export function nemocodeHome(base = os.homedir()): string {
  * Create a directory that only its owner can read, and tighten it if it
  * already exists with looser permissions.
  *
- * Every secret nemocode writes lands under one of these directories: the
+ * Every secret tokenrelay writes lands under one of these directories: the
  * Nebius and Tavily keys in `config.json`, the local-proxy token, and the
  * session database - whose rows include the API key. Those files are written
  * `0600`, but two things escape per-file modes: SQLite's WAL sidecars

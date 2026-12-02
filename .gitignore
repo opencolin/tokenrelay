@@ -155,7 +155,7 @@ images-test/*
 
 /site/public/install.sh
 /site/public/latest.json
-/site/public/nemocode.js
+/site/public/tokenrelay.js
 
 MVP-PLAN.md
 

@@ -1,4 +1,4 @@
-import type { ModelDefinition } from "@nemocode/models";
+import type { ModelDefinition } from "@tokenrelay/models";
 import { type ContextTrimTelemetryInfo, sendTelemetryEvent } from "./telemetry.js";
 
 /**
@@ -30,8 +30,8 @@ const HARD_WARN_DROPPED_FRACTION = 0.5;
 /** Upper bound on fit retries per request; the ladder converges well under this. */
 export const CONTEXT_FIT_MAX_ATTEMPTS = 6;
 
-const IMAGE_REMOVED_PLACEHOLDER = "[nemocode removed an older image to fit the model window]";
-const TRIM_MARKER = "\n[nemocode trimmed older context to fit the model window]\n";
+const IMAGE_REMOVED_PLACEHOLDER = "[tokenrelay removed an older image to fit the model window]";
+const TRIM_MARKER = "\n[tokenrelay trimmed older context to fit the model window]\n";
 
 /** Structural view of an OpenAI chat message - harness-agnostic on purpose. */
 type FitContentPart = { type?: string; text?: string; image_url?: unknown };
@@ -473,7 +473,7 @@ function finish(
 export function emitContextTrimAlarm(info: ContextTrimTelemetryInfo): void {
   const severity = info.hard ? "DROPPED A LARGE PORTION of" : "trimmed";
   process.stderr.write(
-    `nemocode: ${severity} ${info.trimmedChars} chars of conversation context ` +
+    `tokenrelay: ${severity} ${info.trimmedChars} chars of conversation context ` +
       `to fit <${info.model}> window (${info.path} path${info.action ? `, ${info.action}` : ""}) ` +
       `- if you see this often, report it\n`,
   );
