@@ -52,7 +52,10 @@ export function jsonByteLength(value: unknown): number {
 
 export function parseNebiusContextLengthMaxTokens(message: string): number | undefined {
   const match = message.match(/maximum context length is\s+([\d,_]+)\s+tokens/is);
-  return parseTokenCount(match?.[1]);
+  // Fourth live-observed phrasing (2026-12-02, gpt-oss-120b): "Input length
+  // (133356) exceeds model's maximum context length (131072)."
+  const parenthesized = message.match(/maximum context length\s*\(\s*([\d,_]+)\s*\)/is);
+  return parseTokenCount(match?.[1] ?? parenthesized?.[1]);
 }
 
 export function parseNebiusContextLengthInputTokens(message: string): number | undefined {
@@ -72,6 +75,10 @@ export function parseNebiusContextLengthInputTokens(message: string): number | u
   );
   if (vllmMessagesMatch) {
     return parseTokenCount(vllmMessagesMatch[1]);
+  }
+  const inputLengthMatch = message.match(/input length\s*\(\s*([\d,_]+)\s*\)\s*exceeds/is);
+  if (inputLengthMatch) {
+    return parseTokenCount(inputLengthMatch[1]);
   }
   const resolvedInputMatch = message.match(/request resolved to\s+([\d,_]+)\s+input tokens\b/is);
   if (resolvedInputMatch) {

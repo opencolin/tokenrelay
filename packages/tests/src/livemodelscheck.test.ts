@@ -153,7 +153,9 @@ async function runClaudeSubagent(context: TestContext, model: MatrixModel): Prom
     context,
     model,
     [
-      "Use the Task tool exactly once.",
+      // Claude Code renamed its subagent tool from Task to Agent; name both
+      // so a literal-minded model does not refuse for want of a "Task" tool.
+      "Use the Agent tool (called Task in older versions) exactly once to start a subagent.",
       `Ask the subagent to reply with exactly ${subagentToken}.`,
       `After it returns, reply with exactly ${subagentToken}.`,
     ].join(" "),

@@ -2,10 +2,15 @@ import { describe, expect, test } from "vitest";
 import { SNAPSHOT_CATALOG, acceptsReasoningEffort, buildCatalog } from "@tokenrelay/models";
 import {
   allowMissingThinkingOnRejection,
+  applyRememberedRepairs,
   explainToolOverflow,
   fallbackModel,
   repairRejectedReasoningEffort,
 } from "../../cli/src/lib/nebius-client.js";
+import {
+  contextLengthOverflow,
+  parseNebiusContextLengthMaxTokens,
+} from "../../cli/src/lib/context-fit.js";
 import { newToolCallIndexState, resolveToolCallIndex } from "../../cli/src/lib/nebius-stream.js";
 
 /**
@@ -170,5 +175,36 @@ describe("all Nebius models", () => {
     // A 1M-window session must not fail over to the 262K default.
     expect(context(fallbackModel("zai-org/GLM-5.4"))).toBeGreaterThanOrEqual(1_048_576);
     expect(fallbackModel("openai/gpt-oss-120b")).toBe("nvidia/nemotron-3-super-120b-a12b");
+  });
+
+  test("GLM-5.4 is never sent effort none, which leaks reasoning into the reply", () => {
+    const glm: Record<string, unknown> = { model: "zai-org/GLM-5.4", reasoning_effort: "none" };
+    applyRememberedRepairs(glm);
+    expect(glm.reasoning_effort).toBe("low");
+    // Other efforts, and "none" on models that handle it, pass through.
+    const low: Record<string, unknown> = { model: "zai-org/GLM-5.4", reasoning_effort: "medium" };
+    applyRememberedRepairs(low);
+    expect(low.reasoning_effort).toBe("medium");
+    const other: Record<string, unknown> = { model: "zai-org/GLM-5.3", reasoning_effort: "none" };
+    applyRememberedRepairs(other);
+    expect(other.reasoning_effort).toBe("none");
+  });
+
+  test("the parenthesized overflow wording is recognized as a context overflow", () => {
+    const body =
+      '{"error":{"type":"BadRequestError","message":"Input length (133356) exceeds ' +
+      "model's maximum context length (131072).\"}}";
+    expect(parseNebiusContextLengthMaxTokens(body)).toBe(131_072);
+    const model = SNAPSHOT_CATALOG.byId.get("openai/gpt-oss-120b");
+    expect(model).toBeDefined();
+    if (model) {
+      expect(contextLengthOverflow(body, model)).toEqual({
+        inputTokens: 133_356,
+        contextTokens: 131_072,
+      });
+    }
+    const tool = { type: "function", function: { name: "t", description: "x".repeat(2000) } };
+    const many = { model: "openai/gpt-oss-120b", tools: Array.from({ length: 338 }, () => tool) };
+    expect(explainToolOverflow(many, body)).toContain("338 tools");
   });
 });

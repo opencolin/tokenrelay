@@ -27,7 +27,7 @@ import {
   responseToolCallOutputItem,
   toResponsesUsage,
 } from "./translate-response.js";
-import { fetchNebiusChat } from "./nebius-call.js";
+import { fetchNebiusChat, nebiusFailureMessage } from "./nebius-call.js";
 import { trackServedResponse } from "../nebius-client.js";
 import { recordUsage } from "./usage.js";
 import type {
@@ -211,7 +211,7 @@ async function streamNebiusTurn(
     { stream: true },
   ) ?? fetchNebiusChat(payload, options, modelDefinition, signal));
   if (!upstreamResult.ok) {
-    const message = `Nebius API returned ${upstreamResult.status}: ${upstreamResult.text.slice(0, 1000)}`;
+    const message = nebiusFailureMessage(upstreamResult.status, upstreamResult.text);
     return { ok: false, status: upstreamResult.status, error: message };
   }
   const upstream = upstreamResult.response;
@@ -722,10 +722,17 @@ function failStream(
   status: number,
   message: string,
 ): StreamProxyResult {
+  // Codex reads the failure from `response.error`; without it the user only
+  // sees "response.failed event received". A request the upstream refused as
+  // malformed or oversized (4xx) will fail identically on every retry, so it
+  // is marked `invalid_prompt`, which Codex reports once instead of
+  // reconnecting five times. Everything else stays retryable.
+  const permanent = status >= 400 && status < 500 && status !== 408 && status !== 429;
+  const error = { code: permanent ? "invalid_prompt" : "server_error", message };
   writeResponsesSse(res, "response.failed", {
     type: "response.failed",
-    response: { id: responseId, status: "failed" },
-    error: { message },
+    response: { id: responseId, status: "failed", error },
+    error,
   });
   res.end();
   return { ok: false, status, error: message };

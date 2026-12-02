@@ -60,11 +60,12 @@ export function toCodexModelCatalogEntry(
     slug: model.id,
     display_name: model.definition.name,
     description: `Nebius Token Factory model via tokenrelay (${model.definition.id})`,
-    // Default GLM-5.2 (and other hybrid reasoners) to "minimal" so trivial turns
-    // stay snappy - the proxy maps minimal->none, i.e. no reasoning before every
-    // reply. Users can raise it in Codex's model picker. Without this, Codex
-    // defaulted to "medium" and even "hi" spent seconds reasoning.
-    default_reasoning_level: model.definition.reasoning ? "minimal" : "none",
+    // Default hybrid reasoners to "low" so trivial turns stay snappy; without
+    // a default Codex picks "medium" and even "hi" spends seconds reasoning.
+    // Not "minimal": the proxy maps that to "none", which some models refuse
+    // and GLM-5.4 mishandles when tools are attached (see
+    // REJECTED_EFFORT_VALUES in nebius-client.ts). Users can still pick it.
+    default_reasoning_level: model.definition.reasoning ? "low" : "none",
     supported_reasoning_levels: reasoningLevels,
     shell_type: "shell_command",
     visibility: "list",

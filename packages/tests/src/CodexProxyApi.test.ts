@@ -627,7 +627,7 @@ describe("Codex Responses proxy tool compatibility", () => {
 
     expect(first?.slug).toBe("zai-org/GLM-5.4");
     expect(first?.display_name).toBe("GLM 5.4 · default");
-    expect(first?.default_reasoning_level).toBe("minimal");
+    expect(first?.default_reasoning_level).toBe("low");
     expect(first?.default_reasoning_summary).toBe("auto");
     expect(first?.model_messages).toEqual(
       expect.objectContaining({
@@ -1508,6 +1508,8 @@ describe("Codex Responses proxy tool compatibility", () => {
     expect(
       requests.filter((request) => request.url.includes("api.tokenfactory.nebius.com")),
     ).toHaveLength(2);
+    // Codex reads the failure from response.error, not a top-level error.
+    expect(response).toMatch(/"response":\{"id":"[^"]+","status":"failed","error":\{"code":"/);
     expect(requests[0]?.body.stream).toBe(true);
   });
 

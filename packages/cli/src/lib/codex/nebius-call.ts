@@ -26,7 +26,7 @@ async function callNebius(
 ): Promise<ChatResponse> {
   const result = await fetchNebiusChat(payload, options, modelDefinition, signal);
   if (!result.ok) {
-    throw new Error(`Nebius API returned ${result.status}: ${result.text.slice(0, 1000)}`);
+    throw new Error(nebiusFailureMessage(result.status, result.text));
   }
   const json = (await result.response.json()) as ChatResponse;
   // Record who actually served this, before the Response goes out of scope.
@@ -35,6 +35,24 @@ async function callNebius(
   // otherwise bill the model we asked for rather than the one that ran.
   json.servedModel = servedModelDefinition(result.response, modelDefinition);
   return json;
+}
+
+/**
+ * The text shown to the Codex user for a failed upstream call. An error the
+ * relay wrote itself (see explainToolOverflow) is already a full sentence
+ * addressed to the user, so it is shown as is rather than as escaped JSON
+ * behind an HTTP status.
+ */
+export function nebiusFailureMessage(status: number, text: string): string {
+  try {
+    const message = (JSON.parse(text) as { error?: { message?: unknown } }).error?.message;
+    if (typeof message === "string" && message.startsWith("Token Relay:")) {
+      return message;
+    }
+  } catch {
+    // Not JSON: report the raw text below.
+  }
+  return `Nebius API returned ${status}: ${text.slice(0, 1000)}`;
 }
 
 export async function callNebiusWithNativeTools(

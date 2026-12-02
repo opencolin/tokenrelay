@@ -649,8 +649,19 @@ function upstreamErrorMessage(errorBody: string): string {
   return errorBody;
 }
 
-/** model id -> `reasoning_effort` values that model has refused. */
-const REJECTED_EFFORT_VALUES = new Map<string, Set<string>>();
+/**
+ * model id -> `reasoning_effort` values that must not be sent to it: learned
+ * at runtime from a 400, or seeded here for a value the model accepts but
+ * mishandles.
+ *
+ * GLM-5.4 with "none" and tools attached (2026-12-02, 4 of 5 replays of a
+ * real Codex request): the reply's content came back as stray reasoning text,
+ * a literal `</think>`, then the answer. "low", "medium" and no effort were
+ * clean in every replay, as was "none" on GLM-5.3, 5.3-Flash and 5.2.
+ */
+const REJECTED_EFFORT_VALUES = new Map<string, Set<string>>([
+  ["zai-org/GLM-5.4", new Set(["none"])],
+]);
 
 /**
  * The extremes are GLM's vocabulary; many models only take low|medium|high.
@@ -734,7 +745,7 @@ export function allowMissingThinkingOnRejection(
 }
 
 /** Apply each request repair a model has needed before. */
-function applyRememberedRepairs(payload: Record<string, unknown>): void {
+export function applyRememberedRepairs(payload: Record<string, unknown>): void {
   if (typeof payload.model === "string" && typeof payload.reasoning_effort === "string") {
     const rejected = REJECTED_EFFORT_VALUES.get(payload.model);
     const milder = EFFORT_DOWNGRADE[payload.reasoning_effort];

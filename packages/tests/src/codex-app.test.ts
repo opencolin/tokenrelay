@@ -137,9 +137,9 @@ describe("Codex App alpha config", () => {
     expect(first?.display_name).toBe("GLM 5.4 · default");
     expect(first?.shell_type).toBe("shell_command");
     // Reasoning models expose effort levels; non-reasoning models use "none".
-    // Default to "minimal" (proxy maps it to no reasoning) so trivial turns stay
-    // fast; users can raise it in the picker.
-    expect(first?.default_reasoning_level).toBe("minimal");
+    // Default to "low": fast, and safe on models that refuse or mishandle
+    // "none" (which "minimal" maps to).
+    expect(first?.default_reasoning_level).toBe("low");
     expect(first?.supported_reasoning_levels).toEqual([
       { effort: "minimal", description: "Fastest; no reasoning before replies" },
       { effort: "low", description: "Fast responses with lighter reasoning" },
