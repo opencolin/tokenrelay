@@ -1,0 +1,29 @@
+packages/cli/src/lib/claude/stream.ts
+  s_7c45f33f389bd5::t_8b22707b7dea2d 21-22,817-827,833,916,923-930,942-953,955-960,1024-1029
+packages/cli/src/lib/claude/translate-request.ts
+  s_7c45f33f389bd5::t_bd6493b249333b 280-283,292,314,318-326,328-333
+packages/cli/src/lib/nebius-stream.ts
+  s_7c45f33f389bd5::t_e40f46b85043c1 250-290
+packages/tests/src/all-models.test.ts
+  s_7c45f33f389bd5::t_2744e6890eb025 14,16-21,218-225,227-229,248-269
+site/latest.json
+  s_7c45f33f389bd5::t_3eaf56968b4a2a 4-5
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_3b6dd72f8b889e 3,5-6,8,10,13-16,24,32,35,37,43,49,61,73,78,80,83,87-89,92-98,101,103-104,106-107,109-113,115-116,118-120,122,124,127-130,134,154-155,161-163,165,168-170,172,177-180,213,255-257,261-265,268-272,274-275,302,304,307-308,314-316,320-321,325-330,332-337,343,351-353,355,357,359,392-394,427,429,439-441,443
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "692c44859c84ef0296d0df90fea8776f131baf54",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
