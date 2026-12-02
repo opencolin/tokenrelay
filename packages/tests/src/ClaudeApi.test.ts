@@ -1,7 +1,12 @@
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { GLM_5_2, GLM_5_4, type ModelDefinition } from "../../models/src/index.js";
+import {
+  GLM_5_2,
+  GLM_5_4,
+  NEMOTRON_3_SUPER,
+  type ModelDefinition,
+} from "../../models/src/index.js";
 import {
   buildClaudeEnv,
   buildClaudeLaunchArgs,
@@ -456,13 +461,13 @@ describe("Claude proxy compatibility API", () => {
       method: "POST",
       url: "/v1/messages/count_tokens",
       body: JSON.stringify({
-        model: GLM_5_2.anthropicAlias,
+        model: NEMOTRON_3_SUPER.anthropicAlias,
         messages: [{ role: "user", content: hugePrompt }],
       }),
     });
 
     expect(response.status).toBe(200);
-    expect(response.body.input_tokens).toBeGreaterThan(GLM_5_2.limit.context - 4096);
+    expect(response.body.input_tokens).toBeGreaterThan(NEMOTRON_3_SUPER.limit.context - 4096);
   });
 
   test("trims Claude compaction-sized input before sacrificing the summary budget", async () => {
@@ -497,7 +502,7 @@ describe("Claude proxy compatibility API", () => {
       method: "POST",
       url: "/v1/messages",
       body: JSON.stringify({
-        model: GLM_5_2.anthropicAlias,
+        model: NEMOTRON_3_SUPER.anthropicAlias,
         max_tokens: 32_000,
         messages: [{ role: "user", content: nearFullContext }],
       }),
@@ -950,7 +955,7 @@ describe("Claude proxy compatibility API", () => {
       chat_template_kwargs: { clear_thinking: false },
       stream: true,
     });
-    expect(upstreamBodies[0]?.reasoning_effort).toBeUndefined();
+    expect(upstreamBodies[0]?.reasoning_effort).toBe("low");
   });
 
   test("coalesces Claude title-generation system prompts for Haiku-tier requests", async () => {

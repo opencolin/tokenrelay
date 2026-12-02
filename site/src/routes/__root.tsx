@@ -9,23 +9,23 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "TokenRelay.org - NVIDIA Nemotron for Claude Code, Codex, OpenCode & Pi Code",
+        title: "Token Relay - GLM-5.4 for Claude Code, Codex, OpenCode & Pi Code",
       },
       {
         name: "description",
         content:
-          "A local relay that connects Claude Code, Codex, OpenCode, and Pi Code to NVIDIA Nemotron and other open models on Nebius Token Factory - short commands, zero edits to your real tool config.",
+          "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai GLM-5.4, or any model on Nebius Token Factory - 1M context, short commands, zero edits to your real tool config.",
       },
-      { property: "og:title", content: "TokenRelay.org" },
+      { property: "og:title", content: "Token Relay" },
       {
         property: "og:description",
         content:
-          "Connect your coding agents to NVIDIA Nemotron on Nebius Token Factory. One install, four harnesses, config-free.",
+          "Run your coding agents on GLM-5.4 and every Nebius Token Factory model. One install, four harnesses, config-free.",
       },
       { property: "og:image", content: "/nebius-token-factory.png" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "TokenRelay.org" },
+      { name: "twitter:title", content: "Token Relay" },
       { name: "twitter:image", content: "/nebius-token-factory.png" },
     ],
     links: [

@@ -35,6 +35,20 @@ The one-liner installs the `relay`, `claudeglm`, `codexglm`, `opencodeglm`, and 
 curl -fsSL https://tokenrelay.invalid/install.sh | sh
 ```
 
+### Or let your agent install it
+
+Paste this into Claude Code, Codex, OpenCode, or Pi (the same prompt is on the website's install card). The agent runs the installer and checks it; your API key never passes through the chat.
+
+```text
+Install Token Relay for me so I can run my coding agents on GLM-5.4 (and any other model) on Nebius Token Factory.
+
+1. Check that this machine runs macOS or Linux. On Windows, stop and tell me to use WSL.
+2. Download https://tokenrelay.invalid/install.sh and summarize what it does in two or three sentences before running anything. Then run: curl -fsSL https://tokenrelay.invalid/install.sh | sh
+3. Verify the install with ~/.tokenrelay/bin/relay --help. If relay is not on my PATH yet, tell me which line to add to my shell profile.
+4. Do not ask me for my Nebius API key in this chat. Tell me to run relay configure in my own terminal, with a key from https://tokenfactory.nebius.com/?modals=create-api-key
+5. Finish by listing the commands I now have: claudeglm, codexglm, opencodeglm, piglm, and relay (an interactive picker).
+```
+
 First run walks you through configuration (or run it directly):
 
 ```bash
@@ -81,21 +95,22 @@ codexglm exec "add a test for the parser"
 
 The model list is **fetched live** from Nebius (`GET /v1/models?verbose=true`) at startup, so every model Nebius serves is available and each model's vision support comes straight from the API's modality field, never a hand-maintained list. Results are cached in `~/.tokenrelay/` and fall back to a bundled snapshot when offline. The default coding model is **GLM-5.4** (1M context, hybrid reasoning); switch inside your agent or with `--model`.
 
-Featured flagships:
+Featured models (verified live 2026-12-02, USD per 1M input / output tokens):
 
-| Model                   | Best for                   | Context | Vision |
-| ----------------------- | -------------------------- | ------- | ------ |
-| **GLM-5.4** _(default)_ | Agentic coding, 1M context | 1M      | No     |
-| Nemotron 3 Ultra 550B   | General coding + agentic   | 256K    | No     |
-| Cosmos 3 Super Reasoner | Vision flagship            | 128K    | Yes    |
-| Nemotron 3 Super 120B   | Reasoning + tool use       | 256K    | No     |
-| Nemotron 3 Nano 30B     | Fast, cheap background     | 256K    | No     |
-| MiniMax M3              | Fast, cheap                | 196K    | No     |
-| Qwen 3.5 397B           | General / coding flagship  | 262K    | No     |
-| DeepSeek V4 Pro         | Long-context reasoning     | 1M      | No     |
-| Qwen2.5-VL 72B          | Vision fallback            | 32K     | Yes    |
+| Model                   | Best for                      | Context | Vision | Price          |
+| ----------------------- | ----------------------------- | ------- | ------ | -------------- |
+| **GLM-5.4** _(default)_ | Agentic coding                | 1M      | No     | $1.40 / $4.40  |
+| GLM-5.3                 | Agentic coding                | 1M      | No     | $1.40 / $4.40  |
+| GLM-5.3 Flash           | Fast background turns, vision | 1M      | Yes    | $0.15 / $0.50  |
+| Nemotron 3 Ultra 550B   | General coding + agentic      | 1M      | No     | $1.00 / $3.00  |
+| Nemotron 3.5 Super VL   | Vision fallback               | 1M      | Yes    | $0.30 / $0.90  |
+| Kimi K3.1 Pro           | Coding flagship with vision   | 1M      | Yes    | $2.00 / $10.00 |
+| DeepSeek V4 Pro         | Long-context reasoning        | 1M      | No     | $1.32 / $3.96  |
+| MiniMax M3              | Fast, cheap                   | 1M      | No     | $0.30 / $1.20  |
 
-Claude Code and Codex are text-native; image blocks are auto-routed to a vision-capable model (Cosmos 3 Super Reasoner, then Qwen2.5-VL). OpenCode uses a dedicated `@vision` subagent pinned to the vision flagship. Run `scripts/list-nebius-models.mjs` (with `NEBIUS_API_KEY` set) to print the raw catalog Nebius serves.
+**Every Nebius model is supported.** The catalog is read live, every reasoning model gets an explicit `reasoning_effort` (the relay strips it and retries if a model ever rejects it), and cached-input prices come straight from the API, so cost reports are accurate. Models that cannot call tools (today only `google/gemma-3-27b-it`) are kept out of the picker. Refresh the offline snapshot after Nebius adds models with `NEBIUS_API_KEY=... node scripts/refresh-catalog-snapshot.mjs`.
+
+Claude Code's fast tier (subagents, titles) runs on GLM-5.3 Flash. Claude Code and Codex are text-native; image blocks are auto-routed to a vision-capable model (GLM-5.3 Flash, then Nemotron 3.5 Super VL). OpenCode uses a dedicated `@vision` subagent pinned to the vision primary. Run `scripts/list-nebius-models.mjs` (with `NEBIUS_API_KEY` set) to print the raw catalog Nebius serves.
 
 ## Web search
 

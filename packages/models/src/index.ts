@@ -96,6 +96,8 @@ export type NebiusApiModel = {
   pricing?: {
     prompt?: string | number | null;
     completion?: string | number | null;
+    /** Per-token price for cached (prefix-cache hit) input tokens. */
+    input_cache_read?: string | number | null;
     image?: string | number | null;
   } | null;
 };
@@ -125,72 +127,85 @@ type ModelOverride = {
 };
 
 const CURATED_OVERRIDES: Record<string, ModelOverride> = {
+  // Token Relay's flagship. Probed live 2026-12-02 together with every other
+  // chat model on Nebius: tool calls + reasoning_effort verified.
   "zai-org/GLM-5.4": {
     name: "GLM 5.4 · default",
     anthropicAlias: "nebius-glm-5-4",
-    // The cookbook gives no output cap; reasoning tokens count against
-    // max_tokens, so allow a generous budget for agent loops.
+    // No published output cap; reasoning tokens count against max_tokens, so
+    // allow a generous budget for agent loops.
     outputLimit: 131_072,
-    minContext: 1_048_576, // 1M hosted context per the Nebius catalog
-    order: 0, // the Token Relay default model
+    order: 0,
+  },
+  "zai-org/GLM-5.3": {
+    name: "GLM 5.3",
+    anthropicAlias: "nebius-glm-5-3",
+    outputLimit: 131_072,
+    order: 3,
+  },
+  "zai-org/GLM-5.3-Flash": {
+    name: "GLM 5.3 Flash · fast, vision",
+    anthropicAlias: "nebius-glm-5-3-flash",
+    outputLimit: 65_536,
+    order: 4,
+    visionRank: 0, // cheapest capable vision model: primary for image description
   },
   "zai-org/GLM-5.2": {
     name: "GLM 5.2",
     anthropicAlias: "nebius-glm-5-2",
-    outputLimit: 164_000,
-    minContext: 262_144, // API reports a placeholder 8000
-    order: 5, // was the default; Nebius removed it from the live catalog (2026-07-27)
+    outputLimit: 131_072,
+    order: 5,
   },
   "nvidia/Nemotron-3-Ultra-550b-a55b": {
     name: "Nemotron 3 Ultra 550B",
     anthropicAlias: "nebius-nemotron-3-ultra",
     outputLimit: 131_072,
-    minContext: 262_144, // API reports a placeholder 8000
-    order: 2, // nemocode's default; second in Token Relay's picker
-  },
-  "nvidia/Cosmos3-Super-Reasoner": {
-    name: "Cosmos 3 Super Reasoner · vision",
-    anthropicAlias: "nebius-cosmos-3-super-reasoner",
-    outputLimit: 32_768,
-    minContext: 131_072, // API reports a placeholder 8000
-    order: 10,
-    visionRank: 0, // vision flagship: primary for image description
+    order: 10, // nemocode's default
   },
   "nvidia/nemotron-3-super-120b-a12b": {
     name: "Nemotron 3 Super 120B",
     anthropicAlias: "nebius-nemotron-3-super",
     outputLimit: 65_536,
-    minContext: 262_144, // API reports a placeholder 8000
     order: 20,
+  },
+  "nvidia/Nemotron-3.5-Super-VL": {
+    name: "Nemotron 3.5 Super VL · vision",
+    outputLimit: 65_536,
+    order: 22,
+    visionRank: 1, // vision fallback
   },
   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B": {
     name: "Nemotron 3 Nano 30B · fast",
     anthropicAlias: "nebius-nemotron-3-nano",
     outputLimit: 32_768,
-    order: 25, // API honestly reports 262144 here, so no minContext floor
+    order: 25,
+  },
+  "moonshotai/Kimi-K3.1-Pro": {
+    name: "Kimi K3.1 Pro",
+    outputLimit: 131_072,
+    order: 30,
+    visionRank: 2,
+  },
+  "deepseek-ai/DeepSeek-V4-Pro-0813": {
+    name: "DeepSeek V4 Pro",
+    outputLimit: 384_000,
+    order: 40,
   },
   "MiniMaxAI/MiniMax-M3": {
     name: "MiniMax M3",
     outputLimit: 128_000,
-    minContext: 196_608, // API reports a placeholder 8000
-    order: 30,
-  },
-  "Qwen/Qwen3.5-397B-A17B": {
-    name: "Qwen 3.5 397B · flagship",
-    outputLimit: 65_536,
-    order: 40,
-  },
-  "deepseek-ai/DeepSeek-V4-Pro": {
-    name: "DeepSeek V4 Pro",
-    outputLimit: 384_000,
     order: 50,
   },
-  "Qwen/Qwen2.5-VL-72B-Instruct": {
-    name: "Qwen2.5-VL 72B · vision",
-    reasoning: false, // perception model, not a reasoner
-    outputLimit: 32_768,
-    order: 60,
-    visionRank: 1, // vision fallback
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+    name: "Qwen3 30B A3B Instruct",
+    reasoning: false, // instruct (non-thinking) variant
+  },
+  "google/gemma-3-27b-it": {
+    name: "Gemma 3 27B",
+    reasoning: false,
+    // Probed 2026-12-02: ignored the tools and answered in prose after 46s, so
+    // it cannot drive a coding agent. Kept in the catalog, out of the picker.
+    tool_call: false,
   },
 };
 
@@ -203,11 +218,11 @@ const CURATED_OVERRIDES: Record<string, ModelOverride> = {
 export const DEFAULT_MODEL_ID = "zai-org/GLM-5.4";
 
 /**
- * Nebius model ids verified to accept the OpenAI `reasoning_effort` parameter.
- * These are hybrid reasoners that reason on every turn unless told not to, so
- * the proxy sends them an explicit effort (defaulting to a fast "none") to keep
- * trivial turns snappy and prevent runaway reasoning. Other models may reject
- * the parameter, so it is only sent to ids in this set.
+ * Model ids confirmed to accept the OpenAI `reasoning_effort` parameter. Kept
+ * for reference and tests only: since 2026-12-02 every reasoning model gets
+ * the parameter (a live probe of all 24 Nebius chat models returned 200 for
+ * it), and a model that ever rejects it is caught at request time - the relay
+ * strips the field, retries, and remembers (see markReasoningEffortRejected).
  */
 export const REASONING_EFFORT_MODEL_IDS: ReadonlySet<string> = new Set([
   // Verified by the Nebius GLM-5.4 cookbook (2026-12-02): accepts
@@ -223,14 +238,29 @@ export const REASONING_EFFORT_MODEL_IDS: ReadonlySet<string> = new Set([
   "nvidia/nemotron-3-super-120b-a12b",
 ]);
 
-/** Whether a model accepts the `reasoning_effort` parameter. */
+const REASONING_EFFORT_REJECTED = new Set<string>();
+
+/**
+ * Whether to send `reasoning_effort` to a model: any reasoning model in the
+ * catalog (or an id we don't know yet), unless Nebius has rejected the
+ * parameter for it during this process's lifetime.
+ */
 export function acceptsReasoningEffort(modelId: string): boolean {
-  return REASONING_EFFORT_MODEL_IDS.has(modelId);
+  if (REASONING_EFFORT_REJECTED.has(modelId)) {
+    return false;
+  }
+  return findModelById(modelId)?.reasoning ?? true;
+}
+
+/** Record that Nebius rejected `reasoning_effort` for a model. */
+export function markReasoningEffortRejected(modelId: string): void {
+  REASONING_EFFORT_REJECTED.add(modelId);
 }
 
 const ORDER_FALLBACK = 1_000;
 const DEFAULT_OUTPUT_LIMIT = 32_768;
 const DEFAULT_CONTEXT = 131_072;
+const PLACEHOLDER_CONTEXT_MAX = 8_192;
 
 /**
  * Capabilities string Claude Code reads from
@@ -281,8 +311,13 @@ function rawOutputIsText(modality: string | null | undefined): boolean {
 function mapApiModel(api: NebiusApiModel, override: ModelOverride | undefined): ModelDefinition {
   const modalities = parseModalities(api.architecture?.modality);
   const attachment = modalities.input.includes("image");
+  // Nebius has reported a placeholder 8000 for some flagships; a window that
+  // small is never real for a modern chat model, so treat it as unknown rather
+  // than strangling an uncurated model to 8K.
   const apiContext =
-    typeof api.context_length === "number" && api.context_length > 0 ? api.context_length : 0;
+    typeof api.context_length === "number" && api.context_length > PLACEHOLDER_CONTEXT_MAX
+      ? api.context_length
+      : 0;
   const context = Math.max(apiContext, override?.minContext ?? 0) || DEFAULT_CONTEXT;
   const output = override?.outputLimit ?? Math.min(context, DEFAULT_OUTPUT_LIMIT);
   return {
@@ -292,7 +327,7 @@ function mapApiModel(api: NebiusApiModel, override: ModelOverride | undefined): 
     cost: {
       input: priceToMillion(api.pricing?.prompt),
       output: priceToMillion(api.pricing?.completion),
-      cache_read: 0, // the verbose endpoint publishes no cached-input price
+      cache_read: priceToMillion(api.pricing?.input_cache_read),
     },
     limit: { context, output },
     attachment,
@@ -331,9 +366,10 @@ export function buildCatalog(apiModels: readonly NebiusApiModel[]): NebiusCatalo
     .map((m) => mapApiModel(m, CURATED_OVERRIDES[m.id]));
 
   const orderOf = (d: ModelDefinition): number => CURATED_OVERRIDES[d.id]?.order ?? ORDER_FALLBACK;
-  const selectable = [...defs].sort(
-    (a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name),
-  );
+  // Coding agents are tool loops: a model that can't call tools can't back one.
+  const selectable = defs
+    .filter((d) => d.tool_call)
+    .sort((a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name));
 
   const visionRankOf = (d: ModelDefinition): number =>
     CURATED_OVERRIDES[d.id]?.visionRank ?? ORDER_FALLBACK;
@@ -414,19 +450,18 @@ function fromSnapshot(id: string): ModelDefinition {
  * catalog uses the getters below instead.
  */
 export const GLM_5_4: ModelDefinition = fromSnapshot("zai-org/GLM-5.4");
+export const GLM_5_3: ModelDefinition = fromSnapshot("zai-org/GLM-5.3");
+export const GLM_5_3_FLASH: ModelDefinition = fromSnapshot("zai-org/GLM-5.3-Flash");
 export const GLM_5_2: ModelDefinition = fromSnapshot("zai-org/GLM-5.2");
 export const NEMOTRON_3_ULTRA: ModelDefinition = fromSnapshot("nvidia/Nemotron-3-Ultra-550b-a55b");
 export const NEMOTRON_3_SUPER: ModelDefinition = fromSnapshot("nvidia/nemotron-3-super-120b-a12b");
 export const NEMOTRON_3_NANO: ModelDefinition = fromSnapshot(
   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
 );
-export const COSMOS_3_SUPER_REASONER: ModelDefinition = fromSnapshot(
-  "nvidia/Cosmos3-Super-Reasoner",
-);
+export const NEMOTRON_3_5_SUPER_VL: ModelDefinition = fromSnapshot("nvidia/Nemotron-3.5-Super-VL");
+export const KIMI_K3_1_PRO: ModelDefinition = fromSnapshot("moonshotai/Kimi-K3.1-Pro");
 export const MINIMAX_M3: ModelDefinition = fromSnapshot("MiniMaxAI/MiniMax-M3");
-export const QWEN_3_5_397B: ModelDefinition = fromSnapshot("Qwen/Qwen3.5-397B-A17B");
-export const DEEPSEEK_V4_PRO: ModelDefinition = fromSnapshot("deepseek-ai/DeepSeek-V4-Pro");
-export const QWEN_2_5_VL_72B: ModelDefinition = fromSnapshot("Qwen/Qwen2.5-VL-72B-Instruct");
+export const DEEPSEEK_V4_PRO: ModelDefinition = fromSnapshot("deepseek-ai/DeepSeek-V4-Pro-0813");
 
 /** Selectable models from the offline snapshot (deterministic). */
 export const SELECTABLE_MODELS: readonly ModelDefinition[] = SNAPSHOT_CATALOG.selectable;

@@ -8,8 +8,8 @@
   "scripts": {
     "build": "pnpm -r build",
     "build:bundle": "bash scripts/build-bundle.sh",
-    "build:site": "pnpm build:bundle && pnpm --dir site exec convex codegen --typecheck disable && pnpm --filter @tokenrelay/site build",
-    "build:site:preview": "pnpm build:bundle && pnpm --filter @tokenrelay/site build",
+    "build:site": "pnpm build:bundle && pnpm --filter @tokenrelay/models build && pnpm --dir site exec convex codegen --typecheck disable && pnpm --filter @tokenrelay/site build",
+    "build:site:preview": "pnpm build:bundle && pnpm --filter @tokenrelay/models build && pnpm --filter @tokenrelay/site build",
     "bump-version": "bash scripts/bump-version.sh",
     "dev": "pnpm -F @tokenrelay/cli dev",
     "dev:site": "pnpm --filter @tokenrelay/site dev",

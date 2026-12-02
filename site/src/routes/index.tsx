@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "../components/HeroRobot";
+import { ModelsSection } from "../components/ModelsSection";
+import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
   ArrowUpRight,
   freeCreditsUrl,
@@ -10,8 +12,6 @@ import {
   SiteNav,
   tavilyKeysUrl,
 } from "../components/SiteChrome";
-
-const installCommand = "curl -fsSL https://tokenrelay.invalid/install.sh | sh";
 
 type Agent = {
   name: string;
@@ -66,9 +66,9 @@ const steps = [
     title: "Install once",
     body: (
       <>
-        Run the one-liner. It drops <code>tokenrelay</code> plus <code>claudeglm</code>,{" "}
-        <code>codexglm</code>, <code>opencodeglm</code>, and <code>piglm</code> onto your PATH and
-        installs Bun if you don&apos;t have it.
+        Run the one-liner, or paste the install prompt into the agent you already use. Either way
+        you get <code>relay</code> plus <code>claudeglm</code>, <code>codexglm</code>,{" "}
+        <code>opencodeglm</code>, and <code>piglm</code> on your PATH (Bun is installed if missing).
       </>
     ),
   },
@@ -102,7 +102,7 @@ const steps = [
 const features = [
   {
     title: "One relay, four harnesses",
-    body: "Claude Code, Codex, OpenCode, and Pi Code all run on Nebius open models through a single local install.",
+    body: "Claude Code, Codex, OpenCode, and Pi Code all run on GLM-5.4, or any other Nebius model, through a single local install.",
   },
   {
     title: "Live web search, built in",
@@ -139,33 +139,34 @@ function HeroAgentLabel({ agent }: Readonly<{ agent: HeroAgent }>) {
   );
 }
 
-const nemotronModelCardUrl = "https://huggingface.co/nvidia";
+const glmCookbookUrl = "https://dev.nebius.com/cookbook/glm-5-4-token-factory";
 const artificialAnalysisUrl = "https://artificialanalysis.ai/models";
 
-// Capability statements only - no benchmark scores. The previous copy carried
-// specific Kimi K3 numbers with competitor comparisons; those are not Nemotron's
-// and must not be transplanted. Add real, sourced Nemotron/Cosmos figures here
-// before this page ships.
-const nemotronHighlights = [
+// Facts from the Nebius GLM-5.4 cookbook and the live Token Factory catalog
+// (2026-12-02). Capability statements and list prices only - no benchmark
+// scores until there are sourced ones.
+const glmHighlights = [
+  {
+    icon: "📚",
+    label: "1M-token context",
+    detail: "A million tokens of hosted context, so whole repos and long agent sessions fit.",
+  },
   {
     icon: "🧠",
-    label: "Toggleable reasoning",
-    detail: "Nemotron reasons on demand, so trivial turns stay fast and hard ones go deep.",
+    label: "Adjustable reasoning",
+    detail:
+      "Reasoning effort from none to max. The relay keeps it on low, so quick turns stay quick and loops stay cheap.",
   },
   {
     icon: "🛠️",
-    label: "Built for tool use",
-    detail: "Tuned for agentic tool calling and long-horizon software engineering workflows.",
+    label: "Built for agents",
+    detail:
+      "Function calling, JSON mode, and strict structured outputs, verified on Token Factory.",
   },
   {
-    icon: "👁️",
-    label: "Cosmos 3 for vision",
-    detail: "Cosmos 3 handles screenshots, diagrams, and spatial layouts for text-only models.",
-  },
-  {
-    icon: "🇪🇺",
-    label: "Served in the EU",
-    detail: "Every token runs on Nebius Token Factory, with zero data retention supported.",
+    icon: "💶",
+    label: "$1.40 / $4.40 per 1M",
+    detail: "Input / output list price, with cached input at $0.26. Served from the EU.",
   },
 ];
 
@@ -175,6 +176,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "select">("idle");
+  const [installMode, setInstallMode] = useState<"terminal" | "agent">("terminal");
   const [release, setRelease] = useState<{ version?: string; age?: string }>({});
   const [heroAgentIndex, setHeroAgentIndex] = useState(0);
   const commandRef = useRef<HTMLElement>(null);
@@ -198,9 +200,9 @@ function Home() {
       .catch(() => {});
   }, []);
 
-  const handleCopy = async () => {
+  const handleCopy = async (text: string = installCommand) => {
     try {
-      await copyText(installCommand);
+      await copyText(text);
       setCopyState("copied");
       window.setTimeout(() => setCopyState("idle"), 1500);
     } catch {
@@ -247,7 +249,7 @@ function Home() {
             />
             Powered by Nebius Token Factory
             <span className="text-faint">·</span>
-            <span className="text-ink">open models</span>
+            <span className="text-ink">GLM-5.4 + every open model</span>
           </a>
 
           {/* mascot: centered behind the headline on narrow screens, docked on
@@ -261,7 +263,7 @@ function Home() {
                 aria-hidden="true"
                 className="absolute inset-x-0 -bottom-1 h-[10px] rounded-full bg-lime/40"
               />
-              <span className="relative">Nemotron</span>
+              <span className="relative">GLM-5.4</span>
             </span>{" "}
             for{" "}
             <span className="inline-grid justify-items-start text-left">
@@ -283,9 +285,9 @@ function Home() {
             </span>
           </h1>
           <p className="mx-auto mt-6 mb-9 max-w-[600px] text-pretty text-[18.5px] leading-relaxed text-muted">
-            A local relay that connects Claude Code, Codex, OpenCode, and Pi Code to NVIDIA Nemotron
-            and other open models on Nebius Token Factory — with live Tavily web search, short
-            commands, and zero edits to your real tool config.
+            A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai&apos;s
+            GLM-5.4, or any other model on Nebius Token Factory, with a 1M-token context, live
+            Tavily web search, short commands, and zero edits to your real tool config.
           </p>
 
           {/* dark install card: the focal surface */}
@@ -299,38 +301,89 @@ function Home() {
                 <span className="size-2.5 rounded-full bg-white/15" />
                 <span className="size-2.5 rounded-full bg-white/15" />
                 <span className="size-2.5 rounded-full bg-white/15" />
-                <span className="ml-2 font-mono text-[11.5px] tracking-wide text-white/40">
-                  install.sh
-                </span>
-              </div>
-              <div className="flex items-center gap-3 rounded-xl bg-black/25 px-4 py-3.5 text-left ring-1 ring-white/[.06] max-[560px]:flex-col max-[560px]:items-stretch">
-                <span className="select-none font-mono text-[15px] text-lime">$</span>
-                <code
-                  ref={commandRef}
-                  className="min-w-0 flex-1 overflow-x-auto font-mono text-[13.5px] leading-snug whitespace-nowrap text-white/90 max-[560px]:text-[12.5px]"
+                <div
+                  role="tablist"
+                  aria-label="Install method"
+                  className="ml-auto flex gap-1 rounded-lg bg-black/25 p-0.5 ring-1 ring-white/[.06]"
                 >
-                  {installCommand}
-                </code>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  aria-label="Copy install command"
-                  className="inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 font-sans text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95 data-[copied=true]:bg-lime data-[copied=true]:text-surface data-[copied=true]:ring-lime"
-                  data-copied={copyState === "copied"}
-                >
-                  {copyState === "copied" ? (
-                    <>
-                      <CheckMark /> Copied
-                    </>
-                  ) : copyState === "select" ? (
-                    "Press ⌘C"
-                  ) : (
-                    <>
-                      <CopyMark /> Copy
-                    </>
-                  )}
-                </button>
+                  {(
+                    [
+                      ["terminal", "Terminal"],
+                      ["agent", "Ask your agent"],
+                    ] as const
+                  ).map(([mode, label]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      role="tab"
+                      aria-selected={installMode === mode}
+                      onClick={() => setInstallMode(mode)}
+                      className="cursor-pointer rounded-md px-2.5 py-1 font-sans text-[12px] font-medium text-white/50 transition hover:text-white/80 aria-selected:bg-white/10 aria-selected:text-white"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
+              {installMode === "agent" ? (
+                <div className="rounded-xl bg-black/25 px-4 py-3.5 text-left ring-1 ring-white/[.06]">
+                  <p className="mb-2.5 font-sans text-[12.5px] text-white/55">
+                    Paste this into Claude Code, Codex, OpenCode, or Pi. The agent runs the
+                    installer and checks it; your API key never goes through the chat.
+                  </p>
+                  <pre className="max-h-[180px] overflow-y-auto font-mono text-[12px] leading-relaxed whitespace-pre-wrap text-white/85">
+                    {agentInstallPrompt}
+                  </pre>
+                  <div className="mt-3 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(agentInstallPrompt)}
+                      aria-label="Copy agent install prompt"
+                      className="inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 font-sans text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95 data-[copied=true]:bg-lime data-[copied=true]:text-surface data-[copied=true]:ring-lime"
+                      data-copied={copyState === "copied"}
+                    >
+                      {copyState === "copied" ? (
+                        <>
+                          <CheckMark /> Copied
+                        </>
+                      ) : (
+                        <>
+                          <CopyMark /> Copy prompt
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center gap-3 rounded-xl bg-black/25 px-4 py-3.5 text-left ring-1 ring-white/[.06] max-[560px]:flex-col max-[560px]:items-stretch">
+                  <span className="select-none font-mono text-[15px] text-lime">$</span>
+                  <code
+                    ref={commandRef}
+                    className="min-w-0 flex-1 overflow-x-auto font-mono text-[13.5px] leading-snug whitespace-nowrap text-white/90 max-[560px]:text-[12.5px]"
+                  >
+                    {installCommand}
+                  </code>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy()}
+                    aria-label="Copy install command"
+                    className="inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 font-sans text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95 data-[copied=true]:bg-lime data-[copied=true]:text-surface data-[copied=true]:ring-lime"
+                    data-copied={copyState === "copied"}
+                  >
+                    {copyState === "copied" ? (
+                      <>
+                        <CheckMark /> Copied
+                      </>
+                    ) : copyState === "select" ? (
+                      "Press ⌘C"
+                    ) : (
+                      <>
+                        <CopyMark /> Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
             </div>
             <p className="mt-3 text-[13px] text-faint">
               macOS &amp; Linux · installs Bun if needed · stays up to date ({releaseLabel})
@@ -366,21 +419,21 @@ function Home() {
           </div>
         </section>
 
-        {/* NEMOTRON */}
-        <section className="mt-20" id="nemotron">
-          <SectionEyebrow>The model</SectionEyebrow>
+        {/* GLM-5.4 */}
+        <section className="mt-20" id="glm">
+          <SectionEyebrow>The default model</SectionEyebrow>
           <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold tracking-tight text-ink">
-            What is Nemotron?
+            What is GLM-5.4?
           </h2>
           <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-            Nemotron is NVIDIA&apos;s family of open-weight models tuned for reasoning, tool use,
-            and agentic coding, with a reasoning mode you can turn on per turn. Alongside it, Cosmos
-            Reason adds vision — so image-heavy work has somewhere to go even when your primary
-            model is text-only. Through Nebius Token Factory every token is served from SOC
-            2-compliant data centers, with zero data retention supported.
+            GLM-5.4 is Z.ai&apos;s open-weight flagship: a hybrid reasoning model built for tool use
+            and long agentic coding sessions. Token Relay makes it the default for every agent, and
+            pairs it with GLM-5.3 Flash for cheap background work and screenshots. Through Nebius
+            Token Factory every token is served from SOC 2-compliant EU data centers, with zero data
+            retention supported.
           </p>
           <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {nemotronHighlights.map((b) => (
+            {glmHighlights.map((b) => (
               <div key={b.label} className="rounded-2xl border border-line-strong bg-canvas p-5">
                 <div className="flex items-center gap-2 text-[26px] font-semibold leading-none text-lime">
                   <span aria-hidden="true">{b.icon}</span>
@@ -391,16 +444,16 @@ function Home() {
             ))}
           </div>
           <p className="mt-4 text-[13px] text-faint">
-            More detail on the official{" "}
+            More detail in the{" "}
             <a
               className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
-              href={nemotronModelCardUrl}
+              href={glmCookbookUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Nemotron model card
+              Nebius GLM-5.4 cookbook
             </a>{" "}
-            and{" "}
+            and on{" "}
             <a
               className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
               href={artificialAnalysisUrl}
@@ -411,6 +464,27 @@ function Home() {
             </a>
             .
           </p>
+        </section>
+
+        {/* EVERY MODEL */}
+        <section className="mt-20" id="models">
+          <SectionEyebrow>Every Nebius model</SectionEyebrow>
+          <h2 className="mt-3 max-w-[680px] text-[26px] font-semibold tracking-tight text-ink">
+            GLM-5.4 by default. Any model on Token Factory with one flag.
+          </h2>
+          <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
+            The relay reads Nebius&apos;s live catalog at startup, so new models work the day they
+            ship. Switch with{" "}
+            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
+              /model
+            </code>{" "}
+            inside your agent or{" "}
+            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
+              --model
+            </code>{" "}
+            at launch. These are the models that can drive a coding agent today, at list prices.
+          </p>
+          <ModelsSection />
         </section>
 
         {/* AGENT GRID */}
@@ -478,22 +552,25 @@ function Home() {
                 Every agent.
               </h3>
               <p className="mt-4 max-w-[280px] text-[14.5px] leading-relaxed text-white/65">
-                One Nebius Token Factory key powers all four agents through a single local proxy.
-                The model list is pulled live from Nebius, so every model they serve is one command
-                away. Add an optional Tavily key and every agent gets live web search with real
-                citations.
+                One Nebius Token Factory key powers all four agents through a single local proxy, on
+                GLM-5.4 or any model Nebius serves. Add an optional Tavily key and every agent gets
+                live web search with real citations.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {["Nemotron 3 Ultra", "Cosmos 3", "Qwen 3.5", "DeepSeek V4", "MiniMax M3"].map(
-                  (m) => (
-                    <span
-                      key={m}
-                      className="rounded-full bg-white/[.08] px-3 py-1.5 font-mono text-[12px] text-white/75 ring-1 ring-white/10"
-                    >
-                      {m}
-                    </span>
-                  ),
-                )}
+                {[
+                  "GLM-5.4",
+                  "GLM-5.3 Flash",
+                  "Kimi K3.1 Pro",
+                  "Nemotron 3 Ultra",
+                  "DeepSeek V4",
+                ].map((m) => (
+                  <span
+                    key={m}
+                    className="rounded-full bg-white/[.08] px-3 py-1.5 font-mono text-[12px] text-white/75 ring-1 ring-white/10"
+                  >
+                    {m}
+                  </span>
+                ))}
               </div>
               <a
                 href={nebiusApiKeysUrl}
@@ -537,8 +614,8 @@ function Home() {
             </h2>
             <p className="mx-auto mt-3 max-w-[520px] text-[15px] leading-relaxed text-white/65">
               The Nebius builders program gives new accounts $25 in Token Factory credits and $25 in
-              Tavily credits — millions of Nemotron tokens plus the live web search the relay runs
-              on Tavily.
+              Tavily credits — millions of GLM-5.4 tokens plus the live web search the relay runs on
+              Tavily.
             </p>
             <a
               href={freeCreditsUrl}
@@ -555,7 +632,7 @@ function Home() {
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">
           <h2 className="mx-auto max-w-[560px] text-balance text-[28px] font-semibold tracking-tight text-ink">
-            Add Nemotron to your agents in one line.
+            Add GLM-5.4 to your agents in one line.
           </h2>
           <p className="mx-auto mt-3 mb-7 max-w-[480px] text-[15px] leading-relaxed text-muted">
             Free to install, config-free, and reversible. Your subscriptions and logins stay exactly
@@ -563,12 +640,12 @@ function Home() {
           </p>
           <button
             type="button"
-            onClick={handleCopy}
+            onClick={() => handleCopy()}
             className="inline-flex items-center gap-2.5 rounded-xl bg-ink px-5 py-3 font-mono text-[13.5px] text-surface shadow-[0_1px_2px_rgba(10,10,10,.14),0_16px_40px_-20px_rgba(10,15,30,.6)] transition hover:brightness-110 active:scale-[.98]"
           >
             <span className="text-lime-ink">$</span>
             <span className="max-[520px]:hidden">
-              curl -fsSL tokenrelay.invalid/install.sh | sh
+              curl -fsSL {SITE_ORIGIN.replace("https://", "")}/install.sh | sh
             </span>
             <span className="hidden max-[520px]:inline">curl … | sh</span>
             <span className="ml-1 text-surface/60">{copyState === "copied" ? "✓" : "⧉"}</span>

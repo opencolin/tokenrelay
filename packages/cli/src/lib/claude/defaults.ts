@@ -1,6 +1,6 @@
 import {
   DEFAULT_ANTHROPIC_CAPABILITIES,
-  NEMOTRON_3_NANO,
+  GLM_5_3_FLASH,
   getDefaultModel,
   getSelectableModels,
   resolveModelByKeys,
@@ -15,7 +15,9 @@ export type ClaudeModelSelection = {
   definition: ModelDefinition;
 };
 
-export const CLAUDE_HAIKU_MODEL = NEMOTRON_3_NANO;
+// Claude Code's Haiku tier (exploration subagents, titles, summaries): GLM-5.3
+// Flash is cheap ($0.15/$0.50 per 1M), 1M context, and accepts images.
+export const CLAUDE_HAIKU_MODEL = GLM_5_3_FLASH;
 export const CLAUDE_HAIKU_MODEL_SELECTION: ClaudeModelSelection = {
   alias: CLAUDE_HAIKU_MODEL.anthropicAlias ?? CLAUDE_HAIKU_MODEL.id,
   definition: CLAUDE_HAIKU_MODEL,

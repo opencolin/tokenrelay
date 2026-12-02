@@ -1,7 +1,7 @@
 import http from "node:http";
 import { asRecord } from "./json-lines.js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { GLM_5_2, MINIMAX_M3, GLM_5_4, QWEN_2_5_VL_72B, QWEN_3_5_397B } from "@tokenrelay/models";
+import { GLM_5_2, GLM_5_3_FLASH, GLM_5_4, KIMI_K3_1_PRO, MINIMAX_M3 } from "@tokenrelay/models";
 import { handleCodexProxyRequest, type CodexProxyOptions } from "../../cli/src/lib/codex/proxy.js";
 
 const realFetch = globalThis.fetch.bind(globalThis);
@@ -1680,7 +1680,7 @@ describe("Codex Responses proxy tool compatibility", () => {
     );
 
     const response = await postResponsesText({
-      model: QWEN_3_5_397B.id,
+      model: KIMI_K3_1_PRO.id,
       stream: true,
       input: [
         {
@@ -1699,7 +1699,7 @@ describe("Codex Responses proxy tool compatibility", () => {
       model?: string;
       messages: Array<{ role: string; content?: unknown }>;
     };
-    expect(upstream.model).toBe(QWEN_3_5_397B.id);
+    expect(upstream.model).toBe(KIMI_K3_1_PRO.id);
     expect(upstream.messages.at(-1)).toEqual({
       role: "user",
       content: [
@@ -1904,7 +1904,7 @@ describe("Codex Responses proxy tool compatibility", () => {
 
   test("allows Codex memory extraction model override from env", async () => {
     const requests: unknown[] = [];
-    vi.stubEnv("TOKENRELAY_CODEX_MEMORY_MODEL", QWEN_2_5_VL_72B.id);
+    vi.stubEnv("TOKENRELAY_CODEX_MEMORY_MODEL", GLM_5_3_FLASH.id);
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init?: RequestInit) => {
@@ -1923,7 +1923,7 @@ describe("Codex Responses proxy tool compatibility", () => {
     });
 
     const upstream = requests[0] as { model?: string };
-    expect(upstream.model).toBe(QWEN_2_5_VL_72B.id);
+    expect(upstream.model).toBe(GLM_5_3_FLASH.id);
   });
 
   test("renames top-level `items` key in tool-call arguments for all models", async () => {
@@ -2003,7 +2003,7 @@ describe("Codex Responses proxy tool compatibility", () => {
     );
 
     await postResponsesText({
-      model: QWEN_3_5_397B.id,
+      model: KIMI_K3_1_PRO.id,
       stream: true,
       tools: [
         {

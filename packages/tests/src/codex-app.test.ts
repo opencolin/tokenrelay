@@ -183,11 +183,11 @@ describe("Codex App alpha config", () => {
     // Per-model capability flags must be derived from the model definition,
     // not hardcoded off, so vision/tool-calling models are advertised correctly.
     expect(first?.supports_parallel_tool_calls).toBe(true);
-    expect(first?.supports_image_detail_original).toBe(false); // Nemotron 3 Ultra is text-only
+    expect(first?.supports_image_detail_original).toBe(false); // GLM-5.4 is text-only on Token Factory
     expect(first?.input_modalities).toEqual(["text"]);
 
     // A vision-capable model in the catalog must advertise image input.
-    const vision = catalog.models.find((m) => m.slug === "nvidia/Cosmos3-Super-Reasoner");
+    const vision = catalog.models.find((m) => m.slug === "zai-org/GLM-5.3-Flash");
     expect(vision?.supports_image_detail_original).toBe(true);
     expect(vision?.input_modalities).toEqual(["text", "image"]);
   });

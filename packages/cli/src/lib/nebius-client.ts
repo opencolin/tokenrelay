@@ -1,6 +1,10 @@
 import { relayEnv } from "./env.js";
 import { randomUUID } from "node:crypto";
-import { findModelById, type ModelDefinition } from "@tokenrelay/models";
+import {
+  findModelById,
+  markReasoningEffortRejected,
+  type ModelDefinition,
+} from "@tokenrelay/models";
 import { resolveNebiusBaseUrl } from "./nebius-core.js";
 import { backoffMs, parseRetryAfter, sleep } from "./nebius-retry.js";
 import { persistRequestDiagnostic } from "./request-diagnostics.js";
@@ -527,6 +531,10 @@ async function fetchWithContextFit(
       return response;
     }
     const text = await response.text();
+    if (stripRejectedReasoningEffort(payload, text)) {
+      response = await doFetch(JSON.stringify(payload));
+      continue;
+    }
     const outcome = applyContextFit(payload, text, fit.modelDefinition, state);
     if (!outcome.mutated) {
       // Not a context overflow (e.g. a template error) or the floor is reached:
@@ -558,6 +566,26 @@ async function fetchWithContextFit(
     return rebuildJsonResponse(await response.text(), response.status);
   }
   return response;
+}
+
+/**
+ * Every reasoning model gets `reasoning_effort` (all of Nebius's chat models
+ * accepted it in a 2026-12-02 probe). If a model ever rejects it with a 400
+ * naming the parameter, drop it from this request, remember the model so later
+ * requests skip it, and let the caller re-post. Returns whether it stripped.
+ */
+export function stripRejectedReasoningEffort(
+  payload: Record<string, unknown>,
+  errorBody: string,
+): boolean {
+  if (payload.reasoning_effort === undefined || !/reasoning[_ ]effort/i.test(errorBody)) {
+    return false;
+  }
+  delete payload.reasoning_effort;
+  if (typeof payload.model === "string") {
+    markReasoningEffortRejected(payload.model);
+  }
+  return true;
 }
 
 function rebuildJsonResponse(body: string, status: number): Response {
