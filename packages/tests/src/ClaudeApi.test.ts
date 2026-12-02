@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import { Readable } from "node:stream";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { GLM_5_2, type ModelDefinition } from "../../models/src/index.js";
+import { GLM_5_2, GLM_5_4, type ModelDefinition } from "../../models/src/index.js";
 import {
   buildClaudeEnv,
   buildClaudeLaunchArgs,
@@ -39,6 +39,22 @@ describe("Claude proxy compatibility API", () => {
       "do work",
       "--exclude-dynamic-system-prompt-sections",
     ]);
+  });
+
+  test("tells Claude Code the model's real context window, unless the user set one", () => {
+    const base = {
+      apiKey: "test-nebius-key",
+      baseUrl: "https://api.tokenfactory.nebius.com/v1",
+      modelId: GLM_5_4.anthropicAlias ?? GLM_5_4.id,
+      modelName: GLM_5_4.name,
+      proxyUrl: "http://127.0.0.1:7979/session/test",
+      authToken: "local-token",
+    };
+    vi.stubEnv("CLAUDE_CODE_MAX_CONTEXT_TOKENS", undefined);
+    expect(buildClaudeEnv(base).CLAUDE_CODE_MAX_CONTEXT_TOKENS).toBe(String(GLM_5_4.limit.context));
+    vi.stubEnv("CLAUDE_CODE_MAX_CONTEXT_TOKENS", "300000");
+    expect(buildClaudeEnv(base).CLAUDE_CODE_MAX_CONTEXT_TOKENS).toBe("300000");
+    vi.unstubAllEnvs();
   });
 
   test("auth env: helper-only on the normal path, bearer fallback with user --settings", () => {

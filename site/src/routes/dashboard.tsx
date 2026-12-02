@@ -13,10 +13,26 @@ type RecentSession = DashboardData["recentSessions"][number];
 const REFRESH_INTERVAL_MS = 15_000;
 const RECENT_SESSIONS_LIMIT = 10;
 
+// A literal fallback would let anyone forge an authed cookie on a deploy that
+// forgot the env var, so production fails closed. Dev gets a random
+// per-process secret (sessions reset on restart).
+let devSessionSecret: string | undefined;
+function dashboardSessionSecret(): string {
+  const secret = process.env.DASHBOARD_SESSION_SECRET;
+  if (secret && secret.length >= 32) {
+    return secret;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("DASHBOARD_SESSION_SECRET must be set to at least 32 characters.");
+  }
+  devSessionSecret ??= crypto.randomUUID() + crypto.randomUUID();
+  return devSessionSecret;
+}
+
 async function dashboardSession() {
   return useSession<{ authed?: boolean }>({
     name: "tokenrelay-dashboard",
-    password: process.env.DASHBOARD_SESSION_SECRET ?? "tokenrelay-dashboard-dev-secret-change-me",
+    password: dashboardSessionSecret(),
     maxAge: 60 * 60 * 24 * 30,
     cookie: {
       path: "/",

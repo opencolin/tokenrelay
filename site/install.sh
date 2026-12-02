@@ -274,7 +274,7 @@ echo ""
 bold "✔ tokenrelay installed"
 info "Version:  ${INSTALLED_VERSION:-unknown (verify with: tokenrelay --version)}"
 info "Location: $BIN_DIR"
-info "Next:     run \`claudeglm\` (Claude Code on Nemotron) or \`tokenrelay\` to pick a tool."
+info "Next:     run \`claudeglm\` (Claude Code on GLM-5.4) or \`tokenrelay\` to pick a tool."
 info "          First run asks for your Nebius API key, plus an optional"
 info "          (recommended) Tavily key for live web search."
 

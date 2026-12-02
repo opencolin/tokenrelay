@@ -48,6 +48,14 @@ export type ClaudeLaunchResult = {
   signal: NodeJS.Signals | null;
 };
 
+function claudeModelContextWindow(modelId: string): number | undefined {
+  try {
+    return resolveClaudeModel(modelId).definition.limit.context;
+  } catch {
+    return undefined;
+  }
+}
+
 export function buildClaudeEnv({
   apiKey,
   modelId,
@@ -87,6 +95,16 @@ export function buildClaudeEnv({
   }
   if (env.CLAUDE_CODE_MAX_OUTPUT_TOKENS === undefined) {
     env.CLAUDE_CODE_MAX_OUTPUT_TOKENS = String(DEFAULT_CLAUDE_CODE_MAX_OUTPUT_TOKENS);
+  }
+  // Claude Code only knows Anthropic models' windows; for an unrecognized id
+  // it assumes 200K and auto-compacts there, wasting most of GLM-5.4's 1M.
+  // Tell it the launched model's real window. The proxy still trims to fit if
+  // the user switches to a smaller model mid-session.
+  if (env.CLAUDE_CODE_MAX_CONTEXT_TOKENS === undefined) {
+    const context = claudeModelContextWindow(modelId);
+    if (context) {
+      env.CLAUDE_CODE_MAX_CONTEXT_TOKENS = String(context);
+    }
   }
   applyClaudeModelMenuEnv(env, modelId);
 
