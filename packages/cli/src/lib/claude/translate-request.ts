@@ -308,7 +308,50 @@ export function toOpenAIMessages(
     }
   }
 
-  return messages;
+  return foldMidConversationSystemMessages(messages);
+}
+
+/**
+ * Claude Code sends `system` messages in the middle of a conversation (the
+ * deferred-tools notice after the first user turn, a token-budget note after
+ * each tool result). Open-weight chat templates only expect `system` at the
+ * top: Hermes-4-405B, given a tool result followed by such a note, re-issued
+ * the same tool call on every turn until the session timed out (0 of 5
+ * replays answered; 4 of 5 once folded, 2026-12-02), and eight other models
+ * answered identically either way. So every system message after the first
+ * non-system message is attached to the user or tool message before it, in
+ * the `<system-reminder>` wrapper Claude Code itself uses for in-turn notes,
+ * or becomes a user message when there is nothing suitable to attach to.
+ */
+export function foldMidConversationSystemMessages(messages: OpenAIMessage[]): OpenAIMessage[] {
+  const out: OpenAIMessage[] = [];
+  let pastLeadingSystem = false;
+  for (const message of messages) {
+    if (message.role !== "system") {
+      pastLeadingSystem = true;
+      out.push(message);
+      continue;
+    }
+    if (!pastLeadingSystem) {
+      out.push(message);
+      continue;
+    }
+    if (typeof message.content !== "string" || !message.content.trim()) {
+      continue;
+    }
+    const reminder = `<system-reminder>\n${message.content}\n</system-reminder>`;
+    const previous = out.at(-1);
+    if (
+      previous &&
+      (previous.role === "user" || previous.role === "tool") &&
+      typeof previous.content === "string"
+    ) {
+      out[out.length - 1] = { ...previous, content: `${previous.content}\n\n${reminder}` };
+    } else {
+      out.push({ role: "user", content: reminder });
+    }
+  }
+  return out;
 }
 
 function mergeLeadingSystemMessages(messages: OpenAIMessage[]): OpenAIMessage[] {

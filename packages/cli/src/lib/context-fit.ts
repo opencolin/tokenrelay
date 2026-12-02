@@ -76,7 +76,11 @@ export function parseNebiusContextLengthInputTokens(message: string): number | u
   if (vllmMessagesMatch) {
     return parseTokenCount(vllmMessagesMatch[1]);
   }
-  const inputLengthMatch = message.match(/input length\s*\(\s*([\d,_]+)\s*\)\s*exceeds/is);
+  // Anchored on the whole observed sentence: a loose "input length (N)
+  // exceeds" could match an unrelated 400 and start trimming the conversation.
+  const inputLengthMatch = message.match(
+    /input length\s*\(\s*([\d,_]+)\s*\)\s*exceeds[^.]{0,40}maximum context length\s*\(\s*[\d,_]+\s*\)/is,
+  );
   if (inputLengthMatch) {
     return parseTokenCount(inputLengthMatch[1]);
   }

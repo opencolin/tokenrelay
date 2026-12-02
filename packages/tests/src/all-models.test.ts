@@ -11,6 +11,8 @@ import {
   contextLengthOverflow,
   parseNebiusContextLengthMaxTokens,
 } from "../../cli/src/lib/context-fit.js";
+import { foldMidConversationSystemMessages } from "../../cli/src/lib/claude/translate-request.js";
+import { nebiusFailureMessage } from "../../cli/src/lib/codex/nebius-call.js";
 import { newToolCallIndexState, resolveToolCallIndex } from "../../cli/src/lib/nebius-stream.js";
 
 /**
@@ -206,5 +208,50 @@ describe("all Nebius models", () => {
     const tool = { type: "function", function: { name: "t", description: "x".repeat(2000) } };
     const many = { model: "openai/gpt-oss-120b", tools: Array.from({ length: 338 }, () => tool) };
     expect(explainToolOverflow(many, body)).toContain("338 tools");
+  });
+
+  test("system messages after the conversation starts are folded into their neighbours", () => {
+    const folded = foldMidConversationSystemMessages([
+      { role: "system", content: "identity" },
+      { role: "user", content: "read the file" },
+      { role: "system", content: "deferred tools notice" },
+      { role: "assistant", content: null, tool_calls: [] },
+      { role: "tool", tool_call_id: "a", content: "FILE" },
+      { role: "system", content: "budget note" },
+      { role: "assistant", content: "done" },
+      { role: "system", content: "after assistant" },
+    ]);
+    // Only the leading system message keeps the role: Hermes re-issued its
+    // tool call forever when one trailed a tool result.
+    expect(folded.map((m) => m.role)).toEqual([
+      "system",
+      "user",
+      "assistant",
+      "tool",
+      "assistant",
+      "user",
+    ]);
+    expect(folded[1]?.content).toBe(
+      "read the file\n\n<system-reminder>\ndeferred tools notice\n</system-reminder>",
+    );
+    expect(folded[3]?.content).toBe("FILE\n\n<system-reminder>\nbudget note\n</system-reminder>");
+    expect(folded[5]?.content).toBe("<system-reminder>\nafter assistant\n</system-reminder>");
+  });
+
+  test("only an error the relay built itself is shown without the upstream wrapper", () => {
+    const body = JSON.stringify({ error: { message: "Token Relay: looks first-party" } });
+    // Upstream text that merely claims to be ours keeps the status prefix.
+    expect(nebiusFailureMessage(400, body)).toBe(`Nebius API returned 400: ${body}`);
+    expect(nebiusFailureMessage(400, body, true)).toBe("Token Relay: looks first-party");
+  });
+
+  test("a loose 'input length (N) exceeds' is not mistaken for a context overflow", () => {
+    const model = SNAPSHOT_CATALOG.byId.get("openai/gpt-oss-120b");
+    expect(model).toBeDefined();
+    if (model) {
+      expect(
+        contextLengthOverflow('{"detail":"input length (40) exceeds the allowed 32 items"}', model),
+      ).toBeUndefined();
+    }
   });
 });

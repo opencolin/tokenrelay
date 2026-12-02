@@ -153,7 +153,14 @@ export type CodexToolTranslation = {
 
 export type NebiusChatResult =
   | { ok: true; response: Response; error?: undefined }
-  | { ok: false; status: number; text: string; error?: undefined };
+  | {
+      ok: false;
+      status: number;
+      text: string;
+      /** The relay wrote this error body itself; safe to show as is. */
+      relayAuthored?: boolean;
+      error?: undefined;
+    };
 
 export type StreamProxyResult =
   | { ok: true; status?: number }

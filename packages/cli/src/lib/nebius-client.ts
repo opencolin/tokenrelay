@@ -562,7 +562,7 @@ async function fetchWithContextFit(
     if (!outcome.mutated) {
       // Not a context overflow (e.g. a template error) or the floor is reached:
       // hand the body back as a fresh readable Response.
-      return rebuildJsonResponse(explainToolOverflow(payload, text) ?? text, response.status);
+      return errorResponseFor(payload, text, response.status);
     }
     if (fit.debug) {
       process.stderr.write(
@@ -587,9 +587,20 @@ async function fetchWithContextFit(
   // Attempts exhausted while still overflowing: give the caller a readable body.
   if (!response.ok && response.status === 400) {
     const text = await response.text();
-    return rebuildJsonResponse(explainToolOverflow(payload, text) ?? text, response.status);
+    return errorResponseFor(payload, text, response.status);
   }
   return response;
+}
+
+function errorResponseFor(
+  payload: Record<string, unknown>,
+  upstreamBody: string,
+  status: number,
+): Response {
+  const explained = explainToolOverflow(payload, upstreamBody);
+  return explained === undefined
+    ? rebuildJsonResponse(upstreamBody, status)
+    : relayAuthoredErrorResponse(explained, status);
 }
 
 /** Rough tokens-per-byte for JSON tool schemas; deliberately conservative. */
@@ -775,6 +786,24 @@ export function repairRejectedRequest(
     repairRejectedReasoningEffort(payload, errorBody, servedModel) ||
     allowMissingThinkingOnRejection(payload, errorBody, servedModel)
   );
+}
+
+/** Error responses whose body the relay wrote itself (see explainToolOverflow). */
+const relayAuthoredResponses = new WeakSet<Response>();
+
+/**
+ * Whether this error body was written by the relay rather than received from
+ * Nebius. Callers may show a relay-authored message to the user as is; text
+ * from the wire is never trusted on the strength of what it says.
+ */
+export function isRelayAuthoredResponse(response: Response): boolean {
+  return relayAuthoredResponses.has(response);
+}
+
+function relayAuthoredErrorResponse(body: string, status: number): Response {
+  const response = rebuildJsonResponse(body, status);
+  relayAuthoredResponses.add(response);
+  return response;
 }
 
 function rebuildJsonResponse(body: string, status: number): Response {

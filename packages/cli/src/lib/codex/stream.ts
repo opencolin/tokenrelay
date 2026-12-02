@@ -211,7 +211,11 @@ async function streamNebiusTurn(
     { stream: true },
   ) ?? fetchNebiusChat(payload, options, modelDefinition, signal));
   if (!upstreamResult.ok) {
-    const message = nebiusFailureMessage(upstreamResult.status, upstreamResult.text);
+    const message = nebiusFailureMessage(
+      upstreamResult.status,
+      upstreamResult.text,
+      upstreamResult.relayAuthored,
+    );
     return { ok: false, status: upstreamResult.status, error: message };
   }
   const upstream = upstreamResult.response;

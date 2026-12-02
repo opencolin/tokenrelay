@@ -2,7 +2,11 @@ import { randomUUID } from "node:crypto";
 import { type ModelDefinition } from "@tokenrelay/models";
 import { runNativeWebSearchCall } from "../native-web-search.js";
 import { writeProxyDebugLog } from "../proxy-debug.js";
-import { postChatCompletion, servedModelDefinition } from "../nebius-client.js";
+import {
+  isRelayAuthoredResponse,
+  postChatCompletion,
+  servedModelDefinition,
+} from "../nebius-client.js";
 import { parseJsonOrEmpty } from "./content-format.js";
 import { codexNativeToolMaxUses, runCodexWebSearch } from "./translate-request.js";
 import type {
@@ -26,7 +30,7 @@ async function callNebius(
 ): Promise<ChatResponse> {
   const result = await fetchNebiusChat(payload, options, modelDefinition, signal);
   if (!result.ok) {
-    throw new Error(nebiusFailureMessage(result.status, result.text));
+    throw new Error(nebiusFailureMessage(result.status, result.text, result.relayAuthored));
   }
   const json = (await result.response.json()) as ChatResponse;
   // Record who actually served this, before the Response goes out of scope.
@@ -41,16 +45,20 @@ async function callNebius(
  * The text shown to the Codex user for a failed upstream call. An error the
  * relay wrote itself (see explainToolOverflow) is already a full sentence
  * addressed to the user, so it is shown as is rather than as escaped JSON
- * behind an HTTP status.
+ * behind an HTTP status. That is decided by where the body was built
+ * (`relayAuthored`), never by what the text says: anything off the wire keeps
+ * the status prefix and the length cap.
  */
-export function nebiusFailureMessage(status: number, text: string): string {
-  try {
-    const message = (JSON.parse(text) as { error?: { message?: unknown } }).error?.message;
-    if (typeof message === "string" && message.startsWith("Token Relay:")) {
-      return message;
+export function nebiusFailureMessage(status: number, text: string, relayAuthored = false): string {
+  if (relayAuthored) {
+    try {
+      const message = (JSON.parse(text) as { error?: { message?: unknown } }).error?.message;
+      if (typeof message === "string") {
+        return message.slice(0, 2000);
+      }
+    } catch {
+      // Fall through to the generic form.
     }
-  } catch {
-    // Not JSON: report the raw text below.
   }
   return `Nebius API returned ${status}: ${text.slice(0, 1000)}`;
 }
@@ -277,7 +285,7 @@ export async function fetchNebiusChat(
     }
   }
 
-  return { ok: false, status: first.status, text };
+  return { ok: false, status: first.status, text, relayAuthored: isRelayAuthoredResponse(first) };
 }
 
 async function postNebiusChat(
