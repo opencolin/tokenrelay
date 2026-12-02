@@ -65,8 +65,8 @@ Nebius Token Factory with --provider contree needs Sandboxes beta access):
 ChatGPT App support is alpha; run \`relay chatgpt --restore\` (alias: codex-app) to restore the previous desktop config.
 
 Codex flags:
-  --no-mcp   Skip your ~/.codex/config.toml MCP servers for a fast startup
-             (maps to codex --ignore-user-config; also skips other codex config).
+  --no-mcp   Start without connectors, plugins or your config.toml MCP servers:
+             a fast startup, and far fewer tool definitions for small models.
 
 Your last-used model is remembered per tool: change it with /model (or --model
 before the harness) and the next launch reuses it.

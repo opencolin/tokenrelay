@@ -2,7 +2,9 @@ import { describe, expect, test } from "vitest";
 import { SNAPSHOT_CATALOG, acceptsReasoningEffort, buildCatalog } from "@tokenrelay/models";
 import {
   allowMissingThinkingOnRejection,
-  stripRejectedReasoningEffort,
+  explainToolOverflow,
+  fallbackModel,
+  repairRejectedReasoningEffort,
 } from "../../cli/src/lib/nebius-client.js";
 import { newToolCallIndexState, resolveToolCallIndex } from "../../cli/src/lib/nebius-stream.js";
 
@@ -51,14 +53,50 @@ describe("all Nebius models", () => {
   test("a model that rejects reasoning_effort gets it stripped and remembered", () => {
     const payload: Record<string, unknown> = { model: "acme/strict", reasoning_effort: "low" };
     expect(
-      stripRejectedReasoningEffort(payload, '{"detail":"Unsupported parameter: reasoning_effort"}'),
+      repairRejectedReasoningEffort(
+        payload,
+        '{"detail":"Unsupported parameter: reasoning_effort"}',
+      ),
     ).toBe(true);
     expect(payload.reasoning_effort).toBeUndefined();
     expect(acceptsReasoningEffort("acme/strict")).toBe(false);
 
     const other: Record<string, unknown> = { model: "acme/other", reasoning_effort: "low" };
-    expect(stripRejectedReasoningEffort(other, '{"detail":"context length exceeded"}')).toBe(false);
+    expect(repairRejectedReasoningEffort(other, '{"detail":"context length exceeded"}')).toBe(
+      false,
+    );
     expect(other.reasoning_effort).toBe("low");
+  });
+
+  test("a refused effort value is downgraded before the parameter is given up", () => {
+    const refused = '{"detail":"reasoning_effort must be one of low, medium, high"}';
+    const payload: Record<string, unknown> = { model: "acme/plain", reasoning_effort: "max" };
+    expect(repairRejectedReasoningEffort(payload, refused)).toBe(true);
+    expect(payload.reasoning_effort).toBe("high");
+    // One unsupported value must not switch the parameter off for the model.
+    expect(acceptsReasoningEffort("acme/plain")).toBe(true);
+
+    const none: Record<string, unknown> = { model: "acme/plain", reasoning_effort: "none" };
+    expect(repairRejectedReasoningEffort(none, refused)).toBe(true);
+    expect(none.reasoning_effort).toBe("low");
+
+    // Refusing the milder value too finally drops the parameter.
+    expect(repairRejectedReasoningEffort(none, refused)).toBe(true);
+    expect(none.reasoning_effort).toBeUndefined();
+    expect(acceptsReasoningEffort("acme/plain")).toBe(false);
+  });
+
+  test("a repair after failover is remembered for the model that answered", () => {
+    const payload: Record<string, unknown> = { model: "acme/requested", reasoning_effort: "low" };
+    expect(
+      repairRejectedReasoningEffort(
+        payload,
+        '{"detail":"Unsupported parameter: reasoning_effort"}',
+        "acme/fallback",
+      ),
+    ).toBe(true);
+    expect(acceptsReasoningEffort("acme/fallback")).toBe(false);
+    expect(acceptsReasoningEffort("acme/requested")).toBe(true);
   });
 
   test("tool-call index: folds stray fragments, keeps real parallel calls apart", () => {
@@ -93,5 +131,44 @@ describe("all Nebius models", () => {
     });
     expect(allowMissingThinkingOnRejection(payload, error)).toBe(false);
     expect(allowMissingThinkingOnRejection({ model: "x" }, "context length exceeded")).toBe(false);
+  });
+
+  test("an overflow caused by tool definitions says so instead of token arithmetic", () => {
+    const upstream = JSON.stringify({
+      error: {
+        message:
+          "This model's maximum context length is 131072 tokens. However, you requested " +
+          "190000 tokens (182000 in the messages, 8000 in the completion).",
+      },
+    });
+    const tool = { type: "function", function: { name: "t", description: "x".repeat(2000) } };
+    const many = { model: "acme/small", tools: Array.from({ length: 338 }, () => tool) };
+    const explained = explainToolOverflow(many, upstream);
+    const message = (JSON.parse(explained ?? "{}") as { error: { message: string; code: string } })
+      .error;
+    expect(message.code).toBe("context_length_exceeded");
+    expect(message.message).toContain("338 tools");
+    expect(message.message).toContain("--no-mcp");
+    // The upstream wording survives, so context-length matchers keep working.
+    expect(message.message).toContain("maximum context length is 131072 tokens");
+
+    // A handful of tools is an ordinary overflow: leave the error alone.
+    expect(explainToolOverflow({ model: "acme/small", tools: [tool] }, upstream)).toBeUndefined();
+    // Not a context-length error at all.
+    expect(explainToolOverflow(many, '{"detail":"bad template"}')).toBeUndefined();
+  });
+
+  test("the failover model is never smaller than the model it stands in for", () => {
+    const context = (id: string | undefined) =>
+      (id && SNAPSHOT_CATALOG.byId.get(id)?.limit.context) || 0;
+    for (const model of SNAPSHOT_CATALOG.selectable) {
+      const fallback = fallbackModel(model.id);
+      expect(fallback).not.toBe(model.id);
+      // Models above every candidate's window keep the default; none exist today.
+      expect(context(fallback)).toBeGreaterThanOrEqual(Math.min(model.limit.context, 1_048_576));
+    }
+    // A 1M-window session must not fail over to the 262K default.
+    expect(context(fallbackModel("zai-org/GLM-5.4"))).toBeGreaterThanOrEqual(1_048_576);
+    expect(fallbackModel("openai/gpt-oss-120b")).toBe("nvidia/nemotron-3-super-120b-a12b");
   });
 });

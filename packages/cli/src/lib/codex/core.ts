@@ -3,7 +3,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { codexModelCatalogJson } from "./catalog.js";
 import { CODEX_AUTH_ENV, CODEX_PROVIDER_ID, resolveCodexModel } from "./defaults.js";
-import { codexArgsIgnoreUserConfig, ensureCodexGenericUserDefaults } from "./user-config.js";
+import {
+  codexArgsIgnoreUserConfig,
+  codexUserMcpServerNames,
+  ensureCodexGenericUserDefaults,
+  readCodexUserConfig,
+} from "./user-config.js";
 import { TAVILY_MCP_BASE_URL, resolveTavilyMcpKey } from "../tavily-mcp-key.js";
 import {} from "../daemon/launch.js";
 import { runProxiedSession, type ProxiedSessionResult } from "../proxied-session.js";
@@ -24,43 +29,52 @@ export type CodexLaunchResult = {
 const MODEL_OVERRIDE_FLAGS = new Set(["--model", "-m"]);
 
 /**
- * `--no-mcp` is a tokenrelay convenience: Codex connects to every MCP server
- * in `~/.codex/config.toml` at startup (docker containers, remote URLs), which
- * can add many seconds even to a "hi". We can't clear individual `[mcp_servers]`
- * TOML tables reliably via `-c`, so `--no-mcp` maps to Codex's own
- * `--ignore-user-config`, which skips the user config entirely (no MCP). Auth
- * still works (it rides on the CODEX_AUTH_ENV env key, not the config file).
+ * `--no-mcp` is a tokenrelay convenience for a fast, tool-light session. Codex
+ * loads tools from three places: ChatGPT connectors ("apps"), plugins, and the
+ * `[mcp_servers.*]` tables in config.toml. Together they can add hundreds of
+ * tool definitions (seconds of startup, and more tokens than a small model's
+ * whole window). The flag turns all three off for this run only:
+ * `--disable apps --disable plugins`, plus an `enabled=false` override per
+ * configured server (Codex has no single switch, and `-c mcp_servers={}` does
+ * not clear the table). Unlike Codex's `--ignore-user-config`, this works in
+ * interactive sessions as well as `exec`, and keeps the rest of the config.
  */
-function applyNoMcp(args: string[]): string[] {
-  if (!args.includes("--no-mcp")) {
+export function codexNoMcpArgs(args: string[], userConfig: string): string[] {
+  if (!args.includes(NO_MCP_FLAG)) {
     return args;
   }
-  const out: string[] = [];
-  let injected = false;
-  for (const arg of args) {
-    if (arg === "--no-mcp") {
-      if (!injected && !args.includes("--ignore-user-config")) {
-        out.push("--ignore-user-config");
-      }
-      injected = true;
-      continue;
-    }
-    out.push(arg);
+  const out = args.filter((arg) => arg !== NO_MCP_FLAG);
+  out.push("--disable", "apps", "--disable", "plugins");
+  for (const name of codexUserMcpServerNames(userConfig)) {
+    const key = /^[A-Za-z0-9_-]+$/.test(name) ? name : JSON.stringify(name);
+    out.push("-c", `mcp_servers.${key}.enabled=false`);
   }
   return out;
 }
 
+const NO_MCP_FLAG = "--no-mcp";
+
 export async function runCodexNebius(options: CodexLaunchOptions): Promise<CodexLaunchResult> {
-  const args = applyNoMcp(options.args ?? []);
-  if (!codexArgsIgnoreUserConfig(args)) {
+  const rawArgs = options.args ?? [];
+  const noMcp = rawArgs.includes(NO_MCP_FLAG);
+  const ignoreUserConfig = codexArgsIgnoreUserConfig(rawArgs);
+  if (!ignoreUserConfig) {
     await ensureCodexGenericUserDefaults(options.home);
   }
+  const userConfig = ignoreUserConfig ? "" : await readCodexUserConfig(options.home);
+  const args = codexNoMcpArgs(rawArgs, userConfig);
   // Tavily MCP auto-inject, mirroring claudeglm: hand the session Tavily's remote
   // MCP server when a key is configured. Codex sends the key itself via
   // bearer_token_env_var, so the launch flags carry only the env var NAME -
   // never the key. Skipped under --no-mcp / --ignore-user-config (the user
-  // asked for an MCP-free or config-free startup).
-  const tavilyMcpInjected = Boolean(resolveTavilyMcpKey()) && !codexArgsIgnoreUserConfig(args);
+  // asked for an MCP-free or config-free startup), and when the user already
+  // defines a `tavily` server: our `-c` keys would merge into their table and
+  // Codex rejects the mix ("url is not supported for stdio"), failing to start.
+  const tavilyMcpInjected =
+    Boolean(resolveTavilyMcpKey()) &&
+    !noMcp &&
+    !ignoreUserConfig &&
+    !codexUserMcpServerNames(userConfig).includes("tavily");
 
   const selectedModel = resolveCodexModel(options.modelId);
   let catalog: { path: string; cleanup: () => void } | undefined;

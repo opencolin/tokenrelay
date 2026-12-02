@@ -31,8 +31,30 @@ export function codexArgsIgnoreUserConfig(args: string[]): boolean {
   return args.includes("--ignore-user-config");
 }
 
+/**
+ * Names of the MCP servers the user's config.toml defines, read from its
+ * `[mcp_servers.<name>]` table headers (bare or quoted names; sub-tables such
+ * as `[mcp_servers.x.env]` count once).
+ */
+export function codexUserMcpServerNames(rawConfig: string): string[] {
+  const names = new Set<string>();
+  const header = /^[ \t]*\[mcp_servers\.(?:"([^"\n]+)"|([A-Za-z0-9_-]+))[\].]/gm;
+  for (const match of rawConfig.matchAll(header)) {
+    const name = match[1] ?? match[2];
+    if (name) {
+      names.add(name);
+    }
+  }
+  return [...names];
+}
+
+export async function readCodexUserConfig(home: string): Promise<string> {
+  return (await readTextIfExists(codexConfigPath(home))) ?? "";
+}
+
 function codexConfigPath(home: string): string {
-  return path.join(home, ".codex", "config.toml");
+  const codexHome = process.env.CODEX_HOME?.trim();
+  return path.join(codexHome || path.join(home, ".codex"), "config.toml");
 }
 
 async function readTextIfExists(file: string): Promise<string | undefined> {

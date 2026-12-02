@@ -669,12 +669,8 @@ function reasoningEffort(body: ResponsesRequest, model: ModelDefinition): string
     }
     return glmDefaultReasoningEffort();
   }
-  if (effort === "low" || effort === "medium" || effort === "high" || effort === "max") {
-    return effort;
-  }
-  if (effort === "xhigh") {
-    return "high";
-  }
+  // The model has refused the parameter outright (see
+  // repairRejectedReasoningEffort): sending it again only buys another 400.
   return undefined;
 }
 

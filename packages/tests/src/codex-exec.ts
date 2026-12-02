@@ -14,6 +14,13 @@ export function codexExecArgs(
     ...(options.allowLocalTools ? CODEX_LOCAL_TOOL_ARGS : []),
     "--ignore-user-config",
     "--ignore-rules",
+    // Probe the model through the relay, not the developer's ChatGPT
+    // connectors and plugins: those survive --ignore-user-config and can add
+    // hundreds of tool definitions, overflowing 128K-window models.
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
     ...(options.extraArgs ?? []),
     prompt,
   ];

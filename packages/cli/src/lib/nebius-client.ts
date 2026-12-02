@@ -12,7 +12,9 @@ import {
   CONTEXT_FIT_MAX_ATTEMPTS,
   applyContextFit,
   emitContextTrimAlarm,
+  jsonByteLength,
   newContextFitState,
+  parseNebiusContextLengthMaxTokens,
 } from "./context-fit.js";
 import type { ContextTrimTelemetryInfo } from "./telemetry.js";
 
@@ -67,10 +69,27 @@ const DEFAULT_FALLBACK_COOLDOWN_MS = 60_000;
 /** model id -> epoch ms of its last response-header timeout (circuit breaker). */
 const unhealthySince = new Map<string, number>();
 
-function fallbackModel(): string | undefined {
+/**
+ * Stand-ins tried in order when no fallback is configured. A fallback with a
+ * smaller window than the failing model would either reject a long session or
+ * force the context-fit loop to drop most of it, so the first candidate at
+ * least as large as the failing model's window wins.
+ */
+const FALLBACK_CANDIDATES = [
+  DEFAULT_FALLBACK_MODEL,
+  "zai-org/GLM-5.3",
+  "nvidia/Nemotron-3-Ultra-550b-a55b",
+] as const;
+
+export function fallbackModel(current?: string): string | undefined {
   const raw = relayEnv("FALLBACK_MODEL");
   if (raw === undefined) {
-    return DEFAULT_FALLBACK_MODEL;
+    const needed = current ? (findModelById(current)?.limit.context ?? 0) : 0;
+    return (
+      FALLBACK_CANDIDATES.find(
+        (id) => id !== current && (findModelById(id)?.limit.context ?? 0) >= needed,
+      ) ?? DEFAULT_FALLBACK_MODEL
+    );
   }
   const trimmed = raw.trim();
   const lower = trimmed.toLowerCase();
@@ -128,8 +147,8 @@ function withModelFallback(
   signal?: AbortSignal,
 ): (body: string) => Promise<Response> {
   return async (body: string): Promise<Response> => {
-    const fallback = fallbackModel();
     const current = modelFromSerializedBody(body);
+    const fallback = fallbackModel(current);
 
     // Circuit open: the target model recently timed out - skip it entirely.
     if (fallback && current && current !== fallback && isModelUnhealthy(current)) {
@@ -531,8 +550,11 @@ async function fetchWithContextFit(
     if (response.ok || response.status !== 400) {
       return response;
     }
+    // Repairs are remembered against the model that actually answered: after
+    // a failover that is the fallback, not the model the payload names.
+    const servedModel = responseDiagnostics.get(response)?.servedModel;
     const text = await response.text();
-    if (repairRejectedRequest(payload, text)) {
+    if (repairRejectedRequest(payload, text, servedModel)) {
       response = await doFetch(JSON.stringify(payload));
       continue;
     }
@@ -540,7 +562,7 @@ async function fetchWithContextFit(
     if (!outcome.mutated) {
       // Not a context overflow (e.g. a template error) or the floor is reached:
       // hand the body back as a fresh readable Response.
-      return rebuildJsonResponse(text, response.status);
+      return rebuildJsonResponse(explainToolOverflow(payload, text) ?? text, response.status);
     }
     if (fit.debug) {
       process.stderr.write(
@@ -564,29 +586,122 @@ async function fetchWithContextFit(
   }
   // Attempts exhausted while still overflowing: give the caller a readable body.
   if (!response.ok && response.status === 400) {
-    return rebuildJsonResponse(await response.text(), response.status);
+    const text = await response.text();
+    return rebuildJsonResponse(explainToolOverflow(payload, text) ?? text, response.status);
   }
   return response;
 }
 
+/** Rough tokens-per-byte for JSON tool schemas; deliberately conservative. */
+const TOOL_SCHEMA_BYTES_PER_TOKEN = 4;
+/** Tool definitions filling this share of the window leave no room to trim into. */
+const TOOL_OVERFLOW_WINDOW_FRACTION = 0.6;
+
 /**
- * Every reasoning model gets `reasoning_effort` (all of Nebius's chat models
- * accepted it in a 2026-12-02 probe). If a model ever rejects it with a 400
- * naming the parameter, drop it from this request, remember the model so later
- * requests skip it, and let the caller re-post. Returns whether it stripped.
+ * Trimming conversation history cannot fix an overflow caused by the tool
+ * definitions themselves (a harness with hundreds of connector or MCP tools on
+ * a small-window model). When a context-length 400 survives the fit loop and
+ * the tools alone account for most of the window, replace Nebius's token
+ * arithmetic with an error that names the cause and the way out. The upstream
+ * text stays appended so anything matching on it keeps working. Returns the
+ * new JSON body, or undefined when tools are not the cause.
  */
-export function stripRejectedReasoningEffort(
+export function explainToolOverflow(
   payload: Record<string, unknown>,
   errorBody: string,
+): string | undefined {
+  const contextWindow = parseNebiusContextLengthMaxTokens(errorBody);
+  const tools = payload.tools;
+  if (contextWindow === undefined || !Array.isArray(tools) || tools.length === 0) {
+    return undefined;
+  }
+  const toolTokens = Math.ceil(jsonByteLength(tools) / TOOL_SCHEMA_BYTES_PER_TOKEN);
+  if (toolTokens < contextWindow * TOOL_OVERFLOW_WINDOW_FRACTION) {
+    return undefined;
+  }
+  const model = typeof payload.model === "string" ? payload.model : "this model";
+  const message =
+    `Token Relay: this request defines ${tools.length} tools (about ` +
+    `${toolTokens.toLocaleString("en-US")} tokens of tool definitions), which do not fit ` +
+    `${model}'s ${contextWindow.toLocaleString("en-US")}-token context window. ` +
+    `Shortening the conversation cannot fix this. Start the session with fewer tools ` +
+    `(for Codex: codexglm --no-mcp, or disable connectors and MCP servers you do not need) ` +
+    `or pick a model with a larger window. Upstream error: ${upstreamErrorMessage(errorBody)}`;
+  return JSON.stringify({
+    error: { message, type: "invalid_request_error", code: "context_length_exceeded" },
+  });
+}
+
+function upstreamErrorMessage(errorBody: string): string {
+  try {
+    const parsed = JSON.parse(errorBody) as {
+      error?: { message?: unknown };
+      detail?: unknown;
+      message?: unknown;
+    };
+    const message = parsed.error?.message ?? parsed.detail ?? parsed.message;
+    if (typeof message === "string") {
+      return message;
+    }
+  } catch {
+    // Not JSON: fall through to the raw text.
+  }
+  return errorBody;
+}
+
+/** model id -> `reasoning_effort` values that model has refused. */
+const REJECTED_EFFORT_VALUES = new Map<string, Set<string>>();
+
+/**
+ * The extremes are GLM's vocabulary; many models only take low|medium|high.
+ * A refused extreme is retried as its nearest ordinary neighbour before the
+ * parameter is given up on.
+ */
+const EFFORT_DOWNGRADE: Readonly<Record<string, string>> = { max: "high", none: "low" };
+
+/**
+ * Every reasoning model gets `reasoning_effort` (all of Nebius's chat models
+ * accepted it in a 2026-12-02 probe), but not every model accepts every value.
+ * On a 400 that names the parameter: first retry a refused "max" as "high" or
+ * "none" as "low", remembering the refused value so later requests go straight
+ * to the accepted one. Only when no milder value is left is the parameter
+ * dropped and the model remembered as rejecting it outright - otherwise one
+ * unsupported value would switch a model to its own (often high) default for
+ * the daemon's whole lifetime. Returns whether the payload changed.
+ */
+export function repairRejectedReasoningEffort(
+  payload: Record<string, unknown>,
+  errorBody: string,
+  servedModel?: string,
 ): boolean {
-  if (payload.reasoning_effort === undefined || !/reasoning[_ ]effort/i.test(errorBody)) {
+  const effort = payload.reasoning_effort;
+  if (effort === undefined || !/reasoning[_ ]effort/i.test(errorBody)) {
     return false;
   }
+  const model = servedModel ?? (typeof payload.model === "string" ? payload.model : undefined);
+  const rejected = model ? rejectedEffortValues(model) : new Set<string>();
+  if (typeof effort === "string") {
+    rejected.add(effort);
+    const milder = EFFORT_DOWNGRADE[effort];
+    if (milder && !rejected.has(milder)) {
+      payload.reasoning_effort = milder;
+      return true;
+    }
+  }
   delete payload.reasoning_effort;
-  if (typeof payload.model === "string") {
-    markReasoningEffortRejected(payload.model);
+  if (model) {
+    markReasoningEffortRejected(model);
   }
   return true;
+}
+
+function rejectedEffortValues(model: string): Set<string> {
+  let values = REJECTED_EFFORT_VALUES.get(model);
+  if (!values) {
+    values = new Set();
+    REJECTED_EFFORT_VALUES.set(model, values);
+  }
+  return values;
 }
 
 const ALLOW_MISSING_THINKING_MODELS = new Set<string>();
@@ -601,6 +716,7 @@ const ALLOW_MISSING_THINKING_MODELS = new Set<string>();
 export function allowMissingThinkingOnRejection(
   payload: Record<string, unknown>,
   errorBody: string,
+  servedModel?: string,
 ): boolean {
   if (!/allow_missing_thinking/.test(errorBody)) {
     return false;
@@ -610,14 +726,22 @@ export function allowMissingThinkingOnRejection(
     return false; // already set: retrying would loop
   }
   payload.chat_template_kwargs = { ...kwargs, allow_missing_thinking: true };
-  if (typeof payload.model === "string") {
-    ALLOW_MISSING_THINKING_MODELS.add(payload.model);
+  const model = servedModel ?? (typeof payload.model === "string" ? payload.model : undefined);
+  if (model) {
+    ALLOW_MISSING_THINKING_MODELS.add(model);
   }
   return true;
 }
 
 /** Apply each request repair a model has needed before. */
 function applyRememberedRepairs(payload: Record<string, unknown>): void {
+  if (typeof payload.model === "string" && typeof payload.reasoning_effort === "string") {
+    const rejected = REJECTED_EFFORT_VALUES.get(payload.model);
+    const milder = EFFORT_DOWNGRADE[payload.reasoning_effort];
+    if (rejected?.has(payload.reasoning_effort) && milder && !rejected.has(milder)) {
+      payload.reasoning_effort = milder;
+    }
+  }
   if (typeof payload.model === "string" && ALLOW_MISSING_THINKING_MODELS.has(payload.model)) {
     payload.chat_template_kwargs = {
       ...asKwargs(payload.chat_template_kwargs),
@@ -634,10 +758,11 @@ function asKwargs(value: unknown): Record<string, unknown> {
 export function repairRejectedRequest(
   payload: Record<string, unknown>,
   errorBody: string,
+  servedModel?: string,
 ): boolean {
   return (
-    stripRejectedReasoningEffort(payload, errorBody) ||
-    allowMissingThinkingOnRejection(payload, errorBody)
+    repairRejectedReasoningEffort(payload, errorBody, servedModel) ||
+    allowMissingThinkingOnRejection(payload, errorBody, servedModel)
   );
 }
 

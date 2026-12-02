@@ -5,8 +5,10 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import {
   applyCodexGenericUserDefaults,
   codexArgsIgnoreUserConfig,
+  codexUserMcpServerNames,
   ensureCodexGenericUserDefaults,
 } from "../../cli/src/lib/codex/user-config.js";
+import { codexNoMcpArgs } from "../../cli/src/lib/codex/core.js";
 
 describe("Codex generic user config", () => {
   let tmpDir: string;
@@ -86,5 +88,44 @@ describe("Codex generic user config", () => {
   test("recognizes explicit user-config bypass", () => {
     expect(codexArgsIgnoreUserConfig(["exec", "--ignore-user-config", "hi"])).toBe(true);
     expect(codexArgsIgnoreUserConfig(["exec", "hi"])).toBe(false);
+  });
+
+  const configWithServers = [
+    'model = "x"',
+    "[mcp_servers.tavily]",
+    'command = "npx"',
+    "[mcp_servers.node_repl]",
+    "[mcp_servers.node_repl.env]",
+    'A = "b"',
+    '[mcp_servers."my server"]',
+    "[model_providers.nebius]",
+    '[plugins."slack@openai-curated"]',
+  ].join("\n");
+
+  test("lists the MCP servers a user config defines, once each", () => {
+    expect(codexUserMcpServerNames(configWithServers)).toEqual([
+      "tavily",
+      "node_repl",
+      "my server",
+    ]);
+    expect(codexUserMcpServerNames("")).toEqual([]);
+  });
+
+  test("--no-mcp turns off connectors, plugins and each configured server", () => {
+    // Top-level Codex rejects --ignore-user-config (only `exec` has it), so
+    // --no-mcp must not depend on it or interactive sessions fail to start.
+    const args = codexNoMcpArgs(["--no-mcp", "exec", "hi"], configWithServers);
+    expect(args).not.toContain("--no-mcp");
+    expect(args).not.toContain("--ignore-user-config");
+    expect(args.slice(0, 2)).toEqual(["exec", "hi"]);
+    expect(args.join(" ")).toContain("--disable apps --disable plugins");
+    expect(args).toContain("mcp_servers.tavily.enabled=false");
+    expect(args).toContain("mcp_servers.node_repl.enabled=false");
+    expect(args).toContain('mcp_servers."my server".enabled=false');
+  });
+
+  test("without --no-mcp the arguments pass through untouched", () => {
+    const args = ["exec", "hi"];
+    expect(codexNoMcpArgs(args, configWithServers)).toBe(args);
   });
 });
