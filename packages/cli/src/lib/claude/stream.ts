@@ -267,6 +267,7 @@ export async function streamAnthropicFromNebius(
     })) {
       if (eventData.attempt !== streamAttempt) {
         streamAttempt = eventData.attempt;
+        blockManager.beginUpstreamTurn();
         upstreamFinishReason = null;
         inputTokens = 0;
         outputTokens = 0;
@@ -624,7 +625,7 @@ async function collectNebiusStreamTurn(
   isOutputStarted: () => boolean = () => false,
 ): Promise<CollectedStreamTurn> {
   const toolCalls = new Map<number, CollectedStreamToolCall>();
-  const toolCallIndexState = newToolCallIndexState();
+  let toolCallIndexState = newToolCallIndexState();
   let upstreamFinishReason: string | null = null;
   const turn: CollectedStreamTurn = {
     reasoning: "",
@@ -652,6 +653,7 @@ async function collectNebiusStreamTurn(
       if (eventData.attempt !== streamAttempt) {
         streamAttempt = eventData.attempt;
         toolCalls.clear();
+        toolCallIndexState = newToolCallIndexState();
         upstreamFinishReason = null;
         turn.reasoning = "";
         turn.text = "";
@@ -725,6 +727,7 @@ function emitCollectedStreamTurn(
   blockManager: StreamBlockManager,
   turn: CollectedStreamTurn,
 ): void {
+  blockManager.beginUpstreamTurn();
   if (turn.reasoning) {
     blockManager.emitThinking(turn.reasoning);
   }
@@ -868,6 +871,15 @@ class StreamBlockManager {
     });
   }
 
+  /**
+   * Upstream tool-call indices restart at 0 on every Nebius response (a new
+   * turn or a retried attempt), so index tracking must not carry across them.
+   */
+  beginUpstreamTurn(): void {
+    this.toolCallIndexState = newToolCallIndexState();
+    this.currentToolCallIndex = -1;
+  }
+
   emitToolCall(toolCall: {
     index?: number;
     id?: string;
@@ -975,7 +987,7 @@ class StreamBlockManager {
   }
 
   private currentToolCallIndex = -1;
-  private readonly toolCallIndexState = newToolCallIndexState();
+  private toolCallIndexState = newToolCallIndexState();
 
   closeOpenBlock(): void {
     if (!this.openBlock) {

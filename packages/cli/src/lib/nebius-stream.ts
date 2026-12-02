@@ -237,6 +237,7 @@ export function resolveToolCallIndex(
   if (
     !state.seen.has(raw) &&
     state.last !== undefined &&
+    raw === state.last + 1 &&
     !toolCall.id &&
     !toolCall.function?.name
   ) {

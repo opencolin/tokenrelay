@@ -72,6 +72,10 @@ describe("all Nebius models", () => {
     expect(resolveToolCallIndex(state, { index: 1 })).toBe(1);
     // A first delta without id/name still opens call 0 (nothing to fold into).
     expect(resolveToolCallIndex(newToolCallIndexState(), { index: 0 })).toBe(0);
+    // Only the next index folds; a jump keeps its own slot.
+    const jump = newToolCallIndexState();
+    resolveToolCallIndex(jump, { index: 0, id: "a", function: { name: "f" } });
+    expect(resolveToolCallIndex(jump, { index: 3 })).toBe(3);
   });
 
   test("a model that demands round-tripped reasoning is opted out once, not looped", () => {

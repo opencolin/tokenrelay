@@ -221,7 +221,7 @@ async function streamNebiusTurn(
   }
 
   const toolCalls = new Map<number, PendingToolCall>();
-  const toolCallIndexState = newToolCallIndexState();
+  let toolCallIndexState = newToolCallIndexState();
   let usage: ChatResponse["usage"] | undefined;
   let reasoningText = "";
   let text = "";
@@ -255,6 +255,7 @@ async function streamNebiusTurn(
     if (eventData.attempt !== streamAttempt) {
       streamAttempt = eventData.attempt;
       toolCalls.clear();
+      toolCallIndexState = newToolCallIndexState();
       usage = undefined;
       reasoningText = "";
       text = "";
