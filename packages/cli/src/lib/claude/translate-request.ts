@@ -322,6 +322,14 @@ export function toOpenAIMessages(
  * non-system message is attached to the user or tool message before it, in
  * the `<system-reminder>` wrapper Claude Code itself uses for in-turn notes,
  * or becomes a user message when there is nothing suitable to attach to.
+ *
+ * Known trade-off: a note attached to a tool result shares a message with
+ * untrusted tool output, which could imitate the wrapper. That is accepted
+ * deliberately. A separate user message after the tool result sends Hermes
+ * back into the loop (0 of 6 replays correct), and escaping the marker inside
+ * tool output would corrupt real data such as file contents. It is also not a
+ * new boundary: Claude Code already places its own `<system-reminder>` blocks
+ * inside tool results, and the notes folded here are its housekeeping text.
  */
 export function foldMidConversationSystemMessages(messages: OpenAIMessage[]): OpenAIMessage[] {
   const out: OpenAIMessage[] = [];
