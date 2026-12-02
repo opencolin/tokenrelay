@@ -21,7 +21,7 @@
     "bench:proxy": "pnpm -F @tokenrelay/tests bench:proxy",
     "capture:proxy-fixtures": "pnpm -F @tokenrelay/tests capture:proxy-fixtures",
     "watch": "pnpm dev",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm --filter @tokenrelay/models build && pnpm -r typecheck"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
