@@ -129,7 +129,7 @@ describe("harness bootstrap", () => {
     expect(script).toContain(
       "git clone --depth 1 -b 'main' -- 'https://github.com/example/repo.git' /work",
     );
-    expect(script).toContain(`claudeglm '-p' 'fix the "auth" bug; don'\\''t break tests'`);
+    expect(script).toContain(`reclaude '-p' 'fix the "auth" bug; don'\\''t break tests'`);
     expect(script).not.toContain("secret-key");
   });
 
@@ -141,7 +141,7 @@ describe("harness bootstrap", () => {
       apiKey: "k",
     });
     expect(script).toContain("npm install -g @openai/codex");
-    expect(script).toContain("codexglm 'exec' 'task'");
+    expect(script).toContain("recodex 'exec' 'task'");
   });
 });
 

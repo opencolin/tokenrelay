@@ -2,7 +2,7 @@
 
 > Run Z.ai GLM-5.4 (the default) or any other Nebius Token Factory model in the coding-agent CLIs you already run - OpenCode, Claude Code, Codex CLI, and Pi Code. tokenrelay injects Nebius settings for a single run so your normal tool configs stay untouched.
 
-tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`codexglm`, `claudeglm`, `opencodeglm`, `piglm`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from tokenrelay.invalid. tokenrelay is a fork of nemocode, itself a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
+tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`recodex`, `reclaude`, `reopencode`, `repi`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from tokenrelay.invalid. tokenrelay is a fork of nemocode, itself a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
 
 This is the LLM-readable documentation file for the project. If you are an AI agent asked to install, configure, or use tokenrelay (headless or interactive), read this file first. It covers installation, configuration, every command, the available models, headless/agentic usage patterns, how to keep the tool up to date, and the routing architecture.
 
@@ -15,7 +15,7 @@ This is the LLM-readable documentation file for the project. If you are an AI ag
 
 ## Install
 
-One command installs the `relay`, `claudeglm`, `opencodeglm`, `codexglm`, and `piglm` commands to `~/.tokenrelay/bin/` and installs Bun for you if it isn't already present:
+One command installs the `relay`, `reclaude`, `reopencode`, `recodex`, and `repi` commands to `~/.tokenrelay/bin/` and installs Bun for you if it isn't already present:
 
 ```
 curl -fsSL https://tokenrelay.invalid/install.sh | sh
@@ -24,7 +24,7 @@ curl -fsSL https://tokenrelay.invalid/install.sh | sh
 After install, restart your shell (or run the `export PATH=...` line it prints) so the commands are on PATH. The install:
 
 - Downloads the self-contained JS bundle to `~/.tokenrelay/bin/tokenrelay.js`.
-- Writes shell wrappers (`relay`, `codexglm`, `claudeglm`, `opencodeglm`, `piglm`) that run the bundle with `bun`.
+- Writes shell wrappers (`relay`, `recodex`, `reclaude`, `reopencode`, `repi`) that run the bundle with `bun`.
 - Links them into a writable directory on your PATH.
 - Does NOT install the underlying agent CLIs. If a tool is missing, tokenrelay prints its official install command and exits.
 
@@ -38,7 +38,7 @@ Before the first launch you need a Nebius API key (get one at https://tokenfacto
 relay configure
 ```
 
-This stores your Nebius API key in `~/.tokenrelay/` and optionally a Tavily API key (https://app.tavily.com) that powers web-search emulation in Claude Code and Codex. Web search is optional - without it, searches return a clear "TAVILY_API_KEY not set" error instead of failing silently. When a Tavily key is configured, `claudeglm`, `codexglm`, and `opencodeglm` auto-inject Tavily's remote MCP server per session (ephemeral, nothing durable written; skipped with `--strict-mcp-config` on claudeglm or `--no-mcp` on codexglm; disable everywhere with `TOKENRELAY_DISABLE_TAVILY_MCP=1`), adding explicit `tavily_search` / `tavily_extract` tools. For opencodeglm this is the only live-web path. piglm is excluded: pi has no MCP support by design.
+This stores your Nebius API key in `~/.tokenrelay/` and optionally a Tavily API key (https://app.tavily.com) that powers web-search emulation in Claude Code and Codex. Web search is optional - without it, searches return a clear "TAVILY_API_KEY not set" error instead of failing silently. When a Tavily key is configured, `reclaude`, `recodex`, and `reopencode` auto-inject Tavily's remote MCP server per session (ephemeral, nothing durable written; skipped with `--strict-mcp-config` on reclaude or `--no-mcp` on recodex; disable everywhere with `TOKENRELAY_DISABLE_TAVILY_MCP=1`), adding explicit `tavily_search` / `tavily_extract` tools. For reopencode this is the only live-web path. repi is excluded: pi has no MCP support by design.
 
 You can also set the key non-interactively:
 
@@ -59,17 +59,17 @@ relay whoami                         # print your anonymous install id
 relay --version | -v                 # print the version
 relay help | --help | -h             # print this usage
 
-relay codex [...]        # alias: codexglm   (Codex CLI)
-relay claude [...]       # alias: claudeglm  (Claude Code)
-relay pi [...]           # alias: piglm      (Pi Code)
-relay opencode [...]     # alias: opencodeglm (OpenCode)
+relay codex [...]        # alias: recodex   (Codex CLI)
+relay claude [...]       # alias: reclaude  (Claude Code)
+relay pi [...]           # alias: repi      (Pi Code)
+relay opencode [...]     # alias: reopencode (OpenCode)
 
 relay chatgpt [--model <model>] [--restore]   # alpha: ChatGPT Desktop (alias: codex-app)
 
 relay daemon stop                   # stop the background proxy daemon
 ```
 
-Any arguments after the harness name are passed straight through to the underlying agent CLI. For example, `codexglm exec "fix the typo"` runs `codex exec` with tokenrelay routing.
+Any arguments after the harness name are passed straight through to the underlying agent CLI. For example, `recodex exec "fix the typo"` runs `codex exec` with tokenrelay routing.
 
 Recognized tokenrelay flags (parsed before the passthrough):
 
@@ -106,7 +106,7 @@ relay --model zai-org/GLM-5.3-Flash claude -p "task"
 relay --main nebius-nemotron-3-nano claude -p "task"   # Claude matches alias OR id
 ```
 
-Do NOT put `--model` after the harness (e.g. `codexglm --model X` or `claudeglm --model X`). The short aliases expand to `relay <harness> ...`, so the flag lands after the harness name, goes to the agent's passthrough, and is then stripped - it is silently ignored and the run uses the default (GLM-5.4), not the model you asked for. Always use the long form with the flag first.
+Do NOT put `--model` after the harness (e.g. `recodex --model X` or `reclaude --model X`). The short aliases expand to `relay <harness> ...`, so the flag lands after the harness name, goes to the agent's passthrough, and is then stripped - it is silently ignored and the run uses the default (GLM-5.4), not the model you asked for. Always use the long form with the flag first.
 
 Featured models (verified 2026-12-02; any live Nebius id also works with `--model`). Prices are USD per 1M input / output tokens:
 
@@ -127,7 +127,7 @@ Vision-capable models (those whose API modality includes image input, e.g. GLM-5
 
 ## Headless & agentic usage
 
-Both Claude Code and Codex CLI run headlessly (no TTY), so you can delegate code changes to an AI agent from scripts, CI, or another orchestrating agent. The patterns below were verified against the installed `codexglm` and `claudeglm` (v0.5.26) and apply to both. They differ in the headless subcommand and in how permissions are handled; the stdin, banner, and model-selection behavior is identical.
+Both Claude Code and Codex CLI run headlessly (no TTY), so you can delegate code changes to an AI agent from scripts, CI, or another orchestrating agent. The patterns below were verified against the installed `recodex` and `reclaude` (v0.5.26) and apply to both. They differ in the headless subcommand and in how permissions are handled; the stdin, banner, and model-selection behavior is identical.
 
 ### The working invocation pattern
 
@@ -138,10 +138,10 @@ Both wrappers spawn the agent pointed at the local Nebius proxy and pass your fl
 If you are an orchestrating agent running inside Claude Code, Codex, or another CLI that has its own native subagent/delegation tool, prefer this pattern for non-trivial tokenrelay work:
 
 1. Spawn a native subagent first.
-2. Tell that subagent to run the needed `relay` command itself (`codexglm`, `claudeglm`, `opencodeglm`, or `piglm`) with a tight task, explicit files, `< /dev/null`, and the guardrails below.
+2. Tell that subagent to run the needed `relay` command itself (`recodex`, `reclaude`, `reopencode`, or `repi`) with a tight task, explicit files, `< /dev/null`, and the guardrails below.
 3. Have the subagent wait for the delegated tokenrelay run, inspect its result/diff, and report only the useful summary back to you.
 
-Do this instead of having the main orchestrating agent call `codexglm`/`claudeglm` directly for every delegated edit. It keeps the main agent's context and inference budget focused on coordination/review, lets the native subagent own the details of launching and monitoring tokenrelay, and works especially well when Claude Code delegates to a subagent that then uses Codex through `codexglm`.
+Do this instead of having the main orchestrating agent call `recodex`/`reclaude` directly for every delegated edit. It keeps the main agent's context and inference budget focused on coordination/review, lets the native subagent own the details of launching and monitoring tokenrelay, and works especially well when Claude Code delegates to a subagent that then uses Codex through `recodex`.
 
 Codex CLI - non-interactive `exec` (the `-s workspace-write` sandbox grants write access; `exec` never prompts interactively):
 
@@ -202,7 +202,7 @@ Per-task cost varies a lot with how verbose the agent is. Mechanical, well-scope
 5. Review the diff + re-run lint yourself before committing.
 6. To select a model, put `--model` (or `--main` for Claude) before the harness subcommand - after the harness it is silently ignored and the default runs.
 7. For Claude `-p`, pass `--dangerously-skip-permissions` so a headless subagent never blocks on a permission prompt. Codex `exec` is non-interactive by design; use `-s workspace-write` for edits and `--skip-git-repo-check` outside a git repo.
-8. If your current CLI has native subagents, delegate tokenrelay launches to one of those subagents and let it return the result, instead of spending the main orchestrator's context on the full `codexglm`/`claudeglm` run.
+8. If your current CLI has native subagents, delegate tokenrelay launches to one of those subagents and let it return the result, instead of spending the main orchestrator's context on the full `recodex`/`reclaude` run.
 
 ## Sandboxes (beta)
 
@@ -215,9 +215,9 @@ relay sandbox status            # check Sandboxes access for your key
 relay sandbox run <command...>  # one shell command in a disposable sandbox
 relay sandbox advisory --write  # append the sandbox-preference advisory to
                                     # ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
-claudeglm --sandbox -p "<task>"        # headless Claude Code session in a sandbox,
+reclaude --sandbox -p "<task>"        # headless Claude Code session in a sandbox,
                                     # cloned from your repo's pushed origin state
-codexglm --sandbox exec "<task>"       # same for Codex
+recodex --sandbox exec "<task>"       # same for Codex
 ```
 
 Sandboxes is a Nebius beta behind an access request
@@ -242,9 +242,9 @@ You can check the installed version with `relay --version` and compare it agains
 
 There are two harness families behind the four tools:
 
-- **Proxied harnesses - Claude Code, Codex CLI.** `claudeglm` and `codexglm` spawn a shared local daemon and route the agent's `/v1/*` traffic through it. The daemon translates the agent's native wire format (Anthropic Messages for Claude, OpenAI Responses for Codex) to Nebius's chat-completions API and back. Per run: it resolves the model, ensures the daemon, registers a session with your token, prints a banner, spawns the agent pointed at the local proxy, tracks cost, and deregisters on exit. Nothing is written to your real agent config - close it and your setup is exactly as it was.
+- **Proxied harnesses - Claude Code, Codex CLI.** `reclaude` and `recodex` spawn a shared local daemon and route the agent's `/v1/*` traffic through it. The daemon translates the agent's native wire format (Anthropic Messages for Claude, OpenAI Responses for Codex) to Nebius's chat-completions API and back. Per run: it resolves the model, ensures the daemon, registers a session with your token, prints a banner, spawns the agent pointed at the local proxy, tracks cost, and deregisters on exit. Nothing is written to your real agent config - close it and your setup is exactly as it was.
 
-- **Spawned harnesses - OpenCode, Pi Code.** `opencodeglm` and `piglm` spawn the agent binary directly. The binary talks to Nebius itself, using ephemeral config injected only for that launch (OpenCode) or a temporary `models.json` on disk (Pi). No daemon, no proxy.
+- **Spawned harnesses - OpenCode, Pi Code.** `reopencode` and `repi` spawn the agent binary directly. The binary talks to Nebius itself, using ephemeral config injected only for that launch (OpenCode) or a temporary `models.json` on disk (Pi). No daemon, no proxy.
 
 The daemon is one persistent local process shared by all proxied sessions. If you ever need to stop it manually:
 

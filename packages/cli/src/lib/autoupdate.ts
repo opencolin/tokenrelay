@@ -10,7 +10,7 @@
  * an update problem must never block or crash the user's actual command.
  *
  * Integrity is the load-bearing part. The downloaded bundle is executed by
- * every subsequent `claudeglm`/`codexglm`/… invocation, so a manifest that could
+ * every subsequent `reclaude`/`recodex`/… invocation, so a manifest that could
  * name an arbitrary URL, or a bundle nobody checksums, turns any compromise
  * of the release site (or of whatever `TOKENRELAY_MANIFEST_URL` points at)
  * into code execution on the user's machine. Two gates close that:

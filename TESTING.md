@@ -15,7 +15,7 @@ Use this loop:
 5. Run the focused test again, then the relevant typecheck/build.
 6. Re-run a live smoke using the user's original pattern when the bug depends on real Codex, Claude, OpenCode, Pi, or Nebius behavior.
 
-For Codex proxy bugs, prefer `packages/tests/src/CodexProxyApi.test.ts` for deterministic protocol regressions before doing a live `codexglm -- exec ...` smoke. Examples of patterns that need regression coverage:
+For Codex proxy bugs, prefer `packages/tests/src/CodexProxyApi.test.ts` for deterministic protocol regressions before doing a live `recodex -- exec ...` smoke. Examples of patterns that need regression coverage:
 
 - parallel `multi_agent_v1` calls must stay in one assistant tool-call group before their tool outputs;
 - more than five parallel subagent calls must preserve all call IDs and outputs;
@@ -106,7 +106,7 @@ Run Codex headlessly through Nebius:
 
 ```bash
 pnpm -F @tokenrelay/cli exec relay codex exec "Say hi"
-codexglm exec "Say hi"
+recodex exec "Say hi"
 ```
 
 ### Codex App
@@ -139,14 +139,14 @@ export NEBIUS_API_KEY="..."
 
 pnpm -F @tokenrelay/cli exec relay pi
 pnpm -F @tokenrelay/cli exec tokenrelay picode
-piglm
+repi
 ```
 
 Run Pi Code headlessly through Nebius:
 
 ```bash
 pnpm -F @tokenrelay/cli exec relay pi -p "Say hi"
-piglm -p "Say hi"
+repi -p "Say hi"
 ```
 
 ## Claude Code Headless Smoke Tests

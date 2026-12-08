@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { resolveBundleUrl, sha256Hex } from "../../cli/src/lib/autoupdate.js";
 
 /**
- * The self-updater writes a file that every later `claudeglm`/`codexglm` run
+ * The self-updater writes a file that every later `reclaude`/`recodex` run
  * executes, so these two gates are the whole security story for the update
  * path: the bundle must come from the manifest's own origin, and it must hash
  * to the digest the manifest published.

@@ -58,7 +58,7 @@ Every **non-disposable** run snapshots its full filesystem into an immutable
 result image on success. `--keep` turns that on; `--fetch <path>` (implying
 `--keep`) downloads files from the snapshot right after the run, and
 `relay sandbox fetch <image-uuid> <path>` pulls files from any past
-result image. `claudeglm --sandbox --keep …` prints the result image UUID so a
+result image. `reclaude --sandbox --keep …` prints the result image UUID so a
 remote session's outputs (the repo lives at `/work`) can be retrieved without
 asking the agent to push. Untagged images are retained for 180 days.
 
@@ -73,7 +73,7 @@ asking the agent to push. Untagged images are retained for 180 days.
 
 ```sh
 relay sandbox prebake
-claudeglm --sandbox --image tag:tokenrelay:prebaked -p "fix the failing test"
+reclaude --sandbox --image tag:tokenrelay:prebaked -p "fix the failing test"
 ```
 
 Re-run `prebake` whenever you want the baked tooling refreshed (the tag moves
@@ -82,8 +82,8 @@ to the new image).
 ## Remote harness sessions
 
 ```sh
-claudeglm --sandbox -p "fix the failing test and commit"
-codexglm --sandbox exec "add input validation to the signup form"
+reclaude --sandbox -p "fix the failing test and commit"
+recodex --sandbox exec "add input validation to the signup form"
 ```
 
 What happens: the wrapper spawns a disposable, networked instance, bootstraps

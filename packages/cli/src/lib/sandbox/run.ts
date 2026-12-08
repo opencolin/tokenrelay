@@ -81,10 +81,10 @@ const HARNESS_INSTALL: Record<
 > = {
   claude: {
     install: "npm install -g @anthropic-ai/claude-code",
-    bin: "claudeglm",
+    bin: "reclaude",
     binary: "claude",
   },
-  codex: { install: "npm install -g @openai/codex", bin: "codexglm", binary: "codex" },
+  codex: { install: "npm install -g @openai/codex", bin: "recodex", binary: "codex" },
 };
 
 /**

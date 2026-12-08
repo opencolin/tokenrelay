@@ -18,4 +18,4 @@ export const agentInstallPrompt = `Install Token Relay for me so I can run my co
 2. Download ${SITE_ORIGIN}/install.sh and summarize what it does in two or three sentences before running anything. Then run: ${installCommand}
 3. Verify the install with ~/.tokenrelay/bin/relay --help. If relay is not on my PATH yet, tell me which line to add to my shell profile.
 4. Do not ask me for my Nebius API key in this chat. Tell me to run relay configure in my own terminal, with a key from https://tokenfactory.nebius.com/?modals=create-api-key
-5. Finish by listing the commands I now have: claudeglm, codexglm, opencodeglm, piglm, and relay (an interactive picker).`;
+5. Finish by listing the commands I now have: reclaude, recodex, reopencode, repi, and relay (an interactive picker).`;

@@ -1,11 +1,11 @@
 # Codex Adapter
 
-`codexglm` launches the native Codex CLI through a local TokenRelay proxy. The adapter keeps two kinds of configuration separate:
+`recodex` launches the native Codex CLI through a local TokenRelay proxy. The adapter keeps two kinds of configuration separate:
 
 - TokenRelay endpoint, provider, model, and catalog settings are passed as per-launch `-c` overrides. They must not be persisted to `~/.codex/config.toml`, so normal `codex` launches keep using the user's own provider setup.
 - Generic Codex user preferences belong to Codex. Settings such as `approval_policy`, `sandbox_mode`, permission profiles, rules, and project trust should be read by Codex from `~/.codex/config.toml`, not rewritten by TokenRelay.
 
-The only generic config write allowed by `codexglm` is the first-run safety seed: if `~/.codex/config.toml` is missing or empty, create it with Codex's "Auto + approve for me" posture:
+The only generic config write allowed by `recodex` is the first-run safety seed: if `~/.codex/config.toml` is missing or empty, create it with Codex's "Auto + approve for me" posture:
 
 ```toml
 approval_policy = "on-request"

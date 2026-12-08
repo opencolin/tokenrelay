@@ -47,10 +47,10 @@ Usage:
   relay configure
   relay whoami
   relay chatgpt [--model <model>] [--restore]  (alpha)
-  relay codex [...]       (alias: codexglm)
-  relay claude [...]      (alias: claudeglm)
-  relay pi [...]          (alias: piglm)
-  relay opencode [...]    (alias: opencodeglm)
+  relay codex [...]       (alias: recodex)
+  relay claude [...]      (alias: reclaude)
+  relay pi [...]          (alias: repi)
+  relay opencode [...]    (alias: reopencode)
   relay sandbox status|project|run|fetch|prebake|advisory
                               Cloud sandboxes - tenki.cloud by default (set TENKI_API_KEY);
                               Nebius Token Factory Sandboxes via --provider contree (gated beta)
@@ -59,9 +59,9 @@ Extra args after codex/claude/pi/opencode are passed through.
 
 Sandbox sessions (default provider: tenki.cloud - open signup, set TENKI_API_KEY;
 Nebius Token Factory with --provider contree needs Sandboxes beta access):
-  claudeglm --sandbox -p "<task>"    Claude Code on GLM-5.4 in a disposable microVM, 
+  reclaude --sandbox -p "<task>"     Claude Code on GLM-5.4 in a disposable microVM, 
                                   against your repo's pushed state. Headless only.
-  codexglm --sandbox exec "<task>"   Same for Codex.
+  recodex --sandbox exec "<task>"    Same for Codex.
 ChatGPT App support is alpha; run \`relay chatgpt --restore\` (alias: codex-app) to restore the previous desktop config.
 
 Codex flags:

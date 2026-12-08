@@ -6,7 +6,7 @@
 # Installs the tokenrelay CLI as a Bun-target JS bundle at
 # ~/.tokenrelay/bin/tokenrelay.js, with a `relay` wrapper script on
 # PATH that runs it with `bun`. Installs Bun for the user if `bun` isn't on
-# PATH. Also installs `claudeglm`, `opencodeglm`, `codexglm`, and `piglm` convenience wrappers.
+# PATH. Also installs `reclaude`, `reopencode`, `recodex`, and `repi` convenience wrappers.
 #
 # After install, the CLI prompts once for a Nebius API key on first use
 # (Enter skips - the key is optional). The CLI self-updates in the background.
@@ -51,7 +51,7 @@ else
 fi
 
 # --- 2. Download the latest bundle + manifest --------------------------------
-# The bundle is executed by every later claudeglm/codexglm/… run, so it is verified
+# The bundle is executed by every later reclaude/recodex/… run, so it is verified
 # against the sha256 published in latest.json before it is moved into place.
 # Download to a temp path, hash, compare, and only then install - a bundle we
 # cannot verify is discarded rather than run.
@@ -128,16 +128,16 @@ EOF
 
 write_launcher relay ""
 write_launcher tokenrelay ""
-write_launcher claudeglm claude
-write_launcher opencodeglm opencode
-write_launcher codexglm codex
-write_launcher piglm pi
+write_launcher reclaude claude
+write_launcher reopencode opencode
+write_launcher recodex codex
+write_launcher repi pi
 
-ok "Wrappers installed: tokenrelay, claudeglm, opencodeglm, codexglm, piglm → $BIN_DIR"
+ok "Wrappers installed: tokenrelay, reclaude, reopencode, recodex, repi → $BIN_DIR"
 
 # Remove old tokenrelay-owned wrappers that used the upstream agent names.
 # Current installs must never shadow `claude`, `codex`, or `opencode`; users
-# should get the real CLIs unless they explicitly run claudeglm/codexglm/opencodeglm/piglm.
+# should get the real CLIs unless they explicitly run reclaude/recodex/reopencode/repi.
 remove_legacy_shadow_wrapper() {
   name="$1"
   path="$BIN_DIR/$name"
@@ -147,7 +147,7 @@ remove_legacy_shadow_wrapper() {
   if [ -L "$path" ]; then
     target="$(readlink "$path" 2>/dev/null || true)"
     case "$target" in
-      "$BIN_DIR/claudeglm"|"$BIN_DIR/codexglm"|"$BIN_DIR/opencodeglm"|"$BIN_DIR/piglm"|"$BIN_DIR/tokenrelay"|"$BIN_DIR/tokenrelay.js")
+      "$BIN_DIR/reclaude"|"$BIN_DIR/recodex"|"$BIN_DIR/reopencode"|"$BIN_DIR/repi"|"$BIN_DIR/tokenrelay"|"$BIN_DIR/tokenrelay.js")
         rm -f "$path"
         ok "Removed old tokenrelay shadow command: $path"
         ;;
@@ -217,10 +217,10 @@ if LINK_DIR="$(find_writable_path_dir)"; then
 
   install_link relay "$BIN_DIR/relay"
   install_link tokenrelay "$BIN_DIR/tokenrelay"
-  install_link claudeglm "$BIN_DIR/claudeglm"
-  install_link opencodeglm "$BIN_DIR/opencodeglm"
-  install_link codexglm "$BIN_DIR/codexglm"
-  install_link piglm "$BIN_DIR/piglm"
+  install_link reclaude "$BIN_DIR/reclaude"
+  install_link reopencode "$BIN_DIR/reopencode"
+  install_link recodex "$BIN_DIR/recodex"
+  install_link repi "$BIN_DIR/repi"
   if [ "$links_changed" -gt 0 ]; then
     ok "Linked $links_changed command(s) into current PATH → $LINK_DIR"
   fi
@@ -274,7 +274,7 @@ echo ""
 bold "✔ tokenrelay installed"
 info "Version:  ${INSTALLED_VERSION:-unknown (verify with: tokenrelay --version)}"
 info "Location: $BIN_DIR"
-info "Next:     run \`claudeglm\` (Claude Code on GLM-5.4) or \`tokenrelay\` to pick a tool."
+info "Next:     run \`reclaude\` (Claude Code on GLM-5.4) or \`tokenrelay\` to pick a tool."
 info "          First run asks for your Nebius API key, plus an optional"
 info "          (recommended) Tavily key for live web search."
 

@@ -18,10 +18,10 @@ export const LAUNCHERS: ReadonlyArray<{ name: string; subcommand: string }> = [
   // already have it on PATH keep working.
   { name: "relay", subcommand: "" },
   { name: "tokenrelay", subcommand: "" },
-  { name: "claudeglm", subcommand: "claude" },
-  { name: "opencodeglm", subcommand: "opencode" },
-  { name: "codexglm", subcommand: "codex" },
-  { name: "piglm", subcommand: "pi" },
+  { name: "reclaude", subcommand: "claude" },
+  { name: "reopencode", subcommand: "opencode" },
+  { name: "recodex", subcommand: "codex" },
+  { name: "repi", subcommand: "pi" },
 ];
 
 export function launcherScript(binDir: string, subcommand: string): string {

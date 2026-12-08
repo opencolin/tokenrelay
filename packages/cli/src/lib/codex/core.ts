@@ -63,7 +63,7 @@ export async function runCodexNebius(options: CodexLaunchOptions): Promise<Codex
   }
   const userConfig = ignoreUserConfig ? "" : await readCodexUserConfig(options.home);
   const args = codexNoMcpArgs(rawArgs, userConfig);
-  // Tavily MCP auto-inject, mirroring claudeglm: hand the session Tavily's remote
+  // Tavily MCP auto-inject, mirroring reclaude: hand the session Tavily's remote
   // MCP server when a key is configured. Codex sends the key itself via
   // bearer_token_env_var, so the launch flags carry only the env var NAME -
   // never the key. Skipped under --no-mcp / --ignore-user-config (the user

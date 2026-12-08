@@ -1,10 +1,10 @@
 import { relayEnv } from "./env.js";
 /**
  * Shared bits of the per-harness Tavily MCP auto-inject. Each harness injects
- * Tavily's remote MCP server its own way (claudeglm: ephemeral --mcp-config file;
- * codexglm: `-c mcp_servers.*` launch flags; opencodeglm: generated config block),
+ * Tavily's remote MCP server its own way (reclaude: ephemeral --mcp-config file;
+ * recodex: `-c mcp_servers.*` launch flags; reopencode: generated config block),
  * but they share the endpoint and the decision of whether a usable key exists.
- * Pi is deliberately excluded: pi has no MCP support by design, and piglm
+ * Pi is deliberately excluded: pi has no MCP support by design, and repi
  * launches it with --no-extensions.
  */
 

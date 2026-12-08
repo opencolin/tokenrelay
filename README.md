@@ -11,7 +11,7 @@ curl -fsSL https://tokenrelay.invalid/install.sh | sh
 Then:
 
 ```bash
-claudeglm     # Claude Code on GLM-5.4 (long form: relay claude)
+reclaude     # Claude Code on GLM-5.4 (long form: relay claude)
 ```
 
 > **Note:** Token Relay is a fork of [nemocode](https://github.com/buildspacetv/NemoCode). The domain is not chosen yet: `tokenrelay.invalid` is a placeholder, so the one-line installer and autoupdate do not work until it is replaced (search the repo for `tokenrelay.invalid`). Build from source in the meantime.
@@ -29,7 +29,7 @@ Nothing about your agent install changes. The relay injects a base URL and API k
 
 ## Install
 
-The one-liner installs the `relay`, `claudeglm`, `codexglm`, `opencodeglm`, and `piglm` commands to `~/.tokenrelay/bin/` and installs [Bun](https://bun.sh) for you if it isn't already present:
+The one-liner installs the `relay`, `reclaude`, `recodex`, `reopencode`, and `repi` commands to `~/.tokenrelay/bin/` and installs [Bun](https://bun.sh) for you if it isn't already present:
 
 ```bash
 curl -fsSL https://tokenrelay.invalid/install.sh | sh
@@ -46,7 +46,7 @@ Install Token Relay for me so I can run my coding agents on GLM-5.4 (and any oth
 2. Download https://tokenrelay.invalid/install.sh and summarize what it does in two or three sentences before running anything. Then run: curl -fsSL https://tokenrelay.invalid/install.sh | sh
 3. Verify the install with ~/.tokenrelay/bin/relay --help. If relay is not on my PATH yet, tell me which line to add to my shell profile.
 4. Do not ask me for my Nebius API key in this chat. Tell me to run relay configure in my own terminal, with a key from https://tokenfactory.nebius.com/?modals=create-api-key
-5. Finish by listing the commands I now have: claudeglm, codexglm, opencodeglm, piglm, and relay (an interactive picker).
+5. Finish by listing the commands I now have: reclaude, recodex, reopencode, repi, and relay (an interactive picker).
 ```
 
 First run walks you through configuration (or run it directly):
@@ -77,18 +77,18 @@ tokenrelay
 Or launch one directly (each has a short alias):
 
 ```bash
-relay claude       # alias: claudeglm
-relay codex        # alias: codexglm
-relay opencode     # alias: opencodeglm
-relay pi           # alias: piglm
+relay claude       # alias: reclaude
+relay codex        # alias: recodex
+relay opencode     # alias: reopencode
+relay pi           # alias: repi
 relay chatgpt      # alpha: ChatGPT Desktop session with restore (alias: codex-app)
 ```
 
 Any extra arguments are passed straight through to the underlying agent:
 
 ```bash
-claudeglm -p "explain this repo"
-codexglm exec "add a test for the parser"
+reclaude -p "explain this repo"
+recodex exec "add a test for the parser"
 ```
 
 ## Models
@@ -116,7 +116,7 @@ Claude Code's fast tier (subagents, titles) runs on GLM-5.3 Flash. Claude Code a
 
 Claude Code and Codex expose a native `web_search` tool. The relay backs it with [Tavily](https://tavily.com): if a Tavily key is configured, searches return real results with citations. Without one, a search returns a clear "TAVILY_API_KEY not set" message instead of failing silently. Nebius has no hosted search tool, so this is how agents get live web access.
 
-With a Tavily key configured, `claudeglm`, `codexglm`, and `opencodeglm` also get [Tavily's remote MCP server](https://docs.tavily.com) injected per session, adding the explicit `tavily_search` / `tavily_extract` toolset. Each harness uses its native ephemeral mechanism (claudeglm: a temp `--mcp-config` file; codexglm: `-c` launch flags with env-var bearer auth; opencodeglm: the generated config) - nothing durable is written and the key never appears in argv. For OpenCode this is notable: as a spawned harness it has no relay-emulated `web_search`, so the MCP server is its only live-web path. `piglm` is excluded on purpose - Pi has no MCP support by design. The inject is skipped when you pass `--strict-mcp-config` (claudeglm) or `--no-mcp` (codexglm), and `TOKENRELAY_DISABLE_TAVILY_MCP=1` disables it everywhere.
+With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [Tavily's remote MCP server](https://docs.tavily.com) injected per session, adding the explicit `tavily_search` / `tavily_extract` toolset. Each harness uses its native ephemeral mechanism (reclaude: a temp `--mcp-config` file; recodex: `-c` launch flags with env-var bearer auth; reopencode: the generated config) - nothing durable is written and the key never appears in argv. For OpenCode this is notable: as a spawned harness it has no relay-emulated `web_search`, so the MCP server is its only live-web path. `repi` is excluded on purpose - Pi has no MCP support by design. The inject is skipped when you pass `--strict-mcp-config` (reclaude) or `--no-mcp` (recodex), and `TOKENRELAY_DISABLE_TAVILY_MCP=1` disables it everywhere.
 
 ## Configuration & env vars
 
@@ -129,15 +129,15 @@ With a Tavily key configured, `claudeglm`, `codexglm`, and `opencodeglm` also ge
 | `TOKENRELAY_FALLBACK_MODEL`       | Model to fail over to when the target model returns no response headers (down/overloaded). Default `nvidia/nemotron-3-super-120b-a12b`; set `off` to disable. |
 | `NEBIUS_PROJECT`                  | Nebius project id for Token Factory Sandboxes calls (or `--project`, or store once: `relay sandbox project <id>`).                                            |
 | `TENKI_API_KEY`                   | tenki.cloud credential (`tk_…`) for the default (tenki) sandbox provider.                                                                                     |
-| `TOKENRELAY_DISABLE_TAVILY_MCP=1` | Skip the Tavily MCP server auto-inject (claudeglm, codexglm, opencodeglm).                                                                                    |
+| `TOKENRELAY_DISABLE_TAVILY_MCP=1` | Skip the Tavily MCP server auto-inject (reclaude, recodex, reopencode).                                                                                       |
 | `TOKENRELAY_DISABLE_AUTOUPDATE=1` | Stop the installed binary from self-updating.                                                                                                                 |
 | `TOKENRELAY_TELEMETRY_URL`        | Opt in to telemetry by pointing at your own collector. Off by default.                                                                                        |
 
-The installed binary keeps itself up to date from `tokenrelay.invalid`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `claudeglm`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
+The installed binary keeps itself up to date from `tokenrelay.invalid`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `reclaude`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
 
 ## Sandboxing (beta)
 
-[Nebius Token Factory Sandboxes](https://tokenfactory.nebius.com/sandboxes/about) integration ships as a first pass: `relay sandbox status|run|advisory`, plus headless remote sessions with `claudeglm --sandbox -p "<task>"` / `codexglm --sandbox exec "<task>"` — the harness runs inside a disposable microVM against your repo's pushed state, on the same Nebius key as inference. Round 2 adds `sandbox status` permission reports, artifact download from result images (`--keep` / `--fetch` / `sandbox fetch`), and `sandbox prebake` for warm images that skip the cold bootstrap. Because Token Factory Sandboxes is a gated beta, [tenki.cloud](https://tenki.cloud) is the **default** provider (open signup; set `TENKI_API_KEY`), with Nebius selectable via `--provider contree` - see [`docs/TENKI-SANDBOXES-PRD.md`](docs/TENKI-SANDBOXES-PRD.md). Sandboxes itself is a beta behind an access request; the CLI says so when access is missing. Details, limitations, and the advisory block: [`docs/SANDBOXES.md`](docs/SANDBOXES.md).
+[Nebius Token Factory Sandboxes](https://tokenfactory.nebius.com/sandboxes/about) integration ships as a first pass: `relay sandbox status|run|advisory`, plus headless remote sessions with `reclaude --sandbox -p "<task>"` / `recodex --sandbox exec "<task>"` — the harness runs inside a disposable microVM against your repo's pushed state, on the same Nebius key as inference. Round 2 adds `sandbox status` permission reports, artifact download from result images (`--keep` / `--fetch` / `sandbox fetch`), and `sandbox prebake` for warm images that skip the cold bootstrap. Because Token Factory Sandboxes is a gated beta, [tenki.cloud](https://tenki.cloud) is the **default** provider (open signup; set `TENKI_API_KEY`), with Nebius selectable via `--provider contree` - see [`docs/TENKI-SANDBOXES-PRD.md`](docs/TENKI-SANDBOXES-PRD.md). Sandboxes itself is a beta behind an access request; the CLI says so when access is missing. Details, limitations, and the advisory block: [`docs/SANDBOXES.md`](docs/SANDBOXES.md).
 
 ## For AI agents
 
@@ -176,7 +176,7 @@ pnpm build:site        # builds the CLI bundle + latest.json + the site
 
 ## Credits
 
-tokenrelay is a friendly fork of [shivaylamba/nebius-tf-relay](https://github.com/shivaylamba/nebius-tf-relay) (MIT). The daemon, wire-format translation, live model catalog, cost tracking, web-search emulation, and installer are that project's work; nemocode rebranded the commands around NVIDIA Nemotron; Token Relay forks nemocode and defaults to Z.ai GLM-5.4 (`claudeglm` / `codexglm` / `opencodeglm` / `piglm`) and plans Token Factory Sandboxes integration on top.
+tokenrelay is a friendly fork of [shivaylamba/nebius-tf-relay](https://github.com/shivaylamba/nebius-tf-relay) (MIT). The daemon, wire-format translation, live model catalog, cost tracking, web-search emulation, and installer are that project's work; nemocode rebranded the commands around NVIDIA Nemotron; Token Relay forks nemocode and defaults to Z.ai GLM-5.4 (`reclaude` / `recodex` / `reopencode` / `repi`) and plans Token Factory Sandboxes integration on top.
 
 ## License
 

@@ -112,10 +112,10 @@ async function runInteractiveLauncher(): Promise<void> {
   const choice = await clack.select({
     message: "What do you want to run?",
     options: [
-      { value: "codex", label: "Codex", hint: "codexglm" },
-      { value: "claude", label: "Claude Code", hint: "claudeglm" },
-      { value: "pi", label: "Pi Code", hint: "piglm" },
-      { value: "opencode", label: "OpenCode", hint: "opencodeglm" },
+      { value: "codex", label: "Codex", hint: "recodex" },
+      { value: "claude", label: "Claude Code", hint: "reclaude" },
+      { value: "pi", label: "Pi Code", hint: "repi" },
+      { value: "opencode", label: "OpenCode", hint: "reopencode" },
       { value: "chatgpt", label: "ChatGPT Desktop", hint: "chatgpt" },
       { value: "configure", label: "Configure", hint: "API keys and detected tools" },
     ],
@@ -269,7 +269,7 @@ async function main() {
 
   const invocation = resolveHarnessInvocation(parsed.positional, parsed.flags);
 
-  // `claudeglm --sandbox ...` / `codexglm --sandbox ...`: the wrapper scripts put
+  // `reclaude --sandbox ...` / `recodex --sandbox ...`: the wrapper scripts put
   // everything after the harness token into passthrough, so a leading
   // --sandbox there selects the remote Token Factory Sandbox session instead
   // of a local launch. Remaining passthrough goes to the harness inside the

@@ -636,7 +636,7 @@ export function explainToolOverflow(
     `${toolTokens.toLocaleString("en-US")} tokens of tool definitions), which do not fit ` +
     `${model}'s ${contextWindow.toLocaleString("en-US")}-token context window. ` +
     `Shortening the conversation cannot fix this. Start the session with fewer tools ` +
-    `(for Codex: codexglm --no-mcp, or disable connectors and MCP servers you do not need) ` +
+    `(for Codex: recodex --no-mcp, or disable connectors and MCP servers you do not need) ` +
     `or pick a model with a larger window. Upstream error: ${upstreamErrorMessage(errorBody)}`;
   return JSON.stringify({
     error: { message, type: "invalid_request_error", code: "context_length_exceeded" },

@@ -6,7 +6,7 @@
 #    write it into the two package.json files (the source of truth), then run
 #    scripts/build-bundle.sh so site/latest.json + site/tokenrelay.js ship
 #    the new version.
-#  - Fuzzy (delegated to a headless claudeglm run): finding every stale CLI
+#  - Fuzzy (delegated to a headless reclaude run): finding every stale CLI
 #    version reference scattered across docs/examples (llms.txt, TESTING.md,
 #    READMEs, …) and telling it apart from dependency versions in pnpm-lock.yaml
 #    or historical notes in design docs. An agent reads context; a regex cannot,
@@ -24,7 +24,7 @@
 #   pnpm bump-version major         # 0.5.25 → 1.0.0
 #   pnpm bump-version 0.6.2         # explicit version
 #   pnpm bump-version --dry-run X   # preview; no writes, no agent, no bundle
-#   pnpm bump-version --print-prompt X  # print the exact prompt sent to claudeglm
+#   pnpm bump-version --print-prompt X  # print the exact prompt sent to reclaude
 
 set -euo pipefail
 
@@ -97,7 +97,7 @@ PROMPT="${PROMPT//__NEXT__/$NEXT}"
 if [[ "$DRY_RUN" == 1 ]]; then
   echo "[dry-run] current: v${CURRENT}  →  target: v${NEXT}"
   echo "[dry-run] would rewrite: package.json, packages/cli/package.json"
-  echo "[dry-run] would run headless claudeglm to sweep doc version refs → v${NEXT}"
+  echo "[dry-run] would run headless reclaude to sweep doc version refs → v${NEXT}"
   echo "          (e.g. site/public/llms.txt, TESTING.md, other *.md docs)"
   echo "[dry-run] would run: bash scripts/build-bundle.sh"
   exit 0
@@ -126,19 +126,19 @@ update_pkg "$ROOT/package.json"
 update_pkg "$ROOT/packages/cli/package.json"
 echo "✓ package.json + packages/cli/package.json → $NEXT"
 
-# 2. Sweep stale CLI-version references in docs/examples via headless claudeglm.
+# 2. Sweep stale CLI-version references in docs/examples via headless reclaude.
 #    The agent reads context, so it can skip dependency versions in pnpm-lock
 #    and historical mentions in design docs - something a regex cannot do.
-if command -v claudeglm >/dev/null 2>&1; then
-  TCLAUDE=(claudeglm)
+if command -v reclaude >/dev/null 2>&1; then
+  TCLAUDE=(reclaude)
 elif command -v tokenrelay >/dev/null 2>&1; then
   TCLAUDE=(relay claude)
 else
-  echo "error: claudeglm/tokenrelay not on PATH - install the CLI first" >&2
+  echo "error: reclaude/tokenrelay not on PATH - install the CLI first" >&2
   exit 1
 fi
 
-echo "→ sweeping doc version refs to v${NEXT} via headless claudeglm…"
+echo "→ sweeping doc version refs to v${NEXT} via headless reclaude…"
 "${TCLAUDE[@]}" -p "$PROMPT" --dangerously-skip-permissions --output-format text < /dev/null 2>&1
 
 # 3. Rebuild the bundle so site/tokenrelay.js and site/latest.json ship the

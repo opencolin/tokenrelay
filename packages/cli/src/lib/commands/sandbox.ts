@@ -64,8 +64,8 @@ Some accounts require a Nebius project on every contree call; pass it with
 there is no API to discover it).
 
 Remote harness sessions (headless, requires a pushed git repo):
-  claudeglm --sandbox -p "<task>"                Claude Code on GLM-5.4 inside a sandbox 
-  codexglm --sandbox exec "<task>"               Codex inside a sandbox
+  reclaude --sandbox -p "<task>"                Claude Code on GLM-5.4 inside a sandbox 
+  recodex --sandbox exec "<task>"               Codex inside a sandbox
 
 Sandboxes is a Nebius Token Factory beta; access: https://tokenfactory.nebius.com/sandboxes/about`;
 
@@ -380,7 +380,7 @@ export async function runSandboxCli(args: string[]): Promise<void> {
     }
     await client.tagImage(status.resultImageUuid, tag);
     console.log(`Prebaked image ready: ${status.resultImageUuid} tagged as ${tag}.`);
-    console.log(`Use it with: claudeglm --sandbox --image tag:${tag} -p "<task>"`);
+    console.log(`Use it with: reclaude --sandbox --image tag:${tag} -p "<task>"`);
     return;
   }
 
@@ -469,7 +469,7 @@ async function handleRunArtifacts(
 }
 
 /**
- * Entry point for `claudeglm --sandbox ...` / `codexglm --sandbox ...`: runs the
+ * Entry point for `reclaude --sandbox ...` / `recodex --sandbox ...`: runs the
  * harness headlessly inside a disposable Token Factory Sandbox against the
  * project's pushed git state. Interactive TUI sessions are not supported over
  * the beta API's polling surface - pass a headless prompt (e.g. `-p` for
@@ -490,8 +490,8 @@ export async function runHarnessSandbox(
     throw new Error(
       `--sandbox runs are headless: pass the harness a task, e.g. ` +
         (harness === "claude"
-          ? `claudeglm --sandbox -p "fix the failing test"`
-          : `codexglm --sandbox exec "fix the failing test"`),
+          ? `reclaude --sandbox -p "fix the failing test"`
+          : `recodex --sandbox exec "fix the failing test"`),
     );
   }
   const origin = detectGitOrigin(process.cwd());

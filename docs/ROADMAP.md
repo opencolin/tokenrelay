@@ -12,16 +12,16 @@ bottom. This revision reflects what has shipped and proposes what comes next.
   modality-aware routing, context trimming, retries/fallback, and
   Tavily-backed `web_search` emulation streaming real Anthropic citation
   blocks.
-- **Four harnesses, all stable**: `claudeglm` (Claude Code), `codexglm` (Codex CLI),
-  `opencodeglm` (OpenCode), `piglm` (Pi Code) - beta flags dropped 2026-08-02 after
+- **Four harnesses, all stable**: `reclaude` (Claude Code), `recodex` (Codex CLI),
+  `reopencode` (OpenCode), `repi` (Pi Code) - beta flags dropped 2026-08-02 after
   the full live gauntlet went green in CI (all five suites, real Nebius
   inference). Cursor is out of
   scope (dropped 2026-08-02): `cursor-agent` has no endpoint override to
   inject and agent inference runs on Cursor's backend; revisit if that
   changes.
 - **Remote sessions on Token Factory Sandboxes** (first pass): `tokenrelay
-sandbox status|run|advisory` plus headless `claudeglm --sandbox` /
-  `codexglm --sandbox` against pushed git state (`docs/SANDBOXES.md`).
+sandbox status|run|advisory` plus headless `reclaude --sandbox` /
+  `recodex --sandbox` against pushed git state (`docs/SANDBOXES.md`).
   Interactive TTY, artifact download, and prebaked images remain open; live
   verification is blocked on beta access.
 - **Distribution**: `curl -fsSL https://tokenrelay.invalid/install.sh | sh`
@@ -37,19 +37,19 @@ sandbox status|run|advisory` plus headless `claudeglm --sandbox` /
 
 ## Now
 
-### 1. Tavily MCP auto-inject for `claudeglm`
+### 1. Tavily MCP auto-inject for `reclaude`
 
-**Status (2026-08-02): shipped in v0.11.0; extended to `codexglm` and `opencodeglm` in v0.12.0 (`piglm` excluded - pi rejects MCP by design).**
+**Status (2026-08-02): shipped in v0.11.0; extended to `recodex` and `reopencode` in v0.12.0 (`repi` excluded - pi rejects MCP by design).**
 
 The relay already emulates Claude Code's native `web_search` via Tavily. When
-a Tavily key is configured, `claudeglm` additionally injects Tavily's remote MCP
+a Tavily key is configured, `reclaude` additionally injects Tavily's remote MCP
 server per run (generated `--mcp-config`, ephemeral like everything else),
 giving Nemotron the explicit `tavily_search` / `tavily_extract` toolset
 alongside the emulated native search. Opt out with
 `TOKENRELAY_DISABLE_TAVILY_MCP=1`; never injected when the session passes
 `--strict-mcp-config`. ~Small; no relay changes needed.
 
-### 2. Beta → stable for `claudeglm` and `codexglm`
+### 2. Beta → stable for `reclaude` and `recodex`
 
 **Status (2026-08-02): shipped.** The live gauntlet runs in CI against real
 Nebius inference (secrets in the repo's `production` environment; dispatch

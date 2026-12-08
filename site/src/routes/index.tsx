@@ -25,7 +25,7 @@ type Agent = {
 const agents: Agent[] = [
   {
     name: "Claude Code",
-    command: "claudeglm",
+    command: "reclaude",
     pill: "claude",
     status: "Stable",
     mark: <ClaudeMark />,
@@ -34,7 +34,7 @@ const agents: Agent[] = [
   },
   {
     name: "Codex CLI",
-    command: "codexglm",
+    command: "recodex",
     pill: "codex",
     status: "Stable",
     mark: <CodexMark />,
@@ -43,7 +43,7 @@ const agents: Agent[] = [
   },
   {
     name: "OpenCode",
-    command: "opencodeglm",
+    command: "reopencode",
     pill: "opencode",
     status: "Stable",
     mark: <OpenCodeMark />,
@@ -52,7 +52,7 @@ const agents: Agent[] = [
   },
   {
     name: "Pi Code",
-    command: "piglm",
+    command: "repi",
     pill: "pi",
     status: "Stable",
     mark: <PiMark />,
@@ -67,8 +67,8 @@ const steps = [
     body: (
       <>
         Run the one-liner, or paste the install prompt into the agent you already use. Either way
-        you get <code>relay</code> plus <code>claudeglm</code>, <code>codexglm</code>,{" "}
-        <code>opencodeglm</code>, and <code>piglm</code> on your PATH (Bun is installed if missing).
+        you get <code>relay</code> plus <code>reclaude</code>, <code>recodex</code>,{" "}
+        <code>reopencode</code>, and <code>repi</code> on your PATH (Bun is installed if missing).
       </>
     ),
   },
@@ -92,7 +92,7 @@ const steps = [
     title: "Launch an agent",
     body: (
       <>
-        Type <code>claudeglm</code> or <code>codexglm</code> and keep working. The Relay injects
+        Type <code>reclaude</code> or <code>recodex</code> and keep working. The Relay injects
         Nebius settings for that run only. Nothing is written to your real agent config.
       </>
     ),

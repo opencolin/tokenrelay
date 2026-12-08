@@ -5,8 +5,8 @@ document; milestones 2-3 land after review.
 
 ## Background & problem
 
-tokenrelay's sandbox layer (`relay sandbox …`, `claudeglm --sandbox`,
-`codexglm --sandbox`) is built exclusively on Nebius Token Factory Sandboxes
+tokenrelay's sandbox layer (`relay sandbox …`, `reclaude --sandbox`,
+`recodex --sandbox`) is built exclusively on Nebius Token Factory Sandboxes
 (ConTree). That product is a **gated private beta**, and live verification
 surfaced a second gate behind the first: even with beta access granted at the
 account level, the API key needs per-project permissions (`spawn`,
@@ -47,13 +47,13 @@ URLs, an official TypeScript SDK (`@tenkicloud/sandbox`), a CLI, and an
 
 - **Blocked TF user (today's reality)**: "I ran `relay sandbox status`,
   saw every permission denied, and stopped. With a Tenki key,
-  `claudeglm --sandbox -p 'fix the test'` just works."
+  `reclaude --sandbox -p 'fix the test'` just works."
 - **Safety-first user**: "I want yolo-mode agents in a disposable VM, not on
   my laptop. Whichever provider is configured, `--sandbox` is the one flag I
   remember."
-- **Interactive user (M2)**: "`claudeglm --sandbox` without `-p` drops me into
+- **Interactive user (M2)**: "`reclaude --sandbox` without `-p` drops me into
   a real remote TUI session instead of erroring 'headless only'."
-- **Agent-driven sandboxes (M3)**: "My claudeglm session can spawn its own
+- **Agent-driven sandboxes (M3)**: "My reclaude session can spawn its own
   scratch VMs via the Tenki MCP tools when a task needs risky execution."
 
 ## Design
@@ -122,12 +122,12 @@ which one the current flags/env select.
 - **M1 (this PR)**: provider selection (`--provider` /
   `TOKENRELAY_SANDBOX_PROVIDER` / auto), Tenki backend for `sandbox status`,
   `sandbox run` (incl. `--fetch` via live-session `readFile`), and headless
-  `claudeglm --sandbox` / `codexglm --sandbox`. Offline tests with an injected SDK
+  `reclaude --sandbox` / `recodex --sandbox`. Offline tests with an injected SDK
   stub; live verification the moment a `tk_…` key is available.
 - **M2**: interactive sessions via `tenki sandbox ssh` handoff (detect CLI,
   print install pointer when missing); snapshots for post-hoc `sandbox
 fetch` and `sandbox prebake` on tenki; pause/resume surfacing.
-- **M3**: `@tenkicloud/mcp` auto-inject for claudeglm/codexglm/opencodeglm when a
+- **M3**: `@tenkicloud/mcp` auto-inject for reclaude/recodex/reopencode when a
   Tenki credential is configured (mirrors the Tavily MCP inject:
   ephemeral, opt-out env, banner + identity-prompt note).
 

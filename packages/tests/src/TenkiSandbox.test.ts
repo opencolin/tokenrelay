@@ -128,7 +128,7 @@ describe("runTenkiHarness", () => {
     });
     const script = calls.run[0]?.[2] ?? "";
     expect(script).toContain("git clone");
-    expect(script).toContain("claudeglm");
+    expect(script).toContain("reclaude");
     expect(script).not.toContain("nebius-secret");
     expect(script).not.toContain("tvly-secret");
   });

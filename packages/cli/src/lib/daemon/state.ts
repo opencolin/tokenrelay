@@ -141,7 +141,7 @@ export type RegisterSessionRequest = {
   claudeCodeMaxOutputTokens?: number;
   /** True when the user had CLAUDE_CODE_MAX_OUTPUT_TOKENS set before launch. */
   claudeCodeMaxOutputTokensUserSet?: boolean;
-  /** True when the launcher injected the ephemeral Tavily MCP server (claudeglm). */
+  /** True when the launcher injected the ephemeral Tavily MCP server (reclaude). */
   tavilyMcpInjected?: boolean;
   debug?: boolean;
 };
