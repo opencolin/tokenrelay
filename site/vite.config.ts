@@ -23,7 +23,15 @@ export default defineConfig({
         // /dashboard reads an auth cookie via a server loader; prerendering it
         // bakes a single static "not authed" snapshot that ignores every
         // visitor's cookie, so login never sticks. Same for its API route.
-        filter: ({ path }) => !path.startsWith("/dashboard") && !path.startsWith("/api/"),
+        //
+        // /ecosystem, /library and /cookbook are not app routes: vercel.json
+        // redirects them into the static site proxied under
+        // /nebius-ecosystem-cookbook, so the crawler must not follow the nav
+        // links to them.
+        filter: ({ path }) =>
+          !path.startsWith("/dashboard") &&
+          !path.startsWith("/api/") &&
+          !/^\/(ecosystem|library|cookbook|nebius-ecosystem-cookbook)(\/|$)/.test(path),
       },
     }),
     viteReact(),
