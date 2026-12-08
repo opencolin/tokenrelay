@@ -1,0 +1,25 @@
+site/src/components/SiteChrome.tsx
+  s_9a8adeb22ce7e0::t_6465d7c0fd3fdd 24-26,30-35,82,85-87
+site/src/routes/__root.tsx
+  s_9a8adeb22ce7e0::t_08f56338eb06b5 12,27
+site/src/routes/events.tsx
+  s_9a8adeb22ce7e0::t_00fcb18b4eb303 73
+site/src/routes/projects.tsx
+  s_9a8adeb22ce7e0::t_41f5abf2a76f6d 344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "098c2c4861090aa49053a40ba1843b516c676dcc",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
