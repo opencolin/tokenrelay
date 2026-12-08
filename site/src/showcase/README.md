@@ -1,6 +1,6 @@
 # Showcase
 
-Projects displayed at [nebius.builders/projects](https://nebius.builders/projects), alongside the hackathon
+Projects displayed at [compute.coffee/projects](https://compute.coffee/projects), alongside the hackathon
 projects, integrations and library. Built
 something with TokenRelay? Add it here with a pull
 request.

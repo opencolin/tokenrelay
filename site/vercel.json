@@ -5,6 +5,28 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.compute.coffee"
+        }
+      ],
+      "destination": "https://compute.coffee/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/((?!install\\.sh$|latest\\.json$|tokenrelay\\.js$|skill\\.md$|llms\\.txt$|api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?nebius\\.builders"
+        }
+      ],
+      "destination": "https://compute.coffee/$1",
+      "permanent": false
+    },
+    {
       "source": "/showcase",
       "destination": "/projects",
       "permanent": false

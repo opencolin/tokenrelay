@@ -8,23 +8,23 @@ import { resolveBundleUrl, sha256Hex } from "../../cli/src/lib/autoupdate.js";
  * to the digest the manifest published.
  */
 describe("update bundle URL origin pinning", () => {
-  const manifestUrl = "https://nebius.builders/latest.json";
+  const manifestUrl = "https://compute.coffee/latest.json";
 
   test("accepts an absolute url on the manifest's origin", () => {
     expect(
-      resolveBundleUrl({ version: "1.0.0", url: "https://nebius.builders/x.js" }, manifestUrl),
-    ).toBe("https://nebius.builders/x.js");
+      resolveBundleUrl({ version: "1.0.0", url: "https://compute.coffee/x.js" }, manifestUrl),
+    ).toBe("https://compute.coffee/x.js");
   });
 
   test("accepts a relative url and resolves it against the manifest", () => {
     expect(resolveBundleUrl({ version: "1.0.0", url: "/build/x.js" }, manifestUrl)).toBe(
-      "https://nebius.builders/build/x.js",
+      "https://compute.coffee/build/x.js",
     );
   });
 
   test("defaults to the standard bundle path when the manifest omits url", () => {
     expect(resolveBundleUrl({ version: "1.0.0" }, manifestUrl)).toBe(
-      "https://nebius.builders/tokenrelay.js",
+      "https://compute.coffee/tokenrelay.js",
     );
   });
 
@@ -36,7 +36,7 @@ describe("update bundle URL origin pinning", () => {
 
   test("refuses a downgrade to plaintext on the same host", () => {
     expect(() =>
-      resolveBundleUrl({ version: "1.0.0", url: "http://nebius.builders/x.js" }, manifestUrl),
+      resolveBundleUrl({ version: "1.0.0", url: "http://compute.coffee/x.js" }, manifestUrl),
     ).toThrow(/origin/);
   });
 
@@ -48,7 +48,7 @@ describe("update bundle URL origin pinning", () => {
       "http://127.0.0.1:8080/tokenrelay.js",
     );
     expect(() =>
-      resolveBundleUrl({ version: "1.0.0", url: "https://nebius.builders/x.js" }, mirror),
+      resolveBundleUrl({ version: "1.0.0", url: "https://compute.coffee/x.js" }, mirror),
     ).toThrow(/origin/);
   });
 });
