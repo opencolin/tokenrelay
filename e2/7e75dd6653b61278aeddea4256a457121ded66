@@ -1,0 +1,81 @@
+TESTING.md
+  s_7c45f33f389bd5::t_60525784109368 18,109,142,149
+docs/ROADMAP.md
+  s_7c45f33f389bd5::t_5c493dc256eda7 15-16,23-24,40,42,45,52
+docs/SANDBOXES.md
+  s_7c45f33f389bd5::t_f039415bf54c91 61,76,85-86
+docs/TENKI-SANDBOXES-PRD.md
+  s_7c45f33f389bd5::t_6033d5d51386ae 8-9,50,54,56,125,130
+packages/cli/src/bin/tokenrelay.ts
+  s_7c45f33f389bd5::t_a112e581d8552c 115-118,272
+packages/cli/src/lib/autoupdate.ts
+  s_7c45f33f389bd5::t_689451a7584681 13
+packages/cli/src/lib/claude/tavily-mcp.ts
+  s_7c45f33f389bd5::t_72bb1ed7813496 2
+packages/cli/src/lib/codex/README.md
+  s_7c45f33f389bd5::t_091929debe6443 3,8
+packages/cli/src/lib/codex/core.ts
+  s_7c45f33f389bd5::t_8d8989111338da 66
+packages/cli/src/lib/commands/global.ts
+  s_7c45f33f389bd5::t_efba393024e4b7 50-53,62,64
+packages/cli/src/lib/commands/sandbox.ts
+  s_7c45f33f389bd5::t_a2f5f7dd894449 67-68,383,472,493-494
+packages/cli/src/lib/daemon/state.ts
+  s_7c45f33f389bd5::t_25a1769eb7cf2d 144
+packages/cli/src/lib/nebius-client.ts
+  s_7c45f33f389bd5::t_70086376d77f74 639
+packages/cli/src/lib/opencode/core.ts
+  s_7c45f33f389bd5::t_9e193365b64c94 111
+packages/cli/src/lib/sandbox/run.ts
+  s_7c45f33f389bd5::t_0c78d01e63508a 84,87
+packages/cli/src/lib/tavily-mcp-key.ts
+  s_7c45f33f389bd5::t_ac42801c8b705b 4-5,7
+packages/cli/src/lib/wrappers.ts
+  s_7c45f33f389bd5::t_063809dfce6f00 21-24
+packages/tests/src/LiveCodexResume.test.ts
+  s_7c45f33f389bd5::t_9f6f2399e988fb 35,88
+packages/tests/src/Sandbox.test.ts
+  s_7c45f33f389bd5::t_90b8335cf0f550 132,144
+packages/tests/src/TenkiSandbox.test.ts
+  s_7c45f33f389bd5::t_5d0262d136405a 131
+packages/tests/src/Wrappers.test.ts
+  s_7c45f33f389bd5::t_c4c6fd863e8bdc 29
+packages/tests/src/autoupdate-integrity.test.ts
+  s_7c45f33f389bd5::t_e1c70e332a3a0a 5
+packages/tests/src/context-fit.test.ts
+  s_7c45f33f389bd5::t_a7df7208aecb7c 60
+scripts/bump-version.sh
+  s_7c45f33f389bd5::t_2f05f936077708 9,27,100,129,132-133,137,141
+scripts/install.sh
+  s_7c45f33f389bd5::t_ad1181ccf7a8a3 9,54,131-134,136,140,150,220-223,277
+site/install.sh
+  s_7c45f33f389bd5::t_b53e9b35a5f709 9,54,131-134,136,140,150,220-223,277
+site/latest.json
+  s_7c45f33f389bd5::t_86ea9e382a362d 4-5
+site/public/llms.txt
+  s_7c45f33f389bd5::t_4c25c88cbd2dfc 5,18,27,41,62-65,72,109,130,141,144,205,218,220,245,247
+site/src/install.ts
+  s_7c45f33f389bd5::t_6543d7810d73fa 21
+site/src/routes/index.tsx
+  s_7c45f33f389bd5::t_3136671851e4bd 28,37,46,55,70-71,95
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_c61b9265b4fa96 120,343,357,359,389-390,400-403,412,414,429,441
+README.md
+  s_7c45f33f389bd5::t_c6bc8dd5530aa3 14,32,49,80-83,90-91,119,132,136,140,179
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e27e75dd6653b61278aeddea4256a457121ded66",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
