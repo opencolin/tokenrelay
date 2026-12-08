@@ -1,0 +1,25 @@
+package.json
+  s_9a8adeb22ce7e0::t_eaf48002951fb8 3
+packages/cli/package.json
+  s_9a8adeb22ce7e0::t_380c42677502d8 3
+site/latest.json
+  s_9a8adeb22ce7e0::t_d403931a146d67 2,4-5
+site/tokenrelay.js
+  s_9a8adeb22ce7e0::t_fa33b8c448decc 93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2619d90e91689ff2d8bcada177cd8dc942d4d0ee",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
