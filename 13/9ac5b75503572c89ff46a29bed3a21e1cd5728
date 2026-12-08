@@ -1,0 +1,25 @@
+packages/tests/src/sync-events.test.ts
+  s_9a8adeb22ce7e0::t_248cba1d69d8a4 187-195
+scripts/sync-events.mjs
+  s_9a8adeb22ce7e0::t_98be9f9bf67c9f 108-120,166
+site/src/data/events.json
+  s_9a8adeb22ce7e0::t_5ce41aaaf0dc13 2,107-108,126-127,163-164,182-183,201-202,236-237,255-256,274-275,293-294,312-313,331-332,350-351,369-370,404-405,437-438,472-473,491-492,556-557
+site/src/routes/events.tsx
+  s_9a8adeb22ce7e0::t_694f65c7d198b2 26-28,86-93,95-150,217-234,237-299,304-306,354-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "139ac5b75503572c89ff46a29bed3a21e1cd5728",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
