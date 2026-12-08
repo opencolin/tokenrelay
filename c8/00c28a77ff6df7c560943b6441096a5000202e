@@ -1,0 +1,39 @@
+scripts/sync-events.mjs
+  s_7c45f33f389bd5::t_e4bc9df4aad122 1-313
+  s_7c45f33f389bd5::t_efabdca7f3a51c 314-339
+site/src/routes/events.tsx
+  s_7c45f33f389bd5::t_dce036ee16dbff 1-302
+  s_7c45f33f389bd5::t_35d608178cae41 303-305
+.github/workflows/sync-events.yml
+  s_7c45f33f389bd5::t_caea74327a649e 1-58
+.oxfmtrc.json
+  s_7c45f33f389bd5::t_c8e66be8ed8ecd 2-7
+packages/tests/src/sync-events.test.ts
+  s_7c45f33f389bd5::t_894aedd3ef383e 1-192
+site/src/components/SiteChrome.tsx
+  s_7c45f33f389bd5::t_8dcf35efc47ca3 9-13,35-52,98-106
+site/src/data/events.json
+  s_7c45f33f389bd5::t_70bda78c2e2b06 1-527
+site/tsconfig.json
+  s_7c45f33f389bd5::t_7a67264b7e84ec 9
+site/vercel.json
+  s_7c45f33f389bd5::t_8c637878d7460a 4-31,35-40,44-49,54-61,67-74
+site/src/routeTree.gen.ts
+  s_7c45f33f389bd5::t_2e95a0870b2363 14,28-32,47,54,62,68,70-72,78,99-105,126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c800c28a77ff6df7c560943b6441096a5000202e",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
