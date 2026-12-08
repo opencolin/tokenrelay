@@ -6,6 +6,11 @@ const LOADERS: Partial<Record<HarnessId, () => Promise<{ default: Harness }>>> =
   [HARNESS.CODEX]: () => import("./harnesses/codex.js"),
   [HARNESS.OPENCODE]: () => import("./harnesses/opencode.js"),
   [HARNESS.PI]: () => import("./harnesses/pi.js"),
+  [HARNESS.QWEN]: () => import("./harnesses/qwen.js"),
+  [HARNESS.CRUSH]: () => import("./harnesses/crush.js"),
+  [HARNESS.GOOSE]: () => import("./harnesses/goose.js"),
+  [HARNESS.KIMI]: () => import("./harnesses/kimi.js"),
+  [HARNESS.COPILOT]: () => import("./harnesses/copilot.js"),
 };
 
 export async function loadHarness(harness: HarnessId): Promise<Harness> {

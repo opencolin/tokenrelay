@@ -77,6 +77,11 @@ relay claude       # alias: reclaude
 relay codex        # alias: recodex
 relay opencode     # alias: reopencode
 relay pi           # alias: repi
+relay qwen         # Qwen Code
+relay crush        # Crush
+relay goose        # Goose
+relay kimi         # Kimi Code
+relay copilot      # Copilot CLI
 relay chatgpt      # alpha: ChatGPT Desktop session with restore (alias: codex-app)
 ```
 

@@ -64,6 +64,11 @@ relay codex [...]        # alias: recodex   (Codex CLI)
 relay claude [...]       # alias: reclaude  (Claude Code)
 relay pi [...]           # alias: repi      (Pi Code)
 relay opencode [...]     # alias: reopencode (OpenCode)
+relay qwen [...]         # Qwen Code
+relay crush [...]        # Crush
+relay goose [...]        # Goose
+relay kimi [...]         # Kimi Code
+relay copilot [...]      # Copilot CLI (bring-your-own-model mode)
 
 relay chatgpt [--model <model>] [--restore]   # alpha: ChatGPT Desktop (alias: codex-app)
 
@@ -246,6 +251,8 @@ There are two harness families behind the four tools:
 - **Proxied harnesses - Claude Code, Codex CLI.** `reclaude` and `recodex` spawn a shared local daemon and route the agent's `/v1/*` traffic through it. The daemon translates the agent's native wire format (Anthropic Messages for Claude, OpenAI Responses for Codex) to Nebius's chat-completions API and back. Per run: it resolves the model, ensures the daemon, registers a session with your token, prints a banner, spawns the agent pointed at the local proxy, tracks cost, and deregisters on exit. Nothing is written to your real agent config - close it and your setup is exactly as it was.
 
 - **Spawned harnesses - OpenCode, Pi Code.** `reopencode` and `repi` spawn the agent binary directly. The binary talks to Nebius itself, using ephemeral config injected only for that launch (OpenCode) or a temporary `models.json` on disk (Pi). No daemon, no proxy.
+
+- **Spawned harnesses - Qwen Code, Crush, Goose, Kimi Code, Copilot CLI.** `relay qwen`, `relay crush`, `relay goose`, `relay kimi` and `relay copilot` also spawn the agent binary directly. Goose and Copilot CLI are pointed at Nebius with environment variables only. Qwen Code, Crush and Kimi Code read a config that Token Relay keeps in `~/.tokenrelay/agents/<agent>/`, selected with the agent's own config-home variable, so sessions started this way can be resumed. Your everyday settings for these agents are not read or changed, the API key is passed only in the environment, and permission prompts stay as the agent ships them. These five have no short alias.
 
 The daemon is one persistent local process shared by all proxied sessions. If you ever need to stop it manually:
 

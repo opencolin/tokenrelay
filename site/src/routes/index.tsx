@@ -22,6 +22,15 @@ type Agent = {
   blurb: string;
 };
 
+// Agents without a card of their own: launched as `relay <id>`, no short alias.
+const moreAgents = [
+  { id: "qwen", name: "Qwen Code" },
+  { id: "crush", name: "Crush" },
+  { id: "goose", name: "Goose" },
+  { id: "kimi", name: "Kimi Code" },
+  { id: "copilot", name: "Copilot CLI" },
+];
+
 const agents: Agent[] = [
   {
     name: "Claude Code",
@@ -542,6 +551,24 @@ function Home() {
                 <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{a.blurb}</p>
               </article>
             ))}
+          </div>
+          <div className="mt-3.5 rounded-2xl border border-line-strong bg-canvas p-6">
+            <h3 className="text-[15px] font-semibold text-ink">Also runs</h3>
+            <p className="mt-1 text-[14.5px] leading-relaxed text-muted">
+              Five more agents, each launched with Nebius set for that session and your own settings
+              for it left alone.
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {moreAgents.map((a) => (
+                <li
+                  key={a.id}
+                  className="flex items-baseline gap-2 rounded-lg border border-line-strong bg-code px-3 py-1.5"
+                >
+                  <span className="text-[13.5px] font-medium text-ink">{a.name}</span>
+                  <code className="font-mono text-[12.5px] text-violet">relay {a.id}</code>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

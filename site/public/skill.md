@@ -36,6 +36,11 @@ Token Factory models. Follow these steps in order for the person who asked.
    | `relay codex`    | `recodex`    | Codex CLI                   |
    | `relay opencode` | `reopencode` | OpenCode                    |
    | `relay pi`       | `repi`       | Pi Code                     |
+   | `relay qwen`     |              | Qwen Code                   |
+   | `relay crush`    |              | Crush                       |
+   | `relay goose`    |              | Goose                       |
+   | `relay kimi`     |              | Kimi Code                   |
+   | `relay copilot`  |              | Copilot CLI                 |
    | `relay`          |              | An interactive agent picker |
 
    Each one injects Nebius settings for that run only; nothing is written to

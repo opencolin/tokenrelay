@@ -11,6 +11,8 @@ import {
   resolveStoredApiKey,
 } from "../lib/global-config.js";
 import { maybeSelfUpdate } from "../lib/autoupdate.js";
+import { detectInstalledHarnesses } from "../lib/detect.js";
+import { HARNESS, HARNESS_LABEL } from "../lib/harness.js";
 import { getInstallId, sendTelemetryEvent } from "../lib/telemetry.js";
 import { VERSION } from "../lib/version.js";
 
@@ -98,6 +100,25 @@ async function ensureConfiguredForInteractiveLaunch(): Promise<boolean> {
   return configured && (await hasNebiusApiKey());
 }
 
+// The agents added after the original four have no short alias, so they only
+// appear in the menu when their CLI is installed.
+const EXTRA_AGENTS = [
+  HARNESS.QWEN,
+  HARNESS.CRUSH,
+  HARNESS.GOOSE,
+  HARNESS.KIMI,
+  HARNESS.COPILOT,
+] as const;
+
+function installedExtraAgents(): { value: string; label: string; hint: string }[] {
+  const detected = detectInstalledHarnesses(EXTRA_AGENTS);
+  return EXTRA_AGENTS.filter((id) => detected[id].installed).map((id) => ({
+    value: id,
+    label: HARNESS_LABEL[id],
+    hint: `relay ${id}`,
+  }));
+}
+
 async function runInteractiveLauncher(): Promise<void> {
   if (!isInteractive()) {
     printHelp();
@@ -116,6 +137,7 @@ async function runInteractiveLauncher(): Promise<void> {
       { value: "claude", label: "Claude Code", hint: "reclaude" },
       { value: "pi", label: "Pi Code", hint: "repi" },
       { value: "opencode", label: "OpenCode", hint: "reopencode" },
+      ...installedExtraAgents(),
       { value: "chatgpt", label: "ChatGPT Desktop", hint: "chatgpt" },
       { value: "configure", label: "Configure", hint: "API keys and detected tools" },
     ],
@@ -325,13 +347,7 @@ async function main() {
   }
 
   // First-run key setup only matters for the harness-launching commands.
-  if (
-    (invocation.command === "claude" ||
-      invocation.command === "codex" ||
-      invocation.command === "opencode" ||
-      invocation.command === "pi") &&
-    invocation.command !== undefined
-  ) {
+  if (isHarnessCommand(invocation.command)) {
     if (!(await ensureConfiguredForInteractiveLaunch())) {
       throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
     }

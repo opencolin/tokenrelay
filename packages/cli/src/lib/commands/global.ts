@@ -51,11 +51,16 @@ Usage:
   relay claude [...]      (alias: reclaude)
   relay pi [...]          (alias: repi)
   relay opencode [...]    (alias: reopencode)
+  relay qwen [...]        Qwen Code
+  relay crush [...]       Crush
+  relay goose [...]       Goose
+  relay kimi [...]        Kimi Code
+  relay copilot [...]     Copilot CLI
   relay sandbox status|project|run|fetch|prebake|advisory
                               Cloud sandboxes - tenki.cloud by default (set TENKI_API_KEY);
                               Nebius Token Factory Sandboxes via --provider contree (gated beta)
 
-Extra args after codex/claude/pi/opencode are passed through.
+Extra args after the agent name are passed through.
 
 Sandbox sessions (default provider: tenki.cloud - open signup, set TENKI_API_KEY;
 Nebius Token Factory with --provider contree needs Sandboxes beta access):
@@ -172,7 +177,9 @@ export async function runConfigure(
     clack.log.info(
       `Ready to launch: ${launchable
         .map((h) => HARNESS_LABEL[h])
-        .join(", ")}. Run \`relay <harness>\` to start - nothing is written to disk.`,
+        .join(
+          ", ",
+        )}. Run \`relay <harness>\` to start - your agents' own settings are left untouched.`,
     );
   }
 
