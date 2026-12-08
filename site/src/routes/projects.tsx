@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, githubUrl, SiteFooter, SiteNav } from "../components/SiteChrome";
 import directory from "../data/directory.json";
@@ -11,6 +11,10 @@ import hackathonData from "../data/hackathon-projects.json";
 //    refreshed on a schedule (scripts/sync-projects.mjs)
 //  - site/src/showcase/projects/*.json: community submissions, one JSON file
 //    per project, added by pull request (see site/src/showcase/README.md)
+//
+// The layout follows an example picker: small section labels over a dense grid
+// of icon-led cards. The icon is the only colour on a card; everything else is
+// a name, a short description and one quiet line of details.
 
 type Kind = "project" | "integration" | "library";
 
@@ -32,6 +36,7 @@ type Item = {
   level?: string;
   official?: boolean;
   teamSize?: number;
+  emoji?: string;
   products: string[];
   tags: string[];
 };
@@ -47,25 +52,12 @@ type HackathonProject = {
   teamSize?: number;
 };
 
-const kinds: { id: Kind; label: string; plural: string }[] = [
-  { id: "project", label: "Project", plural: "Projects" },
-  { id: "integration", label: "Integration", plural: "Integrations" },
-  { id: "library", label: "Library", plural: "Library" },
-];
-
-const kindTone: Record<Kind, string> = {
-  project: "border-lime/30 bg-lime/10 text-lime",
-  integration: "border-violet/40 bg-violet/15 text-[#b9b1ff]",
-  library: "border-[#3b82f6]/40 bg-[#3b82f6]/15 text-[#9cc2ff]",
-};
-
-const PAGE_SIZE = 48;
-
 type Submission = {
   name: string;
   description: string;
   url: string;
   author: string;
+  emoji?: string;
   tags: string[];
 };
 
@@ -114,6 +106,7 @@ function buildItems(): Item[] {
       summary: project.description,
       url: project.url,
       author: project.author,
+      emoji: project.emoji,
       products: [],
       tags: project.tags ?? [],
     });
@@ -129,6 +122,180 @@ function buildItems(): Item[] {
 }
 
 const allItems = buildItems();
+
+/* ---------------------------------------------------------------- icons -- */
+
+const formatEmoji: Record<string, string> = {
+  Blog: "📝",
+  Video: "🎬",
+  Playlist: "🎬",
+  Docs: "📚",
+  Workshop: "🛠️",
+  Repo: "📦",
+};
+
+const categoryEmoji: Record<string, string> = {
+  agents: "🤖",
+  nocode: "🧩",
+  coding: "💻",
+  tooling: "🔧",
+  orchestration: "🎛️",
+  router: "🔀",
+  inference: "⚡",
+  search: "🔎",
+  iac: "🏗️",
+  observability: "📈",
+  training: "🏋️",
+  mlops: "🚀",
+};
+
+function hackathonEmoji(name: string) {
+  if (/physical/i.test(name)) return "🦾";
+  if (/robot/i.test(name)) return "🤖";
+  if (/jetbrains/i.test(name)) return "🧠";
+  return "🏁";
+}
+
+/** The emoji shown when an item has no image, or its image fails to load. */
+function emojiFor(item: Item) {
+  if (item.emoji) return item.emoji;
+  if (item.kind === "library") return formatEmoji[item.type ?? ""] ?? "📄";
+  if (item.kind === "integration") return categoryEmoji[item.category ?? ""] ?? "🔌";
+  if (item.hackathon) return hackathonEmoji(item.hackathon);
+  return "🚀";
+}
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return undefined;
+  }
+}
+
+// A favicon only identifies an integration when that integration is the only
+// one linking to the host. Shared hosts (Nebius or Tavily docs pages about
+// many different partners) would put one partner's mark on another's card.
+const integrationHostCounts = new Map<string, number>();
+for (const item of allItems) {
+  const host = item.kind === "integration" ? hostOf(item.url) : undefined;
+  if (host) integrationHostCounts.set(host, (integrationHostCounts.get(host) ?? 0) + 1);
+}
+
+/**
+ * A real image for the item where one exists: the repo owner's GitHub avatar
+ * for a project on GitHub, or the partner site's favicon for an integration.
+ * Library entries keep their format emoji, since the repo owner or host is
+ * rarely who the resource is about.
+ */
+function imageFor(item: Item): string | undefined {
+  if (item.kind === "project") {
+    for (const link of [item.url, item.repo]) {
+      const owner = link?.match(/^https:\/\/github\.com\/([A-Za-z0-9-]+)(\/|$)/)?.[1];
+      if (owner) return `https://github.com/${owner}.png?size=96`;
+    }
+    return undefined;
+  }
+  if (item.kind !== "integration") return undefined;
+  const host = hostOf(item.url);
+  if (!host || integrationHostCounts.get(host) !== 1) return undefined;
+  if (host === "github.com") return undefined;
+  return `https://www.google.com/s2/favicons?domain=${host}&sz=64`;
+}
+
+/* ------------------------------------------------------------- sections -- */
+
+type GroupId = "featured" | "hackathons" | "community" | "integrations" | "workshops" | "library";
+
+type Section = { id: string; group: GroupId; label: string; items: Item[] };
+
+const groups: { id: GroupId; label: string }[] = [
+  { id: "featured", label: "Featured" },
+  { id: "hackathons", label: "Hackathons" },
+  { id: "community", label: "Community" },
+  { id: "integrations", label: "Integrations" },
+  { id: "workshops", label: "Workshops" },
+  { id: "library", label: "Library" },
+];
+
+const libraryFormats: [label: string, types: string[]][] = [
+  ["Repos and cookbooks", ["Repo"]],
+  ["Blog posts", ["Blog"]],
+  ["Videos", ["Video", "Playlist"]],
+  ["Docs", ["Docs"]],
+];
+
+function buildSections(items: Item[]): Section[] {
+  const sections: Section[] = [];
+  const add = (id: string, group: GroupId, label: string, list: Item[]) => {
+    if (list.length > 0) sections.push({ id, group, label, items: list });
+  };
+
+  add(
+    "featured",
+    "featured",
+    "Featured",
+    items.filter((i) => i.featured),
+  );
+
+  const hackathons = new Map<string, Item[]>();
+  for (const item of items) {
+    if (item.kind !== "project" || !item.hackathon) continue;
+    hackathons.set(item.hackathon, [...(hackathons.get(item.hackathon) ?? []), item]);
+  }
+  for (const [name, list] of hackathons) {
+    // Winners lead their hackathon.
+    const ranked = [...list].sort((a, b) => Number(Boolean(b.award)) - Number(Boolean(a.award)));
+    add(`hackathon:${name}`, "hackathons", name, ranked);
+  }
+
+  add(
+    "community",
+    "community",
+    "Community projects",
+    items.filter((i) => i.kind === "project" && !i.hackathon),
+  );
+  add(
+    "integrations",
+    "integrations",
+    "Integrations",
+    items.filter((i) => i.kind === "integration"),
+  );
+  add(
+    "workshops",
+    "workshops",
+    "Workshops",
+    items.filter((i) => i.kind === "library" && i.type === "Workshop"),
+  );
+
+  const placed = new Set(["Workshop", ...libraryFormats.flatMap(([, types]) => types)]);
+  for (const [label, types] of libraryFormats) {
+    add(
+      `library:${label}`,
+      "library",
+      label,
+      items.filter((i) => i.kind === "library" && types.includes(i.type ?? "")),
+    );
+  }
+  add(
+    "library:more",
+    "library",
+    "More resources",
+    items.filter((i) => i.kind === "library" && !placed.has(i.type ?? "")),
+  );
+
+  return sections;
+}
+
+const allSections = buildSections(allItems);
+
+function inGroup(item: Item, group: GroupId) {
+  return allSections.some((s) => s.group === group && s.items.includes(item));
+}
+
+const groupCounts = new Map(
+  groups.map((g) => [g.id, allItems.filter((item) => inGroup(item, g.id)).length]),
+);
 
 const searchIndex = new Map(
   allItems.map((item) => [
@@ -151,24 +318,24 @@ const searchIndex = new Map(
   ]),
 );
 
-function countBy(values: (string | undefined)[]) {
-  const counts = new Map<string, number>();
-  for (const value of values) if (value) counts.set(value, (counts.get(value) ?? 0) + 1);
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-}
-
-const productOptions = countBy(allItems.flatMap((item) => item.products));
-const hackathonOptions = countBy(allItems.map((item) => item.hackathon));
-const formatOptions = countBy(allItems.map((item) => item.type));
-const kindCounts = new Map(countBy(allItems.map((item) => item.kind)));
-
-function optionValue(options: [string, number][], wanted: string | null) {
-  if (!wanted) return "";
-  return options.find(([name]) => name.toLowerCase() === wanted.toLowerCase())?.[0] ?? "";
-}
+// Two rows of the widest grid; a section longer than this starts collapsed.
+const PREVIEW = 8;
+const SEARCH_PAGE = 96;
 
 function formatStars(stars: number) {
   return stars >= 1000 ? `${(stars / 1000).toFixed(stars >= 10_000 ? 0 : 1)}k` : String(stars);
+}
+
+/** Query strings from older links and the redirects in vercel.json. */
+function groupFromParams(params: URLSearchParams): GroupId | null {
+  const wanted = params.get("group");
+  if (groups.some((g) => g.id === wanted)) return wanted as GroupId;
+  if (params.get("format")?.toLowerCase() === "workshop") return "workshops";
+  const kind = params.get("kind");
+  if (kind === "library") return "library";
+  if (kind === "integration") return "integrations";
+  if (kind === "project") return "community";
+  return null;
 }
 
 export const Route = createFileRoute("/projects")({
@@ -187,220 +354,166 @@ export const Route = createFileRoute("/projects")({
 
 function Projects() {
   const [query, setQuery] = useState("");
-  const [kind, setKind] = useState<Kind | null>(null);
-  const [product, setProduct] = useState("");
-  const [hackathon, setHackathon] = useState("");
-  const [format, setFormat] = useState("");
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [group, setGroup] = useState<GroupId | null>(null);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  const [limit, setLimit] = useState(SEARCH_PAGE);
 
-  // Links such as /projects?format=workshop or /projects?kind=library&q=rag
-  // open with the filter applied. Read after mount so the prerendered page and
-  // the first client render match.
+  // Links such as /projects?group=workshops or /projects?q=rag open with the
+  // filter applied. Read after mount so the prerendered page and the first
+  // client render match.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const wanted = params.get("kind");
-    if (kinds.some((k) => k.id === wanted)) setKind(wanted as Kind);
-    setFormat(optionValue(formatOptions, params.get("format")));
-    setProduct(optionValue(productOptions, params.get("product")));
-    setHackathon(optionValue(hackathonOptions, params.get("hackathon")));
+    setGroup(groupFromParams(params));
     const q = params.get("q");
     if (q) setQuery(q);
   }, []);
 
+  const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
+  const searching = words.length > 0;
+
   const matches = useMemo(() => {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!searching) return [];
     return allItems.filter((item) => {
-      if (kind && item.kind !== kind) return false;
-      if (product && !item.products.includes(product)) return false;
-      if (hackathon && item.hackathon !== hackathon) return false;
-      if (format && item.type !== format) return false;
+      if (group && !inGroup(item, group)) return false;
       const text = searchIndex.get(item.id) ?? "";
       return words.every((word) => text.includes(word));
     });
-  }, [query, kind, product, hackathon, format]);
+  }, [words, searching, group]);
 
-  useEffect(() => setLimit(PAGE_SIZE), [query, kind, product, hackathon, format]);
+  useEffect(() => setLimit(SEARCH_PAGE), [query, group]);
 
-  const filtered = Boolean(query || kind || product || hackathon || format);
-  const reset = () => {
-    setQuery("");
-    setKind(null);
-    setProduct("");
-    setHackathon("");
-    setFormat("");
-  };
-
-  const selectClass =
-    "rounded-lg border border-line-strong bg-code px-3 py-2 text-[13px] font-medium text-muted outline-none transition hover:border-faint focus:border-lime/60";
+  const sections = group ? allSections.filter((s) => s.group === group) : allSections;
 
   return (
     <div className="theme-dark min-h-screen">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(60%_100%_at_50%_-10%,rgba(198,241,53,.08)_0%,rgba(7,12,25,0)_70%)]"
-      />
-
-      <div className="mx-auto max-w-[1120px] px-6 max-[520px]:px-4">
+      <div className="mx-auto max-w-[1240px] px-6 max-[520px]:px-4">
         <SiteNav />
 
-        <section className="pt-14 pb-2 text-center max-[520px]:pt-10">
-          <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.08em] text-violet uppercase">
-            <span className="size-1.5 rounded-full bg-lime" />
+        <section className="pt-12 max-[520px]:pt-8">
+          <h1 className="text-[clamp(28px,4.4vw,38px)] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             Projects
-          </span>
-          <h1 className="mx-auto mt-4 max-w-[760px] text-balance text-[clamp(32px,5.6vw,52px)] font-semibold leading-[1.06] tracking-[-0.02em] text-ink">
-            Everything builders{" "}
-            <span className="relative whitespace-nowrap">
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-1 h-[9px] rounded-full bg-lime/40"
-              />
-              <span className="relative">made</span>
-            </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[600px] text-pretty text-[17px] leading-relaxed text-muted">
+          <p className="mt-3 max-w-[640px] text-pretty text-[15.5px] leading-relaxed text-muted">
             {allItems.length} community projects, hackathon builds, integrations, workshops and
-            learning resources for building on Nebius, in one place.
-          </p>
-          <p className="mt-4 text-[13.5px] text-faint">
-            Built something?{" "}
+            learning resources for building on Nebius.{" "}
             <a
-              className="font-medium text-lime transition hover:brightness-110"
+              className="font-medium text-ink underline decoration-faint/50 underline-offset-2 transition hover:decoration-lime"
               href={submitUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Submit your project
+              Submit yours
             </a>{" "}
-            with one JSON file and a pull request (
+            with one JSON file (
             <a
               className="underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
               href={submitHowToUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              how it works
+              how
             </a>
             ).
           </p>
         </section>
 
-        {/* SEARCH + FILTERS */}
-        <section className="sticky top-2 z-10 -mx-2 mt-8 rounded-2xl border border-line-strong bg-[#0a1020]/95 p-3 backdrop-blur">
-          <label className="relative block">
-            <span className="sr-only">Search projects</span>
-            <svg
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-faint"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
-              <path
-                d="m20 20-3.5-3.5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
+        {/* SEARCH + SECTION CHIPS */}
+        <section className="sticky top-0 z-10 -mx-2 mt-7 bg-[#070c19]/92 px-2 py-3 backdrop-blur">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="relative block min-w-[240px] flex-1 sm:max-w-[340px]">
+              <span className="sr-only">Search projects</span>
+              <svg
+                className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-faint"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+                <path
+                  d="m20 20-3.5-3.5"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search…"
+                className="w-full rounded-lg border border-line-strong bg-canvas py-2 pr-3 pl-9 text-[14px] text-ink outline-none transition placeholder:text-faint focus:border-faint"
               />
-            </svg>
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, tag, author, product…"
-              className="w-full rounded-xl border border-line-strong bg-code py-3 pr-4 pl-10 text-[15px] text-ink outline-none transition placeholder:text-faint focus:border-lime/60"
-            />
-          </label>
-
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <KindChip
-              label="All"
-              count={allItems.length}
-              selected={kind === null}
-              onClick={() => setKind(null)}
-            />
-            {kinds.map((k) => (
-              <KindChip
-                key={k.id}
-                label={k.plural}
-                count={kindCounts.get(k.id) ?? 0}
-                selected={kind === k.id}
-                onClick={() => setKind(kind === k.id ? null : k.id)}
+            </label>
+            <GroupChip label="All" selected={group === null} onClick={() => setGroup(null)} />
+            {groups.map((g) => (
+              <GroupChip
+                key={g.id}
+                label={g.label}
+                count={groupCounts.get(g.id)}
+                selected={group === g.id}
+                onClick={() => setGroup(group === g.id ? null : g.id)}
               />
             ))}
-
-            <div className="ml-auto flex flex-wrap items-center gap-2 max-[900px]:ml-0">
-              <FilterSelect
-                label="Filter by format"
-                any="Any format"
-                value={format}
-                options={formatOptions}
-                onChange={setFormat}
-                className={selectClass}
-              />
-              <FilterSelect
-                label="Filter by product"
-                any="Any product"
-                value={product}
-                options={productOptions}
-                onChange={setProduct}
-                className={selectClass}
-              />
-              <FilterSelect
-                label="Filter by hackathon"
-                any="Any hackathon"
-                value={hackathon}
-                options={hackathonOptions}
-                onChange={setHackathon}
-                className={selectClass}
-              />
-            </div>
           </div>
         </section>
 
-        {/* RESULTS */}
-        <section className="mt-6 mb-10">
-          <p className="mb-4 flex items-center gap-3 text-[13px] text-faint" aria-live="polite">
-            <span>
-              {matches.length === allItems.length
-                ? `Showing all ${allItems.length}`
-                : `${matches.length} of ${allItems.length} match`}
-            </span>
-            {filtered ? (
-              <button
-                type="button"
-                onClick={reset}
-                className="font-medium text-lime transition hover:brightness-110"
-              >
-                Clear filters
-              </button>
-            ) : null}
-          </p>
-
-          {matches.length === 0 ? (
-            <p className="rounded-2xl border border-line-strong bg-canvas p-10 text-center text-[15px] text-muted">
-              Nothing matches. Try a different search term or clear the filters.
-            </p>
-          ) : (
-            <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-              {matches.slice(0, limit).map((item) => (
-                <ItemCard key={item.id} item={item} />
-              ))}
-            </div>
-          )}
-
-          {matches.length > limit ? (
-            <div className="mt-8 text-center">
-              <button
-                type="button"
-                onClick={() => setLimit(limit + PAGE_SIZE * 2)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-white/[.04] px-4 py-2.5 text-[13.5px] font-medium text-muted transition hover:border-faint hover:text-ink"
-              >
+        {searching ? (
+          <section className="mt-5 mb-12">
+            <SectionLabel
+              label={
+                matches.length === 0
+                  ? "No matches"
+                  : `${matches.length} ${matches.length === 1 ? "match" : "matches"}`
+              }
+              aria-live="polite"
+            />
+            {matches.length === 0 ? (
+              <p className="text-[14.5px] text-muted">
+                Nothing matches “{query}”{group ? " in this section" : ""}. Try a different term
+                {group ? (
+                  <>
+                    {" "}
+                    or{" "}
+                    <button
+                      type="button"
+                      onClick={() => setGroup(null)}
+                      className="font-medium text-ink underline decoration-faint/50 underline-offset-2"
+                    >
+                      search everything
+                    </button>
+                  </>
+                ) : null}
+                .
+              </p>
+            ) : (
+              <CardGrid items={matches.slice(0, limit)} />
+            )}
+            {matches.length > limit ? (
+              <MoreButton onClick={() => setLimit(limit + SEARCH_PAGE)}>
                 Show more ({matches.length - limit} left)
-              </button>
-            </div>
-          ) : null}
-        </section>
+              </MoreButton>
+            ) : null}
+          </section>
+        ) : (
+          <div className="mt-5 mb-12">
+            {sections.map((section) => {
+              // A chosen section is shown whole; the overview shows two rows of each.
+              const open = group !== null || expanded.has(section.id);
+              const shown = open ? section.items : section.items.slice(0, PREVIEW);
+              return (
+                <section key={section.id} className="mb-9">
+                  <SectionLabel label={section.label} count={section.items.length} />
+                  <CardGrid items={shown} />
+                  {section.items.length > shown.length ? (
+                    <MoreButton onClick={() => setExpanded(new Set([...expanded, section.id]))}>
+                      Show all {section.items.length}
+                    </MoreButton>
+                  ) : null}
+                </section>
+              );
+            })}
+          </div>
+        )}
 
         <SiteFooter />
       </div>
@@ -408,131 +521,158 @@ function Projects() {
   );
 }
 
-function FilterSelect(props: {
-  label: string;
-  any: string;
-  value: string;
-  options: [string, number][];
-  onChange: (value: string) => void;
-  className: string;
-}) {
+function SectionLabel(props: { label: string; count?: number; "aria-live"?: "polite" }) {
   return (
-    <select
-      aria-label={props.label}
-      value={props.value}
-      onChange={(e) => props.onChange(e.target.value)}
-      className={props.className}
+    <h2
+      aria-live={props["aria-live"]}
+      className="mb-3 flex items-baseline gap-2 text-[12px] font-semibold tracking-[0.09em] text-faint uppercase"
     >
-      <option value="">{props.any}</option>
-      {props.options.map(([name, count]) => (
-        <option key={name} value={name}>
-          {name} ({count})
-        </option>
-      ))}
-    </select>
+      {props.label}
+      {props.count ? <span className="font-mono font-normal opacity-70">{props.count}</span> : null}
+    </h2>
   );
 }
 
-function KindChip(props: { label: string; count: number; selected: boolean; onClick: () => void }) {
+function CardGrid({ items }: { items: Item[] }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {items.map((item) => (
+        <ItemCard key={item.id} item={item} />
+      ))}
+    </div>
+  );
+}
+
+function MoreButton(props: { onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={props.onClick}
+      className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-1 py-1 text-[13px] font-medium text-muted transition hover:text-ink"
+    >
+      {props.children} →
+    </button>
+  );
+}
+
+function GroupChip(props: {
+  label: string;
+  count?: number;
+  selected: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
       aria-pressed={props.selected}
       onClick={props.onClick}
-      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-[13px] font-medium transition ${
         props.selected
-          ? "border-lime/50 bg-lime/15 text-lime"
-          : "border-line-strong bg-white/[.04] text-muted hover:border-faint hover:text-ink"
+          ? "border-faint bg-code text-ink"
+          : "border-transparent text-muted hover:bg-code hover:text-ink"
       }`}
     >
       {props.label}
-      <span className="font-mono text-[11.5px] opacity-70">{props.count}</span>
+      {props.count ? <span className="font-mono text-[11px] opacity-60">{props.count}</span> : null}
     </button>
   );
 }
 
+function ItemIcon({ item }: { item: Item }) {
+  const src = imageFor(item);
+  const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+
+  // An image that failed before hydration never fires onError here, so check
+  // the element once mounted.
+  useEffect(() => {
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth === 0) setFailed(true);
+  }, []);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-code text-[24px] leading-none"
+    >
+      {src && !failed ? (
+        <img
+          ref={ref}
+          src={src}
+          alt=""
+          width={44}
+          height={44}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="size-full object-cover"
+        />
+      ) : (
+        emojiFor(item)
+      )}
+    </span>
+  );
+}
+
 function ItemCard({ item }: { item: Item }) {
-  const kindLabel = kinds.find((k) => k.id === item.kind)?.label ?? item.kind;
-  const detail = [
-    item.type,
-    item.level,
-    item.category,
-    item.official ? "Official" : null,
+  const details = [
+    item.author ? `by ${item.author}` : null,
+    item.kind === "library" ? item.level : null,
+    item.kind === "library" && item.official ? "Official" : null,
+    item.kind === "integration" ? item.category : null,
     item.teamSize ? (item.teamSize === 1 ? "Solo" : `Team of ${item.teamSize}`) : null,
+    ...item.products,
+    item.stars ? `★ ${formatStars(item.stars)}` : null,
   ].filter(Boolean);
+
   const extra = [
     item.demo ? { label: "Demo", href: item.demo } : null,
     item.repo ? { label: "Source", href: item.repo } : null,
   ].filter((l): l is { label: string; href: string } => l !== null);
-  const chips = [...item.products, ...item.tags.slice(0, 3)].slice(0, 5);
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-line-strong bg-canvas p-5 transition hover:border-faint">
-      <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-faint">
-        <span className={`rounded-full border px-2 py-0.5 font-semibold ${kindTone[item.kind]}`}>
-          {kindLabel}
-        </span>
-        {item.hackathon ? (
-          <span className="rounded-full border border-line-strong px-2 py-0.5">
-            {item.hackathon}
-          </span>
-        ) : null}
-        {item.award ? (
-          <span className="rounded-full border border-[#f6c21b]/40 bg-[#f6c21b]/10 px-2 py-0.5 font-semibold text-[#f6d35b] capitalize">
-            {item.award}
-          </span>
-        ) : null}
-        {item.stars ? (
-          <span className="ml-auto font-mono text-[11.5px]">★ {formatStars(item.stars)}</span>
-        ) : null}
-      </div>
-
-      <h2 className="mt-3 text-pretty text-[16.5px] font-semibold leading-snug text-ink">
-        {/* the stretched link makes the whole card open the item */}
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-lime/60"
-        >
-          {item.title}
-        </a>
-      </h2>
-      {item.author || detail.length > 0 ? (
-        <p className="mt-1 text-[12.5px] text-faint">
-          {[item.author ? `by ${item.author}` : null, ...detail].filter(Boolean).join(" · ")}
-        </p>
-      ) : null}
-      {item.summary ? (
-        <p className="mt-2.5 line-clamp-3 text-[13.5px] leading-relaxed text-muted">
-          {item.summary}
-        </p>
-      ) : null}
-
-      <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-4">
-        {chips.map((chip) => (
-          <span
-            key={chip}
-            className="rounded-md bg-code px-1.5 py-0.5 font-mono text-[11px] text-faint"
+    <article className="group relative flex gap-3.5 rounded-xl border border-line-strong bg-canvas p-4 transition hover:border-faint">
+      <ItemIcon item={item} />
+      <div className="min-w-0 flex-1">
+        <h3 className="flex items-start gap-1.5 text-[15px] font-semibold leading-snug text-ink">
+          {/* the stretched link makes the whole card open the item */}
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-w-0 text-pretty outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-lime/60"
           >
-            {chip}
-          </span>
-        ))}
-        {extra.length > 0 ? (
-          <span className="relative z-[1] ml-auto flex gap-3">
+            {item.title}
+          </a>
+          {item.award ? (
+            <span
+              title={`Hackathon ${item.award}`}
+              className="shrink-0 text-[12px] font-medium whitespace-nowrap text-[#f6d35b] capitalize"
+            >
+              🏆 {item.award}
+            </span>
+          ) : null}
+        </h3>
+        {item.summary ? (
+          <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.5] text-muted">{item.summary}</p>
+        ) : null}
+        {details.length > 0 || extra.length > 0 ? (
+          <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px] text-faint">
+            <span className="min-w-0 truncate">{details.join(" · ")}</span>
             {extra.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-lime transition hover:brightness-110"
+                className="relative z-[1] inline-flex items-center gap-0.5 font-medium text-muted transition hover:text-ink"
               >
                 {l.label}
                 <ArrowUpRight />
               </a>
             ))}
-          </span>
+          </p>
         ) : null}
       </div>
     </article>
