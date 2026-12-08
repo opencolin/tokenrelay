@@ -449,7 +449,8 @@ function Home() {
                   key={heroAgentIndex % 2 === 0 ? a.pill : a.command}
                   className="hero-agent-swap inline-block font-mono font-medium text-ink"
                 >
-                  {heroAgentIndex % 2 === 0 ? a.pill : a.command}
+                  {/* the two spellings of the same launcher: `relay claude` and its alias */}
+                  {heroAgentIndex % 2 === 0 ? `relay ${a.pill}` : a.command}
                 </span>
               </div>
             ))}
@@ -533,7 +534,10 @@ function Home() {
                 </div>
                 <div className="mt-4 flex items-baseline gap-2.5">
                   <h3 className="text-[17px] font-semibold text-ink">{a.name}</h3>
-                  <code className="font-mono text-[13px] text-violet">{a.command}</code>
+                  <code className="font-mono text-[13px] text-violet">relay {a.pill}</code>
+                  <span className="text-[12.5px] text-faint">
+                    or <code className="font-mono">{a.command}</code>
+                  </span>
                 </div>
                 <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{a.blurb}</p>
               </article>

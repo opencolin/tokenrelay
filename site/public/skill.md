@@ -30,13 +30,13 @@ Token Factory models. Follow these steps in order for the person who asked.
 
 5. **Finish with the commands they now have:**
 
-   | Command      | Runs                        |
-   | ------------ | --------------------------- |
-   | `reclaude`   | Claude Code                 |
-   | `recodex`    | Codex CLI                   |
-   | `reopencode` | OpenCode                    |
-   | `repi`       | Pi Code                     |
-   | `relay`      | An interactive agent picker |
+   | Command          | Short alias  | Runs                        |
+   | ---------------- | ------------ | --------------------------- |
+   | `relay claude`   | `reclaude`   | Claude Code                 |
+   | `relay codex`    | `recodex`    | Codex CLI                   |
+   | `relay opencode` | `reopencode` | OpenCode                    |
+   | `relay pi`       | `repi`       | Pi Code                     |
+   | `relay`          |              | An interactive agent picker |
 
    Each one injects Nebius settings for that run only; nothing is written to
    the agent's real config.
