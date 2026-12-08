@@ -49,7 +49,7 @@ export function SiteNav() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Builder Program
+            Get Credits
           </a>
           <a
             className="ml-1 inline-flex items-center gap-1.5 rounded-lg bg-violet px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-[0_1px_2px_rgba(10,10,10,.14),0_8px_20px_-8px_rgba(106,92,243,.7)] transition hover:brightness-[1.06] active:scale-[.98]"
@@ -89,7 +89,7 @@ export function SiteFooter() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Builder Program
+          Get Credits
         </a>
         <a
           className="transition hover:text-ink"
