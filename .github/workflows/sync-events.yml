@@ -1,8 +1,9 @@
-name: Sync events
+name: Sync events and projects
 
 # Refreshes site/src/data/events.json from nebius.com/events and the Luma
-# calendars (see scripts/sync-events.mjs) and commits it when the listing
-# changed. The push redeploys the site, so /events stays current without
+# calendars (scripts/sync-events.mjs) and site/src/data/hackathon-projects.json
+# from the hackathon sites (scripts/sync-projects.mjs), and commits them when
+# they changed. The push redeploys the site, so /events and /projects stay current without
 # anyone touching it.
 on:
   schedule:
@@ -38,21 +39,26 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-events.mjs
 
+      - name: Fetch hackathon projects
+        id: projects
+        continue-on-error: true
+        run: node scripts/sync-projects.mjs
+
       - name: Commit changes
         run: |
-          if git diff --quiet -- site/src/data/events.json; then
-            echo "No event changes."
+          git add -A site/src/data
+          if git diff --cached --quiet; then
+            echo "No changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/src/data/events.json
-          git commit -m "Update events listing"
+          git commit -m "Update events and hackathon projects"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Fail if a source could not be read
-        if: steps.scrape.outcome == 'failure'
+        if: steps.scrape.outcome == 'failure' || steps.projects.outcome == 'failure'
         run: |
-          echo "::error::At least one event source failed; see the scrape step."
+          echo "::error::At least one source failed; see the steps above."
           exit 1

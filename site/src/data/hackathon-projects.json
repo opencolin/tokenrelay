@@ -1,0 +1,158 @@
+{
+  "updatedAt": "2026-12-08T22:09:14.376Z",
+  "hackathons": [
+    {
+      "id": "physical-ai-sprint",
+      "name": "The Physical AI Sprint",
+      "tagline": "A one-day hackathon at the intersection of AI and the physical world, alongside Actuate SF.",
+      "date": "2026-08-17",
+      "hosts": [
+        "Nebius",
+        "NVIDIA",
+        "Antioch",
+        "Toloka"
+      ],
+      "url": "https://physical-ai-sprint.vercel.app",
+      "projects": [
+        {
+          "slug": "404team-work",
+          "title": "404team work",
+          "tagline": "Teleoperation of so-101 plus controlling follower arm in the simulation from the leader arm in the real world",
+          "url": "https://www.buildspace.tv/projects/404team-work.html",
+          "video": "https://youtube.com/shorts/V_S5wStHcHA?feature=share",
+          "teamSize": 3
+        },
+        {
+          "slug": "back-online",
+          "title": "Back Online",
+          "tagline": "Factory SRE is a mobile robotic first responder for factory downtime.",
+          "url": "https://www.buildspace.tv/projects/back-online.html",
+          "video": "https://docs.google.com/presentation/d/1SltuS0WSf85r2NrxoIQTg9RnrleQslzfWaoAbmGTNQE/edit?usp=sharing",
+          "teamSize": 4
+        },
+        {
+          "slug": "bruno-the-librarian",
+          "title": "Bruno - the Librarian",
+          "tagline": "An autonomous librarian that helps human staff manage libraries, retrieves requested books from shelves, and safely hands them to people.",
+          "url": "https://www.buildspace.tv/projects/bruno-the-librarian.html",
+          "video": "https://drive.google.com/file/d/1KmB55Sq3765Y6GyujLn3PyWTMForqEld/view",
+          "teamSize": 3
+        },
+        {
+          "slug": "collaborative-reference-frames-for-assistive-robotics",
+          "title": "Collaborative Reference Frames For Assistive Robotics",
+          "tagline": "Using Meta Glasses vision stream combined with an actuator camera to build corrective prompts for a VLA.",
+          "url": "https://www.buildspace.tv/projects/collaborative-reference-frames-for-assistive-robotics.html",
+          "video": "https://youtu.be/3yY9Vv15kDE?is=573CldcDN6bu3bMI",
+          "teamSize": 6
+        },
+        {
+          "slug": "desk-duster",
+          "title": "Desk Duster",
+          "tagline": "Our project cleans desks.",
+          "url": "https://www.buildspace.tv/projects/desk-duster.html",
+          "video": "https://lh3.googleusercontent.com/pw/AP1GczNjd5leM182316qBs3Vt9wsLixO0yHSRZdAHV6WWBem0QuOnatShvxxUBXqqHFxj8nLqgCI1LTWsTIt2WE_o7iOqQ0VpFOTMEriJw8Q-9AbvgsP2C5jgpC0KYRN5BrLFclp5e1EFuoB5ybz7hvZjVUT=m22",
+          "teamSize": 3
+        },
+        {
+          "slug": "edie-sees-you",
+          "title": "Edie Sees You",
+          "tagline": "Edie is a physical AI companion who sees what you're doing and responds in real time.",
+          "url": "https://www.buildspace.tv/projects/edie-sees-you.html",
+          "video": "https://youtu.be/CJysAI0ujyA?si=khjPKf7O54ji4fw4",
+          "teamSize": 1
+        },
+        {
+          "slug": "fastloop",
+          "title": "Fastloop",
+          "tagline": "fastloop is a physical ai control plane for authoring robot tasks in a 3d digital twin and running the same versioned contract through simulation and a real so-101.",
+          "url": "https://www.buildspace.tv/projects/fastloop.html",
+          "video": "https://drive.google.com/file/d/1qAQYP3ArDHB7BkjP_r4C7YKJCKBaTZ1M/view?usp=sharing",
+          "teamSize": 6
+        },
+        {
+          "slug": "humanoid-yoga-instructor",
+          "title": "Humanoid Yoga Instructor",
+          "tagline": "Yoga is thousands of years old, but in the last decade it's gone mainstream in the West.",
+          "url": "https://www.buildspace.tv/projects/humanoid-yoga-instructor.html",
+          "video": "https://youtu.be/1w1YG7n7nbE",
+          "teamSize": 6
+        },
+        {
+          "slug": "nemocode",
+          "title": "NemoCode",
+          "tagline": "Connect your coding agent to NVIDIA Nemotron and Cosmos on Nebius Token Factory — one install, four harnesses, config-free.",
+          "url": "https://www.buildspace.tv/projects/nemocode.html",
+          "repo": "https://github.com/buildspacetv/NemoCode",
+          "track": "Sim only",
+          "teamSize": 1
+        },
+        {
+          "slug": "physical-ai-perception-reasoning-action-pipeline-for-a-robot",
+          "title": "Physical AI Perception-Reasoning-Action Pipeline for a Robotic Arm",
+          "tagline": "Built and hardware-verified a SO-ARM101 control stack: real-time object detection via webcam (OpenCV) with tuned color/contour filtering, camera-to-robot coordinate calibration using forward",
+          "url": "https://www.buildspace.tv/projects/physical-ai-perception-reasoning-action-pipeline-for-a-robot.html",
+          "video": "https://drive.google.com/file/d/1GZ-XO0QhOkfM1r2gC53TjoredmeW7a4h/view?usp=drivesdk",
+          "teamSize": 2
+        },
+        {
+          "slug": "reflect-real-world-failure-led-embodied-continual-training",
+          "title": "REFLECT Real-world Failure-Led Embodied Continual Training",
+          "tagline": "Most robot policies are trained once, deployed once, and frozen — when reality diverges from simulation, the loop stops.",
+          "url": "https://www.buildspace.tv/projects/reflect-real-world-failure-led-embodied-continual-training.html",
+          "video": "https://drive.google.com/drive/folders/1WWDUR8f-wLWJMQLyoxJoEgmyIoDdE-gb?usp=sharing",
+          "teamSize": 2
+        },
+        {
+          "slug": "robot-skills-graph",
+          "title": "Robot skills graph",
+          "tagline": "A way to track skills and attempts for replay and learning",
+          "url": "https://www.buildspace.tv/projects/robot-skills-graph.html",
+          "video": "https://drive.google.com/file/d/1idB0sOAaXE7j-q0TEolJPSl3fbFVHWtf/view?usp=sharing",
+          "teamSize": 1
+        },
+        {
+          "slug": "saffron-procedural-saffron-harvesting-cell-reach-verified-gr",
+          "title": "SAFFRON - procedural saffron harvesting cell (reach verified, grasp not yet)",
+          "tagline": "Saffron is the most expensive crop on earth: a kilogram is ~150,000 crocus flowers, each hand-picked for exactly three red stigma threads.",
+          "url": "https://www.buildspace.tv/projects/saffron-procedural-saffron-harvesting-cell-reach-verified-gr.html",
+          "video": "https://github.com/agi-developr/saffron-physical-ai-sprint/raw/main/demo/saffron_harvest.mp4",
+          "repo": "https://github.com/agi-developr/saffron-physical-ai-sprint",
+          "teamSize": 1
+        },
+        {
+          "slug": "the-first-experiment",
+          "title": "The first experiment",
+          "tagline": "We were trying to get the arm move the object from one place to another.",
+          "url": "https://www.buildspace.tv/projects/the-first-experiment.html",
+          "video": "https://youtu.be/rrXMuq81Bjw",
+          "teamSize": 1
+        },
+        {
+          "slug": "tubot",
+          "title": "Tubot",
+          "tagline": "Identifying and picking tubes.",
+          "url": "https://www.buildspace.tv/projects/tubot.html",
+          "video": "https://youtube.com/shorts/ZYJicvqhOcs?is=AdIQWN_HzOhhLqTo",
+          "teamSize": 2
+        },
+        {
+          "slug": "v9-max",
+          "title": "V9 Max",
+          "tagline": "ONCE — show a robot once.",
+          "url": "https://www.buildspace.tv/projects/v9-max.html",
+          "video": "https://drive.google.com/file/d/1IL7sCb-UW8vPMsf4ThTDmF1xA8Us_VDk/view",
+          "teamSize": 1
+        },
+        {
+          "slug": "within-reach",
+          "title": "Within Reach",
+          "tagline": "Within Reach An assistive robotic system for people with limited upper-body mobility.",
+          "url": "https://www.buildspace.tv/projects/within-reach.html",
+          "video": "https://youtu.be/Lhc3lXwQI4o?si=CVWKCsAHhKHK5jdf",
+          "teamSize": 1
+        }
+      ]
+    }
+  ]
+}
