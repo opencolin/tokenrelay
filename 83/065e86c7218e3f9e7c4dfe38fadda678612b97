@@ -1,0 +1,59 @@
+README.md
+  s_23352fb6b84f67::t_cd6c8675f04661 80-84
+packages/cli/src/bin/tokenrelay.ts
+  s_9a8adeb22ce7e0::t_0d9abc7e8e0d2f 14-15,103-121,140,350
+packages/cli/src/lib/harness-registry.ts
+  s_9a8adeb22ce7e0::t_54b336abf7f1aa 9-13
+packages/cli/src/lib/harness.ts
+  s_9a8adeb22ce7e0::t_a96160e7ebf6f4 6-10,15-25,33-37,45-49,69-89
+packages/cli/src/lib/harnesses/copilot.ts
+  s_9a8adeb22ce7e0::t_ec8c7154b80a77 1-32
+packages/cli/src/lib/harnesses/crush.ts
+  s_9a8adeb22ce7e0::t_a741cd37c28f5b 1-68
+packages/cli/src/lib/harnesses/goose.ts
+  s_9a8adeb22ce7e0::t_989f70b5d46573 1-36
+packages/cli/src/lib/harnesses/kimi.ts
+  s_9a8adeb22ce7e0::t_91480d54b8ca80 1-65
+packages/cli/src/lib/harnesses/qwen.ts
+  s_9a8adeb22ce7e0::t_ae739d6a742de5 1-51
+packages/cli/src/lib/harnesses/spawned.ts
+  s_9a8adeb22ce7e0::t_1ed7f3dc367ba3 1-110
+site/latest.json
+  s_9a8adeb22ce7e0::t_75f63255d77efa 4-5
+site/public/llms.txt
+  s_9a8adeb22ce7e0::t_098c82069aeb18 67-71,255-256
+site/public/skill.md
+  s_23352fb6b84f67::t_e320483824119d 39-43
+site/src/routes/index.tsx
+  s_23352fb6b84f67::t_0e622782d11be9 25-33,555-572
+site/tokenrelay.js
+  s_9a8adeb22ce7e0::t_1be80cedbc3bec 3,5-6,8-11,13-17,19-25,27-56,58-68,70-73,76-78,80-81,83-85,87-90,92-111,113,115-116,118-120,122,124,127-130,134,154-155,161-163,165,168-170,172-173,175,177-180,213,255-258,260-263,265,268-272,274-275,302,304-305,307-308,314-325,329-330,334-338,341-346,352,360-362,364,366,368,401-403,413-417,422,441,443,453-457
+packages/cli/src/lib/commands/global.ts
+  s_9a8adeb22ce7e0::t_066b1e3046de62 54-58,63,180-182
+packages/tests/src/spawned-harnesses.test.ts
+  s_9a8adeb22ce7e0::t_070762f0b78e49 1-93
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "83065e86c7218e3f9e7c4dfe38fadda678612b97",
+  "prompts": {},
+  "sessions": {
+    "s_23352fb6b84f67": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "921599aa-79a1-4c8e-b222-62429da2d73b",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    },
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
