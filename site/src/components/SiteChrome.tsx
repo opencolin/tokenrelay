@@ -21,7 +21,8 @@ export function SiteNav() {
         rel="noopener noreferrer"
         className="mx-[calc(50%-50vw)] flex items-center justify-center gap-2 border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime transition hover:bg-lime/15"
       >
-        🎁 New: $25 in Token Factory credits + $25 in Tavily credits for new accounts — claim yours
+        🎁 Nebius AI Builder Program: $125 in credits across Token Factory, AI Cloud, Tavily and
+        Toloka — join free
         <ArrowUpRight />
       </a>
       <header className="flex items-center gap-3 py-5">
@@ -49,6 +50,14 @@ export function SiteNav() {
             href={libraryUrl}
           >
             Library
+          </a>
+          <a
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink lg:block"
+            href={freeCreditsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Builder Program
           </a>
           <Link
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
@@ -103,6 +112,14 @@ export function SiteFooter() {
         </a>
         <a className="transition hover:text-ink" href={libraryUrl}>
           Library
+        </a>
+        <a
+          className="transition hover:text-ink"
+          href={freeCreditsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Builder Program
         </a>
         <Link className="transition hover:text-ink" to="/showcase">
           Showcase

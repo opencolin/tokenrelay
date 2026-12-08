@@ -2,11 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "../components/HeroRobot";
+import { BuilderProgram } from "../components/BuilderProgram";
 import { ModelsSection } from "../components/ModelsSection";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
   ArrowUpRight,
-  freeCreditsUrl,
   nebiusApiKeysUrl,
   SiteFooter,
   SiteNav,
@@ -599,35 +599,8 @@ function Home() {
           </div>
         </section>
 
-        {/* FREE CREDITS */}
-        <section className="relative mt-20 overflow-hidden rounded-2xl bg-[linear-gradient(150deg,var(--color-surface)_0%,var(--color-surface-2)_100%)] px-8 py-10 text-center ring-1 ring-lime/25 max-[520px]:px-5">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-20 left-1/2 size-64 -translate-x-1/2 rounded-full bg-lime/15 blur-3xl"
-          />
-          <div className="relative">
-            <span className="inline-flex items-center gap-2 rounded-full bg-lime/[.12] px-3 py-1 text-[12px] font-semibold tracking-[0.08em] text-lime uppercase">
-              Limited-time promo
-            </span>
-            <h2 className="mx-auto mt-4 max-w-[560px] text-balance text-[28px] font-semibold tracking-tight text-white">
-              Start with <span className="text-lime">$25 + $25 in free credits</span>
-            </h2>
-            <p className="mx-auto mt-3 max-w-[520px] text-[15px] leading-relaxed text-white/65">
-              The Nebius builders program gives new accounts $25 in Token Factory credits and $25 in
-              Tavily credits — millions of GLM-5.4 tokens plus the live web search the relay runs on
-              Tavily.
-            </p>
-            <a
-              href={freeCreditsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-1.5 rounded-lg bg-lime px-5 py-2.5 text-[13.5px] font-semibold text-surface transition hover:brightness-[1.03] active:scale-[.98]"
-            >
-              Claim your free credits
-              <ArrowUpRight />
-            </a>
-          </div>
-        </section>
+        {/* BUILDER PROGRAM */}
+        <BuilderProgram />
 
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">
