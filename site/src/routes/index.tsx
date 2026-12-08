@@ -347,7 +347,7 @@ function Home() {
                 >
                   {(
                     [
-                      ["terminal", "Terminal"],
+                      ["terminal", "Install via Terminal"],
                       ["agent", "Ask your agent"],
                     ] as const
                   ).map(([mode, label]) => (
