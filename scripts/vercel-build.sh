@@ -18,3 +18,6 @@ if ! command -v bun >/dev/null 2>&1; then
 fi
 
 pnpm build:site:preview
+
+# Report AI-agent visits to Lightsage (no-op without LIGHTSAGE_API_KEY).
+node scripts/add-agent-tracking.mjs

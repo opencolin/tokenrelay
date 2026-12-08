@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@lightsage/agent-tracker": "0.1.19",
     "@tanstack/react-router": "^1.170.42",
     "@tanstack/react-start": "^1.168.61",
     "@tokenrelay/models": "workspace:*",
