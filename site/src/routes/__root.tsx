@@ -9,7 +9,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Token Relay - GLM-5.4 for Claude Code, Codex, OpenCode & Pi Code",
+        title: "Token Relay - GLM-5.4 for Claude Code, Codex, OpenCode & Pi Code | Compute.Coffee",
       },
       {
         name: "description",
@@ -24,6 +24,7 @@ export const Route = createRootRoute({
       },
       { property: "og:image", content: "/nebius-token-factory.png" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Compute.Coffee" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Token Relay" },
       { name: "twitter:image", content: "/nebius-token-factory.png" },
