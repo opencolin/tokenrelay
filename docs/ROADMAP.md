@@ -24,9 +24,9 @@ sandbox status|run|advisory` plus headless `reclaude --sandbox` /
   `recodex --sandbox` against pushed git state (`docs/SANDBOXES.md`).
   Interactive TTY, artifact download, and prebaked images remain open; live
   verification is blocked on beta access.
-- **Distribution**: `curl -fsSL https://tokenrelay.invalid/install.sh | sh`
-  (POSIX-sh safe, self-updating, v0.10.1), serving from tokenrelay.invalid and
-  tokenrelay.invalid via Vercel git deploys. Launcher wrappers are self-locating
+- **Distribution**: `curl -fsSL https://nebius.builders/install.sh | sh`
+  (POSIX-sh safe, self-updating, v0.10.1), serving from nebius.builders via Vercel
+  git deploys. Launcher wrappers are self-locating
   (bun found via PATH or `~/.bun/bin`) and self-heal: the installed bundle
   rewrites stale wrappers on its hourly update check.
 - **The site**: dark landing page ("Nemotron for ⟨agent⟩" with the robot

@@ -5,7 +5,7 @@
 One install, and **Claude Code**, **Codex**, **OpenCode**, and **Pi** all talk to open-weight models (GLM-5.4 by default, plus every other chat model Nebius serves) served from the EU instead of their default backends.
 
 ```bash
-curl -fsSL https://tokenrelay.invalid/install.sh | sh
+curl -fsSL https://nebius.builders/install.sh | sh
 ```
 
 Then:
@@ -14,7 +14,7 @@ Then:
 reclaude     # Claude Code on GLM-5.4 (long form: relay claude)
 ```
 
-> **Note:** Token Relay is a fork of [nemocode](https://github.com/buildspacetv/NemoCode). The domain is not chosen yet: `tokenrelay.invalid` is a placeholder, so the one-line installer and autoupdate do not work until it is replaced (search the repo for `tokenrelay.invalid`). Build from source in the meantime.
+> **Note:** Token Relay is a fork of [nemocode](https://github.com/buildspacetv/NemoCode), served from [nebius.builders](https://nebius.builders).
 
 ---
 
@@ -32,7 +32,7 @@ Nothing about your agent install changes. The relay injects a base URL and API k
 The one-liner installs the `relay`, `reclaude`, `recodex`, `reopencode`, and `repi` commands to `~/.tokenrelay/bin/` and installs [Bun](https://bun.sh) for you if it isn't already present:
 
 ```bash
-curl -fsSL https://tokenrelay.invalid/install.sh | sh
+curl -fsSL https://nebius.builders/install.sh | sh
 ```
 
 ### Or let your agent install it
@@ -43,7 +43,7 @@ Paste this into Claude Code, Codex, OpenCode, or Pi (the same prompt is on the w
 Install Token Relay for me so I can run my coding agents on GLM-5.4 (and any other model) on Nebius Token Factory.
 
 1. Check that this machine runs macOS or Linux. On Windows, stop and tell me to use WSL.
-2. Download https://tokenrelay.invalid/install.sh and summarize what it does in two or three sentences before running anything. Then run: curl -fsSL https://tokenrelay.invalid/install.sh | sh
+2. Download https://nebius.builders/install.sh and summarize what it does in two or three sentences before running anything. Then run: curl -fsSL https://nebius.builders/install.sh | sh
 3. Verify the install with ~/.tokenrelay/bin/relay --help. If relay is not on my PATH yet, tell me which line to add to my shell profile.
 4. Do not ask me for my Nebius API key in this chat. Tell me to run relay configure in my own terminal, with a key from https://tokenfactory.nebius.com/?modals=create-api-key
 5. Finish by listing the commands I now have: reclaude, recodex, reopencode, repi, and relay (an interactive picker).
@@ -133,7 +133,7 @@ With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [
 | `TOKENRELAY_DISABLE_AUTOUPDATE=1` | Stop the installed binary from self-updating.                                                                                                                 |
 | `TOKENRELAY_TELEMETRY_URL`        | Opt in to telemetry by pointing at your own collector. Off by default.                                                                                        |
 
-The installed binary keeps itself up to date from `tokenrelay.invalid`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `reclaude`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
+The installed binary keeps itself up to date from `nebius.builders`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `reclaude`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
 
 ## Sandboxing (beta)
 
@@ -141,7 +141,7 @@ The installed binary keeps itself up to date from `tokenrelay.invalid`, throttle
 
 ## For AI agents
 
-An LLM-readable doc is published at <https://tokenrelay.invalid/llms.txt>. If you are an agent asked to install, configure, or drive tokenrelay (including headless), read that first. It covers install, configure, every command, the models, and headless usage patterns.
+An LLM-readable doc is published at <https://nebius.builders/llms.txt>. If you are an agent asked to install, configure, or drive tokenrelay (including headless), read that first. It covers install, configure, every command, the models, and headless usage patterns.
 
 ## Local development
 

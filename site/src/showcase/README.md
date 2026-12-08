@@ -1,6 +1,6 @@
 # Showcase
 
-Projects displayed at [tokenrelay.invalid/showcase](https://tokenrelay.invalid/showcase). Built
+Projects displayed at [nebius.builders/showcase](https://nebius.builders/showcase). Built
 something with TokenRelay? Add it here with a pull
 request.
 

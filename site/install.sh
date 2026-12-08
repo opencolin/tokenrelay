@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tokenrelay installer.
 #
-#   curl -fsSL https://tokenrelay.invalid/install.sh | sh
+#   curl -fsSL https://nebius.builders/install.sh | sh
 #
 # Installs the tokenrelay CLI as a Bun-target JS bundle at
 # ~/.tokenrelay/bin/tokenrelay.js, with a `relay` wrapper script on
@@ -16,7 +16,7 @@ set -eu
 # dash on Debian/Ubuntu. Enable it only where the shell supports it.
 if (set -o pipefail) 2>/dev/null; then set -o pipefail; fi
 
-ORIGIN="${TOKENRELAY_ORIGIN:-https://tokenrelay.invalid}"
+ORIGIN="${TOKENRELAY_ORIGIN:-https://nebius.builders}"
 INSTALL_DIR="${TOKENRELAY_HOME:-$HOME/.tokenrelay}"
 BIN_DIR="$INSTALL_DIR/bin"
 
