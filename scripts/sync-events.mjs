@@ -105,6 +105,19 @@ export function durationMs(text) {
   return ((Number(d) * 24 + Number(h)) * 60 + Number(m)) * 60_000 + Number(sec) * 1000;
 }
 
+/**
+ * A coordinate rounded to one decimal (about 10 km): enough to answer "is this
+ * near me", without pinning down venues whose address is for guests only.
+ */
+export function approximateCoordinate(coordinate) {
+  const lat = Number(coordinate?.latitude);
+  const lon = Number(coordinate?.longitude);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return {};
+  }
+  return { lat: Math.round(lat * 10) / 10, lon: Math.round(lon * 10) / 10 };
+}
+
 /** One entry of a Luma calendar listing → a normalized event, or null. */
 export function normalizeLumaEntry(entry, sourceId) {
   const event = entry?.event;
@@ -150,6 +163,7 @@ export function normalizeLumaEntry(entry, sourceId) {
     online,
     image: httpsUrl(event.cover_url),
     host: clip(entry.calendar?.name, 80),
+    ...approximateCoordinate(event.coordinate),
     sources: [sourceId],
   };
 }

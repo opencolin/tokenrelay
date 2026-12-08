@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:00:46.825Z",
+  "updatedAt": "2026-12-08T22:25:00.746Z",
   "sources": [
     {
       "id": "nebius",
@@ -104,6 +104,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/ke/67ba66c1-86d0-49f7-a307-6b59b92e43ef.png",
       "host": "Nebius for Startups",
+      "lat": 35.7,
+      "lon": 139.7,
       "sources": [
         "nebius-startups"
       ]
@@ -121,6 +123,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/gq/f9cab5a5-011c-47c7-a6bf-9521fca7155c.jpg",
       "host": "Nebius for Startups",
+      "lat": 33.8,
+      "lon": -84.4,
       "sources": [
         "nebius-startups"
       ]
@@ -156,6 +160,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/j2/35a60ed9-4cfe-4160-bb4b-1c1f41033863.png",
       "host": "+81Builders",
+      "lat": 35.7,
+      "lon": 139.7,
       "sources": [
         "nebius-community"
       ]
@@ -173,6 +179,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/m2/cc98fca9-c076-4103-a150-485365c16da8.jpg",
       "host": "MERRY SHIPMAS 🎄",
+      "lat": 13,
+      "lon": 77.7,
       "sources": [
         "nebius-community"
       ]
@@ -190,6 +198,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/os/c12c0ded-bae8-4e36-a1df-cda0f5761b1d.jpg",
       "host": "MERRY SHIPMAS 🎄",
+      "lat": 51.5,
+      "lon": -0.2,
       "sources": [
         "nebius-community"
       ]
@@ -223,6 +233,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/af/4f92a919-52db-43d5-9823-5d2bc7bb4c1c.png",
       "host": "Claude Community Events",
+      "lat": 30.3,
+      "lon": -97.7,
       "sources": [
         "tavily"
       ]
@@ -240,6 +252,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/kh/6c597403-d9e4-4838-94e3-091faee9910f.png",
       "host": "Claude Community Events",
+      "lat": 47.6,
+      "lon": -122.3,
       "sources": [
         "tavily"
       ]
@@ -257,6 +271,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/77/c4c02ba5-bdad-4a4e-82d7-c6879ddba184.png",
       "host": "Claude Community Events",
+      "lat": 25.8,
+      "lon": -80.2,
       "sources": [
         "tavily"
       ]
@@ -274,6 +290,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/76/e702f757-c2a1-45b1-9261-725edcf2f9d1.png",
       "host": "Claude Community Events",
+      "lat": 42.3,
+      "lon": -83.1,
       "sources": [
         "tavily"
       ]
@@ -291,6 +309,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/75/f1f17e40-00c8-430c-af6a-9a692c10ed2b.png",
       "host": "Claude Community Events",
+      "lat": 41.9,
+      "lon": -87.6,
       "sources": [
         "tavily"
       ]
@@ -308,6 +328,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/wy/6bd376b6-7b5c-4c78-adec-66ddf233fc19.png",
       "host": "Claude Community Events",
+      "lat": 33.8,
+      "lon": -84.4,
       "sources": [
         "tavily"
       ]
@@ -325,6 +347,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/33/02bc67e9-4a69-4aba-b1b2-166e25d8e142.png",
       "host": "Claude Community Events",
+      "lat": 35.8,
+      "lon": -78.7,
       "sources": [
         "tavily"
       ]
@@ -342,6 +366,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/t5/ea04527d-f570-47a3-9fbc-1adf73086d14.png",
       "host": "Claude Community Events",
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "tavily"
       ]
@@ -375,6 +401,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/0a/ecd65271-9579-4243-af94-ca60b4376bb1.jpg",
       "host": "MERRY SHIPMAS 🎄",
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "nebius-community"
       ]
@@ -406,6 +434,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/zr/1a50e93b-aadd-4eb9-8a8c-657342c5becb.jpg",
       "host": "MERRY SHIPMAS 🎄",
+      "lat": 40.7,
+      "lon": -73.9,
       "sources": [
         "nebius-community"
       ]
@@ -439,6 +469,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/a9/f7923c2e-6376-477e-8824-819b1ecab595.png",
       "host": "SpaceXSI for Kochi, India",
+      "lat": 10,
+      "lon": 76.4,
       "sources": [
         "tavily"
       ]
@@ -456,6 +488,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/91/a0662d47-6070-4c05-8b92-be8690758edf.png",
       "host": "21Moons",
+      "lat": 59.3,
+      "lon": 18.1,
       "sources": [
         "tavily"
       ]
@@ -519,6 +553,8 @@
       "online": false,
       "image": "https://images.lumacdn.com/uploads/d6/84d756ac-9172-4766-85da-04337134c86b.png",
       "host": "Team Telos",
+      "lat": 37.8,
+      "lon": -122.3,
       "sources": [
         "tavily"
       ]

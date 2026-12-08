@@ -184,6 +184,15 @@ describe("sync-events", () => {
     expect(merged[0].sources).toEqual(["nebius", "nebius-community", "tavily"]);
   });
 
+  it("keeps only an approximate coordinate", () => {
+    expect(sync.approximateCoordinate({ latitude: 35.68611855, longitude: 139.72141814 })).toEqual({
+      lat: 35.7,
+      lon: 139.7,
+    });
+    expect(sync.approximateCoordinate(null)).toEqual({});
+    expect(sync.approximateCoordinate({ latitude: 200, longitude: 0 })).toEqual({});
+  });
+
   it("parses ISO durations", () => {
     expect(sync.durationMs("P0Y0M0DT12H0M0S")).toBe(12 * 3600_000);
     expect(sync.durationMs("P0Y0M6DT1H30M0S")).toBe((6 * 24 + 1.5) * 3600_000);

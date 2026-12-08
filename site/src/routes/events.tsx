@@ -23,6 +23,9 @@ type EventItem = {
   host?: string;
   type?: string;
   description?: string;
+  /** approximate (about 10 km), when the source publishes one */
+  lat?: number;
+  lon?: number;
   sources: string[];
 };
 
@@ -80,11 +83,71 @@ export const Route = createFileRoute("/events")({
 
 function Events() {
   const [active, setActive] = useState<string | null>(null);
+  // Location filter: a typed city, or the visitor's own position. The position
+  // never leaves the browser; it is only compared with each event's
+  // approximate coordinate here.
+  const [locationOpen, setLocationOpen] = useState(false);
+  const [city, setCity] = useState("");
+  const [position, setPosition] = useState<{ lat: number; lon: number } | null>(null);
+  const [radiusKm, setRadiusKm] = useState(150);
+  const [geoState, setGeoState] = useState<"idle" | "asking" | "denied" | "unavailable">("idle");
 
-  const visible = useMemo(
-    () => (active ? events.filter((e) => e.sources.includes(active)) : events),
-    [active],
-  );
+  const requestPosition = () => {
+    if (!("geolocation" in navigator)) {
+      setGeoState("unavailable");
+      return;
+    }
+    setGeoState("asking");
+    navigator.geolocation.getCurrentPosition(
+      (result) => {
+        setPosition({ lat: result.coords.latitude, lon: result.coords.longitude });
+        setCity("");
+        setGeoState("idle");
+      },
+      (error) => setGeoState(error.code === error.PERMISSION_DENIED ? "denied" : "unavailable"),
+      { maximumAge: 600_000, timeout: 15_000 },
+    );
+  };
+
+  const clearLocation = () => {
+    setCity("");
+    setPosition(null);
+    setGeoState("idle");
+  };
+
+  const visible = useMemo(() => {
+    const wanted = city.trim().toLowerCase();
+    const placed = (e: EventItem) => e.lat !== undefined && e.lon !== undefined;
+    const near = (e: EventItem) =>
+      position !== null &&
+      placed(e) &&
+      distanceKm(position, { lat: e.lat as number, lon: e.lon as number }) <= radiusKm;
+    // Some listings give a city but no coordinates. Near-me mode keeps those
+    // whose city is one that a placed nearby event is in.
+    const nearbyCities = new Set(
+      position
+        ? events
+            .filter(near)
+            .map(cityOf)
+            .filter((name): name is string => !!name)
+        : [],
+    );
+    return events.filter((event) => {
+      if (active && !event.sources.includes(active)) return false;
+      if (position) {
+        if (event.online) return false;
+        if (placed(event)) return near(event);
+        const name = cityOf(event);
+        return name !== undefined && nearbyCities.has(name);
+      }
+      if (wanted) {
+        return `${event.location ?? ""} ${event.title}`.toLowerCase().includes(wanted);
+      }
+      return true;
+    });
+  }, [active, city, position, radiusKm]);
+
+  const locationActive = Boolean(position || city.trim());
 
   const months = useMemo(() => {
     const groups = new Map<string, EventItem[]>();
@@ -151,13 +214,96 @@ function Events() {
               onClick={() => setActive(active === source.id ? null : source.id)}
             />
           ))}
+          <button
+            type="button"
+            aria-expanded={locationOpen}
+            aria-controls="location-filter"
+            onClick={() => setLocationOpen(!locationOpen)}
+            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition ${
+              locationActive
+                ? "border-lime/50 bg-lime/15 text-lime"
+                : "border-line-strong bg-white/[.04] text-muted hover:border-faint hover:text-ink"
+            }`}
+          >
+            <PinMark />
+            {position
+              ? `Within ${radiusKm} km of you`
+              : city.trim()
+                ? city.trim()
+                : "Filter by location"}
+          </button>
         </div>
+
+        {locationOpen ? (
+          <div
+            id="location-filter"
+            className="mx-auto mt-3 max-w-[640px] rounded-2xl border border-line-strong bg-canvas p-4"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={requestPosition}
+                disabled={geoState === "asking"}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-lime px-3.5 py-2 text-[13px] font-semibold text-surface transition hover:brightness-[1.03] disabled:opacity-60"
+              >
+                <PinMark />
+                {geoState === "asking" ? "Finding you…" : "Use my location"}
+              </button>
+              <span className="text-[12.5px] text-faint">or</span>
+              <input
+                type="text"
+                value={city}
+                onChange={(e) => {
+                  setCity(e.target.value);
+                  setPosition(null);
+                }}
+                placeholder="Enter a city or country"
+                aria-label="City or country"
+                className="min-w-0 flex-1 rounded-lg border border-line-strong bg-code px-3 py-2 text-[13.5px] text-ink outline-none transition placeholder:text-faint focus:border-lime/60"
+              />
+              {position ? (
+                <select
+                  aria-label="Distance"
+                  value={radiusKm}
+                  onChange={(e) => setRadiusKm(Number(e.target.value))}
+                  className="rounded-lg border border-line-strong bg-code px-2.5 py-2 text-[13px] text-muted outline-none"
+                >
+                  {[50, 150, 500, 1500].map((km) => (
+                    <option key={km} value={km}>
+                      {km} km
+                    </option>
+                  ))}
+                </select>
+              ) : null}
+              {locationActive ? (
+                <button
+                  type="button"
+                  onClick={clearLocation}
+                  className="text-[13px] font-medium text-lime transition hover:brightness-110"
+                >
+                  Clear
+                </button>
+              ) : null}
+            </div>
+            <p className="mt-2.5 text-[12.5px] leading-relaxed text-faint" aria-live="polite">
+              {geoState === "denied"
+                ? "Location access was declined. Type a city instead."
+                : geoState === "unavailable"
+                  ? "Your location isn't available right now. Type a city instead."
+                  : position
+                    ? "Showing in-person events near you. A few listings have no map location and are matched by city name, so try typing a city if something is missing."
+                    : "Your location stays in your browser; it is only used to sort out which events are close."}
+            </p>
+          </div>
+        ) : null}
 
         {/* LIST */}
         <section className="mt-10 mb-10">
           {months.length === 0 ? (
             <p className="rounded-2xl border border-line-strong bg-canvas p-10 text-center text-[15px] text-muted">
-              Nothing scheduled here right now. Check the calendars below for what's next.
+              {locationActive
+                ? "Nothing coming up there yet. Try a wider distance or another city, or clear the location filter."
+                : "Nothing scheduled here right now. Check the calendars below for what's next."}
             </p>
           ) : (
             months.map(([key, items]) => (
@@ -202,6 +348,36 @@ function Events() {
         <SiteFooter />
       </div>
     </div>
+  );
+}
+
+/** The city part of "San Francisco, CA" or "Munich, Germany", lowercased. */
+function cityOf(event: EventItem) {
+  const name = event.location?.split(",")[0]?.trim().toLowerCase();
+  return name && name !== "online" ? name : undefined;
+}
+
+/** Great-circle distance between two points, in kilometres. */
+function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLon = rad(b.lon - a.lon);
+  const h =
+    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+function PinMark() {
+  return (
+    <svg className="size-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="2" />
+    </svg>
   );
 }
 
