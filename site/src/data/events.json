@@ -1,0 +1,527 @@
+{
+  "updatedAt": "2026-12-08T22:00:46.825Z",
+  "sources": [
+    {
+      "id": "nebius",
+      "label": "Nebius",
+      "url": "https://nebius.com/events"
+    },
+    {
+      "id": "nebius-community",
+      "label": "Nebius Developer Community",
+      "url": "https://luma.com/nebiusglobal"
+    },
+    {
+      "id": "nebius-startups",
+      "label": "Nebius for Startups",
+      "url": "https://luma.com/nebius.startups"
+    },
+    {
+      "id": "tavily",
+      "label": "Tavily",
+      "url": "https://luma.com/eventstavily"
+    }
+  ],
+  "events": [
+    {
+      "id": "nebius:neurips-2026",
+      "title": "NeurIPS 2026",
+      "url": "https://nebius.com/events/neurips-2026",
+      "start": "2026-12-06T00:00:00.000Z",
+      "end": "2026-12-12T23:59:59.000Z",
+      "day": "2026-12-06",
+      "endDay": "2026-12-12",
+      "location": "Sydney, Australia",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/934c56c6-b461-4117-b4d6-8857bc0bb847/conference-external.jpg?cache-buster=2024-12-27T12:11:04.828Z",
+      "type": "Conference",
+      "description": "NeurIPS, the Conference on Neural Information Processing Systems, is one of the largest and most influential AI research conferences, bringing together researchers, engineers and founders from around the world. This yea…",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "nebius:fortune-brainstorm-ai-2026",
+      "title": "Fortune Brainstorm AI 2026: AI Eats the World",
+      "url": "https://nebius.com/events/fortune-brainstorm-ai-2026",
+      "start": "2026-12-07T00:00:00.000Z",
+      "end": "2026-12-08T23:59:59.000Z",
+      "day": "2026-12-07",
+      "endDay": "2026-12-08",
+      "location": "San Francisco, CA, USA",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/448794f1-6a35-4596-a4c8-8f1dff09319a/conference%20%281%29.jpg?cache-buster=2025-09-11T12:30:35.015Z",
+      "type": "Conference",
+      "description": "Join AI founders, investors, and enterprise leaders at Fortune Brainstorm AI 2026. Explore AI's future and business impact.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "nebius:gartner-conference-2026",
+      "title": "Gartner IT Infrastructure, Operations & Cloud Strategies Conference 2026",
+      "url": "https://nebius.com/events/gartner-conference-2026",
+      "start": "2026-12-08T00:00:00.000Z",
+      "end": "2026-12-10T23:59:59.000Z",
+      "day": "2026-12-08",
+      "endDay": "2026-12-10",
+      "location": "Las Vegas, USA",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/448794f1-6a35-4596-a4c8-8f1dff09319a/conference%20%281%29.jpg?cache-buster=2025-09-11T12:30:35.015Z",
+      "type": "Conference",
+      "description": "Gartner IOCS Conference brings together IT infrastructure, operations, and cloud leaders to master cloud infrastructure, optimize costs, strengthen disaster recovery resilience, and lead in the age of agentic AI.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "nebius:gitex-global-dubai",
+      "title": "GITEX Global 2026",
+      "url": "https://nebius.com/events/gitex-global-dubai",
+      "start": "2026-12-08T00:00:00.000Z",
+      "end": "2026-12-11T23:59:59.000Z",
+      "day": "2026-12-08",
+      "endDay": "2026-12-11",
+      "location": "Dubai, UAE",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/448794f1-6a35-4596-a4c8-8f1dff09319a/conference%20%281%29.jpg?cache-buster=2025-09-11T12:30:35.015Z",
+      "type": "Conference",
+      "description": "In December, GITEX Global will bring together the decision-makers shaping the future of AI, cloud, and data centres at Expo City Dubai.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "luma:evt-EfAporqfwGV7J4n",
+      "title": "The Physical AI Table: Founders/Researchers フィジカルAI・テーブル",
+      "url": "https://luma.com/1wkj2gqy",
+      "start": "2026-12-10T08:30:00.000Z",
+      "end": "2026-12-10T11:30:00.000Z",
+      "day": "2026-12-10",
+      "endDay": "2026-12-10",
+      "time": "5:30 PM GMT+9",
+      "location": "Minato City, Japan",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/ke/67ba66c1-86d0-49f7-a307-6b59b92e43ef.png",
+      "host": "Nebius for Startups",
+      "sources": [
+        "nebius-startups"
+      ]
+    },
+    {
+      "id": "luma:evt-GWicnveFRy3sVBV",
+      "title": "Nebius Basecamp @ NeurIPS Atlanta",
+      "url": "https://luma.com/nebiusneuripsatl",
+      "start": "2026-12-10T18:30:00.000Z",
+      "end": "2026-12-12T01:30:00.000Z",
+      "day": "2026-12-10",
+      "endDay": "2026-12-11",
+      "time": "1:30 PM EST",
+      "location": "Atlanta, GA",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/gq/f9cab5a5-011c-47c7-a6bf-9521fca7155c.jpg",
+      "host": "Nebius for Startups",
+      "sources": [
+        "nebius-startups"
+      ]
+    },
+    {
+      "id": "nebius:ai-gluhwein-munich",
+      "title": "AI & Glühwein. Munich edition",
+      "url": "https://nebius.com/events/ai-gluhwein-munich",
+      "start": "2026-12-10T20:00:00.000Z",
+      "end": "2026-12-10T20:00:00.000Z",
+      "day": "2026-12-10",
+      "endDay": "2026-12-10",
+      "time": "9:00 PM UTC+1",
+      "location": "Munich, Germany",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/9e9e6b95-a1d5-45f2-ab9b-23e87ddb2454/meetup%20%281%29.jpg?cache-buster=2025-09-11T12:29:48.434Z",
+      "type": "Meetup",
+      "description": "We’re bringing hot Glühwein, warm waffles, a Christmas tree and one good reason to leave the house: the people. Join us for a festive evening with Berlin’s AI community, with one big conversation under the tree and plen…",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "luma:evt-0U2ufJfASFJWEdr",
+      "title": "Applied AI Hackathon Tokyo – アプライドAIハッカソン",
+      "url": "https://luma.com/zw9ciuhc",
+      "start": "2026-12-12T00:30:00.000Z",
+      "end": "2026-12-12T08:30:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "9:30 AM GMT+9",
+      "location": "Shinjuku City, Japan",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/j2/35a60ed9-4cfe-4160-bb4b-1c1f41033863.png",
+      "host": "+81Builders",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "luma:evt-9SSeKWO9ER3o6fZ",
+      "title": "Merry Shipmas · Bengaluru",
+      "url": "https://luma.com/t1bhjc0d",
+      "start": "2026-12-12T04:30:00.000Z",
+      "end": "2026-12-12T12:30:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "10:00 AM GMT+5:30",
+      "location": "Bengaluru, India",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/m2/cc98fca9-c076-4103-a150-485365c16da8.jpg",
+      "host": "MERRY SHIPMAS 🎄",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "luma:evt-R5XwQJgZBuhmng3",
+      "title": "Merry Shipmas · London",
+      "url": "https://luma.com/287lbg3w",
+      "start": "2026-12-12T10:00:00.000Z",
+      "end": "2026-12-12T18:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "10:00 AM GMT",
+      "location": "London, United Kingdom",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/os/c12c0ded-bae8-4e36-a1df-cda0f5761b1d.jpg",
+      "host": "MERRY SHIPMAS 🎄",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "luma:evt-6VuYURffPpmQW9G",
+      "title": "New York | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-uryj",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T21:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "12:00 PM EST",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/2e/8a9943c9-37a6-4d54-a033-420cdfbb5c66.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-dj9Vm96NJHBvpR7",
+      "title": "Austin | Claude Community × Tavily Build Day",
+      "url": "https://luma.com/claude-s10y",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "11:00 AM CST",
+      "location": "Austin, TX",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/af/4f92a919-52db-43d5-9823-5d2bc7bb4c1c.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-Fa04I17hVUZ4XJb",
+      "title": "Seattle | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-74no",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "9:00 AM PST",
+      "location": "Seattle, WA",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/kh/6c597403-d9e4-4838-94e3-091faee9910f.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-GvLZIh7SXzpDyIy",
+      "title": "Miami | Claude Community × Tavily Build Day",
+      "url": "https://luma.com/claude-0cet",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "12:00 PM EST",
+      "location": "Miami, FL",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/77/c4c02ba5-bdad-4a4e-82d7-c6879ddba184.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-HiVTwTcDY0mw1UY",
+      "title": "Detroit | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-detroit-tavily",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T21:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "12:00 PM EST",
+      "location": "Detroit, MI",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/76/e702f757-c2a1-45b1-9261-725edcf2f9d1.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-iC9rdSDgBSyHBw9",
+      "title": "Chicago | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-zrbb",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "11:00 AM CST",
+      "location": "Chicago, IL",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/75/f1f17e40-00c8-430c-af6a-9a692c10ed2b.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-jb5VlonZ1ffwJOC",
+      "title": "Atlanta | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-h4yu",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "12:00 PM EST",
+      "location": "Atlanta, GA",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/wy/6bd376b6-7b5c-4c78-adec-66ddf233fc19.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-PoGgIrEnDej8h5F",
+      "title": "Durham | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-3xkc",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T23:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "12:00 PM EST",
+      "location": "Cary, NC",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/33/02bc67e9-4a69-4aba-b1b2-166e25d8e142.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-xJxmmTLwB40R65d",
+      "title": "San Francisco | Claude Community x Tavily Build Day",
+      "url": "https://luma.com/claude-exgt",
+      "start": "2026-12-12T17:00:00.000Z",
+      "end": "2026-12-12T21:30:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "9:00 AM PST",
+      "location": "San Francisco, CA",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/t5/ea04527d-f570-47a3-9fbc-1adf73086d14.png",
+      "host": "Claude Community Events",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-7KrdLibm9384q2k",
+      "title": "Merry Shipmas · Online",
+      "url": "https://luma.com/26pn0mh3",
+      "start": "2026-12-12T18:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-19",
+      "time": "10:00 AM PST",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/fu/40f345d9-792e-49c2-a686-17f3063e357b.jpg",
+      "host": "MERRY SHIPMAS 🎄",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "luma:evt-JAJFMQi5ILgcUq3",
+      "title": "Merry Shipmas · San Francisco",
+      "url": "https://luma.com/5623x3ae",
+      "start": "2026-12-12T18:00:00.000Z",
+      "end": "2026-12-13T02:00:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "10:00 AM PST",
+      "location": "San Francisco, CA",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/0a/ecd65271-9579-4243-af94-ca60b4376bb1.jpg",
+      "host": "MERRY SHIPMAS 🎄",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "luma:calev-ypOOwbiG0MeeFxC",
+      "title": "FDE Hackathon",
+      "url": "https://www.algosoup.ai/hackathon",
+      "start": "2026-12-13T13:00:00.000Z",
+      "end": "2026-12-14T01:00:00.000Z",
+      "day": "2026-12-13",
+      "endDay": "2026-12-13",
+      "time": "8:00 AM EST",
+      "online": false,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-3gzuKFNCH0KcOrV",
+      "title": "Merry Shipmas · New York",
+      "url": "https://luma.com/9t2p2jjs",
+      "start": "2026-12-14T23:00:00.000Z",
+      "end": "2026-12-15T02:00:00.000Z",
+      "day": "2026-12-14",
+      "endDay": "2026-12-14",
+      "time": "6:00 PM EST",
+      "location": "Brooklyn, NY",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/zr/1a50e93b-aadd-4eb9-8a8c-657342c5becb.jpg",
+      "host": "MERRY SHIPMAS 🎄",
+      "sources": [
+        "nebius-community"
+      ]
+    },
+    {
+      "id": "nebius:webinar-faster-physical-ai-workflows",
+      "title": "Faster physical AI workflows: How Sereact is shortening the learning loop with Nebius",
+      "url": "https://nebius.com/events/webinar-faster-physical-ai-workflows",
+      "start": "2026-12-17T23:00:00.000Z",
+      "end": "2026-12-18T22:59:59.000Z",
+      "day": "2026-12-18",
+      "endDay": "2026-12-18",
+      "online": false,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "description": "Join Nebius and Sereact, the German robotics company behind the Cortex robot brain, to see how agent-driven workflows replace that glue code.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "luma:evt-HVEhfNCMDAoqBpR",
+      "title": "Grok Bot x Grok Build Hackathon Kochi",
+      "url": "https://luma.com/spacexsi-kochi1",
+      "start": "2027-01-06T05:30:00.000Z",
+      "end": "2027-01-06T09:30:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "11:00 AM GMT+5:30",
+      "location": "Varikoli, India",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/a9/f7923c2e-6376-477e-8824-819b1ecab595.png",
+      "host": "SpaceXSI for Kochi, India",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-8Tbmx4pkJPnw1K0",
+      "title": "Cancer Pulse Hackathon",
+      "url": "https://luma.com/tpucw5lg",
+      "start": "2027-01-21T07:00:00.000Z",
+      "end": "2027-01-22T04:00:00.000Z",
+      "day": "2027-01-21",
+      "endDay": "2027-01-22",
+      "time": "8:00 AM GMT+1",
+      "location": "Stockholm, Sweden",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/91/a0662d47-6070-4c05-8b92-be8690758edf.png",
+      "host": "21Moons",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-CsdVnuCiSDSYdXS",
+      "title": "/goal-cup: The Championship of Prompting",
+      "url": "https://luma.com/pykrqpf1",
+      "start": "2027-01-22T00:00:00.000Z",
+      "end": "2027-01-23T01:00:00.000Z",
+      "day": "2027-01-22",
+      "endDay": "2027-01-23",
+      "time": "12:00 AM UTC",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/uo/840e7207-4b25-4a96-831d-a16e39e4eeec.png",
+      "host": "Agent Community",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:calev-hTz4BYd7TURSgKi",
+      "title": "SunnyHacks",
+      "url": "https://sunnyhacks-jan-2027.devpost.com/",
+      "start": "2027-01-25T15:00:00.000Z",
+      "end": "2027-01-31T16:00:00.000Z",
+      "day": "2027-01-25",
+      "endDay": "2027-01-31",
+      "time": "10:00 AM EST",
+      "online": false,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "nebius:webinar-inventory-lab-blueprint",
+      "title": "Test inventory decisions in simulation with NVIDIA Inventory Lab on Nebius",
+      "url": "https://nebius.com/events/webinar-inventory-lab-blueprint",
+      "start": "2027-02-03T23:00:00.000Z",
+      "end": "2027-02-04T22:59:59.000Z",
+      "day": "2027-02-04",
+      "endDay": "2027-02-04",
+      "location": "Online",
+      "online": true,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
+      "id": "luma:evt-33c7VvBBbnPopCP",
+      "title": "Telos Hacks",
+      "url": "https://luma.com/qv0s1qsl",
+      "start": "2027-04-17T16:00:00.000Z",
+      "end": "2027-04-18T20:00:00.000Z",
+      "day": "2027-04-17",
+      "endDay": "2027-04-18",
+      "time": "9:00 AM PDT",
+      "location": "California, United States",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/d6/84d756ac-9172-4766-85da-04337134c86b.png",
+      "host": "Team Telos",
+      "sources": [
+        "tavily"
+      ]
+    }
+  ]
+}

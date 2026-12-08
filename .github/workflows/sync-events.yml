@@ -1,0 +1,58 @@
+name: Sync events
+
+# Refreshes site/src/data/events.json from nebius.com/events and the Luma
+# calendars (see scripts/sync-events.mjs) and commits it when the listing
+# changed. The push redeploys the site, so /events stays current without
+# anyone touching it.
+on:
+  schedule:
+    # Every 6 hours, off the top of the hour to avoid the scheduler rush.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-events
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Scrape and commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Scrape event listings
+        id: scrape
+        # A failed source keeps its previous events and exits 1; commit what
+        # the healthy sources returned before failing the run.
+        continue-on-error: true
+        run: node scripts/sync-events.mjs
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- site/src/data/events.json; then
+            echo "No event changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/src/data/events.json
+          git commit -m "Update events listing"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Fail if a source could not be read
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::error::At least one event source failed; see the scrape step."
+          exit 1

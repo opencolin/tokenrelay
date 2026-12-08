@@ -1,29 +1,77 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "bash ../scripts/vercel-build.sh && if [ -d ../.vercel/output ]; then rm -rf .vercel && mv ../.vercel .vercel; fi",
-  "cleanUrls": true,
-  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ecosystem",
+      "destination": "/nebius-ecosystem-cookbook/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/library",
+      "destination": "/nebius-ecosystem-cookbook/devsite/library.html",
+      "permanent": false
+    },
+    {
+      "source": "/cookbook",
+      "destination": "/nebius-ecosystem-cookbook/cookbook/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/nebius-ecosystem-cookbook",
+      "destination": "/nebius-ecosystem-cookbook/index.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/nebius-ecosystem-cookbook/:path*",
+      "destination": "https://opencolin.github.io/nebius-ecosystem-cookbook/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/install.sh",
-      "headers": [{ "key": "content-type", "value": "text/x-shellscript; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "text/x-shellscript; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/llms.txt",
-      "headers": [{ "key": "content-type", "value": "text/plain; charset=utf-8" }]
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     },
     {
       "source": "/latest.json",
       "headers": [
-        { "key": "content-type", "value": "application/json; charset=utf-8" },
-        { "key": "cache-control", "value": "public, max-age=60, must-revalidate" }
+        {
+          "key": "content-type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "cache-control",
+          "value": "public, max-age=60, must-revalidate"
+        }
       ]
     },
     {
       "source": "/tokenrelay.js",
       "headers": [
-        { "key": "content-type", "value": "application/javascript; charset=utf-8" },
-        { "key": "cache-control", "value": "public, max-age=60, must-revalidate" }
+        {
+          "key": "content-type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "cache-control",
+          "value": "public, max-age=60, must-revalidate"
+        }
       ]
     }
   ]

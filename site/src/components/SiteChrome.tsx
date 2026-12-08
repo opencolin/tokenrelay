@@ -6,6 +6,11 @@ export const nebiusApiKeysUrl = "https://tokenfactory.nebius.com/?modals=create-
 export const llmsUrl = "/llms.txt";
 export const tavilyKeysUrl = "https://app.tavily.com";
 export const freeCreditsUrl = "https://dev.nebius.com/builders";
+// The ecosystem directory and the library are a static site published from
+// opencolin/nebius-ecosystem-cookbook; site/vercel.json serves it under this
+// domain, so these are same-origin paths to full page loads (not router links).
+export const ecosystemUrl = "/ecosystem";
+export const libraryUrl = "/library";
 
 export function SiteNav() {
   return (
@@ -27,6 +32,24 @@ export function SiteNav() {
           </span>
         </a>
         <nav className="ml-auto flex items-center gap-1 text-[14px] font-medium text-muted">
+          <Link
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
+            to="/events"
+          >
+            Events
+          </Link>
+          <a
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
+            href={ecosystemUrl}
+          >
+            Ecosystem
+          </a>
+          <a
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
+            href={libraryUrl}
+          >
+            Library
+          </a>
           <Link
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
             to="/showcase"
@@ -72,6 +95,15 @@ export function SiteFooter() {
         <span className="font-semibold text-ink">Token Relay</span>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
+        <Link className="transition hover:text-ink" to="/events">
+          Events
+        </Link>
+        <a className="transition hover:text-ink" href={ecosystemUrl}>
+          Ecosystem
+        </a>
+        <a className="transition hover:text-ink" href={libraryUrl}>
+          Library
+        </a>
         <Link className="transition hover:text-ink" to="/showcase">
           Showcase
         </Link>
