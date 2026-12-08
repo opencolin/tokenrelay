@@ -1,0 +1,47 @@
+README.md
+  s_7c45f33f389bd5::t_aa4c1d657e7466 8,17,35,46,136,144
+docs/ROADMAP.md
+  s_7c45f33f389bd5::t_53f2ba94d0004a 27-29
+packages/cli/src/lib/autoupdate.ts
+  s_7c45f33f389bd5::t_4ec7c5a07eb4c4 37
+packages/cli/src/lib/commands/global.ts
+  s_7c45f33f389bd5::t_a3f79e7ced4ae3 74
+packages/cli/src/lib/sandbox/run.ts
+  s_7c45f33f389bd5::t_c103204836a207 105
+packages/tests/src/Sandbox.test.ts
+  s_7c45f33f389bd5::t_30f94311a408d4 128
+packages/tests/src/autoupdate-integrity.test.ts
+  s_7c45f33f389bd5::t_9dec4bfe9f7c63 11,15-16,21,27,39,51
+scripts/build-bundle.sh
+  s_7c45f33f389bd5::t_acca0e960eac1b 37,66
+scripts/install.sh
+  s_7c45f33f389bd5::t_7c5b4ecc6d34fb 4,19
+site/install.sh
+  s_7c45f33f389bd5::t_5dd44564361c0a 4,19
+site/latest.json
+  s_7c45f33f389bd5::t_8099fa76975f8d 4-5
+site/public/llms.txt
+  s_7c45f33f389bd5::t_8c8a656152143e 5,10-12,14,21,231,236,239,270-273
+site/src/install.ts
+  s_7c45f33f389bd5::t_2368eca31f09b7 2-3,5
+site/src/showcase/README.md
+  s_7c45f33f389bd5::t_a41c703bad70a3 3
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_0fb51ea2a3202b 335,424,439
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8c1f0edae91eb9b117de8738b2e350a2cf936f12",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
