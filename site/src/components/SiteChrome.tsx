@@ -51,12 +51,6 @@ export function SiteNav() {
           >
             Builder Program
           </a>
-          <Link
-            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
-            to="/showcase"
-          >
-            Showcase
-          </Link>
           <a
             className="ml-1 inline-flex items-center gap-1.5 rounded-lg bg-violet px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-[0_1px_2px_rgba(10,10,10,.14),0_8px_20px_-8px_rgba(106,92,243,.7)] transition hover:brightness-[1.06] active:scale-[.98]"
             href={nebiusApiKeysUrl}
@@ -97,9 +91,14 @@ export function SiteFooter() {
         >
           Builder Program
         </a>
-        <Link className="transition hover:text-ink" to="/showcase">
-          Showcase
-        </Link>
+        <a
+          className="transition hover:text-ink"
+          href={`${githubUrl}/new/main/site/src/showcase/projects`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Submit a project
+        </a>
         <a
           className="transition hover:text-ink"
           href={docsUrl}

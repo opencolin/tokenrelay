@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, SiteFooter, SiteNav } from "../components/SiteChrome";
+import { ArrowUpRight, githubUrl, SiteFooter, SiteNav } from "../components/SiteChrome";
 import directory from "../data/directory.json";
 import hackathonData from "../data/hackathon-projects.json";
 
@@ -9,6 +9,8 @@ import hackathonData from "../data/hackathon-projects.json";
 //    and library resources (scripts/import-directory.mjs)
 //  - site/src/data/hackathon-projects.json: projects from hackathon sites,
 //    refreshed on a schedule (scripts/sync-projects.mjs)
+//  - site/src/showcase/projects/*.json: community submissions, one JSON file
+//    per project, added by pull request (see site/src/showcase/README.md)
 
 type Kind = "project" | "integration" | "library";
 
@@ -59,6 +61,24 @@ const kindTone: Record<Kind, string> = {
 
 const PAGE_SIZE = 48;
 
+type Submission = {
+  name: string;
+  description: string;
+  url: string;
+  author: string;
+  tags: string[];
+};
+
+const submissions = Object.values(
+  import.meta.glob("../showcase/projects/*.json", { eager: true }) as Record<
+    string,
+    { default: Submission }
+  >,
+).map((m) => m.default);
+
+const submitUrl = `${githubUrl}/new/main/site/src/showcase/projects`;
+const submitHowToUrl = `${githubUrl}/blob/main/site/src/showcase/README.md`;
+
 function buildItems(): Item[] {
   const items = [...(directory.items as Item[])];
   const titles = new Set(items.map((item) => item.title.toLowerCase()));
@@ -82,6 +102,21 @@ function buildItems(): Item[] {
         tags: project.track ? [project.track.toLowerCase()] : [],
       });
     }
+  }
+
+  for (const project of submissions) {
+    if (titles.has(project.name.toLowerCase())) continue;
+    titles.add(project.name.toLowerCase());
+    items.push({
+      id: `submission:${project.url}`,
+      kind: "project",
+      title: project.name,
+      summary: project.description,
+      url: project.url,
+      author: project.author,
+      products: [],
+      tags: project.tags ?? [],
+    });
   }
 
   // Featured first, then by GitHub stars, then alphabetically.
@@ -226,6 +261,27 @@ function Projects() {
           <p className="mx-auto mt-5 max-w-[600px] text-pretty text-[17px] leading-relaxed text-muted">
             {allItems.length} community projects, hackathon builds, integrations, workshops and
             learning resources for building on Nebius, in one place.
+          </p>
+          <p className="mt-4 text-[13.5px] text-faint">
+            Built something?{" "}
+            <a
+              className="font-medium text-lime transition hover:brightness-110"
+              href={submitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Submit your project
+            </a>{" "}
+            with one JSON file and a pull request (
+            <a
+              className="underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
+              href={submitHowToUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              how it works
+            </a>
+            ).
           </p>
         </section>
 

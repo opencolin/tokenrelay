@@ -1,6 +1,7 @@
 # Showcase
 
-Projects displayed at [nebius.builders/showcase](https://nebius.builders/showcase). Built
+Projects displayed at [nebius.builders/projects](https://nebius.builders/projects), alongside the hackathon
+projects, integrations and library. Built
 something with TokenRelay? Add it here with a pull
 request.
 

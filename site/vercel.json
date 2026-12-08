@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/showcase",
+      "destination": "/projects",
+      "permanent": false
+    },
+    {
       "source": "/workshops",
       "destination": "/projects?format=workshop",
       "permanent": false

@@ -30,7 +30,9 @@ export default defineConfig({
           !path.startsWith("/dashboard") &&
           !path.startsWith("/api/") &&
           !path.includes("?") &&
-          !/^\/(workshops|ecosystem|library|cookbook|nebius-ecosystem-cookbook)(\/|$)/.test(path),
+          !/^\/(showcase|workshops|ecosystem|library|cookbook|nebius-ecosystem-cookbook)(\/|$)/.test(
+            path,
+          ),
       },
     }),
     viteReact(),

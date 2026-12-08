@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as ShowcaseRouteImport } from './routes/showcase'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,11 +35,6 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ShowcaseRoute = ShowcaseRouteImport.update({
-  id: '/showcase',
-  path: '/showcase',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
   id: '/api/telemetry',
   path: '/api/telemetry',
@@ -52,7 +46,6 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/projects': typeof ProjectsRoute
-  '/showcase': typeof ShowcaseRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +53,6 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/projects': typeof ProjectsRoute
-  '/showcase': typeof ShowcaseRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesById {
@@ -69,34 +61,15 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/projects': typeof ProjectsRoute
-  '/showcase': typeof ShowcaseRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/dashboard'
-    | '/events'
-    | '/projects'
-    | '/showcase'
-    | '/api/telemetry'
+  fullPaths: '/' | '/dashboard' | '/events' | '/projects' | '/api/telemetry'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/dashboard'
-    | '/events'
-    | '/projects'
-    | '/showcase'
-    | '/api/telemetry'
+  to: '/' | '/dashboard' | '/events' | '/projects' | '/api/telemetry'
   id:
-    | '__root__'
-    | '/'
-    | '/dashboard'
-    | '/events'
-    | '/projects'
-    | '/showcase'
-    | '/api/telemetry'
+    '__root__' | '/' | '/dashboard' | '/events' | '/projects' | '/api/telemetry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,7 +77,6 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   EventsRoute: typeof EventsRoute
   ProjectsRoute: typeof ProjectsRoute
-  ShowcaseRoute: typeof ShowcaseRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
 }
 
@@ -138,13 +110,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/showcase': {
-      id: '/showcase'
-      path: '/showcase'
-      fullPath: '/showcase'
-      preLoaderRoute: typeof ShowcaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/telemetry': {
       id: '/api/telemetry'
       path: '/api/telemetry'
@@ -160,7 +125,6 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   EventsRoute: EventsRoute,
   ProjectsRoute: ProjectsRoute,
-  ShowcaseRoute: ShowcaseRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
 }
 export const routeTree = rootRouteImport
