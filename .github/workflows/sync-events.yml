@@ -7,8 +7,8 @@ name: Sync events and projects
 # anyone touching it.
 on:
   schedule:
-    # Every 6 hours, off the top of the hour to avoid the scheduler rush.
-    - cron: "17 */6 * * *"
+    # Once a day (09:17 UTC), off the top of the hour to avoid the scheduler rush.
+    - cron: "17 9 * * *"
   workflow_dispatch:
 
 permissions:
