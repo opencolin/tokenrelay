@@ -1,0 +1,21 @@
+site/public/skill.md
+  s_9a8adeb22ce7e0::t_aea62ddac954d6 33-39
+site/src/routes/index.tsx
+  s_9a8adeb22ce7e0::t_875a770888c0ea 452-453,537-540
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "211893b7638ade9b6b4e2a472f378d0c487c38c5",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
