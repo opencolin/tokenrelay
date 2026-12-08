@@ -40,14 +40,10 @@ curl -fsSL https://nebius.builders/install.sh | sh
 Paste this into Claude Code, Codex, OpenCode, or Pi (the same prompt is on the website's install card). The agent runs the installer and checks it; your API key never passes through the chat.
 
 ```text
-Install Token Relay for me so I can run my coding agents on GLM-5.4 (and any other model) on Nebius Token Factory.
-
-1. Check that this machine runs macOS or Linux. On Windows, stop and tell me to use WSL.
-2. Download https://nebius.builders/install.sh and summarize what it does in two or three sentences before running anything. Then run: curl -fsSL https://nebius.builders/install.sh | sh
-3. Verify the install with ~/.tokenrelay/bin/relay --help. If relay is not on my PATH yet, tell me which line to add to my shell profile.
-4. Do not ask me for my Nebius API key in this chat. Tell me to run relay configure in my own terminal, with a key from https://tokenfactory.nebius.com/?modals=create-api-key
-5. Finish by listing the commands I now have: reclaude, recodex, reopencode, repi, and relay (an interactive picker).
+Read https://nebius.builders/skill.md and follow it to install Token Relay for me.
 ```
+
+The steps the agent follows are in [site/public/skill.md](site/public/skill.md).
 
 First run walks you through configuration (or run it directly):
 

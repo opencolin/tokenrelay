@@ -367,8 +367,16 @@ function Home() {
               {installMode === "agent" ? (
                 <div className="rounded-xl bg-black/25 px-4 py-3.5 text-left ring-1 ring-white/[.06]">
                   <p className="mb-2.5 font-sans text-[12.5px] text-white/55">
-                    Paste this into Claude Code, Codex, OpenCode, or Pi. The agent runs the
-                    installer and checks it; your API key never goes through the chat.
+                    Paste this into Claude Code, Codex, OpenCode, or Pi. The agent follows{" "}
+                    <a
+                      className="underline decoration-white/30 underline-offset-2 transition hover:text-white/80"
+                      href="/skill.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      a short skill
+                    </a>{" "}
+                    to run the installer and check it; your API key never goes through the chat.
                   </p>
                   <pre className="max-h-[180px] overflow-y-auto font-mono text-[12px] leading-relaxed whitespace-pre-wrap text-white/85">
                     {agentInstallPrompt}

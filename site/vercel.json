@@ -46,6 +46,15 @@
       ]
     },
     {
+      "source": "/skill.md",
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         {
