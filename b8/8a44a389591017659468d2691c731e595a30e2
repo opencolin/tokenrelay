@@ -1,0 +1,29 @@
+README.md
+  s_9a8adeb22ce7e0::t_79f4b1c4f06e21 43,46-47
+site/public/llms.txt
+  s_9a8adeb22ce7e0::t_97c351d0804136 12
+site/public/skill.md
+  s_9a8adeb22ce7e0::t_1031ac7e212d3b 1-45
+site/src/install.ts
+  s_9a8adeb22ce7e0::t_77677ce35de224 11-14,16
+site/src/routes/index.tsx
+  s_9a8adeb22ce7e0::t_ec71f5ce94329f 370-379
+site/vercel.json
+  s_9a8adeb22ce7e0::t_874d0ab90c2b62 48-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b88a44a389591017659468d2691c731e595a30e2",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
