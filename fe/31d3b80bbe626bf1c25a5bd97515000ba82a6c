@@ -1,0 +1,29 @@
+site/src/components/SiteChrome.tsx
+  s_9a8adeb22ce7e0::t_d93fbb617b4721 94-101
+site/src/routeTree.gen.ts
+  s_9a8adeb22ce7e0::t_ca6a5fd1886d2b 68,70,72
+site/src/routes/projects.tsx
+  s_9a8adeb22ce7e0::t_07f77f0600c80f 3,12-13,64-81,107-121,265-285
+site/src/showcase/README.md
+  s_9a8adeb22ce7e0::t_61199dad335354 3-4
+site/vercel.json
+  s_9a8adeb22ce7e0::t_5f037a5c4281aa 7-11
+site/vite.config.ts
+  s_9a8adeb22ce7e0::t_7b3fb586f38c8a 33-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fe31d3b80bbe626bf1c25a5bd97515000ba82a6c",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
