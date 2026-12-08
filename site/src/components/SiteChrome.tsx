@@ -6,25 +6,17 @@ export const nebiusApiKeysUrl = "https://tokenfactory.nebius.com/?modals=create-
 export const llmsUrl = "/llms.txt";
 export const tavilyKeysUrl = "https://app.tavily.com";
 export const freeCreditsUrl = "https://dev.nebius.com/builders";
-// The ecosystem directory and the library are a static site published from
-// opencolin/nebius-ecosystem-cookbook; site/vercel.json serves it under this
-// domain, so these are same-origin paths to full page loads (not router links).
-export const ecosystemUrl = "/ecosystem";
-export const libraryUrl = "/library";
+// The projects page reads its filters from the query string on load, so these
+// are plain links (full page loads), not router links.
+export const projectsUrl = "/projects";
+export const workshopsUrl = "/projects?format=workshop";
 
 export function SiteNav() {
   return (
     <>
-      <a
-        href={freeCreditsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mx-[calc(50%-50vw)] flex items-center justify-center gap-2 border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime transition hover:bg-lime/15"
-      >
-        🎁 Nebius AI Builder Program: $125 in credits across Token Factory, AI Cloud, Tavily and
-        Toloka — join free
-        <ArrowUpRight />
-      </a>
+      <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
+        A community-run site, made by Nebius Fellow Colin Lowenberg
+      </p>
       <header className="flex items-center gap-3 py-5">
         <a href="/" className="flex items-center gap-2.5">
           <BrandMark />
@@ -39,26 +31,20 @@ export function SiteNav() {
           >
             Events
           </Link>
-          <Link
+          <a
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
-            to="/projects"
+            href={projectsUrl}
           >
             Projects
-          </Link>
+          </a>
           <a
-            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
-            href={ecosystemUrl}
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
+            href={workshopsUrl}
           >
-            Ecosystem
+            Workshops
           </a>
           <a
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
-            href={libraryUrl}
-          >
-            Library
-          </a>
-          <a
-            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink lg:block"
             href={freeCreditsUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -66,7 +52,7 @@ export function SiteNav() {
             Builder Program
           </a>
           <Link
-            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
+            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink md:block"
             to="/showcase"
           >
             Showcase
@@ -97,14 +83,11 @@ export function SiteFooter() {
         <Link className="transition hover:text-ink" to="/events">
           Events
         </Link>
-        <Link className="transition hover:text-ink" to="/projects">
+        <a className="transition hover:text-ink" href={projectsUrl}>
           Projects
-        </Link>
-        <a className="transition hover:text-ink" href={ecosystemUrl}>
-          Ecosystem
         </a>
-        <a className="transition hover:text-ink" href={libraryUrl}>
-          Library
+        <a className="transition hover:text-ink" href={workshopsUrl}>
+          Workshops
         </a>
         <a
           className="transition hover:text-ink"
@@ -158,7 +141,7 @@ export function SiteFooter() {
           Tavily keys
         </a>
         <span className="text-faint">
-          MIT licensed · a friendly fork of{" "}
+          Community-run, made by Nebius Fellow Colin Lowenberg · MIT licensed · a friendly fork of{" "}
           <a
             className="underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
             href="https://github.com/shivaylamba/nebius-tf-relay"

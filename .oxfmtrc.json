@@ -4,6 +4,7 @@
     "site/src/routeTree.gen.ts",
     "site/convex/_generated/**",
     "site/src/data/events.json",
-    "site/src/data/hackathon-projects.json"
+    "site/src/data/hackathon-projects.json",
+    "site/src/data/directory.json"
   ]
 }

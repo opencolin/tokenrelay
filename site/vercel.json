@@ -1,32 +1,38 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "bash ../scripts/vercel-build.sh && if [ -d ../.vercel/output ]; then rm -rf .vercel && mv ../.vercel .vercel; fi",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
-      "source": "/ecosystem",
-      "destination": "/nebius-ecosystem-cookbook/index.html",
+      "source": "/workshops",
+      "destination": "/projects?format=workshop",
       "permanent": false
     },
     {
       "source": "/library",
-      "destination": "/nebius-ecosystem-cookbook/devsite/library.html",
+      "destination": "/projects?kind=library",
       "permanent": false
     },
     {
       "source": "/cookbook",
-      "destination": "/nebius-ecosystem-cookbook/cookbook/index.html",
+      "destination": "/projects?kind=library",
+      "permanent": false
+    },
+    {
+      "source": "/ecosystem",
+      "destination": "/projects",
+      "permanent": false
+    },
+    {
+      "source": "/nebius-ecosystem-cookbook/:path*",
+      "destination": "/projects",
       "permanent": false
     },
     {
       "source": "/nebius-ecosystem-cookbook",
-      "destination": "/nebius-ecosystem-cookbook/index.html",
+      "destination": "/projects",
       "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/nebius-ecosystem-cookbook/:path*",
-      "destination": "https://opencolin.github.io/nebius-ecosystem-cookbook/:path*"
     }
   ],
   "headers": [
