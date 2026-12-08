@@ -1,0 +1,29 @@
+packages/tests/src/agent-tracking.test.ts
+  s_9a8adeb22ce7e0::t_034e4aa48efdba 1-38
+pnpm-lock.yaml
+  s_9a8adeb22ce7e0::t_cf5de78ed61168 58-60,577-579,2744-2745,3627
+scripts/add-agent-tracking.mjs
+  s_9a8adeb22ce7e0::t_239fbb7b4b7bf2 1-61
+scripts/vercel-build.sh
+  s_9a8adeb22ce7e0::t_875ef21a118b15 21-23
+site/middleware/agent-tracking.ts
+  s_9a8adeb22ce7e0::t_95ffb97adf25b0 1-25
+site/package.json
+  s_9a8adeb22ce7e0::t_66e2887b5ff722 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e713b5bf1165d19e322f60a2778c168b24f4e800",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
