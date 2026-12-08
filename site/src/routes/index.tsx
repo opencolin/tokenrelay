@@ -174,17 +174,40 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+// The hero headline cycles through these; GLM-5.4 leads and is what the page
+// is rendered with before the rotation starts. All are in the Token Factory
+// catalog the relay serves.
+const heroModels = [
+  "GLM-5.4",
+  "MiniMax M3.1",
+  "Nemotron 3.5",
+  "Kimi K3.1",
+  "DeepSeek V4.1",
+  "Hermes 4",
+  "Qwen 3.8",
+  "Reflection 1.0",
+];
+
 function Home() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "select">("idle");
   const [installMode, setInstallMode] = useState<"terminal" | "agent">("terminal");
   const [release, setRelease] = useState<{ version?: string; age?: string }>({});
   const [heroAgentIndex, setHeroAgentIndex] = useState(0);
+  const [heroModelIndex, setHeroModelIndex] = useState(0);
   const commandRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setHeroAgentIndex((i) => (i + 1) % heroAgents.length);
     }, 2000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  // Slower than the agent rotation so the two words rarely change together.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setHeroModelIndex((i) => (i + 1) % heroModels.length);
+    }, 3200);
     return () => window.clearInterval(id);
   }, []);
 
@@ -258,12 +281,28 @@ function Home() {
           <HeroRobot className="pointer-events-none absolute top-12 right-0 left-0 -z-10 mx-auto h-[220px] w-[190px] opacity-55 min-[1000px]:top-[170px] min-[1000px]:left-auto min-[1000px]:mx-0 min-[1000px]:h-[225px] min-[1000px]:w-[180px] min-[1000px]:opacity-100 min-[1200px]:top-[190px] min-[1200px]:right-[-48px] min-[1200px]:h-[300px] min-[1200px]:w-[240px]" />
 
           <h1 className="mx-auto max-w-[860px] text-balance text-[clamp(36px,6.4vw,60px)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink">
-            <span className="relative whitespace-nowrap">
+            {/* every name is laid out invisibly in the same cell so the slot
+                keeps the widest one's width and the line never reflows */}
+            <span className="inline-grid justify-items-end whitespace-nowrap">
+              {heroModels.map((name) => (
+                <span
+                  key={`ghost-${name}`}
+                  aria-hidden="true"
+                  className="invisible col-start-1 row-start-1"
+                >
+                  {name}
+                </span>
+              ))}
               <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-1 h-[10px] rounded-full bg-lime/40"
-              />
-              <span className="relative">GLM-5.4</span>
+                key={heroModels[heroModelIndex]}
+                className="hero-agent-swap relative col-start-1 row-start-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1 h-[10px] rounded-full bg-lime/40"
+                />
+                <span className="relative">{heroModels[heroModelIndex]}</span>
+              </span>
             </span>{" "}
             for{" "}
             <span className="inline-grid justify-items-start text-left">
