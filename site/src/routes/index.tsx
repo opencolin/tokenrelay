@@ -466,27 +466,6 @@ function Home() {
           </p>
         </section>
 
-        {/* EVERY MODEL */}
-        <section className="mt-20" id="models">
-          <SectionEyebrow>Every Nebius model</SectionEyebrow>
-          <h2 className="mt-3 max-w-[680px] text-[26px] font-semibold tracking-tight text-ink">
-            GLM-5.4 by default. Any model on Token Factory with one flag.
-          </h2>
-          <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-            The relay reads Nebius&apos;s live catalog at startup, so new models work the day they
-            ship. Switch with{" "}
-            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
-              /model
-            </code>{" "}
-            inside your agent or{" "}
-            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
-              --model
-            </code>{" "}
-            at launch. These are the models that can drive a coding agent today, at list prices.
-          </p>
-          <ModelsSection />
-        </section>
-
         {/* AGENT GRID */}
         <section className="mt-20">
           <SectionEyebrow>Supported harnesses</SectionEyebrow>
@@ -601,6 +580,27 @@ function Home() {
 
         {/* BUILDER PROGRAM */}
         <BuilderProgram />
+
+        {/* EVERY MODEL */}
+        <section className="mt-20" id="models">
+          <SectionEyebrow>Every Nebius model</SectionEyebrow>
+          <h2 className="mt-3 max-w-[680px] text-[26px] font-semibold tracking-tight text-ink">
+            GLM-5.4 by default. Any model on Token Factory with one flag.
+          </h2>
+          <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
+            The relay reads Nebius&apos;s live catalog at startup, so new models work the day they
+            ship. Switch with{" "}
+            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
+              /model
+            </code>{" "}
+            inside your agent or{" "}
+            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
+              --model
+            </code>{" "}
+            at launch. These are the models that can drive a coding agent today, at list prices.
+          </p>
+          <ModelsSection />
+        </section>
 
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">
