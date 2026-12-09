@@ -170,20 +170,30 @@ export function BrandMark() {
   return (
     <span className="relative flex size-8 items-center justify-center rounded-[9px] bg-surface ring-1 ring-white/10">
       <span className="absolute inset-0 rounded-[9px] bg-[radial-gradient(120%_120%_at_20%_0%,rgba(198,241,53,.4)_0%,rgba(198,241,53,0)_55%)]" />
-      <PiMarkWhite />
+      <CoffeeCupMark />
     </span>
   );
 }
 
-function PiMarkWhite() {
+function CoffeeCupMark() {
   return (
-    <svg className="relative size-[18px]" viewBox="0 0 800 800" aria-hidden="true">
+    <svg className="relative size-[19px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        stroke="#ffffff"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        d="M8 3.2c-.9 1 .9 2 0 3.4M12 3.2c-.9 1 .9 2 0 3.4"
+      />
       <path
         fill="#c6f135"
-        fillRule="evenodd"
-        d="M165.29 165.29H517.36V400H400V517.36H282.65V634.72H165.29ZM282.65 282.65V400H400V282.65Z"
+        d="M4.5 9.5h12v4.25a5.25 5.25 0 0 1-5.25 5.25h-1.5A5.25 5.25 0 0 1 4.5 13.75Z"
       />
-      <path fill="#ffffff" d="M517.36 400H634.72V634.72H517.36Z" />
+      <path
+        stroke="#c6f135"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        d="M16.5 11h1.1a2.4 2.4 0 0 1 0 4.8h-1.5M4 21.6h13"
+      />
     </svg>
   );
 }
