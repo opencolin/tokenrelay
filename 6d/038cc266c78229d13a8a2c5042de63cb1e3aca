@@ -1,0 +1,23 @@
+scripts/sync-projects.mjs
+  s_09e69fbda8822e::t_449b7ebdf81721 103,107-126
+  s_09e69fbda8822e::t_de29c2f5e0f4ac 6-15
+  s_09e69fbda8822e::t_a016cdd8356f0e 30-33
+site/src/data/hackathon-projects.json
+  s_09e69fbda8822e::t_16c244f3dd30c0 2,156-771
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6d038cc266c78229d13a8a2c5042de63cb1e3aca",
+  "prompts": {},
+  "sessions": {
+    "s_09e69fbda8822e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "575ce1fe-b1d0-4f53-819d-5b913e6b5e7e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
