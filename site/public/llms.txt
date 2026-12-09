@@ -69,6 +69,24 @@ relay models --provider aisa        # list what a provider serves, with prices
 - **Sandboxes** always run on Nebius and need a Nebius key.
 - **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
 
+### More providers (from models.dev)
+
+Beyond Nebius and AIsa, Token Relay can use any provider on [models.dev](https://models.dev/providers/) that speaks OpenAI Chat Completions at a fixed URL with one API key: 285 of them, including OpenAI, Groq, OpenRouter, DeepSeek, Mistral, xAI and Together.
+
+```bash
+relay providers                     # list every provider id
+relay providers groq                # search by id or name
+relay configure --provider groq     # store the key, pick a starting model, make it the default
+relay --provider groq claude        # use it for one run
+```
+
+- **Keys:** each provider's key is stored separately, or read from the variable `relay providers` shows (`GROQ_API_KEY`, `OPENAI_API_KEY`, ...).
+- **Models, limits and prices:** read from models.dev and cached for a day. That request sends no key and nothing about you. If models.dev is unreachable and nothing is cached, the provider's own model list is used, with default limits and no prices.
+- **Starting model:** these providers name no default, so `relay configure` asks. The preselected one is a ranking (newest full-size reasoning model with a listed price), not the provider's recommendation.
+- **Not individually tested:** Nebius and AIsa are tuned and tested. The rest share one code path and have not been run against live keys. Retry, context-trimming and reasoning-effort handling were written for Nebius and may not match another provider's errors. There is no automatic stand-in model when one fails.
+- **Not included yet:** providers that need an account or host in the URL (Azure, Databricks, Snowflake, Cloudflare), Anthropic-format APIs (Anthropic, MiniMax), providers with their own sign-in (Bedrock, Vertex, GitHub Copilot) and local servers (LM Studio).
+- **Maintainers:** `node scripts/sync-providers.mjs` regenerates the list; add `--probe` to check which endpoints answer.
+
 ## Commands
 
 Running `relay` with no arguments opens an interactive launcher (requires a TTY) that lets you pick a tool. Run a tool directly with a subcommand:

@@ -1,9 +1,4 @@
-import {
-  AISA_SNAPSHOT_CATALOG,
-  SNAPSHOT_CATALOG,
-  type ModelDefinition,
-  type ProviderId,
-} from "@tokenrelay/models";
+import { AISA_SNAPSHOT_CATALOG, SNAPSHOT_CATALOG, type ModelDefinition } from "@tokenrelay/models";
 
 /**
  * Every chat model of one provider that can drive a coding agent, rendered
@@ -38,7 +33,9 @@ function ModelId({ model }: Readonly<{ model: ModelDefinition }>) {
 
 const cleanName = (name: string) => name.replace(/ · (default|fast)$/, "");
 
-export function ModelsSection({ provider = "nebius" }: Readonly<{ provider?: ProviderId }>) {
+export function ModelsSection({
+  provider = "nebius",
+}: Readonly<{ provider?: keyof typeof CATALOGS }>) {
   const models = CATALOGS[provider].selectable;
   const specs = provider === "nebius";
   return (

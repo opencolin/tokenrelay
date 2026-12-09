@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { getCodexSupportedModels, resolveCodexModel } from "../codex/defaults.js";
+import { getActiveProviderId, getProvider } from "@tokenrelay/models";
 import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
 import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
@@ -128,7 +129,10 @@ export default defineHarness({
       process.stderr.write(`[relay pi] session dir: ${sessionDir}\n`);
     }
 
-    process.stderr.write(`TokenRelay ▸ Launching Pi Code with Nebius Token Factory.\n`);
+    const providerId = getActiveProviderId();
+    const providerLabel =
+      providerId === "nebius" ? "Nebius Token Factory" : getProvider(providerId).label;
+    process.stderr.write(`TokenRelay ▸ Launching Pi Code with ${providerLabel}.\n`);
     const child = spawn("pi", args, {
       env: {
         ...process.env,

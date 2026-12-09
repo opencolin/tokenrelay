@@ -3,9 +3,7 @@ import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
 import {
   agentHome,
-  NEBIUS_KEY_ENV,
-  NEBIUS_PROVIDER_ID,
-  NEBIUS_PROVIDER_NAME,
+  agentProvider,
   resolveAgentSetup,
   runAgent,
   writeAgentFile,
@@ -22,15 +20,16 @@ const CRUSH_MAX_TOKENS = 32000;
  * both the large and small model is what skips the provider picker.
  */
 export function buildCrushConfig(setup: AgentSetup): Record<string, unknown> {
-  const selected = { provider: NEBIUS_PROVIDER_ID, model: setup.model.id };
+  const provider = agentProvider(setup);
+  const selected = { provider: provider.id, model: setup.model.id };
   return {
     $schema: "https://charm.land/crush.json",
     providers: {
-      [NEBIUS_PROVIDER_ID]: {
-        name: NEBIUS_PROVIDER_NAME,
+      [provider.id]: {
+        name: provider.name,
         type: "openai-compat",
         base_url: setup.baseUrl,
-        api_key: `$${NEBIUS_KEY_ENV}`,
+        api_key: `$${provider.keyEnv}`,
         models: setup.models.map((model) => ({
           id: model.id,
           name: model.name,

@@ -30,6 +30,8 @@ import {
   DEFAULT_PROVIDER_ID,
   PROVIDERS,
   aisaRowsToApiModels,
+  getProvider,
+  isNativeProvider,
   nearestModelOn,
   translateModelId,
   type AisaApiModel,
@@ -361,6 +363,11 @@ export type NebiusCatalog = {
   vision: readonly ModelDefinition[];
   byId: ReadonlyMap<string, ModelDefinition>;
   defaultModel: ModelDefinition;
+  /**
+   * A cheaper, faster model for background work (Claude Code's Haiku tier).
+   * Only set for catalog providers, and only when one is clearly identifiable.
+   */
+  smallModel?: ModelDefinition;
 };
 
 /**
@@ -401,9 +408,13 @@ export function buildCatalog(
     .sort((a, b) => visionRankOf(a) - visionRankOf(b) || a.name.localeCompare(b.name));
 
   const byId = new Map(defs.map((d) => [d.id, d]));
-  const defaultModel = byId.get(PROVIDERS[provider].defaultModelId) ?? selectable[0] ?? defs[0];
+  const definition = getProvider(provider);
+  const defaultModel =
+    (definition.defaultModelId ? byId.get(definition.defaultModelId) : undefined) ??
+    selectable[0] ??
+    defs[0];
   if (!defaultModel) {
-    throw new Error(`${PROVIDERS[provider].label} catalog is empty: no chat models available.`);
+    throw new Error(`${definition.label} catalog is empty: no chat models available.`);
   }
 
   return { provider, all: defs, selectable, vision, byId, defaultModel };
@@ -450,6 +461,235 @@ export function buildAisaCatalog(rows: readonly AisaApiModel[]): NebiusCatalog {
     };
   }
   return buildCatalog(models, { provider: "aisa", overrides });
+}
+
+// ---------------------------------------------------------------------------
+// Catalog providers: models.dev rows
+// ---------------------------------------------------------------------------
+
+/**
+ * One model from models.dev (https://models.dev/api.json), trimmed to the
+ * fields the relay reads. This is the cached row shape for catalog providers.
+ */
+export type ModelsDevModel = {
+  id: string;
+  name?: string | null;
+  family?: string | null;
+  attachment?: boolean | null;
+  reasoning?: boolean | null;
+  tool_call?: boolean | null;
+  temperature?: boolean | null;
+  release_date?: string | null;
+  status?: string | null;
+  type?: string | null;
+  modalities?: { input?: readonly string[] | null; output?: readonly string[] | null } | null;
+  limit?: { context?: number | null; output?: number | null } | null;
+  cost?: { input?: number | null; output?: number | null; cache_read?: number | null } | null;
+};
+
+/** Keep only the fields ModelsDevModel names, so the on-disk cache stays small. */
+export function trimModelsDevModel(row: ModelsDevModel): ModelsDevModel {
+  return {
+    id: row.id,
+    name: row.name ?? null,
+    family: row.family ?? null,
+    attachment: row.attachment ?? null,
+    reasoning: row.reasoning ?? null,
+    tool_call: row.tool_call ?? null,
+    temperature: row.temperature ?? null,
+    release_date: row.release_date ?? null,
+    status: row.status ?? null,
+    type: row.type ?? null,
+    modalities: row.modalities
+      ? { input: row.modalities.input ?? null, output: row.modalities.output ?? null }
+      : null,
+    limit: row.limit
+      ? { context: row.limit.context ?? null, output: row.limit.output ?? null }
+      : null,
+    cost: row.cost
+      ? {
+          input: row.cost.input ?? null,
+          output: row.cost.output ?? null,
+          cache_read: row.cost.cache_read ?? null,
+        }
+      : null,
+  };
+}
+
+const KNOWN_MODALITIES: readonly Modality[] = ["text", "audio", "image", "video", "pdf"];
+const toModalities = (list: readonly string[] | null | undefined): Modality[] => {
+  const parsed = (list ?? []).filter((v): v is Modality =>
+    (KNOWN_MODALITIES as readonly string[]).includes(v),
+  );
+  return parsed.length > 0 ? parsed : ["text"];
+};
+const positive = (value: number | null | undefined): number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0 ? value : 0;
+
+function mapModelsDevModel(row: ModelsDevModel): ModelDefinition {
+  const modalities = {
+    input: toModalities(row.modalities?.input),
+    output: toModalities(row.modalities?.output),
+  };
+  const context = positive(row.limit?.context) || DEFAULT_CONTEXT;
+  return {
+    id: row.id,
+    name: row.name ?? row.id,
+    anthropicAlias: null,
+    cost: {
+      input: positive(row.cost?.input),
+      output: positive(row.cost?.output),
+      cache_read: positive(row.cost?.cache_read),
+    },
+    limit: {
+      context,
+      output: positive(row.limit?.output) || Math.min(context, DEFAULT_OUTPUT_LIMIT),
+    },
+    attachment: Boolean(row.attachment) && modalities.input.includes("image"),
+    reasoning: Boolean(row.reasoning),
+    temperature: row.temperature ?? true,
+    tool_call: Boolean(row.tool_call),
+    modalities,
+  };
+}
+
+/** Ids that name a reduced-size or special-purpose variant, not a flagship. */
+const SMALL_VARIANT =
+  /(^|[-_./:])(mini|nano|flash|lite|small|haiku|fast|tiny|instant|air)([-_./:]|$)/i;
+const NOT_A_CODING_MODEL = /guard|embed|rerank|whisper|tts|audio|speech|ocr|moderation|safety/i;
+/** Ids that name a special edition of a model rather than the model itself. */
+const SPECIAL_EDITION =
+  /:(free|tee|nitro|extended)$|healthcare|highspeed|ultrafast|turbo|safeguard|preview|deep-research|-prime$|\/routers\//i;
+/** A window below this strains a coding agent's system prompt and tools. */
+const MIN_AGENT_CONTEXT = 100_000;
+
+const releasedAt = (row: ModelsDevModel): number => {
+  const time = Date.parse(row.release_date ?? "");
+  return Number.isNaN(time) ? 0 : time;
+};
+
+/**
+ * The model a catalog provider starts a session on when the user has not
+ * chosen one: the newest tool-calling, reasoning model with a large window
+ * and a listed price that is neither a reduced-size variant nor a special
+ * edition, the cheaper one on a tie. This is a ranking, not a recommendation
+ * from the provider; `relay configure` lets the user choose instead.
+ */
+export function pickDefaultModel(rows: readonly ModelsDevModel[]): string | undefined {
+  const usable = rows.filter(isUsableModelsDevModel);
+  const byNewest = (list: readonly ModelsDevModel[]) =>
+    [...list].sort(
+      (a, b) =>
+        releasedAt(b) - releasedAt(a) ||
+        positive(a.cost?.output) - positive(b.cost?.output) ||
+        a.id.localeCompare(b.id),
+    )[0]?.id;
+  const large = usable.filter((row) => positive(row.limit?.context) >= MIN_AGENT_CONTEXT);
+  const flagships = large.filter((row) => !SMALL_VARIANT.test(row.id));
+  const standard = flagships.filter(
+    (row) => row.reasoning && !SPECIAL_EDITION.test(row.id) && positive(row.cost?.output) > 0,
+  );
+  return (
+    byNewest(standard) ??
+    byNewest(flagships.filter((row) => row.reasoning)) ??
+    byNewest(flagships) ??
+    byNewest(large) ??
+    byNewest(usable)
+  );
+}
+
+/**
+ * A cheaper sibling of the default model for background work: a reduced-size
+ * variant from the same family that costs less and still has a large window.
+ * Undefined when there is no clear one, in which case the default model is used.
+ */
+function pickSmallModel(rows: readonly ModelsDevModel[], defaultId: string): string | undefined {
+  const main = rows.find((row) => row.id === defaultId);
+  const family = main?.family?.split("-")[0];
+  const mainCost = positive(main?.cost?.input);
+  if (!main || !family || mainCost === 0) {
+    return undefined;
+  }
+  return rows
+    .filter(isUsableModelsDevModel)
+    .filter(
+      (row) =>
+        row.id !== defaultId &&
+        row.family?.split("-")[0] === family &&
+        SMALL_VARIANT.test(row.id) &&
+        positive(row.limit?.context) >= MIN_AGENT_CONTEXT &&
+        positive(row.cost?.input) > 0 &&
+        positive(row.cost?.input) < mainCost,
+    )
+    .sort((a, b) => releasedAt(b) - releasedAt(a) || a.id.localeCompare(b.id))[0]?.id;
+}
+
+/** A chat model that can drive a coding agent: text out, tools, not retired. */
+function isUsableModelsDevModel(row: ModelsDevModel): boolean {
+  return (
+    Boolean(row.tool_call) &&
+    row.status !== "deprecated" &&
+    (row.type == null || row.type === "chat") &&
+    (row.modalities?.output ?? ["text"]).includes("text") &&
+    !NOT_A_CODING_MODEL.test(row.id)
+  );
+}
+
+/**
+ * Build a catalog provider's catalog from its models.dev rows. `defaultModelId`
+ * is the user's saved choice; without one (or when the provider dropped it) the
+ * ranking in pickDefaultModel decides.
+ */
+export function buildModelsDevCatalog(
+  provider: ProviderId,
+  rows: readonly ModelsDevModel[],
+  options: { defaultModelId?: string | undefined } = {},
+): NebiusCatalog {
+  const { label } = getProvider(provider);
+  const valid = rows.filter(
+    (row) =>
+      row &&
+      typeof row.id === "string" &&
+      row.id.length > 0 &&
+      (row.type == null || row.type === "chat") &&
+      (row.modalities?.output ?? ["text"]).includes("text"),
+  );
+  const defs = valid.map(mapModelsDevModel);
+  const byId = new Map(defs.map((d) => [d.id, d]));
+  const usableIds = new Set(valid.filter(isUsableModelsDevModel).map((row) => row.id));
+
+  const saved = options.defaultModelId;
+  const defaultId = saved && usableIds.has(saved) ? saved : pickDefaultModel(valid);
+  const defaultModel = (defaultId ? byId.get(defaultId) : undefined) ?? defs[0];
+  if (!defaultModel) {
+    throw new Error(`${label} catalog is empty: no chat models available.`);
+  }
+
+  // The default leads the picker; the rest follow by name.
+  const selectable = defs
+    .filter((d) => usableIds.has(d.id))
+    .sort(
+      (a, b) =>
+        Number(b.id === defaultModel.id) - Number(a.id === defaultModel.id) ||
+        a.name.localeCompare(b.name),
+    );
+  // Cheapest priced vision model first: it only describes images for the main model.
+  const priced = (d: ModelDefinition) => (d.cost.input > 0 ? d.cost.input : Number.MAX_VALUE);
+  const vision = defs
+    .filter((d) => d.attachment && usableIds.has(d.id))
+    .sort((a, b) => priced(a) - priced(b) || a.name.localeCompare(b.name));
+
+  const smallId = pickSmallModel(valid, defaultModel.id);
+  const smallModel = smallId ? byId.get(smallId) : undefined;
+  return {
+    provider,
+    all: defs,
+    selectable,
+    vision,
+    byId,
+    defaultModel,
+    ...(smallModel ? { smallModel } : {}),
+  };
 }
 
 export class NebiusCatalogError extends Error {
@@ -545,16 +785,19 @@ export const VISION_PRIMARY: ModelDefinition = SNAPSHOT_CATALOG.vision[0] ?? GLM
 // There is one catalog per provider and one active provider. A process that
 // serves several providers at once (the daemon) installs a scope resolver so
 // each request reads the catalog of the provider its session uses.
-const catalogs: Record<ProviderId, NebiusCatalog> = {
-  nebius: SNAPSHOT_CATALOG,
-  aisa: AISA_SNAPSHOT_CATALOG,
-};
+//
+// Nebius and AIsa start from their bundled snapshots. A catalog provider has
+// no snapshot: its catalog exists once initModelCatalog() has loaded it.
+const catalogs = new Map<ProviderId, NebiusCatalog>([
+  ["nebius", SNAPSHOT_CATALOG],
+  ["aisa", AISA_SNAPSHOT_CATALOG],
+]);
 let activeProviderId: ProviderId = DEFAULT_PROVIDER_ID;
 let scopeResolver: (() => ProviderId | undefined) | undefined;
 
 /** Store a provider's (live) catalog. It is read whenever that provider is active. */
 export function applyCatalog(catalog: NebiusCatalog): void {
-  catalogs[catalog.provider] = catalog;
+  catalogs.set(catalog.provider, catalog);
 }
 
 /** Choose the provider the getters below read from. */
@@ -578,12 +821,24 @@ export function setProviderScopeResolver(resolver: (() => ProviderId | undefined
 
 /** A provider's catalog (live if fetched, else its snapshot). */
 export function getCatalogFor(provider: ProviderId): NebiusCatalog {
-  return catalogs[provider];
+  const catalog = catalogs.get(provider);
+  if (!catalog) {
+    const label = isNativeProvider(provider) ? provider : getProvider(provider).label;
+    throw new Error(
+      `The model list for ${label} has not been loaded. Check your network connection and try again.`,
+    );
+  }
+  return catalog;
+}
+
+/** Whether a provider's catalog is available (always true for Nebius and AIsa). */
+export function hasCatalogFor(provider: ProviderId): boolean {
+  return catalogs.has(provider);
 }
 
 /** The current active catalog (live if fetched, else snapshot). */
 export function getCatalog(): NebiusCatalog {
-  return catalogs[getActiveProviderId()];
+  return getCatalogFor(getActiveProviderId());
 }
 
 /** Fetch the live catalog and install it as the active one. Returns it. */
@@ -676,14 +931,14 @@ export function resolveModelByKeys(
  */
 export function otherProviderHint(value: string): string {
   const provider = getActiveProviderId();
-  const elsewhere = (Object.keys(catalogs) as ProviderId[]).find(
-    (other) => other !== provider && catalogs[other].byId.has(value),
+  const elsewhere = [...catalogs.keys()].find(
+    (other) => other !== provider && catalogs.get(other)?.byId.has(value),
   );
   if (!elsewhere) {
     return "";
   }
   const nearest = nearestModelOn(value, provider);
-  return ` "${value}" is served by ${PROVIDERS[elsewhere].label}, not ${PROVIDERS[provider].label}.${
+  return ` "${value}" is served by ${getProvider(elsewhere).label}, not ${getProvider(provider).label}.${
     nearest ? ` The nearest model here is ${nearest}.` : ""
   }`;
 }

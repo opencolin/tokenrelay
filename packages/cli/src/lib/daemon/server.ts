@@ -23,7 +23,12 @@ import { handleCodexProxyRequest, writeOpenAIError } from "../codex/proxy.js";
 import { readAppRegistration } from "./app-registration.js";
 import { tokenrelayHome } from "../paths.js";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { providerForBaseUrl, setProviderScopeResolver, type ProviderId } from "@tokenrelay/models";
+import {
+  hasCatalogFor,
+  providerForBaseUrl,
+  setProviderScopeResolver,
+  type ProviderId,
+} from "@tokenrelay/models";
 import { initModelCatalog } from "../model-catalog-init.js";
 import {
   sessions as defaultSessions,
@@ -179,10 +184,20 @@ export function renderDaemonError(
 // catalog getters read the provider of the session that owns it.
 const providerScope = new AsyncLocalStorage<ProviderId>();
 
-/** Load a session's provider catalog (best-effort, shared per provider). */
-function loadSessionCatalog(session: { baseUrl: string; apiKey: string }): ProviderId {
+/**
+ * Load a session's provider catalog (shared per provider). Nebius and AIsa
+ * have a bundled snapshot, so theirs refreshes in the background. Any other
+ * provider has none: the request waits for its list, which is a disk read
+ * once the CLI that started the session has cached it.
+ */
+async function loadSessionCatalog(session: {
+  baseUrl: string;
+  apiKey: string;
+}): Promise<ProviderId> {
   const provider = providerForBaseUrl(session.baseUrl);
-  if (provider !== "nebius") {
+  if (!hasCatalogFor(provider)) {
+    await initModelCatalog({ home: os.homedir(), provider, apiKey: session.apiKey });
+  } else if (provider !== "nebius") {
     void initModelCatalog({ home: os.homedir(), provider, apiKey: session.apiKey });
   }
   return provider;
@@ -475,7 +490,7 @@ async function handleDaemonRequest(
   if (session.agent === "codex" || session.agent === "codex-app") {
     const options = session.options;
     try {
-      await providerScope.run(loadSessionCatalog(session), () =>
+      await providerScope.run(await loadSessionCatalog(session), () =>
         handleCodexProxyRequest(req, res, options),
       );
     } finally {
@@ -489,7 +504,7 @@ async function handleDaemonRequest(
   // keeps working unchanged.
   try {
     const options = session.options;
-    await providerScope.run(loadSessionCatalog(session), () =>
+    await providerScope.run(await loadSessionCatalog(session), () =>
       handleProxyRequest(req, res, options),
     );
   } finally {
