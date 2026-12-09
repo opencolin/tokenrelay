@@ -3,9 +3,16 @@
 // hackathons, shown on /projects. Run on a schedule next to sync-events.mjs by
 // .github/workflows/sync-events.yml.
 //
-// Each hackathon site publishes a read-only JSON API (/api/event.json and
-// /api/projects.json). To add a hackathon, add its site to HACKATHONS. A site
-// that fails keeps what it contributed last time, and the script exits 1.
+// A hackathon's projects don't change once the event is over, so this sync is
+// incremental: a hackathon already captured in the data file is kept as-is and
+// never re-fetched. Only a hackathon new to the file is pulled from its site's
+// read-only JSON API (/api/event.json and /api/projects.json). Pass --force to
+// re-fetch every non-frozen site. (Upcoming *events* are synced daily by
+// sync-events.mjs; that's the feed that actually changes day to day.)
+//
+// To add a hackathon that publishes the API, add its site to HACKATHONS; it is
+// fetched once, then frozen. A hackathon with no public API (frozen: true) is
+// served straight from the committed data file — add its record there.
 //
 // Only what the source already publishes about a project is kept, and of the
 // team only its size: names stay on the hackathon's own site.
@@ -20,6 +27,10 @@ const USER_AGENT = "Mozilla/5.0 (compatible; nebius-builders-projects-sync/1.0)"
 
 export const HACKATHONS = [
   { id: "physical-ai-sprint", site: "https://physical-ai-sprint.vercel.app" },
+  // Nebius-hosted hackathons whose showcases don't publish the JSON API; their
+  // (now final) project lists live in hackathon-projects.json.
+  { id: "ai-agents-hackathon", site: "https://agentic-summit.com", frozen: true },
+  { id: "buildership", site: "https://ship.builders", frozen: true },
 ];
 
 async function fetchJson(url, attempts = 3) {
@@ -89,9 +100,30 @@ async function main() {
     previous = JSON.parse(await readFile(OUT, "utf8"));
   } catch {}
 
+  const force = process.argv.includes("--force");
   const hackathons = [];
   const failed = [];
   for (const config of HACKATHONS) {
+    const kept = (previous.hackathons ?? []).find((h) => h.id === config.id);
+
+    // Frozen hackathons have no public API; their final data lives in the file.
+    if (config.frozen) {
+      if (kept) {
+        hackathons.push(kept);
+      } else {
+        failed.push(config.id);
+        console.error(`::error::${config.id}: frozen but missing from the data file`);
+      }
+      continue;
+    }
+
+    // Projects are immutable once captured, so a hackathon we've already synced
+    // stays frozen too — only ones new to the file are fetched (unless --force).
+    if (kept && !force) {
+      hackathons.push(kept);
+      continue;
+    }
+
     try {
       const [event, projects] = await Promise.all([
         fetchJson(`${config.site}/api/event.json`),
@@ -103,7 +135,6 @@ async function main() {
     } catch (error) {
       failed.push(config.id);
       console.error(`::error::${config.id}: ${error.message}`);
-      const kept = (previous.hackathons ?? []).find((h) => h.id === config.id);
       if (kept) hackathons.push(kept);
     }
   }

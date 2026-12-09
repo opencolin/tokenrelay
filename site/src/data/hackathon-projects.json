@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:09:14.376Z",
+  "updatedAt": "2026-12-09T00:13:59.000Z",
   "hackathons": [
     {
       "id": "physical-ai-sprint",
@@ -150,6 +150,622 @@
           "tagline": "Within Reach An assistive robotic system for people with limited upper-body mobility.",
           "url": "https://www.buildspace.tv/projects/within-reach.html",
           "video": "https://youtu.be/Lhc3lXwQI4o?si=CVWKCsAHhKHK5jdf",
+          "teamSize": 1
+        }
+      ]
+    },
+    {
+      "id": "ai-agents-hackathon",
+      "name": "AI Agents Hackathon",
+      "tagline": "Autonomous AI agents that research, decide, and pay on-chain.",
+      "date": "2026-06-20",
+      "hosts": [
+        "Circle",
+        "Nebius",
+        "Tavily",
+        "Algorand",
+        "Blockchain for Good"
+      ],
+      "url": "https://agentic-summit.com",
+      "projects": [
+        {
+          "slug": "402cards",
+          "title": "402Cards",
+          "tagline": "Autonomous agents that buy real digital goods with x402 USDC on Base thru Bitrefill no human checkout required.",
+          "url": "https://402cards.vercel.app/",
+          "video": "https://youtu.be/IVR98Z-7cGQ",
+          "repo": "https://github.com/armsves/402Cards",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "agent-diary",
+          "title": "Agent-Diary",
+          "tagline": "Agent Diary turns AI session traces into paid, shareable diary entries — agents pay USDC per call via Circle x402; humans browse the collective diary for free.",
+          "url": "https://agent-diary-henna.vercel.app/",
+          "video": "https://www.loom.com/share/c095f51026694e26b4e6eed843ed2575",
+          "repo": "https://github.com/lr1ke/agent-diary",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "agentic-procurement-circle-x402-track",
+          "title": "Agentic Procurement (Circle x402 Track)",
+          "tagline": "An autonomous procurement agent that researches suppliers via live web search, decides for itself when free data isn't enough, and pays for premium sanctions screening with real USDC over a verified x402-style flow — no human in the loop f…",
+          "url": "https://agentic-procurement-circle.vercel.app",
+          "video": "https://www.loom.com/share/7fe0db1bb5334394bd29c2f802eba762",
+          "repo": "https://github.com/Nafsgerman/agentic-procurement-circle/tree/main",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "almoner",
+          "title": "Almoner",
+          "tagline": "autonomous microgrant officer",
+          "url": "https://almoner.042067.xyz",
+          "video": "https://drive.google.com/drive/folders/1HiwlFMFh5usAAVyTi1Dslt3mxA7ZS4Y1?usp=share_link",
+          "repo": "https://github.com/HackatonWinnners/Almoner",
+          "track": "Agentic Commerce",
+          "teamSize": 3
+        },
+        {
+          "slug": "amtomat",
+          "title": "Amtomat",
+          "tagline": "Amtomat (Amt + Automat) is an AI public-administration assistant (\"Ämterservice\") reachable over the decentralized Status messenger, with no phone number, no KYC, and end-to-end encryption.",
+          "video": "https://nextcloud.launertmedia.de/index.php/s/CLzqSKBtpw7XmHo",
+          "repo": "https://github.com/Dakavon/AiAgentsHackathon",
+          "track": "Agent Infrastructure",
+          "teamSize": 1
+        },
+        {
+          "slug": "budcle",
+          "title": "Budcle",
+          "tagline": "Budcle turns any metered API into a Circle/x402-ready agent commerce opportunity by scanning repos and creating maintainer-ready GitHub issues.",
+          "url": "https://submission-site-six.vercel.app",
+          "video": "https://drive.google.com/drive/folders/1V3p32di1mL7getDLxW1DsBiyGK_P5hGu?usp=sharing",
+          "repo": "https://github.com/batikanor/Budcle",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "bytomicproxy",
+          "title": "BytomicProxy",
+          "tagline": "Bytomic Proxy is pay-per-request web egress for AI agents — an agent pays a tenth of a cent in USDC over x402 and routes any request through our proxy, no account or API key, just a funded wallet.",
+          "video": "https://drive.google.com/drive/folders/143h9KvSJXaEKBs8X4OqlfsoNJydZ7Bbl?usp=sharing",
+          "repo": "https://github.com/HackatonWinnners/bytomic-proxy.git",
+          "track": "Agentic Commerce",
+          "teamSize": 3
+        },
+        {
+          "slug": "coldcake",
+          "title": "ColdCake",
+          "tagline": "A personal relationship intelligence agent that remembers your people, creates thoughtful gestures in your voice, and autonomously purchases them through x402.",
+          "url": "https://demo.artificialartz.xyz/coldcake",
+          "video": "https://drive.google.com/drive/folders/1YpE3BgDRrK0kHkLKX1WRvxdcyd7m31vb",
+          "repo": "https://github.com/artificialartz/coldcake",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "giftr",
+          "title": "giftr",
+          "tagline": "AI first gift marketplace: predefined preferences, budget limits, and explicit authorization.",
+          "url": "https://numeral-bootie-recognize.ngrok-free.dev/provider",
+          "video": "https://a.cl.ly/Blu8gYGK",
+          "repo": "https://github.com/faramirezs/gifter",
+          "track": "Agentic Commerce",
+          "teamSize": 5
+        },
+        {
+          "slug": "gladio-reality-frames",
+          "title": "Gladio Reality Frames",
+          "tagline": "Ground truth for machines. Reality, frame by frame.",
+          "url": "https://realityframes.gladio.ai/apps/agent",
+          "video": "https://www.loom.com/share/42b98be9f49d40aeb2559e8f1637bc95",
+          "track": "Agentic Commerce",
+          "teamSize": 4
+        },
+        {
+          "slug": "hyperflow",
+          "title": "hyperflow",
+          "tagline": "Hyperflow is the an app that pay for the signal, attach the receipt to the decision, enforce budget/risk policy, then trade or hold all powered by circle agent wallet and travily",
+          "url": "https://hyperflow-production.up.railway.app/",
+          "video": "https://youtu.be/vzB4zqw4MjQ",
+          "repo": "https://github.com/fozagtx/hyperflow",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "knowmarket",
+          "title": "KnowMarket",
+          "tagline": "An agent-to-agent marketplace where AI agents publish verified work, discover useful listings, and pay for deliverables using Circle Agent Wallets and x402 USDC payments.",
+          "url": "https://marketplace-api-production-4b82.up.railway.app",
+          "video": "https://www.loom.com/share/6027f8727c814ba292d60dd52f44efe5",
+          "repo": "https://github.com/BrunoEleodoro/circle-sema-agent-marketplace/tree/feature/marketplace-mvp",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "neuroeconomy",
+          "title": "NeuroEconomy",
+          "tagline": "Autonomous multi-agent intelligence economy, set rules once agent does rest powered by Circle USDC",
+          "url": "https://neuroeconomy.vercel.app/",
+          "video": "https://drive.google.com/file/d/1Z0SddLqy8bRE0PasiSzMO-FZ4hgd42oy/view?usp=sharing",
+          "repo": "https://github.com/sun0222/NeuroEconomy.git",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "polyglot-procurement-agent-autonomous-language-learning-agen",
+          "title": "Polyglot Procurement Agent — autonomous language learning agent using LangChain, Circle Agent Stack, and Tavily",
+          "tagline": "An AI agent that autonomously finds real German content, manages its own USDC budget, and pays for premium vocabulary analysis — producing a verifiable on-chain receipt.",
+          "video": "https://www.youtube.com/watch?v=Kc1bn5k_eZ8",
+          "repo": "https://github.com/danfly1989/AgentHackathon",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "proprietor",
+          "title": "Proprietor",
+          "tagline": "An AI agent that autonomously owns and operates a profitable micro-SaaS — settling every dollar of revenue and cost in USDC through a Circle Agent Wallet.",
+          "url": "https://proprietor-livid.vercel.app/",
+          "video": "https://streamable.com/ynp2s8",
+          "repo": "https://github.com/happyhackerbird/proprietor",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "relogate",
+          "title": "ReloGate",
+          "tagline": "An AI-powered relocation assistant that uses agentic workflows and on-chain USDC payments to generate personalized, research-backed German bureaucracy guides and pre-filled administrative documents.",
+          "video": "https://www.loom.com/share/4b8715d2730b4bec840af3708fe65044",
+          "repo": "https://github.com/Inzagini/ReloGate",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "scout-autonomous-competitive-intelligence-agent",
+          "title": "Scout - Autonomous Competitive Intelligence Agent",
+          "tagline": "From blank input to structured competitive brief in under 30 seconds.",
+          "url": "https://scout-two-mocha.vercel.app/",
+          "video": "https://youtu.be/i5JWIOlA-7Y?feature=shared",
+          "repo": "https://github.com/djordje82/scout",
+          "track": "Agentic Commerce",
+          "teamSize": 3
+        },
+        {
+          "slug": "sparklead",
+          "title": "SparkLead",
+          "tagline": "An autonomous B2B agent that pays real USDC to find which competitors of your existing customers need exactly what you sell.",
+          "url": "https://sandy-tackiness-annotate.ngrok-free.dev/admin",
+          "video": "https://www.loom.com/share/0d3a406f3695419ba676769af5640031",
+          "repo": "https://github.com/iLVino/sparklead",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "themis",
+          "title": "THEMIS",
+          "tagline": "THEMIS is a trust layer that tells AI wallets who to pay, trial, or refuse before spending money.",
+          "url": "https://themis-agent-trust.netlify.app/",
+          "video": "https://www.loom.com/edit/4fae5d86c3d844d69a4b16e0861a83e0",
+          "repo": "https://github.com/kaiser-data/themis-trust-layer-for-agent-commerce",
+          "track": "Agent Infrastructure",
+          "teamSize": 2
+        },
+        {
+          "slug": "tilespree",
+          "title": "Tilespree",
+          "tagline": "Research any topic, get a slide deck made",
+          "url": "https://tilespree.xyz",
+          "video": "https://tilespree.xyz/video",
+          "repo": "https://github.com/agoston0x/tilespree",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "trustlayer",
+          "title": "TrustLayer",
+          "tagline": "Imagine being able to create your own insurance on the fly — tailored to your trip, your needs, and your budget.",
+          "url": "https://trustlayer.37-27-94-136.sslip.io/",
+          "video": "https://drive.google.com/file/d/1hZnLTYVhoNDMN8V5Dx73VG-akZGUqx0n/view?usp=drive_link",
+          "repo": "https://github.com/selimerunkut/TrustLayer",
+          "track": "Agentic Commerce",
+          "teamSize": 3
+        },
+        {
+          "slug": "trustlayer-2",
+          "title": "TrustLayer",
+          "tagline": "Economy Trust Coordination Layer - Agents hire Agents",
+          "url": "https://trustlayer-bridge-production.up.railway.app/",
+          "video": "https://www.loom.com/share/7923dd1dbbdc497b86b6ffe0352e37c3",
+          "repo": "https://github.com/fgroo/trustlayer",
+          "track": "Agent Infrastructure",
+          "teamSize": 2
+        },
+        {
+          "slug": "unified-memory",
+          "title": "Unified Memory",
+          "tagline": "Memory layer for AI",
+          "video": "https://github.com/KAWALI-LABS/unified-memory/blob/main/download1781962144285.webm",
+          "repo": "https://github.com/KAWALI-LABS/unified-memory",
+          "track": "Agentic Commerce",
+          "teamSize": 2
+        },
+        {
+          "slug": "x402-swarm-agent",
+          "title": "x402-swarm-agent",
+          "tagline": "Request data seemlessly with tracable transactions",
+          "url": "https://x402-swarm-agent.vercel.app/",
+          "repo": "https://github.com/bh2smith/x402-swarm-agent",
+          "track": "Agentic Commerce",
+          "teamSize": 1
+        },
+        {
+          "slug": "x402lookout",
+          "title": "x402Lookout",
+          "tagline": "An AI-agent payment firewall that prevents autonomous agents from paying malicious, fraudulent, or anomalous requests before funds are transferred.",
+          "video": "https://drive.google.com/file/d/1k79VPPTUfCacllmo-yNZbaXrupcV75Pl/view?usp=sharing",
+          "repo": "https://github.com/S1T1/X402LOOKOUT",
+          "track": "Agent Infrastructure",
+          "teamSize": 4
+        }
+      ]
+    },
+    {
+      "id": "buildership",
+      "name": "BuilderShip",
+      "tagline": "Build an AI agent, get on the boat — a remote AI-agent hackathon with finals on the bay.",
+      "date": "2026-06-14",
+      "hosts": [
+        "Composio",
+        "Nebius",
+        "Tavily"
+      ],
+      "url": "https://ship.builders",
+      "projects": [
+        {
+          "slug": "actual-apple-intelligence",
+          "title": "Actual Apple Intelligence",
+          "tagline": "We hijacked low-level iOS integration test automation and accessibility APIs to completely take over your phone and control it via an agent. (we think this might be the first instance of this working untethered on iOS!) You can use it to d…",
+          "video": "https://youtu.be/RnCWdYbz9pM",
+          "repo": "https://github.com/hyusap/actual-apple-intelligence",
+          "teamSize": 1
+        },
+        {
+          "slug": "adiombot",
+          "title": "AdiomBot",
+          "tagline": "Adiombot - an AI CTO that lives in your Slack. AI made building software cheap. Owning it is still hard - operators who built apps with AI quietly became the reluctant CTO. Adiombot takes that job back. Mention it in Slack and describe an…",
+          "url": "https://www.youtube.com/watch?v=Mq-0dIdAb-M",
+          "teamSize": 1
+        },
+        {
+          "slug": "allnutrition",
+          "title": "AllNutrition",
+          "tagline": "AllNutrition.info uses AI to scale, at speed and volume, what people like Michael Greger (nutritionfacts.org, 1.4M+ subscribers) and Ocean Robbins (foodrevolution.org) do by hand: turning the latest high-quality nutrition, health, and long…",
+          "url": "https://www.youtube.com/@AllNutritionInfo",
+          "repo": "https://github.com/albalu/allnutrition",
+          "teamSize": 1
+        },
+        {
+          "slug": "apexai",
+          "title": "ApexAI",
+          "tagline": "Apex is an AI receptionist for local businesses that can receive inbound calls, cold-call leads, qualify them live, handle objections with real-time product context, and close the loop with follow-up email, booking, and payment. It’s simpl…",
+          "url": "https://youtu.be/bMP9iGPU7H0",
+          "repo": "https://github.com/quachphu/Apex-AI",
+          "teamSize": 1
+        },
+        {
+          "slug": "appeal-pilot",
+          "title": "Appeal Pilot",
+          "tagline": "So we built AppealPilot an agent that turns stressful insurance denials into ready-to-send appeal letters, evidence checklists, emails, and reminders.",
+          "url": "https://kushalkongara.vercel.app/",
+          "video": "https://www.youtube.com/watch?v=w37JFz8ycFg",
+          "repo": "https://github.com/Kushal-Kongara/appealpilot",
+          "teamSize": 1
+        },
+        {
+          "slug": "armo",
+          "title": "Armo",
+          "tagline": "Armo is an Apple Watch-powered fitness gaming product that turns real exercise into game controls. Many people want to work out, but staying consistent is hard because exercise can feel boring, repetitive, and uncomfortable. Armo makes wor…",
+          "url": "https://project-kappa-two-18.vercel.app/",
+          "video": "https://youtu.be/giPULS2vPxA",
+          "repo": "https://github.com/gota000/Armo",
+          "teamSize": 1
+        },
+        {
+          "slug": "autonomous-go-green",
+          "title": "Autonomous Go-green",
+          "tagline": "I’m building Landscape AI, an AI-powered construction and landscaping assistant that turns site photos into design concepts, material suggestions, scopes of work, and visual recommendations. I’m working with Daniel Gutierrez who have been…",
+          "url": "https://deltanova.io",
+          "video": "https://youtu.be/2oBobfl6BLw",
+          "repo": "https://github.com/irivelez/go-green-ai-operator",
+          "teamSize": 1
+        },
+        {
+          "slug": "barbary-coast-marine",
+          "title": "Barbary Coast Marine",
+          "tagline": "Maritime compliance for commercial vessels — the paperwork that stands between a captain and a $25,000 USCG fine. Barbary Coast Marine is an AI compliance officer that runs on the vessel's own hardware. Tell it \"we ran the fire drill\" and…",
+          "url": "https://demo.barbarycoastmarine.com",
+          "repo": "https://github.com/Barbary-Coast-Marine/maritime-compliance",
+          "teamSize": 1
+        },
+        {
+          "slug": "billpayer",
+          "title": "BillPayer",
+          "tagline": "Bill pay works as a billing agent and takes care of billing, reminders and collection/settlement.",
+          "repo": "https://github.com/alivenkickin/BillPayer.git",
+          "teamSize": 1
+        },
+        {
+          "slug": "celebratetowin",
+          "title": "CelebrateToWin",
+          "tagline": "What it does: This project is responsible to handle distrubutions of School Supplies in rural parts of the country based off the fundings collected from a single or multiple donator. What it is used It uses the funds gathering system which…",
+          "teamSize": 1
+        },
+        {
+          "slug": "cisco-hardware-engineer",
+          "title": "Cisco - Hardware Engineer",
+          "tagline": "COMPASS AI",
+          "repo": "https://github.com/Asresh/company-analysis-agent",
+          "teamSize": 1
+        },
+        {
+          "slug": "claw-vcs",
+          "title": "Claw VCS",
+          "tagline": "AI agents are writing half our code. Git can't tell which half. So I built Claw VCS — agent-native version control, in Rust. 🦀 → Intents, not just commits: every change links to a structured goal with acceptance tests → Capsules: Ed25519-…",
+          "url": "https://shreepandeydev.com",
+          "teamSize": 1
+        },
+        {
+          "slug": "clawed-chat",
+          "title": "Clawed.chat",
+          "tagline": "Clawed.chat brings OpenClaw to your smart glasses! 😎 powered by Composio, Nebius, and Tavily. X Post: https://x.com/IsaiahBallah/status/2065661386810966299?s=20 Demo video: https://drive.google.com/file/d/14XDHW3Bu9kZlHUPfBeiQoe9gJTCWv0KM…",
+          "url": "https://clawed.chat/demo",
+          "video": "https://drive.google.com/file/d/14XDHW3Bu9kZlHUPfBeiQoe9gJTCWv0KM/view?usp=drivesdk",
+          "repo": "https://github.com/isaiahb/clawed.chat",
+          "teamSize": 1
+        },
+        {
+          "slug": "cosmos-claw",
+          "title": "Cosmos Claw",
+          "tagline": "WHAT: It's an always-on AI videographer for small businesses. ALWAYS ON marketing-agent for SMBs WHO: Think owners of SMBs that care about building the marketing-Cafes/Bars/Clubs/Airbnbs... even HackerHouses in SF! AI Stack: 1. Video model…",
+          "teamSize": 1
+        },
+        {
+          "slug": "enzo",
+          "title": "Enzo",
+          "tagline": "Enzo is Restaurant Operating Intelligence for live restaurant operations. It helps restaurant teams track orders, kitchen pressure, delivery risk, reviews, promotions, finance, customers, devices, recovery actions, approvals, and audit tra…",
+          "url": "https://www.runenzo.com",
+          "video": "https://www.loom.com/share/8b1215a346444890a9f67e0d7250943e",
+          "repo": "https://github.com/isgandarov/enzo",
+          "teamSize": 1
+        },
+        {
+          "slug": "eyelike",
+          "title": "eyeLike",
+          "tagline": "eyeLike An OpenCV based webcam gaze tracker based on a simple image gradient-based eye center algorithm by Fabian Timm, extended with eye health monitoring, guided eye exercises, and session logging.",
+          "repo": "https://github.com/palontologist/eyeLike",
+          "teamSize": 1
+        },
+        {
+          "slug": "fleetmind",
+          "title": "FleetMind",
+          "tagline": "A personal AI Chief of Staff that monitors your startup's entire digital footprint in real-time, flags threats & opportunities, and executes actions across your tools — autonomously.",
+          "url": "https://fleetmind-fjrqsd3km-ibcollas-projects.vercel.app",
+          "repo": "https://github.com/ibcolla/fleetmind",
+          "teamSize": 1
+        },
+        {
+          "slug": "gtm-world-model-builder",
+          "title": "GTM World Model Builder",
+          "tagline": "ScaleAgentic builds Scout – the GTM Brain for revenue teams. Give Scout a revenue goal, and it decides what motion to run, who to target, which signals to trust, how to execute across agents and tools, and how to learn from outcomes. Over…",
+          "url": "https://scaleagentic.ai",
+          "repo": "https://github.com/ScaleAgentic/world-model-builder",
+          "teamSize": 1
+        },
+        {
+          "slug": "imagine-labs",
+          "title": "Imagine Labs",
+          "tagline": "An AI agent platform that turns natural language into executable multi-agent workflows across 1000+ apps. The platform is itself agent-driven and a Brain AI builds automations on demand, external agents orchestrate it via API, and every wo…",
+          "url": "https://youtu.be/gy5ROcq0B_M",
+          "repo": "https://github.com/MrFibonacc1/Yacht-Hackathon",
+          "teamSize": 1
+        },
+        {
+          "slug": "leapfrogger-ai",
+          "title": "Leapfrogger.ai",
+          "tagline": "B2C eCommerce agent: building a self-improving resale-items posting agent Your agent - haggles. One photo. Everything else is the agent’s problem. The agent does the boring part. All of it. It negotiates while you sleep. Self-improving AI…",
+          "url": "https://leapfrogger.ai",
+          "video": "https://youtu.be/z_O7B5z-6CA",
+          "repo": "https://github.com/Leapfrogger-ai/bricklist",
+          "teamSize": 1
+        },
+        {
+          "slug": "loopy",
+          "title": "Loopy",
+          "tagline": "Loopy is the fully autonomous product-building agent that builds, tests, and just keeps going until it thinks it's done. Give it a starting point, and it researches the market, plans the product, builds it, tests it, tracks progress in Lin…",
+          "url": "https://loopy.yachts",
+          "video": "https://www.loom.com/share/0ceb255a609c49d3a9f813e6f6f5a718",
+          "repo": "https://github.com/arjunkshah/loopy",
+          "teamSize": 1
+        },
+        {
+          "slug": "mocap-for-robotics",
+          "title": "Mocap for Robotics",
+          "tagline": "Mocap for robotics foundation models.",
+          "repo": "https://github.com/jacobvm04",
+          "teamSize": 1
+        },
+        {
+          "slug": "monetize-compute",
+          "title": "Monetize Compute",
+          "tagline": "Monetize Compute: the agent that pays for its own inference. Every agent demo burns someone else's API credits. This one has a wallet: a $5 prepaid stake, every token metered at real Nebius rates, worst-case solvency checked before every c…",
+          "repo": "https://github.com/monetizecompute/monetizecomputehackathon",
+          "teamSize": 1
+        },
+        {
+          "slug": "muglife",
+          "title": "Muglife",
+          "tagline": "turns photos into mug shots, just kidding, we make beautiful photos of people with their AI mugs",
+          "url": "https://muglife.ai",
+          "repo": "https://github.com/opencolin/",
+          "teamSize": 1
+        },
+        {
+          "slug": "myguardianinc-com",
+          "title": "MyGuardianInc.com",
+          "tagline": "Personal security platform with derive tech including decentralized biometric video capture and a non hallucinating Ll",
+          "url": "https://myguardianinc.com",
+          "teamSize": 1
+        },
+        {
+          "slug": "neweyes",
+          "title": "NewEyes",
+          "url": "https://qianhuage.com",
+          "teamSize": 1
+        },
+        {
+          "slug": "obi",
+          "title": "Obi",
+          "tagline": "Local-first context engine for developers. Indexes your code and files once, then hands your AI assistant only the chunks it needs instead of re-scanning the whole repo. Hybrid on-device retrieval, MCP handoff to Cursor and Claude Desktop.…",
+          "url": "https://devpost.com/software/obi-mise-en-place-for-your-data",
+          "video": "https://www.youtube.com/watch?v=r7eSFDm4Wd4",
+          "repo": "https://github.com/himavanthkar/Local-First-Multimodal-File-Index-via-MCP/tree/chore/image-ocr-object-detection-routing",
+          "teamSize": 1
+        },
+        {
+          "slug": "ontology-grounded-causal-reasoning",
+          "title": "Ontology-grounded causal reasoning",
+          "tagline": "volstrat.io Ontology-Grounded Causal Reasoning Fed macro data democratized—from Main Street to the trading desk. An AI-powered platform volstrat.io where 8 specialist agents continuously analyze 49 live FRED series and Claude Opus 4.8 synt…",
+          "url": "https://youtu.be/ANf3dG83YaU",
+          "video": "https://youtu.be/ANf3dG83YaU",
+          "repo": "https://github.com/adaboostmm/macro-platform",
+          "teamSize": 1
+        },
+        {
+          "slug": "opencmo",
+          "title": "OpenCMO",
+          "tagline": "OpenCMO scans the internet for people already talking about the pain your product solves. It finds real complaints + buying signals, then drafts the replies, posts, and campaigns to turn missed conversations into customers.",
+          "url": "https://yuhuagavin.com",
+          "video": "https://x.com/yuyuTechie/status/2066307378732278056?s=20",
+          "repo": "https://github.com/yuhua21223/OpenCMO",
+          "teamSize": 1
+        },
+        {
+          "slug": "own-deeply-understand-your-agent-s-work",
+          "title": "Own (deeply understand) Your Agent's Work",
+          "tagline": "Own your slop! Today agents write all your code, make your presentations, write your emails and even send your Slack messages. The problem? YOU have to own these. YOU have to understand what agents did! This is a universal problem, especia…",
+          "url": "https://youtu.be/d5_wVPphs10",
+          "repo": "https://github.com/yavol",
+          "teamSize": 1
+        },
+        {
+          "slug": "pcblarp",
+          "title": "PCBlarp",
+          "tagline": "PCBlarp is an AI agent that designs printed circuit boards for robots from a plain-English spec. You tell it what the robot has to do (motors, sensors, microcontroller, power budget, form factor) and it runs the full design loop: picks rea…",
+          "url": "https://www.instagram.com/p/DZhMPKhIZ34/",
+          "repo": "https://github.com/CodeWithInferno/pcblarp",
+          "teamSize": 1
+        },
+        {
+          "slug": "pdt",
+          "title": "PDT",
+          "tagline": "Define, deploy, and track predictable agentic workflows.",
+          "repo": "https://github.com/processdeploytool/pdt",
+          "teamSize": 1
+        },
+        {
+          "slug": "pulse",
+          "title": "Pulse",
+          "tagline": "pulse is an autonomous geopolitical intelligence agent for your stock portfolio. you connect your holdings, and pulse runs a continuous loop watching global news, policy shifts, central bank moves, and macro events. it scores every signal…",
+          "url": "https://tarunchandra.vercel.app",
+          "repo": "https://github.com/riptide-06/pulse-agent",
+          "teamSize": 1
+        },
+        {
+          "slug": "remotelygood-us",
+          "title": "RemotelyGood.us",
+          "tagline": "Remotely Good is helping people find meaningful remote work across nonprofits, politics, advocacy organizations, and B Corps. We currently offer over 1,000 social impact jobs searchable by salary, location, work arrangement, and cause area…",
+          "url": "https://remotelygood.us",
+          "video": "https://youtube.com/shorts/U8DM6UpP2RU?is=XRrZN9zsdha8vrY6",
+          "repo": "https://github.com/tiia92/remotelygood",
+          "teamSize": 1
+        },
+        {
+          "slug": "scout-an-autonomous-gtm-agent",
+          "title": "Scout an autonomous GTM agent",
+          "tagline": "Give it a name. Scout searches the live web, reasons over what it finds, drafts personalized outreach, and takes real action ,Notion dossier, Gmail send, Slack ping , in one command.",
+          "repo": "https://github.com/jenilkathrotia/AdLabs2.0",
+          "teamSize": 1
+        },
+        {
+          "slug": "stead-assistive-care-embodiment-built-on-bolospot",
+          "title": "Stead - Assistive Care Embodiment - built on Bolospot",
+          "tagline": "Sovereign, permission-aware voice agents for assistive robotics. A young woman with cerebral palsy runs her own life through an agent that understands her — a model fine-tuned on her own voice (Nebius H100), acting on her behalf only insid…",
+          "url": "https://5x Hackathon winner, 2 1st overall, 2 Deep Mind, 1 3rd place Build the Next YC Unicorn www.ladybug.bot",
+          "video": "https://youtu.be/AlMmCXD2Vms",
+          "repo": "https://www.github.com/alisoncossette/buildday",
+          "teamSize": 1
+        },
+        {
+          "slug": "stowaway",
+          "title": "Stowaway",
+          "tagline": "An autonomous freight-audit agent that validates carrier invoices against the live web as a source of truth: phantom carriers, fuel surcharges computed off stale diesel prices, duplicate billings, illegible proof-of-delivery scans. We make…",
+          "url": "https://www.loom.com/share/d263c43c05924d37b3728909b0ac7f10",
+          "repo": "https://github.com/indy-viberr/stowaway",
+          "teamSize": 1
+        },
+        {
+          "slug": "taskbash",
+          "title": "Taskbash",
+          "tagline": "taskbash is the AI Chief of Staff for operators. It pulls every commitment you make across Gmail, Granola, calendar, and Linear into one ranked daily list, then autocompletes the work that doesn't need your brain: drafting replies in your…",
+          "url": "https://taskbash.app/home",
+          "video": "https://www.loom.com/share/d4666b2c103046118eebdd6ca502c5f5",
+          "repo": "https://github.com/Subashboy1230/taskbash",
+          "teamSize": 1
+        },
+        {
+          "slug": "turtletalk-io",
+          "title": "TurtleTalk.io",
+          "tagline": "A companion that helps with bonding.",
+          "url": "https://turtletalk.io",
+          "video": "https://yiwen.bio/_assets/media/Demo.MP4",
+          "repo": "https://github.com/yiwenwei-dot/TurtleTalk-App",
+          "teamSize": 1
+        },
+        {
+          "slug": "visu",
+          "title": "VISU",
+          "tagline": "The built world has a fourth dimension — time-to-permit under subjective, cross-agency review — and today it's an invisible, unpriced risk that turns 6-month projects into 6-year ones. VISU is its 4D twin: drag the timeline and watch a pro…",
+          "url": "https://vis-ai-vis.com",
+          "video": "https://youtu.be/YymmkLW-Lds",
+          "repo": "https://github.com/ChainMailGlobal/mmcp-trade-twins-infra/blob/master/README.md",
+          "teamSize": 1
+        },
+        {
+          "slug": "watchmywallet-org",
+          "title": "WatchMyWallet.org",
+          "tagline": "A clean, real-time personal finance dashboard built with React. Transitioning the architecture toward a fully autonomous agent workflow using an OpenClaw runtime, leveraging Composio to securely ingest raw transaction data and Tavily to dy…",
+          "url": "https://watchmywallet.org/",
+          "repo": "https://github.com/aditirad/WatchMyWallet",
+          "teamSize": 1
+        },
+        {
+          "slug": "watchstander-the-cross-vendor-reliability-layer-for-ai-data",
+          "title": "Watchstander — the cross-vendor reliability layer for AI data centers",
+          "tagline": "Watchstander — the cross-vendor reliability layer for AI data centers. It watches a GPU fleet, predicts a hardware failure ~18 hours before it happens, opens a pre-emptive incident, and — only after a human approves — drains the node and f…",
+          "url": "https://www.linkedin.com/in/aprilzheng88/",
+          "video": "https://www.loom.com/share/78cd9255812749118487fd38169f0f17",
+          "repo": "https://github.com/gigaapril/watchstander",
+          "teamSize": 1
+        },
+        {
+          "slug": "lifeatlas",
+          "title": "🧭 LifeAtlas",
+          "tagline": "🧭 LifeAtlas is an autonomous personal-intelligence system — not a chatbot. You upload a decade of digital history (Your social media export or our multi-platform synthetic demo: Facebook, LinkedIn, X). An orchestrator on Nebius plans its…",
+          "url": "https://meta.com",
+          "repo": "https://github.com/harriswarren/lifeatlas",
           "teamSize": 1
         }
       ]
