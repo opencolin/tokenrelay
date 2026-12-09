@@ -17,7 +17,7 @@ import {
 import type { RegisterSessionRequest } from "./daemon/state.js";
 import type { HarnessContext, HarnessResult } from "./harness-types.js";
 import { derivedSessionId, sendTelemetryEvent } from "./telemetry.js";
-import { resolveNebiusApiKey, missingApiKeyMessage } from "./nebius-core.js";
+import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "./nebius-core.js";
 import { isProcessAlive, tokenrelayHome } from "./paths.js";
 import {
   removeManagedBlock as tomlRemoveManagedBlock,
@@ -94,6 +94,9 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
     authToken,
     agent: "codex-app",
     apiKey,
+    // Always name the upstream: the daemon must never guess which provider a
+    // key belongs to, or an AIsa key could be sent to Nebius.
+    baseUrl: resolveNebiusBaseUrl(),
     modelLabel: `${selectedModel.definition.name} (ChatGPT App alpha)`,
     modelId: selectedModel.definition.id,
     targetModelId: selectedModel.definition.id,

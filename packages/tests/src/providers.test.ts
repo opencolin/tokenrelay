@@ -21,6 +21,7 @@ import {
   type AisaApiModel,
 } from "@tokenrelay/models";
 import { runConfigure } from "../../cli/src/lib/commands/global.js";
+import { buildSession } from "../../cli/src/lib/daemon/state.js";
 import { readGlobalConfig } from "../../cli/src/lib/global-config.js";
 import { initModelCatalog } from "../../cli/src/lib/model-catalog-init.js";
 import {
@@ -257,5 +258,28 @@ describe("live AIsa catalog", () => {
       await readFile(path.join(home, ".tokenrelay", "model-catalog-aisa.json"), "utf8"),
     );
     expect(cached.baseUrl).toBe("https://api.aisa.one/v1");
+  });
+});
+
+describe("daemon sessions", () => {
+  const base = {
+    token: "t",
+    agent: "codex-app" as const,
+    apiKey: "k",
+    modelLabel: "m",
+    modelId: "m",
+    targetModelId: "m",
+    modelDefinition: SNAPSHOT_CATALOG.defaultModel,
+  };
+
+  test("a registration with no base URL is a Nebius session, whatever is active", () => {
+    setActiveProvider("aisa");
+    expect(buildSession(base).baseUrl).toBe("https://api.tokenfactory.nebius.com/v1");
+  });
+
+  test("a registration keeps the base URL it names", () => {
+    const state = buildSession({ ...base, baseUrl: "https://api.aisa.one/v1" });
+    expect(state.baseUrl).toBe("https://api.aisa.one/v1");
+    expect(state.options?.baseUrl).toBe("https://api.aisa.one/v1");
   });
 });

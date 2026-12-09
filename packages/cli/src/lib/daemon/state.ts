@@ -370,7 +370,10 @@ export function buildSession(req: RegisterSessionRequest): SessionState {
   const agent: AgentId = req.agent ?? "claude";
   const costTracker = new CostTracker(req.modelDefinition);
   const now = Date.now();
-  const baseUrl = req.baseUrl ?? resolveNebiusBaseUrl();
+  // A registration with no baseUrl predates AIsa support (the persisted
+  // ChatGPT app registration, older launchers), so it is a Nebius session.
+  // Never fall back to whatever provider this process happens to have active.
+  const baseUrl = req.baseUrl ?? resolveNebiusBaseUrl(process.env, "nebius");
   const state: SessionState = {
     token: req.token,
     agent,
