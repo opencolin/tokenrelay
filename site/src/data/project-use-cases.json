@@ -1,0 +1,141 @@
+{
+  "useCases": [
+    {
+      "id": "robotics",
+      "label": "Robotics & physical AI",
+      "emoji": "🦾"
+    },
+    {
+      "id": "commerce",
+      "label": "Payments & agentic commerce",
+      "emoji": "💸"
+    },
+    {
+      "id": "devtools",
+      "label": "Developer tools & agent infrastructure",
+      "emoji": "🛠️"
+    },
+    {
+      "id": "sales",
+      "label": "Sales & marketing",
+      "emoji": "📣"
+    },
+    {
+      "id": "finance",
+      "label": "Finance & insurance",
+      "emoji": "📈"
+    },
+    {
+      "id": "operations",
+      "label": "Business operations",
+      "emoji": "🗂️"
+    },
+    {
+      "id": "govtech",
+      "label": "Government, legal & compliance",
+      "emoji": "🏛️"
+    },
+    {
+      "id": "security",
+      "label": "Trust & security",
+      "emoji": "🛡️"
+    },
+    {
+      "id": "health",
+      "label": "Health & care",
+      "emoji": "🩺"
+    },
+    {
+      "id": "personal",
+      "label": "Education, community & personal",
+      "emoji": "🧭"
+    }
+  ],
+  "projects": {
+    "ai-agents-hackathon:402cards": "commerce",
+    "ai-agents-hackathon:agent-diary": "commerce",
+    "ai-agents-hackathon:agentic-procurement-circle-x402-track": "commerce",
+    "ai-agents-hackathon:almoner": "commerce",
+    "ai-agents-hackathon:amtomat": "govtech",
+    "ai-agents-hackathon:budcle": "commerce",
+    "ai-agents-hackathon:bytomicproxy": "commerce",
+    "ai-agents-hackathon:coldcake": "commerce",
+    "ai-agents-hackathon:giftr": "commerce",
+    "ai-agents-hackathon:gladio-reality-frames": "commerce",
+    "ai-agents-hackathon:hyperflow": "finance",
+    "ai-agents-hackathon:knowmarket": "commerce",
+    "ai-agents-hackathon:neuroeconomy": "commerce",
+    "ai-agents-hackathon:polyglot-procurement-agent-autonomous-language-learning-agen": "personal",
+    "ai-agents-hackathon:proprietor": "commerce",
+    "ai-agents-hackathon:relogate": "govtech",
+    "ai-agents-hackathon:scout-autonomous-competitive-intelligence-agent": "sales",
+    "ai-agents-hackathon:sparklead": "sales",
+    "ai-agents-hackathon:themis": "security",
+    "ai-agents-hackathon:tilespree": "personal",
+    "ai-agents-hackathon:trustlayer": "finance",
+    "ai-agents-hackathon:trustlayer-2": "security",
+    "ai-agents-hackathon:unified-memory": "devtools",
+    "ai-agents-hackathon:x402-swarm-agent": "commerce",
+    "ai-agents-hackathon:x402lookout": "security",
+    "buildership:actual-apple-intelligence": "devtools",
+    "buildership:adiombot": "devtools",
+    "buildership:allnutrition": "health",
+    "buildership:apexai": "sales",
+    "buildership:appeal-pilot": "finance",
+    "buildership:armo": "health",
+    "buildership:autonomous-go-green": "operations",
+    "buildership:barbary-coast-marine": "govtech",
+    "buildership:billpayer": "finance",
+    "buildership:celebratetowin": "personal",
+    "buildership:cisco-hardware-engineer": "devtools",
+    "buildership:claw-vcs": "devtools",
+    "buildership:clawed-chat": "devtools",
+    "buildership:cosmos-claw": "sales",
+    "buildership:enzo": "operations",
+    "buildership:eyelike": "health",
+    "buildership:fleetmind": "operations",
+    "buildership:gtm-world-model-builder": "sales",
+    "buildership:imagine-labs": "devtools",
+    "buildership:leapfrogger-ai": "commerce",
+    "buildership:lifeatlas": "personal",
+    "buildership:loopy": "devtools",
+    "buildership:mocap-for-robotics": "robotics",
+    "buildership:monetize-compute": "commerce",
+    "buildership:muglife": "personal",
+    "buildership:myguardianinc-com": "security",
+    "buildership:neweyes": "personal",
+    "buildership:obi": "devtools",
+    "buildership:ontology-grounded-causal-reasoning": "finance",
+    "buildership:opencmo": "sales",
+    "buildership:own-deeply-understand-your-agent-s-work": "devtools",
+    "buildership:pcblarp": "robotics",
+    "buildership:pdt": "devtools",
+    "buildership:pulse": "finance",
+    "buildership:remotelygood-us": "personal",
+    "buildership:scout-an-autonomous-gtm-agent": "sales",
+    "buildership:stead-assistive-care-embodiment-built-on-bolospot": "robotics",
+    "buildership:stowaway": "operations",
+    "buildership:taskbash": "operations",
+    "buildership:turtletalk-io": "health",
+    "buildership:visu": "govtech",
+    "buildership:watchmywallet-org": "finance",
+    "buildership:watchstander-the-cross-vendor-reliability-layer-for-ai-data": "devtools",
+    "physical-ai-sprint:404team-work": "robotics",
+    "physical-ai-sprint:back-online": "robotics",
+    "physical-ai-sprint:bruno-the-librarian": "robotics",
+    "physical-ai-sprint:collaborative-reference-frames-for-assistive-robotics": "robotics",
+    "physical-ai-sprint:desk-duster": "robotics",
+    "physical-ai-sprint:edie-sees-you": "robotics",
+    "physical-ai-sprint:fastloop": "robotics",
+    "physical-ai-sprint:humanoid-yoga-instructor": "robotics",
+    "physical-ai-sprint:nemocode": "devtools",
+    "physical-ai-sprint:physical-ai-perception-reasoning-action-pipeline-for-a-robot": "robotics",
+    "physical-ai-sprint:reflect-real-world-failure-led-embodied-continual-training": "robotics",
+    "physical-ai-sprint:robot-skills-graph": "robotics",
+    "physical-ai-sprint:saffron-procedural-saffron-harvesting-cell-reach-verified-gr": "robotics",
+    "physical-ai-sprint:the-first-experiment": "robotics",
+    "physical-ai-sprint:tubot": "robotics",
+    "physical-ai-sprint:v9-max": "robotics",
+    "physical-ai-sprint:within-reach": "robotics"
+  }
+}

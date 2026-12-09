@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, githubUrl, SiteFooter, SiteNav } from "../components/SiteChrome";
 import directory from "../data/directory.json";
 import hackathonData from "../data/hackathon-projects.json";
+import useCaseData from "../data/project-use-cases.json";
 
 // One searchable list of everything builders have made or can build with:
 //  - site/src/data/directory.json: community projects, partner integrations
@@ -28,6 +29,7 @@ type Item = {
   repo?: string;
   author?: string;
   hackathon?: string;
+  useCase?: string;
   award?: string;
   stars?: number;
   featured?: boolean;
@@ -72,6 +74,13 @@ const submissions = Object.values(
 const submitUrl = `${githubUrl}/new/main/site/src/showcase/projects`;
 const submitHowToUrl = `${githubUrl}/blob/main/site/src/showcase/README.md`;
 
+// Hackathon projects are grouped by what they are for, not where they were
+// built. site/src/data/project-use-cases.json maps "<hackathon id>:<slug>" to a
+// use case; a project that is not in the map yet lands in "More projects".
+const useCases = useCaseData.useCases;
+const useCaseOf = useCaseData.projects as Record<string, string>;
+const OTHER_USE_CASE = "other";
+
 function buildItems(): Item[] {
   const items = [...(directory.items as Item[])];
   const titles = new Set(items.map((item) => item.title.toLowerCase()));
@@ -90,6 +99,7 @@ function buildItems(): Item[] {
         demo: project.video && project.video !== url ? project.video : undefined,
         repo: project.repo && project.repo !== url ? project.repo : undefined,
         hackathon: hackathon.name,
+        useCase: useCaseOf[`${hackathon.id}:${project.slug}`] ?? OTHER_USE_CASE,
         teamSize: project.teamSize,
         products: [],
         tags: project.track ? [project.track.toLowerCase()] : [],
@@ -173,12 +183,7 @@ const cookbookEmoji: Record<string, string> = {
   notebooks: "📓",
 };
 
-function hackathonEmoji(name: string) {
-  if (/physical/i.test(name)) return "🦾";
-  if (/robot/i.test(name)) return "🤖";
-  if (/jetbrains/i.test(name)) return "🧠";
-  return "🏁";
-}
+const useCaseEmoji = new Map(useCases.map((u) => [u.id, u.emoji]));
 
 /** The emoji shown when an item has no image, or its image fails to load. */
 function emojiFor(item: Item) {
@@ -186,7 +191,7 @@ function emojiFor(item: Item) {
   if (item.kind === "cookbook") return cookbookEmoji[item.category ?? ""] ?? "🍳";
   if (item.kind === "library") return formatEmoji[item.type ?? ""] ?? "📄";
   if (item.kind === "integration") return categoryEmoji[item.category ?? ""] ?? "🔌";
-  if (item.hackathon) return hackathonEmoji(item.hackathon);
+  if (item.hackathon) return useCaseEmoji.get(item.useCase ?? "") ?? "🏁";
   return "🚀";
 }
 
@@ -311,15 +316,13 @@ function buildSections(items: Item[]): Section[] {
     items.filter((i) => i.featured),
   );
 
-  const hackathons = new Map<string, Item[]>();
-  for (const item of items) {
-    if (item.kind !== "project" || !item.hackathon) continue;
-    hackathons.set(item.hackathon, [...(hackathons.get(item.hackathon) ?? []), item]);
-  }
-  for (const [name, list] of hackathons) {
-    // Winners lead their hackathon.
-    const ranked = [...list].sort((a, b) => Number(Boolean(b.award)) - Number(Boolean(a.award)));
-    add(`hackathon:${name}`, "hackathons", name, ranked);
+  // Hackathon projects, by use case. Winners lead their section.
+  const built = items.filter((i) => i.kind === "project" && i.hackathon);
+  for (const useCase of [...useCases, { id: OTHER_USE_CASE, label: "More projects" }]) {
+    const list = built
+      .filter((i) => i.useCase === useCase.id)
+      .sort((a, b) => Number(Boolean(b.award)) - Number(Boolean(a.award)));
+    add(`use-case:${useCase.id}`, "hackathons", useCase.label, list);
   }
 
   // Cookbook: official recipes by category, then reference repos and cookbooks.
@@ -758,6 +761,7 @@ function ItemCard({ item }: { item: Item }) {
     item.kind === "library" && item.official ? "Official" : null,
     item.kind === "integration" ? item.category : null,
     item.kind === "cookbook" ? item.stack : null,
+    item.hackathon ?? null,
     item.teamSize ? (item.teamSize === 1 ? "Solo" : `Team of ${item.teamSize}`) : null,
     ...item.products,
     item.stars ? `★ ${formatStars(item.stars)}` : null,
