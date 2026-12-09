@@ -13,6 +13,7 @@ This is the LLM-readable documentation file for the project. If you are an AI ag
 - Version manifest: https://computecafe.com/latest.json
 - README: https://github.com/opencolin/tokenrelay/blob/main/README.md
 - This file: https://computecafe.com/llms.txt
+- MCP server (Streamable HTTP, no auth): https://computecafe.com/mcp - tools for this guide, the project catalog, upcoming events and the builder program
 
 ## Install
 

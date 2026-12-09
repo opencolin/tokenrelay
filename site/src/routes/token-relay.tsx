@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "../components/HeroRobot";
-import { BuilderProgram } from "../components/BuilderProgram";
 import { ModelsSection } from "../components/ModelsSection";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
@@ -702,9 +701,6 @@ function Home() {
             ))}
           </div>
         </section>
-
-        {/* BUILDER PROGRAM */}
-        <BuilderProgram />
 
         {/* EVERY MODEL */}
         <section className="mt-20" id="models">

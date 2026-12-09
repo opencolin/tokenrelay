@@ -29,6 +29,7 @@ export default defineConfig({
         filter: ({ path }) =>
           !path.startsWith("/dashboard") &&
           !path.startsWith("/api/") &&
+          !path.startsWith("/mcp") &&
           !path.includes("?") &&
           !/^\/(showcase|workshops|ecosystem|library|cookbook|nebius-ecosystem-cookbook)(\/|$)/.test(
             path,

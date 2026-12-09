@@ -12,6 +12,7 @@ import {
 } from "../components/SiteChrome";
 import { ClaudeMark, CodexMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
 import { MoreAgentMark, type MoreAgentId } from "../components/MoreAgentMarks";
+import { BuilderProgram } from "../components/BuilderProgram";
 import data from "../data/events.json";
 
 export const Route = createFileRoute("/")({
@@ -22,6 +23,7 @@ const eventCount = data.events.length;
 
 // Everything else on the site, in the order it appears in the nav.
 const pages: {
+  emoji: string;
   title: string;
   body: string;
   action: string;
@@ -29,24 +31,28 @@ const pages: {
   external?: boolean;
 }[] = [
   {
+    emoji: "📅",
     title: "Events",
     body: `${eventCount} upcoming hackathons, meetups, webinars and conferences from Nebius, its developer and startup communities, and Tavily. Filter by location.`,
     action: "See events",
     href: "/events",
   },
   {
+    emoji: "🚀",
     title: "Projects",
     body: "One searchable list of hackathon projects, integrations and library entries built on Nebius.",
     action: "Browse projects",
     href: projectsUrl,
   },
   {
+    emoji: "🎓",
     title: "Workshops",
     body: "Hands-on workshops from the library, ready to run or teach.",
     action: "Find a workshop",
     href: workshopsUrl,
   },
   {
+    emoji: "🎟️",
     title: "Get Credits",
     body: "The Nebius AI Builder Program: free credits for Token Factory, AI Cloud, Tavily and Toloka.",
     action: "Join the program",
@@ -54,6 +60,15 @@ const pages: {
     external: true,
   },
   {
+    emoji: "🤖",
+    title: "MCP server",
+    body: "Give your agent this site: search projects, list events and get the Token Relay guide from computecafe.com/mcp.",
+    action: "How to connect",
+    href: `${githubUrl}#mcp-server`,
+    external: true,
+  },
+  {
+    emoji: "📬",
     title: "Submit a project",
     body: "Built something on Nebius? Add it to the projects list with a short file on GitHub.",
     action: "Add yours",
@@ -172,11 +187,19 @@ function Home() {
         </Link>
 
         {/* EVERYTHING ELSE */}
-        <section className="mt-3.5 mb-20 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-3.5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map((page) => (
             <PageCard key={page.title} href={page.href} external={page.external}>
-              <h2 className="text-[17px] font-semibold text-ink">{page.title}</h2>
-              <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">{page.body}</p>
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-code text-[21px] leading-none"
+                >
+                  {page.emoji}
+                </span>
+                <h2 className="text-[17px] font-semibold text-ink">{page.title}</h2>
+              </div>
+              <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-muted">{page.body}</p>
               <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-violet">
                 {page.action}
                 {page.external ? <ArrowUpRight /> : <ArrowRight />}
@@ -184,6 +207,11 @@ function Home() {
             </PageCard>
           ))}
         </section>
+
+        {/* BUILDER PROGRAM */}
+        <div className="mb-20">
+          <BuilderProgram />
+        </div>
 
         <SiteFooter />
       </div>

@@ -3,11 +3,11 @@ import { ArrowUpRight, freeCreditsUrl } from "./SiteChrome";
 // Mirrors the Nebius AI Builder Program page (dev.nebius.com/builders). Update
 // the amounts here when that page changes; partner offers are subject to the
 // partners' own terms.
-const benefits = [
+export const benefits = [
   {
     area: "Inference",
     title: "$25 Token Factory credit",
-    body: "Millions of GLM-5.4 tokens for the agents this relay runs.",
+    body: "Millions of GLM-5.4 tokens for the agents Token Relay runs.",
   },
   {
     area: "Compute",
@@ -17,7 +17,7 @@ const benefits = [
   {
     area: "Web search",
     title: "$25 Tavily credit",
-    body: "The live web search the relay gives your coding agent.",
+    body: "The live web search Token Relay gives your coding agent.",
   },
   {
     area: "Evaluation",
@@ -36,7 +36,7 @@ const benefits = [
   },
 ];
 
-const steps = [
+export const steps = [
   { title: "Join", body: "Sign up free and say what you're building." },
   { title: "Claim credits", body: "Verify your email and pick the tools you want." },
   { title: "Build", body: "Start from cookbooks, blueprints and runnable examples." },

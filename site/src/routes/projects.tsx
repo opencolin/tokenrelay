@@ -1,9 +1,7 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, githubUrl, SiteFooter, SiteNav } from "../components/SiteChrome";
-import directory from "../data/directory.json";
-import hackathonData from "../data/hackathon-projects.json";
-import useCaseData from "../data/project-use-cases.json";
+import { allItems, hackathonData, type Item, OTHER_USE_CASE, useCases } from "../lib/catalog";
 
 // One searchable list of everything builders have made or can build with:
 //  - site/src/data/directory.json: community projects, partner integrations
@@ -17,122 +15,8 @@ import useCaseData from "../data/project-use-cases.json";
 // of icon-led cards. The icon is the only colour on a card; everything else is
 // a name, a short description and one quiet line of details.
 
-type Kind = "project" | "integration" | "library" | "cookbook";
-
-type Item = {
-  id: string;
-  kind: Kind;
-  title: string;
-  summary?: string;
-  url: string;
-  demo?: string;
-  repo?: string;
-  author?: string;
-  hackathon?: string;
-  useCase?: string;
-  award?: string;
-  stars?: number;
-  featured?: boolean;
-  category?: string;
-  stack?: string;
-  type?: string;
-  level?: string;
-  official?: boolean;
-  teamSize?: number;
-  emoji?: string;
-  products: string[];
-  tags: string[];
-};
-
-type HackathonProject = {
-  slug: string;
-  title: string;
-  tagline?: string;
-  url?: string;
-  video?: string;
-  repo?: string;
-  track?: string;
-  teamSize?: number;
-};
-
-type Submission = {
-  name: string;
-  description: string;
-  url: string;
-  author: string;
-  emoji?: string;
-  tags: string[];
-};
-
-const submissions = Object.values(
-  import.meta.glob("../showcase/projects/*.json", { eager: true }) as Record<
-    string,
-    { default: Submission }
-  >,
-).map((m) => m.default);
-
 const submitUrl = `${githubUrl}/new/main/site/src/showcase/projects`;
 const submitHowToUrl = `${githubUrl}/blob/main/site/src/showcase/README.md`;
-
-// Hackathon projects are grouped by what they are for, not where they were
-// built. site/src/data/project-use-cases.json maps "<hackathon id>:<slug>" to a
-// use case; a project that is not in the map yet lands in "More projects".
-const useCases = useCaseData.useCases;
-const useCaseOf = useCaseData.projects as Record<string, string>;
-const OTHER_USE_CASE = "other";
-
-function buildItems(): Item[] {
-  const items = [...(directory.items as Item[])];
-  const titles = new Set(items.map((item) => item.title.toLowerCase()));
-
-  for (const hackathon of hackathonData.hackathons) {
-    for (const project of hackathon.projects as HackathonProject[]) {
-      const url = project.url ?? project.repo ?? project.video;
-      // A project already in the directory keeps its directory entry.
-      if (!url || titles.has(project.title.toLowerCase())) continue;
-      items.push({
-        id: `${hackathon.id}:${project.slug}`,
-        kind: "project",
-        title: project.title,
-        summary: project.tagline,
-        url,
-        demo: project.video && project.video !== url ? project.video : undefined,
-        repo: project.repo && project.repo !== url ? project.repo : undefined,
-        hackathon: hackathon.name,
-        useCase: useCaseOf[`${hackathon.id}:${project.slug}`] ?? OTHER_USE_CASE,
-        teamSize: project.teamSize,
-        products: [],
-        tags: project.track ? [project.track.toLowerCase()] : [],
-      });
-    }
-  }
-
-  for (const project of submissions) {
-    if (titles.has(project.name.toLowerCase())) continue;
-    titles.add(project.name.toLowerCase());
-    items.push({
-      id: `submission:${project.url}`,
-      kind: "project",
-      title: project.name,
-      summary: project.description,
-      url: project.url,
-      author: project.author,
-      emoji: project.emoji,
-      products: [],
-      tags: project.tags ?? [],
-    });
-  }
-
-  // Featured first, then by GitHub stars, then alphabetically.
-  return items.sort(
-    (a, b) =>
-      Number(b.featured ?? false) - Number(a.featured ?? false) ||
-      (b.stars ?? 0) - (a.stars ?? 0) ||
-      a.title.localeCompare(b.title, "en", { sensitivity: "base" }),
-  );
-}
-
-const allItems = buildItems();
 
 /* ---------------------------------------------------------------- icons -- */
 

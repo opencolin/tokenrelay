@@ -144,6 +144,32 @@ The installed binary keeps itself up to date from `computecafe.com`, throttled t
 
 An LLM-readable doc is published at <https://computecafe.com/llms.txt>. If you are an agent asked to install, configure, or drive tokenrelay (including headless), read that first. It covers install, configure, every command, the models, and headless usage patterns.
 
+## MCP server
+
+The site runs a public, read-only [MCP](https://modelcontextprotocol.io) server at `https://computecafe.com/mcp` (Streamable HTTP, no sign-in), so an agent can use the site's content without scraping pages.
+
+| Tool                    | What it returns                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------- |
+| `get_site_overview`     | The site map, content counts and which tool to use for what                              |
+| `get_token_relay_guide` | The install steps, or the full Token Relay reference                                     |
+| `search_projects`       | Hackathon and community projects, integrations, cookbooks, workshops and other resources |
+| `list_events`           | Upcoming events, filterable by location, online or keyword                               |
+| `get_builder_program`   | The Nebius AI Builder Program benefits and how to join                                   |
+
+Add it to Claude Code:
+
+```sh
+claude mcp add --transport http compute-cafe https://computecafe.com/mcp
+```
+
+Or to any client that takes a JSON config:
+
+```json
+{ "mcpServers": { "compute-cafe": { "type": "http", "url": "https://computecafe.com/mcp" } } }
+```
+
+The server is stateless and only returns what the site already publishes. Its code is in [`site/src/lib/mcp.ts`](site/src/lib/mcp.ts).
+
 ## Local development
 
 Monorepo: pnpm workspaces + Turbo. `packages/cli` (the relay), `packages/models` (the catalog), `packages/tests`, and `site/` (the install/update host).
