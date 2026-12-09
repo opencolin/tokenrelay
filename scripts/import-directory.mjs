@@ -19,6 +19,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "site/src/data/directory.json");
 const BASE = "https://opencolin.github.io/nebius-ecosystem-cookbook/devsite";
 const CONCURRENCY = 8;
+// Left out on purpose: Bright Data competes with Tavily, a partner of this site.
+const EXCLUDED = /bright\s*data/i;
 
 const HACKATHONS = { robotics: "Robotics hackathon", jetbrains: "JetBrains hackathon" };
 const PRODUCTS = {
@@ -162,6 +164,9 @@ async function main() {
   }
 
   const counts = {};
+  for (let i = items.length - 1; i >= 0; i--) {
+    if (EXCLUDED.test(JSON.stringify(items[i]))) items.splice(i, 1);
+  }
   for (const item of items) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
   console.log(counts);
 
