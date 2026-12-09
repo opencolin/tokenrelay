@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { isNebiusHost } from "../lib/edition";
+import { hostEdition, type Edition } from "../lib/edition";
 
 export const githubUrl = "https://github.com/opencolin/tokenrelay";
 export const docsUrl = "https://github.com/opencolin/tokenrelay/blob/main/README.md";
 export const nebiusApiKeysUrl = "https://tokenfactory.nebius.com/?modals=create-api-key";
+export const aisaUrl = "https://aisa.one";
 export const llmsUrl = "/llms.txt";
 export const tavilyKeysUrl = "https://app.tavily.com";
 export const freeCreditsUrl = "https://dev.nebius.com/builders";
@@ -14,19 +15,71 @@ export const projectsUrl = "/projects";
 export const workshopsUrl = "/projects?format=workshop";
 
 // True on nebius.tokenrelay.sh, where Token Relay is a page of its own and
-// gets a nav link. Pages built only for that host pass `known`; shared pages
-// (events, projects) are prerendered once for both hosts, so they find out
+// gets a nav link. Pages built only for that host say so; shared pages
+// (events, projects) are prerendered once for every host, so they find out
 // after hydration.
 function useNebiusEdition(known: boolean) {
   const [nebius, setNebius] = useState(known);
   useEffect(() => {
-    if (isNebiusHost()) setNebius(true);
+    if (hostEdition() === "nebius") setNebius(true);
   }, []);
   return nebius;
 }
 
-export function SiteNav({ nebius: known = false }: Readonly<{ nebius?: boolean }>) {
-  const nebius = useNebiusEdition(known);
+const navLink = "hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block";
+const navCta =
+  "ml-1 inline-flex items-center gap-1.5 rounded-lg bg-violet px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-[0_1px_2px_rgba(10,10,10,.14),0_8px_20px_-8px_rgba(106,92,243,.7)] transition hover:brightness-[1.06] active:scale-[.98]";
+
+// The nav of the Token Relay page on tokenrelay.sh and aisa.tokenrelay.sh:
+// the relay only, without the Nebius community pages.
+function RelayNav({ edition }: Readonly<{ edition: "any" | "aisa" }>) {
+  return (
+    <>
+      <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
+        A community-run, open-source project by Colin Lowenberg
+      </p>
+      <header className="flex items-center gap-3 py-5">
+        <a href="/" className="flex items-center gap-2.5">
+          <BrandMark />
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[15.5px] font-semibold tracking-tight text-ink">Token Relay</span>
+            {edition === "aisa" ? (
+              <span className="text-[13px] font-medium text-faint">for AIsa</span>
+            ) : null}
+          </span>
+        </a>
+        <nav className="ml-auto flex items-center gap-1 text-[14px] font-medium text-muted">
+          <a className={navLink} href="#models">
+            Models
+          </a>
+          <a className={navLink} href={githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          {edition === "aisa" ? (
+            <>
+              <a className={navLink} href={docsUrl} target="_blank" rel="noopener noreferrer">
+                Docs
+              </a>
+              <a className={navCta} href={aisaUrl} target="_blank" rel="noopener noreferrer">
+                Get AIsa key
+                <ArrowUpRight />
+              </a>
+            </>
+          ) : (
+            <a className={navCta} href={docsUrl} target="_blank" rel="noopener noreferrer">
+              Docs
+              <ArrowUpRight />
+            </a>
+          )}
+        </nav>
+      </header>
+    </>
+  );
+}
+
+export function SiteNav({ edition }: Readonly<{ edition?: Edition }>) {
+  const nebius = useNebiusEdition(edition === "nebius");
+  if (edition === "any" || edition === "aisa") return <RelayNav edition={edition} />;
   return (
     <>
       <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
@@ -129,8 +182,55 @@ export function PartnerLogos({ label = "Built on" }: Readonly<{ label?: string }
   );
 }
 
-export function SiteFooter({ nebius: known = false }: Readonly<{ nebius?: boolean }>) {
-  const nebius = useNebiusEdition(known);
+const footerLink = "transition hover:text-ink";
+
+// The footer that goes with RelayNav.
+function RelayFooter({ edition }: Readonly<{ edition: "any" | "aisa" }>) {
+  const links: { label: string; href: string }[] = [
+    { label: "Docs", href: docsUrl },
+    { label: "GitHub", href: githubUrl },
+    { label: "llms.txt", href: llmsUrl },
+    ...(edition === "any" ? [{ label: "Nebius keys", href: nebiusApiKeysUrl }] : []),
+    { label: "AIsa keys", href: aisaUrl },
+    { label: "Tavily keys", href: tavilyKeysUrl },
+  ];
+  return (
+    <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
+      <div className="flex items-center gap-2.5">
+        <BrandMark />
+        <span className="font-semibold text-ink">Token Relay</span>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
+        {links.map((link) => (
+          <a
+            key={link.label}
+            className={footerLink}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {link.label}
+          </a>
+        ))}
+        <span className="text-faint">
+          Community-run, made by Colin Lowenberg · MIT licensed · a friendly fork of{" "}
+          <a
+            className="underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
+            href="https://github.com/shivaylamba/nebius-tf-relay"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            nebius-tf-relay
+          </a>
+        </span>
+      </div>
+    </footer>
+  );
+}
+
+export function SiteFooter({ edition }: Readonly<{ edition?: Edition }>) {
+  const nebius = useNebiusEdition(edition === "nebius");
+  if (edition === "any" || edition === "aisa") return <RelayFooter edition={edition} />;
   return (
     <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
       <div className="flex items-center gap-2.5">

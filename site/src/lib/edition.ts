@@ -1,14 +1,31 @@
-// The site has two editions. tokenrelay.sh has Token Relay as its homepage and
-// shows every provider. nebius.tokenrelay.sh has the builder hub as its
-// homepage and a Nebius-only Token Relay page at /token-relay.
+// The site has three editions, one per host.
 //
-// The hub is prerendered at /nebius. On the Nebius host the build
-// (scripts/add-edition-routes.mjs) serves it at "/", and the router
-// (router.tsx) maps "/" to /nebius in the browser, so hydration matches what
-// was served. /token-relay is a real page; vercel.json redirects it to "/" on
-// every other host.
-export const NEBIUS_HOST = "nebius.tokenrelay.sh";
+// - tokenrelay.sh ("any"): Token Relay as the homepage, not tied to a provider.
+// - nebius.tokenrelay.sh ("nebius"): the builder hub as the homepage and a
+//   Nebius-only Token Relay page at /token-relay.
+// - aisa.tokenrelay.sh ("aisa"): an AIsa-only Token Relay page as the homepage.
+//
+// The nebius and aisa homepages are prerendered at /nebius and /aisa. On their
+// hosts the build (scripts/add-edition-routes.mjs) serves them at "/", and the
+// router (router.tsx) maps "/" to that path in the browser, so hydration
+// matches what was served. /token-relay is a real page; vercel.json redirects
+// it to "/" on every host but the Nebius one.
+export type Edition = "any" | "nebius" | "aisa";
 
-export function isNebiusHost(): boolean {
-  return typeof window !== "undefined" && window.location.hostname.startsWith("nebius.");
+export const NEBIUS_HOST = "nebius.tokenrelay.sh";
+export const AISA_HOST = "aisa.tokenrelay.sh";
+
+/** Where each host edition's homepage is prerendered. */
+export const EDITION_HOME: Readonly<Record<Exclude<Edition, "any">, string>> = {
+  nebius: "/nebius",
+  aisa: "/aisa",
+};
+
+/** The edition this browser is on, from the hostname. "any" on the server. */
+export function hostEdition(): Edition {
+  if (typeof window === "undefined") return "any";
+  const host = window.location.hostname;
+  if (host.startsWith("nebius.")) return "nebius";
+  if (host.startsWith("aisa.")) return "aisa";
+  return "any";
 }

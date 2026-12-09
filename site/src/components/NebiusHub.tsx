@@ -33,7 +33,7 @@ export function NebiusHub() {
       />
 
       <div className="mx-auto max-w-[1120px] px-6 max-[520px]:px-4">
-        <SiteNav nebius />
+        <SiteNav edition="nebius" />
 
         <section className="pt-14 pb-10 text-center max-[520px]:pt-10">
           <h1 className="mx-auto max-w-[760px] text-balance text-[clamp(34px,6vw,56px)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink">
@@ -126,7 +126,7 @@ export function NebiusHub() {
           <BuilderProgram />
         </div>
 
-        <SiteFooter nebius />
+        <SiteFooter edition="nebius" />
       </div>
     </div>
   );

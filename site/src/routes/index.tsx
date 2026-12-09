@@ -2,10 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { HomePage, homeHead } from "../components/HomePage";
 
 export const Route = createFileRoute("/")({
-  head: () => homeHead(false),
+  head: () => homeHead("any"),
   component: Home,
 });
 
 function Home() {
-  return <HomePage />;
+  return <HomePage edition="any" />;
 }

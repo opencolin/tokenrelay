@@ -4,6 +4,8 @@
 // proportions at any width; on narrow screens the wrapper scrolls sideways.
 // Logos live in /public/logos/relay (see the README there).
 
+import type { Edition } from "../lib/edition";
+
 type Mark = { logo: string; tile?: string } | { mono: string; tile: string };
 
 type Model = Mark & { name: string; id: string; brand: string; isDefault?: boolean };
@@ -63,10 +65,34 @@ const NEBIUS_ONLY_MODELS: Model[] = [
   },
 ];
 
-// One list per edition; the diagram does not say which provider serves which
-// model. Both lists must be the same length: the layout below is shared.
+// Shown only in the AIsa edition, after the three frontier models (ids from
+// aisa.one/models).
+const AISA_ONLY_MODELS: Model[] = [
+  { logo: "zai", name: "GLM 5.3", id: "glm-5.3", brand: "Z.ai", isDefault: true },
+  { logo: "deepseek", name: "DeepSeek V4 Pro", id: "deepseek-v4-pro-0813", brand: "DeepSeek" },
+  { logo: "kimi", name: "Kimi K3", id: "kimi-k3", brand: "Moonshot AI" },
+  { logo: "minimax", name: "MiniMax M3", id: "MiniMax-M3", brand: "MiniMax" },
+  { logo: "openai", name: "GPT-6.2 Sol", id: "gpt-6.2-sol", brand: "OpenAI" },
+  { logo: "claude", name: "Claude Sonnet 5.5", id: "claude-sonnet-5-5", brand: "Anthropic" },
+  { mono: "xAI", tile: "#f4f4f5", name: "Grok 4.7", id: "grok-4.7", brand: "xAI" },
+  { logo: "qwen", name: "Qwen4 Max", id: "qwen4-max", brand: "Qwen" },
+];
+
+// One list per edition. The "any" list does not say which provider serves
+// which model. All lists must be the same length: the layout below is shared.
 const MODELS: Model[] = [...AISA_MODELS, ...NEBIUS_MODELS];
-const MODELS_NEBIUS_ONLY: Model[] = [...NEBIUS_MODELS, ...NEBIUS_ONLY_MODELS];
+const EDITION_MODELS: Readonly<Record<Edition, Model[]>> = {
+  // No default badge here: which model is the default depends on the provider.
+  any: MODELS.map(({ isDefault: _isDefault, ...model }) => model as Model),
+  nebius: [...NEBIUS_MODELS, ...NEBIUS_ONLY_MODELS],
+  aisa: [...AISA_MODELS, ...AISA_ONLY_MODELS],
+};
+
+const CREDIT: Readonly<Record<Edition, string>> = {
+  any: "Open source · MIT",
+  nebius: "Nebius Token Factory · MIT",
+  aisa: "AIsa · MIT",
+};
 
 const HARNESSES: Harness[] = [
   { logo: "claudecode", name: "Claude Code", command: "reclaude", brand: "Claude Code" },
@@ -213,8 +239,8 @@ function Card({
   );
 }
 
-export function RelayFlow({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean }>) {
-  const models = nebiusOnly ? MODELS_NEBIUS_ONLY : MODELS;
+export function RelayFlow({ edition = "any" }: Readonly<{ edition?: Edition }>) {
+  const models = EDITION_MODELS[edition];
   return (
     <div className="mt-7 overflow-x-auto rounded-2xl border border-line-strong bg-[#0a0e13]">
       <svg
@@ -350,15 +376,17 @@ export function RelayFlow({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolea
         >
           Token Relay
         </text>
-        <image
-          href="/logos/nebius.svg"
-          x={W / 2 - (nebiusOnly ? 93 : 112)}
-          y={HUB_Y + 136}
-          width={14}
-          height={14}
-        />
-        <text x={W / 2 - (nebiusOnly ? 73 : 92)} y={HUB_Y + 148} fontSize={13} fill="#b4bdc9">
-          {nebiusOnly ? "Nebius Token Factory · MIT" : "Nebius Token Factory · AIsa · MIT"}
+        {edition === "nebius" ? (
+          <image href="/logos/nebius.svg" x={W / 2 - 93} y={HUB_Y + 136} width={14} height={14} />
+        ) : null}
+        <text
+          x={edition === "nebius" ? W / 2 - 73 : W / 2}
+          y={HUB_Y + 148}
+          textAnchor={edition === "nebius" ? "start" : "middle"}
+          fontSize={13}
+          fill="#b4bdc9"
+        >
+          {CREDIT[edition]}
         </text>
         <text
           x={W / 2}

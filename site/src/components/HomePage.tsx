@@ -3,10 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "./HeroRobot";
 import { ModelsSection } from "./ModelsSection";
 import { RelayFlow } from "./RelayFlow";
-import { NEBIUS_HOST } from "../lib/edition";
-import { BuilderHub } from "./BuilderHub";
+import { AISA_HOST, NEBIUS_HOST, type Edition } from "../lib/edition";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
-import { ArrowUpRight, nebiusApiKeysUrl, SiteFooter, SiteNav, tavilyKeysUrl } from "./SiteChrome";
+import {
+  aisaUrl,
+  ArrowUpRight,
+  docsUrl,
+  nebiusApiKeysUrl,
+  SiteFooter,
+  SiteNav,
+  tavilyKeysUrl,
+} from "./SiteChrome";
 import { MoreAgentMark, type MoreAgentId } from "./MoreAgentMarks";
 import { ClaudeMark, CodexMark, CursorMark, OpenCodeMark, PiMark } from "./AgentMarks";
 
@@ -28,15 +35,14 @@ const moreAgents: { id: MoreAgentId; name: string }[] = [
   { id: "copilot", name: "Copilot CLI" },
 ];
 
-const agents: Agent[] = [
+const agentsFor = (upstream: string): Agent[] => [
   {
     name: "Claude Code",
     command: "reclaude",
     pill: "claude",
     status: "Stable",
     mark: <ClaudeMark />,
-    blurb:
-      "Routes Claude Code through a local Anthropic-to-Nebius translation proxy. Your subscription, login, and config stay untouched.",
+    blurb: `Routes Claude Code through a local proxy that translates its Anthropic requests for ${upstream}. Your subscription, login, and config stay untouched.`,
   },
   {
     name: "Codex CLI",
@@ -44,8 +50,7 @@ const agents: Agent[] = [
     pill: "codex",
     status: "Stable",
     mark: <CodexMark />,
-    blurb:
-      "Talks to Nebius through a local Responses-to-chat proxy, with headless exec support. Sessions stay resumable across providers.",
+    blurb: `Talks to ${upstream} through a local Responses-to-chat proxy, with headless exec support. Sessions stay resumable across providers.`,
   },
   {
     name: "OpenCode",
@@ -53,8 +58,7 @@ const agents: Agent[] = [
     pill: "opencode",
     status: "Stable",
     mark: <OpenCodeMark />,
-    blurb:
-      "Launches with Nebius wired in as an OpenAI-compatible provider, injected only for that run. Close it and your setup is exactly as it was.",
+    blurb: `Launches with ${upstream} wired in as an OpenAI-compatible provider, injected only for that run. Close it and your setup is exactly as it was.`,
   },
   {
     name: "Pi Code",
@@ -62,54 +66,38 @@ const agents: Agent[] = [
     pill: "pi",
     status: "Stable",
     mark: <PiMark />,
-    blurb:
-      "Starts with a custom Nebius provider and a temporary config directory, while normal local session history keeps persisting.",
+    blurb: `Starts with ${upstream} as a custom provider and a temporary config directory, while normal local session history keeps persisting.`,
   },
 ];
 
-const steps = [
-  {
-    title: "Install once",
-    body: (
-      <>
-        Run the one-liner, or paste the install prompt into the agent you already use. Either way
-        you get <code>relay</code> plus <code>reclaude</code>, <code>recodex</code>,{" "}
-        <code>reopencode</code>, and <code>repi</code> on your PATH (Bun is installed if missing).
-      </>
-    ),
-  },
-  {
-    title: "Add your keys",
-    body: (
-      <>
-        On first run, <code>relay configure</code> asks for your{" "}
-        <a className="link" href={nebiusApiKeysUrl} target="_blank" rel="noopener noreferrer">
-          Nebius Token Factory
-        </a>{" "}
-        key and an optional{" "}
-        <a className="link" href={tavilyKeysUrl} target="_blank" rel="noopener noreferrer">
-          Tavily
-        </a>{" "}
-        key for live web search.
-      </>
-    ),
-  },
-  {
-    title: "Launch an agent",
-    body: (
-      <>
-        Type <code>reclaude</code> or <code>recodex</code> and keep working. The Relay injects
-        Nebius settings for that run only. Nothing is written to your real agent config.
-      </>
-    ),
-  },
-];
+const tavilyLink = (
+  <a className="link" href={tavilyKeysUrl} target="_blank" rel="noopener noreferrer">
+    Tavily
+  </a>
+);
 
-const features = [
-  {
-    title: "One relay, four harnesses",
-    body: "Claude Code, Codex, OpenCode, and Pi Code all run on GLM-5.4, or any other Nebius model, through a single local install.",
-  },
+const installStep = {
+  title: "Install once",
+  body: (
+    <>
+      Run the one-liner, or paste the install prompt into the agent you already use. Either way you
+      get <code>relay</code> plus <code>reclaude</code>, <code>recodex</code>,{" "}
+      <code>reopencode</code>, and <code>repi</code> on your PATH (Bun is installed if missing).
+    </>
+  ),
+};
+
+const launchStep = (settings: string) => ({
+  title: "Launch an agent",
+  body: (
+    <>
+      Type <code>reclaude</code> or <code>recodex</code> and keep working. The Relay injects{" "}
+      {settings} for that run only. Nothing is written to your real agent config.
+    </>
+  ),
+});
+
+const sharedFeatures = [
   {
     title: "Live web search, built in",
     body: "The proxy emulates native web_search with Tavily and streams real Anthropic citation blocks straight into your agent.",
@@ -123,6 +111,262 @@ const features = [
     body: "Nothing rewrites your agent config files. The installed binary keeps itself current from the release site.",
   },
 ];
+
+// Everything on the page that depends on the edition (see lib/edition.ts):
+// "any" names no provider as the one to use, "nebius" and "aisa" are about
+// that provider only.
+type EditionCopy = {
+  title: string;
+  description: string;
+  ogDescription: string;
+  canonical?: string;
+  /** How agent blurbs name what the relay talks to. */
+  upstream: string;
+  badge: { href: string; logo?: string; lead: string; detail: string };
+  heroModels: string[];
+  heroBody: string;
+  flowBody: string;
+  agentsHeading: string;
+  alsoRuns: string;
+  steps: { title: string; body: ReactNode }[];
+  keyCard: { body: ReactNode; chips: string[]; cta: string; href: string };
+  firstFeature: { title: string; body: string };
+  models: {
+    eyebrow: string;
+    heading: string;
+    catalog: string;
+    tables: { provider: "nebius" | "aisa"; label?: string }[];
+    note?: string;
+  };
+  closing: string;
+};
+
+const COPY: Readonly<Record<Edition, EditionCopy>> = {
+  any: {
+    title: "Token Relay - any model for Claude Code, Codex, OpenCode & Pi Code",
+    description:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the model you choose, from the provider you choose - short commands, live web search, zero edits to your real tool config.",
+    ogDescription:
+      "Run your coding agents on the model and provider you choose. One install, nine agents, config-free.",
+    upstream: "your provider",
+    badge: {
+      href: `${docsUrl}#providers`,
+      lead: "Open source",
+      detail: "Bring a key from Nebius Token Factory or AIsa",
+    },
+    heroModels: [
+      "GLM-5.4",
+      "GPT-6.2 Astra",
+      "Kimi K3.1",
+      "DeepSeek V4.1",
+      "MiniMax M3.1",
+      "Nemotron 3.5",
+      "Qwen 3.8",
+      "Hermes 4",
+    ],
+    heroBody:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the model you choose, from the provider you choose, with live Tavily web search, short commands, and zero edits to your real tool config.",
+    flowBody:
+      "Pick a model and the agent you already use. Token Relay sits between them for one run at a time, so your agent's own config stays untouched.",
+    agentsHeading: "The coding agents you already use, on the models you choose.",
+    alsoRuns:
+      "Five more agents, each launched with your provider set for that session and your own settings for it left alone.",
+    steps: [
+      installStep,
+      {
+        title: "Add your keys",
+        body: (
+          <>
+            On first run, <code>relay configure</code> asks for a key from your model provider:{" "}
+            <a className="link" href={nebiusApiKeysUrl} target="_blank" rel="noopener noreferrer">
+              Nebius Token Factory
+            </a>
+            , or{" "}
+            <a className="link" href={aisaUrl} target="_blank" rel="noopener noreferrer">
+              AIsa
+            </a>{" "}
+            with <code>--provider aisa</code>. An optional {tavilyLink} key adds live web search.
+          </>
+        ),
+      },
+      launchStep("your provider's settings"),
+    ],
+    keyCard: {
+      body: (
+        <>
+          One provider key powers every agent through a single local proxy. Use Nebius Token Factory
+          or AIsa, and switch with{" "}
+          <code className="font-mono text-white/80">relay configure --provider</code>. Add an
+          optional Tavily key and every agent gets live web search with real citations.
+        </>
+      ),
+      chips: ["GLM-5.4", "GPT-6.2 Astra", "Kimi K3.1 Pro", "DeepSeek V4", "Nemotron 3 Ultra"],
+      cta: "See the providers",
+      href: `${docsUrl}#providers`,
+    },
+    firstFeature: {
+      title: "One relay, four harnesses",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on the model you pick, from either provider, through a single local install.",
+    },
+    models: {
+      eyebrow: "Every model",
+      heading: "Any model your provider serves, with one flag.",
+      catalog: "your provider's",
+      tables: [
+        { provider: "nebius", label: "Nebius Token Factory" },
+        { provider: "aisa", label: "AIsa" },
+      ],
+      note: "AIsa prices are list prices from aisa.one/models.",
+    },
+    closing: "Put any model behind your agents in one line.",
+  },
+  nebius: {
+    title: "Token Relay - GLM-5.4 for Claude Code, Codex, OpenCode & Pi Code",
+    description:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai GLM-5.4, or any model on Nebius Token Factory - 1M context, short commands, zero edits to your real tool config.",
+    ogDescription:
+      "Run your coding agents on GLM-5.4 and every Nebius Token Factory model. One install, nine agents, config-free.",
+    canonical: `https://${NEBIUS_HOST}/token-relay`,
+    upstream: "Nebius",
+    badge: {
+      href: nebiusApiKeysUrl,
+      logo: "/nebius-token-factory.png",
+      lead: "Powered by Nebius Token Factory",
+      detail: "GLM-5.4 + every open model",
+    },
+    // GLM-5.4 leads and is what the page is rendered with before the rotation
+    // starts. All are in the Token Factory catalog the relay serves.
+    heroModels: [
+      "GLM-5.4",
+      "MiniMax M3.1",
+      "Nemotron 3.5",
+      "Kimi K3.1",
+      "DeepSeek V4.1",
+      "Hermes 4",
+      "Qwen 3.8",
+      "Reflection 1.0",
+    ],
+    heroBody:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai's GLM-5.4, or any other model on Nebius Token Factory, with a 1M-token context, live Tavily web search, short commands, and zero edits to your real tool config.",
+    flowBody:
+      "Pick a model on Nebius Token Factory and the agent you already use. Token Relay sits between them for one run at a time, so your agent's own config stays untouched.",
+    agentsHeading: "The coding agents you already use, on open models.",
+    alsoRuns:
+      "Five more agents, each launched with Nebius set for that session and your own settings for it left alone.",
+    steps: [
+      installStep,
+      {
+        title: "Add your keys",
+        body: (
+          <>
+            On first run, <code>relay configure</code> asks for your{" "}
+            <a className="link" href={nebiusApiKeysUrl} target="_blank" rel="noopener noreferrer">
+              Nebius Token Factory
+            </a>{" "}
+            key and an optional {tavilyLink} key for live web search.
+          </>
+        ),
+      },
+      launchStep("Nebius settings"),
+    ],
+    keyCard: {
+      body: (
+        <>
+          One Nebius Token Factory key powers every agent through a single local proxy, on GLM-5.4
+          or any model Nebius serves. Add an optional Tavily key and every agent gets live web
+          search with real citations.
+        </>
+      ),
+      chips: ["GLM-5.4", "GLM-5.3 Flash", "Kimi K3.1 Pro", "Nemotron 3 Ultra", "DeepSeek V4"],
+      cta: "Get a Token Factory key",
+      href: nebiusApiKeysUrl,
+    },
+    firstFeature: {
+      title: "One relay, four harnesses",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on GLM-5.4, or any other Nebius model, through a single local install.",
+    },
+    models: {
+      eyebrow: "Every Nebius model",
+      heading: "GLM-5.4 by default. Any model on Token Factory with one flag.",
+      catalog: "Nebius's",
+      tables: [{ provider: "nebius" }],
+    },
+    closing: "Add GLM-5.4 to your agents in one line.",
+  },
+  aisa: {
+    title: "Token Relay for AIsa - Claude Code, Codex, OpenCode & Pi Code on AIsa models",
+    description:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the models AIsa serves, with one AIsa key - short commands, live web search, zero edits to your real tool config.",
+    ogDescription:
+      "Run your coding agents on AIsa models with one AIsa key. One install, nine agents, config-free.",
+    canonical: `https://${AISA_HOST}/`,
+    upstream: "AIsa",
+    badge: {
+      href: aisaUrl,
+      lead: "Powered by AIsa",
+      detail: "GPT, GLM, DeepSeek, Kimi and more on one key",
+    },
+    // All are chat models in the AIsa catalog the relay serves.
+    heroModels: [
+      "GLM 5.3",
+      "GPT-6.2 Astra",
+      "DeepSeek V4 Pro",
+      "Kimi K3",
+      "MiniMax M3",
+      "Grok 4.7",
+      "Qwen4 Max",
+    ],
+    heroBody:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the models AIsa serves, with one AIsa key, live Tavily web search, short commands, and zero edits to your real tool config.",
+    flowBody:
+      "Pick a model on AIsa and the agent you already use. Token Relay sits between them for one run at a time, so your agent's own config stays untouched.",
+    agentsHeading: "The coding agents you already use, on AIsa models.",
+    alsoRuns:
+      "Five more agents, each launched with AIsa set for that session and your own settings for it left alone.",
+    steps: [
+      installStep,
+      {
+        title: "Add your keys",
+        body: (
+          <>
+            Run <code>relay configure --provider aisa</code>. It asks for your{" "}
+            <a className="link" href={aisaUrl} target="_blank" rel="noopener noreferrer">
+              AIsa
+            </a>{" "}
+            key and an optional {tavilyLink} key for live web search, and makes AIsa your default
+            provider.
+          </>
+        ),
+      },
+      launchStep("AIsa settings"),
+    ],
+    keyCard: {
+      body: (
+        <>
+          One AIsa key powers every agent through a single local proxy, on GLM 5.3 or any chat model
+          AIsa serves. Set it up with{" "}
+          <code className="font-mono text-white/80">relay configure --provider aisa</code>. Add an
+          optional Tavily key and every agent gets live web search with real citations.
+        </>
+      ),
+      chips: ["GLM 5.3", "GLM 5.3 Flash", "GPT-6.2 Astra", "DeepSeek V4 Pro", "Kimi K3"],
+      cta: "Get an AIsa key",
+      href: aisaUrl,
+    },
+    firstFeature: {
+      title: "One relay, four harnesses",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on GLM 5.3, or any other chat model AIsa serves, through a single local install.",
+    },
+    models: {
+      eyebrow: "Every AIsa chat model",
+      heading: "GLM 5.3 by default. Any chat model on AIsa with one flag.",
+      catalog: "AIsa's",
+      tables: [{ provider: "aisa" }],
+      note: "List prices from aisa.one/models. The relay reaches AIsa models that speak the Chat Completions API.",
+    },
+    closing: "Add AIsa models to your agents in one line.",
+  },
+};
 
 type HeroAgent = { name: string; mark: ReactNode };
 
@@ -210,44 +454,27 @@ const glmHighlights = [
   },
 ];
 
-// Page <head> for the Token Relay page. The Nebius-only edition
-// (nebius.tokenrelay.sh/token-relay) names its own address as canonical so the two hosts are not read as copies.
-export function homeHead(nebiusOnly: boolean) {
+// Page <head> for the Token Relay page. The nebius and aisa editions name
+// their own address as canonical so the hosts are not read as copies.
+export function homeHead(edition: Edition) {
+  const copy = COPY[edition];
   return {
     meta: [
-      { title: "Token Relay - GLM-5.4 for Claude Code, Codex, OpenCode & Pi Code" },
-      {
-        name: "description",
-        content:
-          "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai GLM-5.4, or any model on Nebius Token Factory - 1M context, short commands, zero edits to your real tool config.",
-      },
+      { title: copy.title },
+      { name: "description", content: copy.description },
       { property: "og:title", content: "Token Relay" },
-      {
-        property: "og:description",
-        content:
-          "Run your coding agents on GLM-5.4 and every Nebius Token Factory model. One install, nine agents, config-free.",
-      },
+      { property: "og:description", content: copy.ogDescription },
       { name: "twitter:title", content: "Token Relay" },
     ],
-    links: nebiusOnly ? [{ rel: "canonical", href: `https://${NEBIUS_HOST}/token-relay` }] : [],
+    links: copy.canonical ? [{ rel: "canonical", href: copy.canonical }] : [],
   };
 }
 
-// The hero headline cycles through these; GLM-5.4 leads and is what the page
-// is rendered with before the rotation starts. All are in the Token Factory
-// catalog the relay serves.
-const heroModels = [
-  "GLM-5.4",
-  "MiniMax M3.1",
-  "Nemotron 3.5",
-  "Kimi K3.1",
-  "DeepSeek V4.1",
-  "Hermes 4",
-  "Qwen 3.8",
-  "Reflection 1.0",
-];
-
-export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean }>) {
+export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
+  const copy = COPY[edition];
+  const heroModels = copy.heroModels;
+  const agents = agentsFor(copy.upstream);
+  const features = [copy.firstFeature, ...sharedFeatures];
   const [copyState, setCopyState] = useState<"idle" | "copied" | "select">("idle");
   const [installMode, setInstallMode] = useState<"terminal" | "agent">("terminal");
   const [release, setRelease] = useState<{ version?: string; age?: string }>({});
@@ -268,7 +495,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
       setHeroModelIndex((i) => (i + 1) % heroModels.length);
     }, 3200);
     return () => window.clearInterval(id);
-  }, []);
+  }, [heroModels.length]);
 
   useEffect(() => {
     fetch("/latest.json", { cache: "no-store" })
@@ -313,25 +540,27 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
 
       <div className="mx-auto max-w-[1120px] px-6 max-[520px]:px-4">
         {/* NAV */}
-        <SiteNav nebius={nebiusOnly} />
+        <SiteNav edition={edition} />
 
         {/* HERO */}
         <section className="relative isolate pt-14 pb-6 text-center max-[520px]:pt-10">
           <a
-            href={nebiusApiKeysUrl}
+            href={copy.badge.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[.04] py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-muted shadow-[0_1px_2px_rgba(10,10,10,.04)] backdrop-blur transition hover:text-ink"
+            className={`mb-7 inline-flex items-center gap-2 rounded-full border border-line-strong bg-white/[.04] py-1.5 pr-3.5 text-[13px] font-medium text-muted shadow-[0_1px_2px_rgba(10,10,10,.04)] backdrop-blur transition hover:text-ink ${copy.badge.logo ? "pl-1.5" : "pl-3.5"}`}
           >
-            <img
-              src="/nebius-token-factory.png"
-              alt=""
-              aria-hidden="true"
-              className="size-5 rounded-full"
-            />
-            Powered by Nebius Token Factory
+            {copy.badge.logo ? (
+              <img
+                src={copy.badge.logo}
+                alt=""
+                aria-hidden="true"
+                className="size-5 rounded-full"
+              />
+            ) : null}
+            {copy.badge.lead}
             <span className="text-faint">·</span>
-            <span className="text-ink">GLM-5.4 + every open model</span>
+            <span className="text-ink">{copy.badge.detail}</span>
           </a>
 
           {/* mascot: centered behind the headline on narrow screens, docked on
@@ -383,9 +612,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
             </span>
           </h1>
           <p className="mx-auto mt-6 mb-9 max-w-[600px] text-pretty text-[18.5px] leading-relaxed text-muted">
-            A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on Z.ai&apos;s
-            GLM-5.4, or any other model on Nebius Token Factory, with a 1M-token context, live
-            Tavily web search, short commands, and zero edits to your real tool config.
+            {copy.heroBody}
           </p>
 
           {/* dark install card: the focal surface */}
@@ -526,64 +753,66 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
             Any model. Any harness.
           </h2>
           <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-            Pick a model on Nebius Token Factory and the agent you already use. Token Relay sits
-            between them for one run at a time, so your agent&apos;s own config stays untouched.
+            {copy.flowBody}
           </p>
-          <RelayFlow nebiusOnly={nebiusOnly} />
+          <RelayFlow edition={edition} />
         </section>
 
-        {/* GLM-5.4 */}
-        <section className="mt-20" id="glm">
-          <SectionEyebrow>The default model</SectionEyebrow>
-          <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold tracking-tight text-ink">
-            What is GLM-5.4?
-          </h2>
-          <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-            GLM-5.4 is Z.ai&apos;s open-weight flagship: a hybrid reasoning model built for tool use
-            and long agentic coding sessions. Token Relay makes it the default for every agent, and
-            pairs it with GLM-5.3 Flash for cheap background work and screenshots. Through Nebius
-            Token Factory every token is served from SOC 2-compliant EU data centers, with zero data
-            retention supported.
-          </p>
-          <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {glmHighlights.map((b) => (
-              <div key={b.label} className="rounded-2xl border border-line-strong bg-canvas p-5">
-                <div className="flex items-center gap-2 text-[26px] font-semibold leading-none text-lime">
-                  <span aria-hidden="true">{b.icon}</span>
+        {/* GLM-5.4: facts about the model as Nebius serves it, so this is on
+            the Nebius edition only */}
+        {edition === "nebius" ? (
+          <section className="mt-20" id="glm">
+            <SectionEyebrow>The default model</SectionEyebrow>
+            <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold tracking-tight text-ink">
+              What is GLM-5.4?
+            </h2>
+            <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
+              GLM-5.4 is Z.ai&apos;s open-weight flagship: a hybrid reasoning model built for tool
+              use and long agentic coding sessions. Token Relay makes it the default for every
+              agent, and pairs it with GLM-5.3 Flash for cheap background work and screenshots.
+              Through Nebius Token Factory every token is served from SOC 2-compliant EU data
+              centers, with zero data retention supported.
+            </p>
+            <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {glmHighlights.map((b) => (
+                <div key={b.label} className="rounded-2xl border border-line-strong bg-canvas p-5">
+                  <div className="flex items-center gap-2 text-[26px] font-semibold leading-none text-lime">
+                    <span aria-hidden="true">{b.icon}</span>
+                  </div>
+                  <h3 className="mt-2.5 text-[15px] font-semibold text-ink">{b.label}</h3>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{b.detail}</p>
                 </div>
-                <h3 className="mt-2.5 text-[15px] font-semibold text-ink">{b.label}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{b.detail}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[13px] text-faint">
-            More detail in the{" "}
-            <a
-              className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
-              href={glmCookbookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Nebius GLM-5.4 cookbook
-            </a>{" "}
-            and on{" "}
-            <a
-              className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
-              href={artificialAnalysisUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Artificial Analysis
-            </a>
-            .
-          </p>
-        </section>
+              ))}
+            </div>
+            <p className="mt-4 text-[13px] text-faint">
+              More detail in the{" "}
+              <a
+                className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
+                href={glmCookbookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Nebius GLM-5.4 cookbook
+              </a>{" "}
+              and on{" "}
+              <a
+                className="font-medium underline decoration-faint/40 underline-offset-2 transition hover:text-ink"
+                href={artificialAnalysisUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Artificial Analysis
+              </a>
+              .
+            </p>
+          </section>
+        ) : null}
 
         {/* AGENT GRID */}
         <section className="mt-20">
           <SectionEyebrow>Supported harnesses</SectionEyebrow>
           <h2 className="mt-3 mb-7 max-w-[620px] text-[26px] font-semibold tracking-tight text-ink">
-            The coding agents you already use, on open models.
+            {copy.agentsHeading}
           </h2>
           <div className="grid gap-3.5 sm:grid-cols-2">
             {agents.map((a) => (
@@ -610,10 +839,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
           </div>
           <div className="mt-3.5 rounded-2xl border border-line-strong bg-canvas p-6">
             <h3 className="text-[15px] font-semibold text-ink">Also runs</h3>
-            <p className="mt-1 text-[14.5px] leading-relaxed text-muted">
-              Five more agents, each launched with Nebius set for that session and your own settings
-              for it left alone.
-            </p>
+            <p className="mt-1 text-[14.5px] leading-relaxed text-muted">{copy.alsoRuns}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {moreAgents.map((a) => (
                 <li
@@ -637,7 +863,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
               Three commands from zero to running.
             </h2>
             <ol className="flex flex-col gap-5">
-              {steps.map((step, i) => (
+              {copy.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">
                   <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-ink text-[13px] font-semibold text-surface tabular-nums">
                     {i + 1}
@@ -666,25 +892,10 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
                 Every agent.
               </h3>
               <p className="mt-4 max-w-[280px] text-[14.5px] leading-relaxed text-white/65">
-                One Nebius Token Factory key powers every agent through a single local proxy, on
-                GLM-5.4 or any model Nebius serves.{" "}
-                {nebiusOnly ? null : (
-                  <>
-                    Prefer AIsa? Bring an AIsa key instead with{" "}
-                    <code className="font-mono text-white/80">relay configure --provider aisa</code>
-                    .{" "}
-                  </>
-                )}
-                Add an optional Tavily key and every agent gets live web search with real citations.
+                {copy.keyCard.body}
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                {[
-                  "GLM-5.4",
-                  "GLM-5.3 Flash",
-                  "Kimi K3.1 Pro",
-                  "Nemotron 3 Ultra",
-                  "DeepSeek V4",
-                ].map((m) => (
+                {copy.keyCard.chips.map((m) => (
                   <span
                     key={m}
                     className="rounded-full bg-white/[.08] px-3 py-1.5 font-mono text-[12px] text-white/75 ring-1 ring-white/10"
@@ -694,12 +905,12 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
                 ))}
               </div>
               <a
-                href={nebiusApiKeysUrl}
+                href={copy.keyCard.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-7 inline-flex items-center gap-1.5 rounded-lg bg-lime px-4 py-2.5 text-[13.5px] font-semibold text-surface transition hover:brightness-[1.03] active:scale-[.98]"
               >
-                Get a Token Factory key
+                {copy.keyCard.cta}
                 <ArrowUpRight />
               </a>
             </div>
@@ -722,13 +933,13 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
 
         {/* EVERY MODEL */}
         <section className="mt-20" id="models">
-          <SectionEyebrow>Every Nebius model</SectionEyebrow>
+          <SectionEyebrow>{copy.models.eyebrow}</SectionEyebrow>
           <h2 className="mt-3 max-w-[680px] text-[26px] font-semibold tracking-tight text-ink">
-            GLM-5.4 by default. Any model on Token Factory with one flag.
+            {copy.models.heading}
           </h2>
           <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-            The relay reads Nebius&apos;s live catalog at startup, so new models work the day they
-            ship. Switch with{" "}
+            The relay reads {copy.models.catalog} live catalog at startup, so new models work the
+            day they ship. Switch with{" "}
             <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
               /model
             </code>{" "}
@@ -738,19 +949,23 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
             </code>{" "}
             at launch. These are the models that can drive a coding agent today, at list prices.
           </p>
-          <ModelsSection />
+          {copy.models.tables.map((table) => (
+            <div key={table.provider}>
+              {table.label ? (
+                <h3 className="mt-8 text-[15px] font-semibold text-ink">{table.label}</h3>
+              ) : null}
+              <ModelsSection provider={table.provider} />
+            </div>
+          ))}
+          {copy.models.note ? (
+            <p className="mt-4 text-[13px] text-faint">{copy.models.note}</p>
+          ) : null}
         </section>
-
-        {/* THE REST OF THE SITE (the old homepage hub). On nebius.tokenrelay.sh the
-            hub is the homepage, so this page leaves it out. */}
-        {nebiusOnly ? null : (
-          <BuilderHub eyebrow={<SectionEyebrow>For builders on Nebius</SectionEyebrow>} />
-        )}
 
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">
           <h2 className="mx-auto max-w-[560px] text-balance text-[28px] font-semibold tracking-tight text-ink">
-            Add GLM-5.4 to your agents in one line.
+            {copy.closing}
           </h2>
           <p className="mx-auto mt-3 mb-7 max-w-[480px] text-[15px] leading-relaxed text-muted">
             Free to install, config-free, and reversible. Your subscriptions and logins stay exactly
@@ -771,7 +986,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
         </section>
 
         {/* FOOTER */}
-        <SiteFooter nebius={nebiusOnly} />
+        <SiteFooter edition={edition} />
       </div>
     </div>
   );

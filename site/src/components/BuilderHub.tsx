@@ -1,18 +1,9 @@
 import type { ReactNode } from "react";
 import data from "../data/events.json";
-import { BuilderProgram } from "./BuilderProgram";
-import {
-  ArrowUpRight,
-  freeCreditsUrl,
-  githubUrl,
-  PartnerLogos,
-  projectsUrl,
-  workshopsUrl,
-} from "./SiteChrome";
+import { ArrowUpRight, freeCreditsUrl, githubUrl, projectsUrl, workshopsUrl } from "./SiteChrome";
 
-// The rest of the site, shown on the homepage under Token Relay: events,
-// projects, workshops, credits, the MCP server and the builder program. This
-// was the old homepage's hub before Token Relay became the homepage.
+// The rest of the site as cards: events, projects, workshops, credits, the MCP
+// server and project submissions. Shown on the nebius.tokenrelay.sh homepage.
 
 const eventCount = data.events.length;
 
@@ -72,28 +63,6 @@ const pages: {
   },
 ];
 
-export function BuilderHub({ eyebrow }: Readonly<{ eyebrow: ReactNode }>) {
-  return (
-    <section className="mt-20" id="community">
-      {eyebrow}
-      <h2 className="mt-3 max-w-[680px] text-[26px] font-semibold tracking-tight text-ink">
-        Tools, events and projects for builders on Nebius.
-      </h2>
-      <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
-        A community-run home for people building on Nebius. Jump to what you came for.
-      </p>
-      <div className="mt-6 flex justify-start">
-        <PartnerLogos />
-      </div>
-
-      <HubCards className="mt-7" headingLevel="h3" />
-
-      <BuilderProgram />
-    </section>
-  );
-}
-
-// The page cards on their own, for pages that bring their own heading.
 export function HubCards({
   className = "",
   headingLevel: Heading = "h2",
