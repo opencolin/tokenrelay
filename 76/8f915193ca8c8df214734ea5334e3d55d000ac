@@ -1,0 +1,27 @@
+scripts/import-directory.mjs
+  s_7c45f33f389bd5::t_d6cc6ab1a571f1 170-177
+site/src/components/AgentMarks.tsx
+  s_7c45f33f389bd5::t_8723f9ae0140d5 1-67
+site/src/data/directory.json
+  s_7c45f33f389bd5::t_5a400edfb5c559 1
+site/src/routes/index.tsx
+  s_7c45f33f389bd5::t_e63b406e8364fd 12,63-68,109-112,126-153
+site/src/routes/token-relay.tsx
+  s_7c45f33f389bd5::t_ba6f46ad625b84 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "768f915193ca8c8df214734ea5334e3d55d000ac",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
