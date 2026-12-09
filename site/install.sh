@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tokenrelay installer.
 #
-#   curl -fsSL https://compute.coffee/install.sh | sh
+#   curl -fsSL https://computecafe.com/install.sh | sh
 #
 # Installs the tokenrelay CLI as a Bun-target JS bundle at
 # ~/.tokenrelay/bin/tokenrelay.js, with a `relay` wrapper script on
@@ -16,7 +16,7 @@ set -eu
 # dash on Debian/Ubuntu. Enable it only where the shell supports it.
 if (set -o pipefail) 2>/dev/null; then set -o pipefail; fi
 
-ORIGIN="${TOKENRELAY_ORIGIN:-https://compute.coffee}"
+ORIGIN="${TOKENRELAY_ORIGIN:-https://computecafe.com}"
 INSTALL_DIR="${TOKENRELAY_HOME:-$HOME/.tokenrelay}"
 BIN_DIR="$INSTALL_DIR/bin"
 

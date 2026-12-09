@@ -2,24 +2,24 @@
 
 > Run Z.ai GLM-5.4 (the default) or any other Nebius Token Factory model in the coding-agent CLIs you already run - OpenCode, Claude Code, Codex CLI, and Pi Code. tokenrelay injects Nebius settings for a single run so your normal tool configs stay untouched.
 
-tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`recodex`, `reclaude`, `reopencode`, `repi`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from compute.coffee. tokenrelay is a fork of nemocode, itself a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
+tokenrelay is an MIT-licensed CLI router. Install once, then launch your agent with short commands (`recodex`, `reclaude`, `reopencode`, `repi`). For Claude Code and Codex CLI it routes the agent's API traffic to Nebius Token Factory through a local translation proxy; for OpenCode and Pi Code it injects ephemeral per-run config. The installed binary keeps itself up to date automatically from computecafe.com. tokenrelay is a fork of nemocode, itself a friendly fork of nebius-tf-relay (https://github.com/shivaylamba/nebius-tf-relay, MIT), whose daemon, wire-format translation, and installer this project builds on.
 
 This is the LLM-readable documentation file for the project. If you are an AI agent asked to install, configure, or use tokenrelay (headless or interactive), read this file first. It covers installation, configuration, every command, the available models, headless/agentic usage patterns, how to keep the tool up to date, and the routing architecture.
 
 - Project: https://github.com/opencolin/tokenrelay
-- Website: https://compute.coffee
-- Installer: https://compute.coffee/install.sh
-- Install skill for agents: https://compute.coffee/skill.md
-- Version manifest: https://compute.coffee/latest.json
+- Website: https://computecafe.com
+- Installer: https://computecafe.com/install.sh
+- Install skill for agents: https://computecafe.com/skill.md
+- Version manifest: https://computecafe.com/latest.json
 - README: https://github.com/opencolin/tokenrelay/blob/main/README.md
-- This file: https://compute.coffee/llms.txt
+- This file: https://computecafe.com/llms.txt
 
 ## Install
 
 One command installs the `relay`, `reclaude`, `reopencode`, `recodex`, and `repi` commands to `~/.tokenrelay/bin/` and installs Bun for you if it isn't already present:
 
 ```
-curl -fsSL https://compute.coffee/install.sh | sh
+curl -fsSL https://computecafe.com/install.sh | sh
 ```
 
 After install, restart your shell (or run the `export PATH=...` line it prints) so the commands are on PATH. The install:
@@ -234,15 +234,15 @@ uncommitted changes do not travel.
 
 ## Keeping tokenrelay up to date
 
-The installed binary self-updates automatically in the background. The check is throttled and bounded, never throws, and runs before argument parsing - so even `relay help` keeps an install current. The update is pulled from https://compute.coffee/latest.json, which contains `version`, `url`, and `publishedAt`.
+The installed binary self-updates automatically in the background. The check is throttled and bounded, never throws, and runs before argument parsing - so even `relay help` keeps an install current. The update is pulled from https://computecafe.com/latest.json, which contains `version`, `url`, and `publishedAt`.
 
 To force a refresh, re-run the install one-liner:
 
 ```
-curl -fsSL https://compute.coffee/install.sh | sh
+curl -fsSL https://computecafe.com/install.sh | sh
 ```
 
-You can check the installed version with `relay --version` and compare it against the published manifest at https://compute.coffee/latest.json.
+You can check the installed version with `relay --version` and compare it against the published manifest at https://computecafe.com/latest.json.
 
 ## Architecture (how routing works)
 
@@ -275,9 +275,9 @@ relay daemon stop
 
 - [GitHub](https://github.com/opencolin/tokenrelay): source repository and issues
 - [README](https://github.com/opencolin/tokenrelay/blob/main/README.md): human-readable project overview
-- [Website](https://compute.coffee): landing page
-- [Install script](https://compute.coffee/install.sh): one-command installer (`curl -fsSL https://compute.coffee/install.sh | sh`)
-- [Version manifest](https://compute.coffee/latest.json): current published version and release timestamp
-- [This LLM docs file](https://compute.coffee/llms.txt): the file you are reading now
+- [Website](https://computecafe.com): landing page
+- [Install script](https://computecafe.com/install.sh): one-command installer (`curl -fsSL https://computecafe.com/install.sh | sh`)
+- [Version manifest](https://computecafe.com/latest.json): current published version and release timestamp
+- [This LLM docs file](https://computecafe.com/llms.txt): the file you are reading now
 - [Nebius Token Factory API keys](https://tokenfactory.nebius.com/?modals=create-api-key): get a key to route traffic
 - [llms.txt specification](https://llmstxt.org): the convention this file follows

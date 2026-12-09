@@ -76,7 +76,7 @@ Codex flags:
 Your last-used model is remembered per tool: change it with /model (or --model
 before the harness) and the next launch reuses it.
 
-Docs: https://compute.coffee/llms.txt
+Docs: https://computecafe.com/llms.txt
   LLM-readable documentation - if you are an AI agent asked to install, configure,
   or use tokenrelay (including headless use), read that file first.
 `);

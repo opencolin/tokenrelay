@@ -24,8 +24,8 @@ sandbox status|run|advisory` plus headless `reclaude --sandbox` /
   `recodex --sandbox` against pushed git state (`docs/SANDBOXES.md`).
   Interactive TTY, artifact download, and prebaked images remain open; live
   verification is blocked on beta access.
-- **Distribution**: `curl -fsSL https://compute.coffee/install.sh | sh`
-  (POSIX-sh safe, self-updating, v0.10.1), serving from compute.coffee via Vercel
+- **Distribution**: `curl -fsSL https://computecafe.com/install.sh | sh`
+  (POSIX-sh safe, self-updating, v0.10.1), serving from computecafe.com via Vercel
   git deploys. Launcher wrappers are self-locating
   (bun found via PATH or `~/.bun/bin`) and self-heal: the installed bundle
   rewrites stale wrappers on its hourly update check.

@@ -9,10 +9,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.compute.coffee"
+          "value": "www.computecafe.com"
         }
       ],
-      "destination": "https://compute.coffee/:path*",
+      "destination": "https://computecafe.com/:path*",
       "permanent": true
     },
     {
@@ -20,10 +20,10 @@
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?nebius\\.builders"
+          "value": "(?:www\\.)?(?:nebius\\.builders|compute\\.coffee)"
         }
       ],
-      "destination": "https://compute.coffee/$1",
+      "destination": "https://computecafe.com/$1",
       "permanent": false
     },
     {

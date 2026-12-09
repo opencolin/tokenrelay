@@ -2,7 +2,7 @@
  * Install copy shared by the landing page. SITE_ORIGIN must match ORIGIN in
  * scripts/install.sh and UPDATE_ORIGIN in packages/cli/src/lib/autoupdate.ts.
  */
-export const SITE_ORIGIN = "https://compute.coffee";
+export const SITE_ORIGIN = "https://computecafe.com";
 
 export const installCommand = `curl -fsSL ${SITE_ORIGIN}/install.sh | sh`;
 
