@@ -3,7 +3,7 @@ import { isNebiusHost } from "./lib/edition";
 import { routeTree } from "./routeTree.gen";
 
 // On nebius.tokenrelay.sh the address bar says "/" while the router shows the
-// /nebius page, matching the prerendered page vercel.json serves there.
+// /nebius page, matching the prerendered page served there (scripts/add-edition-routes.mjs).
 const nebiusHomeRewrite = {
   input: ({ url }: { url: URL }) => {
     if (url.pathname === "/") url.pathname = "/nebius";

@@ -19,5 +19,8 @@ fi
 
 pnpm build:site:preview
 
+# nebius.tokenrelay.sh shows the Nebius-only homepage at "/".
+node scripts/add-edition-routes.mjs
+
 # Report AI-agent visits to Lightsage (no-op without LIGHTSAGE_API_KEY).
 node scripts/add-agent-tracking.mjs
