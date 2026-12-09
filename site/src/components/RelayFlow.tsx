@@ -1,5 +1,5 @@
-// "Any model. Any harness." diagram for the Token Relay page: Nebius Token
-// Factory models on the left, curved lines into the relay, curved lines out
+// "Any model. Any harness." diagram for the Token Relay page: frontier models
+// served through AIsa and Nebius Token Factory models on the left, curved lines into the relay, curved lines out
 // to every coding agent it launches. Drawn as one scalable SVG so it keeps its
 // proportions at any width; on narrow screens the wrapper scrolls sideways.
 // Logos live in /public/logos/relay (see the README there).
@@ -7,9 +7,18 @@
 type Mark = { logo: string; tile?: string } | { mono: string; tile: string };
 
 type Model = Mark & { name: string; id: string; brand: string; isDefault?: boolean };
+
 type Harness = Mark & { name: string; command: string; brand: string };
 
-const MODELS: Model[] = [
+// Frontier models reached through AIsa (ids from aisa.one/models). They sit
+// above the Nebius Token Factory models, under their own label.
+const AISA_MODELS: Model[] = [
+  { logo: "openai", name: "GPT-6.2 Astra", id: "gpt-6.2-astra", brand: "OpenAI" },
+  { logo: "claude", name: "Claude Fable 5.2", id: "claude-fable-5-2", brand: "Anthropic" },
+  { logo: "gemini", name: "Gemini 4 Neon", id: "gemini-4-neon", brand: "Google" },
+];
+
+const NEBIUS_MODELS: Model[] = [
   { logo: "zai", name: "GLM-5.4", id: "zai-org/GLM-5.4", brand: "Z.ai", isDefault: true },
   { logo: "kimi", name: "Kimi K3.1 Pro", id: "moonshotai/Kimi-K3.1-Pro", brand: "Moonshot AI" },
   {
@@ -26,7 +35,6 @@ const MODELS: Model[] = [
     id: "nvidia/Nemotron-3-Ultra-550b-a55b",
     brand: "NVIDIA",
   },
-  { logo: "openai", name: "gpt-oss-120b", id: "openai/gpt-oss-120b", brand: "OpenAI" },
   {
     logo: "nousresearch",
     name: "Hermes 4 405B",
@@ -34,21 +42,9 @@ const MODELS: Model[] = [
     brand: "Nous Research",
   },
   { logo: "meta", name: "Muse Spark Open", id: "meta-models/muse-spark-open", brand: "Meta" },
-  {
-    logo: "reflection",
-    tile: "#e4f0d4",
-    name: "Reflection Beam 1.0",
-    id: "reflection/beam",
-    brand: "Reflection AI",
-  },
-  {
-    mono: "TM",
-    tile: "#f4f4f5",
-    name: "Inkling 2 Small",
-    id: "thinkingmachines/Inkling-2-Small",
-    brand: "Thinking Machines",
-  },
 ];
+
+const MODELS: Model[] = [...AISA_MODELS, ...NEBIUS_MODELS];
 
 const HARNESSES: Harness[] = [
   { logo: "claudecode", name: "Claude Code", command: "reclaude", brand: "Claude Code" },
@@ -69,12 +65,14 @@ const CARD_W = 310;
 const CARD_H = 60;
 const PITCH = 72;
 const TOP = 64;
+// Room between the two model groups for the second group label.
+const GROUP_GAP = 46;
 const LEFT_X = 24;
 const RIGHT_X = W - 24 - CARD_W;
 const HUB_W = 320;
 const HUB_H = 212;
-const H = TOP + (MODELS.length - 1) * PITCH + CARD_H + 24;
-const HUB_CY = TOP + CARD_H / 2 + ((MODELS.length - 1) * PITCH) / 2;
+const H = TOP + (MODELS.length - 1) * PITCH + GROUP_GAP + CARD_H + 24;
+const HUB_CY = TOP + CARD_H / 2 + ((MODELS.length - 1) * PITCH + GROUP_GAP) / 2;
 const HUB_X = (W - HUB_W) / 2;
 const HUB_Y = HUB_CY - HUB_H / 2;
 const RIGHT_TOP = HUB_CY - CARD_H / 2 - ((HARNESSES.length - 1) * PITCH) / 2;
@@ -83,7 +81,7 @@ const LIME = "#c6f135";
 const CYAN = "#5ce1e6";
 const MONO = "var(--font-mono)";
 
-const modelY = (i: number) => TOP + i * PITCH;
+const modelY = (i: number) => TOP + i * PITCH + (i >= AISA_MODELS.length ? GROUP_GAP : 0);
 const harnessY = (i: number) => RIGHT_TOP + i * PITCH;
 const fan = (i: number, n: number, step: number) => HUB_CY + (i - (n - 1) / 2) * step;
 
@@ -100,7 +98,7 @@ const rightPaths = HARNESSES.map((_, i) => {
   return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${RIGHT_X - 120} ${y1}, ${RIGHT_X} ${y1}`;
 });
 
-const label = `Diagram: ${MODELS.length} Nebius Token Factory models (${MODELS.map((m) => m.name).join(", ")}) flow through Token Relay to ${HARNESSES.length} coding agents (${HARNESSES.map((h) => h.name).join(", ")}).`;
+const label = `Diagram: ${AISA_MODELS.length} models through AIsa (${AISA_MODELS.map((m) => m.name).join(", ")}) and ${NEBIUS_MODELS.length} Nebius Token Factory models (${NEBIUS_MODELS.map((m) => m.name).join(", ")}) flow through Token Relay to ${HARNESSES.length} coding agents (${HARNESSES.map((h) => h.name).join(", ")}).`;
 
 function Tile({
   mark,
@@ -223,6 +221,16 @@ export function RelayFlow() {
           letterSpacing="0.14em"
           fill="#9fa9c3"
         >
+          MODELS · AISA
+        </text>
+        <text
+          x={LEFT_X}
+          y={modelY(AISA_MODELS.length) - 18}
+          fontSize={11.5}
+          fontWeight={600}
+          letterSpacing="0.14em"
+          fill="#9fa9c3"
+        >
           MODELS · NEBIUS TOKEN FACTORY
         </text>
         <text
@@ -332,7 +340,7 @@ export function RelayFlow() {
         </text>
         <image href="/logos/nebius.svg" x={W / 2 - 112} y={HUB_Y + 136} width={14} height={14} />
         <text x={W / 2 - 92} y={HUB_Y + 148} fontSize={13} fill="#b4bdc9">
-          Nebius Token Factory · local · MIT
+          Nebius Token Factory · AIsa · MIT
         </text>
         <text
           x={W / 2}
