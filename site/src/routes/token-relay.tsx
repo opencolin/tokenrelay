@@ -12,6 +12,7 @@ import {
   SiteNav,
   tavilyKeysUrl,
 } from "../components/SiteChrome";
+import { MoreAgentMark, type MoreAgentId } from "../components/MoreAgentMarks";
 import { ClaudeMark, CodexMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
 
 type Agent = {
@@ -24,7 +25,7 @@ type Agent = {
 };
 
 // Agents without a card of their own: launched as `relay <id>`, no short alias.
-const moreAgents = [
+const moreAgents: { id: MoreAgentId; name: string }[] = [
   { id: "qwen", name: "Qwen Code" },
   { id: "crush", name: "Crush" },
   { id: "goose", name: "Goose" },
@@ -580,8 +581,9 @@ function Home() {
               {moreAgents.map((a) => (
                 <li
                   key={a.id}
-                  className="flex items-baseline gap-2 rounded-lg border border-line-strong bg-code px-3 py-1.5"
+                  className="flex items-center gap-2 rounded-lg border border-line-strong bg-code px-3 py-1.5"
                 >
+                  <MoreAgentMark id={a.id} />
                   <span className="text-[13.5px] font-medium text-ink">{a.name}</span>
                   <code className="font-mono text-[12.5px] text-violet">relay {a.id}</code>
                 </li>
