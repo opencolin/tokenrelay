@@ -29,7 +29,7 @@ export function SiteNav() {
         <nav className="ml-auto flex items-center gap-1 text-[14px] font-medium text-muted">
           <Link
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
-            to="/"
+            to="/token-relay"
           >
             Token Relay
           </Link>
@@ -82,7 +82,7 @@ export function SiteFooter() {
         <span className="font-semibold text-ink">Compute.Coffee</span>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
-        <Link className="transition hover:text-ink" to="/">
+        <Link className="transition hover:text-ink" to="/token-relay">
           Token Relay
         </Link>
         <Link className="transition hover:text-ink" to="/events">

@@ -27,6 +27,11 @@
       "permanent": false
     },
     {
+      "source": "/relay",
+      "destination": "/token-relay",
+      "permanent": false
+    },
+    {
       "source": "/showcase",
       "destination": "/projects",
       "permanent": false
