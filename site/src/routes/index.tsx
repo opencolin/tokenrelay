@@ -10,6 +10,7 @@ import {
   workshopsUrl,
 } from "../components/SiteChrome";
 import { ClaudeMark, CodexMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
+import { MoreAgentMark, type MoreAgentId } from "../components/MoreAgentMarks";
 import data from "../data/events.json";
 
 export const Route = createFileRoute("/")({
@@ -67,6 +68,14 @@ const relayAgents: { name: string; command: string; mark: ReactNode }[] = [
   { name: "Pi", command: "relay pi", mark: <PiMark /> },
 ];
 
+const moreAgents: { id: MoreAgentId; name: string }[] = [
+  { id: "qwen", name: "Qwen Code" },
+  { id: "crush", name: "Crush" },
+  { id: "goose", name: "Goose" },
+  { id: "kimi", name: "Kimi Code" },
+  { id: "copilot", name: "Copilot CLI" },
+];
+
 function Home() {
   return (
     <div className="theme-dark min-h-screen">
@@ -106,10 +115,6 @@ function Home() {
                 <span className="size-1.5 rounded-full bg-lime" />
                 Start here
               </span>
-              <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-code px-2.5 py-1 align-middle text-[12px] font-medium text-muted">
-                <span aria-hidden="true">🔎</span>
-                Web search by Tavily
-              </span>
               <h2 className="mt-3 text-[26px] font-semibold tracking-tight text-ink">
                 Token Relay
               </h2>
@@ -147,9 +152,17 @@ function Home() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2.5 text-[12.5px] text-faint">
-                Plus Qwen Code, Crush, Goose, Kimi Code and Copilot CLI.
-              </p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {moreAgents.map((agent) => (
+                  <li
+                    key={agent.id}
+                    className="flex items-center gap-1.5 rounded-lg border border-line-strong bg-code px-2.5 py-1.5 text-[12.5px] font-medium text-ink"
+                  >
+                    <MoreAgentMark id={agent.id} />
+                    {agent.name}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Link>
