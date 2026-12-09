@@ -1,0 +1,69 @@
+scripts/sync-builder-events.mjs
+  s_7c45f33f389bd5::t_8162025ea82465 1-248
+.github/workflows/sync-events.yml
+  s_7c45f33f389bd5::t_c954d42117396a 4-5,43-48,68
+README.md
+  s_7c45f33f389bd5::t_46688b5b59633d 127
+package.json
+  s_7c45f33f389bd5::t_33e3fd8af1aeaf 3
+packages/cli/package.json
+  s_7c45f33f389bd5::t_c5feb155d92af6 3
+packages/models/src/index.ts
+  s_7c45f33f389bd5::t_0ff8085abcd783 418,420,423
+packages/models/src/providers.ts
+  s_7c45f33f389bd5::t_2b3c815b11aab4 51-53
+packages/tests/src/edition-routes.test.ts
+  s_7c45f33f389bd5::t_cba7524f60a8cb 3,6,11-15,22
+packages/tests/src/providers.test.ts
+  s_7c45f33f389bd5::t_ebd8c86a9cd4ea 69,86,99,101,124,131
+packages/tests/src/sync-builder-events.test.ts
+  s_7c45f33f389bd5::t_387bb13eb7ae7a 1-81
+scripts/add-edition-routes.mjs
+  s_7c45f33f389bd5::t_dee8a1c0eb729d 2-7,10-11,22-28,32-33,35,37,45
+site/latest.json
+  s_7c45f33f389bd5::t_5c525faf473104 2,4-5
+site/public/llms.txt
+  s_7c45f33f389bd5::t_ff7ca1fe59b762 65
+site/src/components/EventsPage.tsx
+  s_7c45f33f389bd5::t_628982882a6b7d 1-513
+site/src/components/HomePage.tsx
+  s_7c45f33f389bd5::t_3b3d41c6ab18aa 311,346-347,352,358,362,572-575,595-597
+site/src/components/RelayFlow.tsx
+  s_7c45f33f389bd5::t_28127f832c833f 68-72,80,86,124-148,247
+site/src/components/SiteChrome.tsx
+  s_7c45f33f389bd5::t_e8bd31f06b7680 29-38,45-46,63,66-68,202-203
+site/src/data/builder-events.json
+  s_7c45f33f389bd5::t_35d2384a91172d 1-1754
+site/src/lib/edition.ts
+  s_7c45f33f389bd5::t_e8c069bcf89919 13-16,22-32
+site/src/lib/mcp.ts
+  s_7c45f33f389bd5::t_30075aacc488d4 15,20-22,318,344
+site/src/routeTree.gen.ts
+  s_7c45f33f389bd5::t_914fb583f4ca48 14,33-37,77,89,102,116,128,140,153,179-185,241
+site/src/router.tsx
+  s_7c45f33f389bd5::t_e1dac6439a06f1 2,5-12,15-16,20-21,31
+site/src/routes/builder-events.tsx
+  s_7c45f33f389bd5::t_268eed35b8210a 1-33
+site/src/routes/events.tsx
+  s_7c45f33f389bd5::t_3862d50972e29d 2,5-7,24-30
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_12e3f331808ed8 3,93
+site/vite.config.ts
+  s_7c45f33f389bd5::t_af3f42233d90bd 34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "260f5d625e559a2b068e5efa3a7d0ffc88ad625b",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
