@@ -1,0 +1,29 @@
+site/src/components/SiteChrome.tsx
+  s_9a8adeb22ce7e0::t_44f41b8e02173d 32,85
+site/src/routes/__root.tsx
+  s_9a8adeb22ce7e0::t_4d4e7502ace506 11,15,17,21,27
+site/src/routes/index.tsx
+  s_9a8adeb22ce7e0::t_f29c9df4dbef0a 2,5-7,10,12,14-16,18,20-27,29-32,35-38,41-44,47-51,54-58,62,75-78,81,83,85-88,92-117,119-120,122,127-140,149-155,157-160,162-163,167,169,171
+site/src/routes/token-relay.tsx
+  s_9a8adeb22ce7e0::t_1208e18289a0ef 1-888
+site/vercel.json
+  s_9a8adeb22ce7e0::t_bfb937299105e7 29-33
+site/src/routeTree.gen.ts
+  s_9a8adeb22ce7e0::t_a46190173d691b 16,39-43,55,63,72,77-83,85-91,93-99,107,141-147,163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6502a6f7294f6c1e0d2fa47b8021ed1a133e8f27",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
