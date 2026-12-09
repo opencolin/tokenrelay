@@ -13,7 +13,7 @@ import {
   tavilyKeysUrl,
 } from "../components/SiteChrome";
 import { MoreAgentMark, type MoreAgentId } from "../components/MoreAgentMarks";
-import { ClaudeMark, CodexMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
+import { ClaudeMark, CodexMark, CursorMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
 
 type Agent = {
   name: string;
@@ -137,6 +137,40 @@ const heroAgents: HeroAgent[] = [
   { name: "OpenCode", mark: <OpenCodeMark /> },
   { name: "Pi", mark: <PiMark /> },
   { name: "ChatGPT", mark: <img src="/chatgpt-icon.png" alt="" className="rounded-[22%]" /> },
+];
+
+// "Open in …" launchers for the agent install prompt. Claude Code and Codex use
+// their app URL schemes; Cursor opens its web prompt link.
+type AgentLauncher = {
+  id: string;
+  label: string;
+  mark: ReactNode;
+  href: string;
+  external: boolean;
+};
+
+const agentLaunchers: AgentLauncher[] = [
+  {
+    id: "claude",
+    label: "Claude",
+    mark: <ClaudeMark />,
+    href: `claude://code/new?q=${encodeURIComponent(agentInstallPrompt)}`,
+    external: false,
+  },
+  {
+    id: "codex",
+    label: "Codex",
+    mark: <CodexMark />,
+    href: `codex://new?prompt=${encodeURIComponent(agentInstallPrompt)}`,
+    external: false,
+  },
+  {
+    id: "cursor",
+    label: "Cursor",
+    mark: <CursorMark />,
+    href: `https://cursor.com/link/prompt?text=${encodeURIComponent(agentInstallPrompt)}`,
+    external: true,
+  },
 ];
 
 function HeroAgentLabel({ agent }: Readonly<{ agent: HeroAgent }>) {
@@ -394,38 +428,31 @@ function Home() {
               </div>
               {installMode === "agent" ? (
                 <div className="rounded-xl bg-black/25 px-4 py-3.5 text-left ring-1 ring-white/[.06]">
-                  <p className="mb-2.5 font-sans text-[12.5px] text-white/55">
-                    Paste this into Claude Code, Codex, OpenCode, or Pi. The agent follows{" "}
-                    <a
-                      className="underline decoration-white/30 underline-offset-2 transition hover:text-white/80"
-                      href="/skill.md"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      a short skill
-                    </a>{" "}
-                    to run the installer and check it; your API key never goes through the chat.
-                  </p>
                   <pre className="max-h-[180px] overflow-y-auto font-mono text-[12px] leading-relaxed whitespace-pre-wrap text-white/85">
                     {agentInstallPrompt}
                   </pre>
-                  <div className="mt-3 flex justify-end">
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                    {agentLaunchers.map((a) => (
+                      <a
+                        key={a.id}
+                        href={a.href}
+                        {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 font-sans text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95"
+                      >
+                        <span className="flex size-[18px] items-center justify-center [&>img]:size-full [&>svg]:size-full">
+                          {a.mark}
+                        </span>
+                        {a.label}
+                      </a>
+                    ))}
                     <button
                       type="button"
                       onClick={() => handleCopy(agentInstallPrompt)}
                       aria-label="Copy agent install prompt"
-                      className="inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-2 font-sans text-[13px] font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95 data-[copied=true]:bg-lime data-[copied=true]:text-surface data-[copied=true]:ring-lime"
+                      className="inline-flex size-[38px] cursor-pointer items-center justify-center rounded-lg bg-white/10 font-sans text-white ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95 data-[copied=true]:bg-lime data-[copied=true]:text-surface data-[copied=true]:ring-lime"
                       data-copied={copyState === "copied"}
                     >
-                      {copyState === "copied" ? (
-                        <>
-                          <CheckMark /> Copied
-                        </>
-                      ) : (
-                        <>
-                          <CopyMark /> Copy prompt
-                        </>
-                      )}
+                      {copyState === "copied" ? <CheckMark /> : <CopyMark />}
                     </button>
                   </div>
                 </div>
