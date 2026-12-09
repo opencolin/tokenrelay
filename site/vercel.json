@@ -72,6 +72,18 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "nebius.tokenrelay.sh"
+        }
+      ],
+      "destination": "/nebius"
+    }
+  ],
   "headers": [
     {
       "source": "/install.sh",

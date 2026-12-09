@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as McpRouteImport } from './routes/mcp'
+import { Route as NebiusRouteImport } from './routes/nebius'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 
@@ -36,6 +37,11 @@ const McpRoute = McpRouteImport.update({
   path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NebiusRoute = NebiusRouteImport.update({
+  id: '/nebius',
+  path: '/nebius',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
+  '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
+  '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
+  '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/dashboard' | '/events' | '/mcp' | '/projects' | '/api/telemetry'
+    | '/'
+    | '/dashboard'
+    | '/events'
+    | '/mcp'
+    | '/nebius'
+    | '/projects'
+    | '/api/telemetry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/events' | '/mcp' | '/projects' | '/api/telemetry'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/events'
+    | '/mcp'
+    | '/nebius'
+    | '/projects'
+    | '/api/telemetry'
   id:
     | '__root__'
     | '/'
     | '/dashboard'
     | '/events'
     | '/mcp'
+    | '/nebius'
     | '/projects'
     | '/api/telemetry'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   EventsRoute: typeof EventsRoute
   McpRoute: typeof McpRoute
+  NebiusRoute: typeof NebiusRoute
   ProjectsRoute: typeof ProjectsRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nebius': {
+      id: '/nebius'
+      path: '/nebius'
+      fullPath: '/nebius'
+      preLoaderRoute: typeof NebiusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   EventsRoute: EventsRoute,
   McpRoute: McpRoute,
+  NebiusRoute: NebiusRoute,
   ProjectsRoute: ProjectsRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
 }

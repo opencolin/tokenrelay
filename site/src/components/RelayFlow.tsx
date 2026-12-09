@@ -10,13 +10,15 @@ type Model = Mark & { name: string; id: string; brand: string; isDefault?: boole
 
 type Harness = Mark & { name: string; command: string; brand: string };
 
-// One list: the diagram does not say which provider serves which model. The
-// first three are reached through AIsa (ids from aisa.one/models), the rest
-// through Nebius Token Factory.
-const MODELS: Model[] = [
+// Reached through AIsa (ids from aisa.one/models).
+const AISA_MODELS: Model[] = [
   { logo: "openai", name: "GPT-6.2 Astra", id: "gpt-6.2-astra", brand: "OpenAI" },
   { logo: "claude", name: "Claude Fable 5.2", id: "claude-fable-5-2", brand: "Anthropic" },
   { logo: "gemini", name: "Gemini 4 Neon", id: "gemini-4-neon", brand: "Google" },
+];
+
+// Nebius Token Factory models shown in both editions.
+const NEBIUS_MODELS: Model[] = [
   { logo: "zai", name: "GLM-5.4", id: "zai-org/GLM-5.4", brand: "Z.ai", isDefault: true },
   { logo: "kimi", name: "Kimi K3.1 Pro", id: "moonshotai/Kimi-K3.1-Pro", brand: "Moonshot AI" },
   {
@@ -41,6 +43,30 @@ const MODELS: Model[] = [
   },
   { logo: "meta", name: "Muse Spark Open", id: "meta-models/muse-spark-open", brand: "Meta" },
 ];
+
+// Shown only in the Nebius-only edition, in the slots the AIsa models take.
+const NEBIUS_ONLY_MODELS: Model[] = [
+  { logo: "openai", name: "gpt-oss-120b", id: "openai/gpt-oss-120b", brand: "OpenAI" },
+  {
+    logo: "reflection",
+    tile: "#e4f0d4",
+    name: "Reflection Beam 1.0",
+    id: "reflection/beam",
+    brand: "Reflection AI",
+  },
+  {
+    mono: "TM",
+    tile: "#f4f4f5",
+    name: "Inkling 2 Small",
+    id: "thinkingmachines/Inkling-2-Small",
+    brand: "Thinking Machines",
+  },
+];
+
+// One list per edition; the diagram does not say which provider serves which
+// model. Both lists must be the same length: the layout below is shared.
+const MODELS: Model[] = [...AISA_MODELS, ...NEBIUS_MODELS];
+const MODELS_NEBIUS_ONLY: Model[] = [...NEBIUS_MODELS, ...NEBIUS_ONLY_MODELS];
 
 const HARNESSES: Harness[] = [
   { logo: "claudecode", name: "Claude Code", command: "reclaude", brand: "Claude Code" },
@@ -92,7 +118,8 @@ const rightPaths = HARNESSES.map((_, i) => {
   return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${RIGHT_X - 120} ${y1}, ${RIGHT_X} ${y1}`;
 });
 
-const label = `Diagram: ${MODELS.length} models (${MODELS.map((m) => m.name).join(", ")}) flow through Token Relay to ${HARNESSES.length} coding agents (${HARNESSES.map((h) => h.name).join(", ")}).`;
+const labelFor = (models: Model[]) =>
+  `Diagram: ${models.length} models (${models.map((m) => m.name).join(", ")}) flow through Token Relay to ${HARNESSES.length} coding agents (${HARNESSES.map((h) => h.name).join(", ")}).`;
 
 function Tile({
   mark,
@@ -186,13 +213,14 @@ function Card({
   );
 }
 
-export function RelayFlow() {
+export function RelayFlow({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean }>) {
+  const models = nebiusOnly ? MODELS_NEBIUS_ONLY : MODELS;
   return (
     <div className="mt-7 overflow-x-auto rounded-2xl border border-line-strong bg-[#0a0e13]">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={label}
+        aria-label={labelFor(models)}
         className="block h-auto w-full min-w-[880px]"
       >
         <style>{`
@@ -244,7 +272,7 @@ export function RelayFlow() {
             <path key={`f${d}`} className="relay-flow-dash" d={d} stroke={CYAN} strokeWidth={2.5} />
           ))}
         </g>
-        {MODELS.map((m, i) => (
+        {models.map((m, i) => (
           <circle key={m.id} cx={LEFT_X + CARD_W} cy={modelY(i) + CARD_H / 2} r={4} fill={LIME} />
         ))}
         {HARNESSES.map((h, i) => (
@@ -252,7 +280,7 @@ export function RelayFlow() {
         ))}
 
         {/* cards */}
-        {MODELS.map((m, i) => (
+        {models.map((m, i) => (
           <Card
             key={m.id}
             x={LEFT_X}
@@ -322,9 +350,15 @@ export function RelayFlow() {
         >
           Token Relay
         </text>
-        <image href="/logos/nebius.svg" x={W / 2 - 112} y={HUB_Y + 136} width={14} height={14} />
-        <text x={W / 2 - 92} y={HUB_Y + 148} fontSize={13} fill="#b4bdc9">
-          Nebius Token Factory · AIsa · MIT
+        <image
+          href="/logos/nebius.svg"
+          x={W / 2 - (nebiusOnly ? 93 : 112)}
+          y={HUB_Y + 136}
+          width={14}
+          height={14}
+        />
+        <text x={W / 2 - (nebiusOnly ? 73 : 92)} y={HUB_Y + 148} fontSize={13} fill="#b4bdc9">
+          {nebiusOnly ? "Nebius Token Factory · MIT" : "Nebius Token Factory · AIsa · MIT"}
         </text>
         <text
           x={W / 2}
