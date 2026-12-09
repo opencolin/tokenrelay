@@ -1,0 +1,24 @@
+site/src/routes/token-relay.tsx
+  s_09e69fbda8822e::t_bf4f5b100add31 434-446
+  s_09e69fbda8822e::t_fd48c10b56b59b 16
+  s_09e69fbda8822e::t_0af5da46a5ca54 142-169
+  s_09e69fbda8822e::t_97a6f9c60c6488 170-175,447,452,455
+site/src/components/AgentMarks.tsx
+  s_09e69fbda8822e::t_ee388ebd12102e 68-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "65b946dbc5c84caac5cd74a62c1aaa1562488d4f",
+  "prompts": {},
+  "sessions": {
+    "s_09e69fbda8822e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "575ce1fe-b1d0-4f53-819d-5b913e6b5e7e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
