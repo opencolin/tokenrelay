@@ -16,7 +16,7 @@ import hackathonData from "../data/hackathon-projects.json";
 // of icon-led cards. The icon is the only colour on a card; everything else is
 // a name, a short description and one quiet line of details.
 
-type Kind = "project" | "integration" | "library";
+type Kind = "project" | "integration" | "library" | "cookbook";
 
 type Item = {
   id: string;
@@ -32,6 +32,7 @@ type Item = {
   stars?: number;
   featured?: boolean;
   category?: string;
+  stack?: string;
   type?: string;
   level?: string;
   official?: boolean;
@@ -149,6 +150,29 @@ const categoryEmoji: Record<string, string> = {
   mlops: "🚀",
 };
 
+// Cookbook recipes are grouped by category; the icon follows the category so a
+// screenful of official recipes stays scannable instead of one repeated mark.
+const cookbookEmoji: Record<string, string> = {
+  agents: "🤖",
+  apps: "📦",
+  rag: "🔎",
+  "tool-calling": "🛠️",
+  api: "🔌",
+  models: "🧠",
+  integrations: "🧩",
+  coding: "💻",
+  evaluations: "📊",
+  "post-training": "🏋️",
+  distillation: "⚗️",
+  lora: "🧬",
+  fun: "🎨",
+  data: "🗄️",
+  workshops: "🎓",
+  "office-hours": "🎧",
+  community: "👥",
+  notebooks: "📓",
+};
+
 function hackathonEmoji(name: string) {
   if (/physical/i.test(name)) return "🦾";
   if (/robot/i.test(name)) return "🤖";
@@ -159,6 +183,7 @@ function hackathonEmoji(name: string) {
 /** The emoji shown when an item has no image, or its image fails to load. */
 function emojiFor(item: Item) {
   if (item.emoji) return item.emoji;
+  if (item.kind === "cookbook") return cookbookEmoji[item.category ?? ""] ?? "🍳";
   if (item.kind === "library") return formatEmoji[item.type ?? ""] ?? "📄";
   if (item.kind === "integration") return categoryEmoji[item.category ?? ""] ?? "🔌";
   if (item.hackathon) return hackathonEmoji(item.hackathon);
@@ -205,25 +230,73 @@ function imageFor(item: Item): string | undefined {
 
 /* ------------------------------------------------------------- sections -- */
 
-type GroupId = "featured" | "hackathons" | "community" | "integrations" | "workshops" | "library";
+type GroupId =
+  | "featured"
+  | "hackathons"
+  | "cookbook"
+  | "community"
+  | "integrations"
+  | "academy"
+  | "blogs"
+  | "videos"
+  | "docs"
+  | "tavily";
 
 type Section = { id: string; group: GroupId; label: string; items: Item[] };
 
 const groups: { id: GroupId; label: string }[] = [
   { id: "featured", label: "Featured" },
   { id: "hackathons", label: "Hackathons" },
+  { id: "cookbook", label: "Cookbook" },
   { id: "community", label: "Community" },
   { id: "integrations", label: "Integrations" },
-  { id: "workshops", label: "Workshops" },
-  { id: "library", label: "Library" },
+  { id: "academy", label: "Academy" },
+  { id: "blogs", label: "Blogs" },
+  { id: "videos", label: "Videos" },
+  { id: "docs", label: "Docs" },
+  { id: "tavily", label: "Tavily" },
 ];
 
-const libraryFormats: [label: string, types: string[]][] = [
-  ["Repos and cookbooks", ["Repo"]],
-  ["Blog posts", ["Blog"]],
-  ["Videos", ["Video", "Playlist"]],
-  ["Docs", ["Docs"]],
+// Official Token Factory Cookbook recipes, grouped like the cookbook's own
+// "Browse recipes" index. Only categories that have recipes render.
+const cookbookCategories: [key: string, label: string][] = [
+  ["agents", "Agents"],
+  ["apps", "Applications"],
+  ["rag", "Retrieval & RAG"],
+  ["tool-calling", "Tool calling"],
+  ["api", "APIs & SDKs"],
+  ["models", "Model guides"],
+  ["integrations", "Integrations"],
+  ["coding", "Coding agents"],
+  ["evaluations", "Evaluation"],
+  ["post-training", "Post-training"],
+  ["distillation", "Distillation"],
+  ["lora", "LoRA"],
+  ["fun", "Vision & creative"],
+  ["data", "Data"],
+  ["workshops", "Workshops"],
+  ["office-hours", "Office hours"],
+  ["community", "Community"],
+  ["notebooks", "Notebooks"],
 ];
+
+// Tavily is a cross-cutting partner tag, not a content type: an item belongs to
+// it when Tavily appears anywhere in its text (title, summary, tech stack, …).
+function isTavily(item: Item) {
+  return [
+    item.title,
+    item.summary,
+    item.author,
+    item.category,
+    item.stack,
+    item.url,
+    ...item.products,
+    ...item.tags,
+  ]
+    .join(" ")
+    .toLowerCase()
+    .includes("tavily");
+}
 
 function buildSections(items: Item[]): Section[] {
   const sections: Section[] = [];
@@ -249,6 +322,22 @@ function buildSections(items: Item[]): Section[] {
     add(`hackathon:${name}`, "hackathons", name, ranked);
   }
 
+  // Cookbook: official recipes by category, then reference repos and cookbooks.
+  for (const [key, label] of cookbookCategories) {
+    add(
+      `cookbook:${key}`,
+      "cookbook",
+      label,
+      items.filter((i) => i.kind === "cookbook" && (i.category ?? "") === key),
+    );
+  }
+  add(
+    "cookbook:repos",
+    "cookbook",
+    "Reference repos & cookbooks",
+    items.filter((i) => i.kind === "library" && i.type === "Repo"),
+  );
+
   add(
     "community",
     "community",
@@ -262,26 +351,28 @@ function buildSections(items: Item[]): Section[] {
     items.filter((i) => i.kind === "integration"),
   );
   add(
-    "workshops",
-    "workshops",
-    "Workshops",
+    "academy",
+    "academy",
+    "Academy",
     items.filter((i) => i.kind === "library" && i.type === "Workshop"),
   );
-
-  const placed = new Set(["Workshop", ...libraryFormats.flatMap(([, types]) => types)]);
-  for (const [label, types] of libraryFormats) {
-    add(
-      `library:${label}`,
-      "library",
-      label,
-      items.filter((i) => i.kind === "library" && types.includes(i.type ?? "")),
-    );
-  }
   add(
-    "library:more",
-    "library",
-    "More resources",
-    items.filter((i) => i.kind === "library" && !placed.has(i.type ?? "")),
+    "blogs",
+    "blogs",
+    "Blog posts",
+    items.filter((i) => i.kind === "library" && i.type === "Blog"),
+  );
+  add(
+    "videos",
+    "videos",
+    "Videos",
+    items.filter((i) => i.kind === "library" && (i.type === "Video" || i.type === "Playlist")),
+  );
+  add(
+    "docs",
+    "docs",
+    "Docs",
+    items.filter((i) => i.kind === "library" && i.type === "Docs"),
   );
 
   return sections;
@@ -289,13 +380,58 @@ function buildSections(items: Item[]): Section[] {
 
 const allSections = buildSections(allItems);
 
+// Tavily spans every kind, so it is filtered live rather than built into the
+// section list (which would duplicate its items throughout the overview).
+const tavilyItems = allItems.filter(isTavily);
+const tavilySections: Section[] = (
+  [
+    ["tavily:projects", "Projects", (i: Item) => i.kind === "project"],
+    ["tavily:cookbook", "Cookbook recipes", (i: Item) => i.kind === "cookbook"],
+    ["tavily:integrations", "Integrations", (i: Item) => i.kind === "integration"],
+    ["tavily:library", "Guides & resources", (i: Item) => i.kind === "library"],
+  ] as const
+)
+  .map(([id, label, pred]) => ({
+    id,
+    group: "tavily" as GroupId,
+    label,
+    items: tavilyItems.filter(pred),
+  }))
+  .filter((s) => s.items.length > 0);
+
 function inGroup(item: Item, group: GroupId) {
+  if (group === "tavily") return isTavily(item);
   return allSections.some((s) => s.group === group && s.items.includes(item));
 }
 
 const groupCounts = new Map(
   groups.map((g) => [g.id, allItems.filter((item) => inGroup(item, g.id)).length]),
 );
+
+// The overview collapses the cookbook's many category sections into one; the
+// per-category breakdown appears when the Cookbook chip is selected.
+function sectionsForView(group: GroupId | null): Section[] {
+  if (group === "tavily") return tavilySections;
+  if (group) return allSections.filter((s) => s.group === group);
+  const out: Section[] = [];
+  let cookbookDone = false;
+  for (const s of allSections) {
+    if (s.group === "cookbook") {
+      if (!cookbookDone) {
+        out.push({
+          id: "cookbook:all",
+          group: "cookbook",
+          label: "Cookbook",
+          items: allItems.filter((i) => inGroup(i, "cookbook")),
+        });
+        cookbookDone = true;
+      }
+      continue;
+    }
+    out.push(s);
+  }
+  return out;
+}
 
 const searchIndex = new Map(
   allItems.map((item) => [
@@ -306,6 +442,7 @@ const searchIndex = new Map(
       item.author,
       item.hackathon,
       item.category,
+      item.stack,
       item.type,
       item.level,
       item.award,
@@ -330,9 +467,8 @@ function formatStars(stars: number) {
 function groupFromParams(params: URLSearchParams): GroupId | null {
   const wanted = params.get("group");
   if (groups.some((g) => g.id === wanted)) return wanted as GroupId;
-  if (params.get("format")?.toLowerCase() === "workshop") return "workshops";
+  if (params.get("format")?.toLowerCase() === "workshop") return "academy";
   const kind = params.get("kind");
-  if (kind === "library") return "library";
   if (kind === "integration") return "integrations";
   if (kind === "project") return "community";
   return null;
@@ -345,7 +481,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "One searchable list of community projects, hackathon builds, partner integrations, workshops and learning resources for building on Nebius.",
+          "One searchable list of Token Factory Cookbook recipes, community projects, hackathon builds, partner integrations and learning resources for building on Nebius.",
       },
     ],
   }),
@@ -382,7 +518,7 @@ function Projects() {
 
   useEffect(() => setLimit(SEARCH_PAGE), [query, group]);
 
-  const sections = group ? allSections.filter((s) => s.group === group) : allSections;
+  const sections = sectionsForView(group);
 
   return (
     <div className="theme-dark min-h-screen">
@@ -394,8 +530,8 @@ function Projects() {
             Projects
           </h1>
           <p className="mt-3 max-w-[640px] text-pretty text-[15.5px] leading-relaxed text-muted">
-            {allItems.length} community projects, hackathon builds, integrations, workshops and
-            learning resources for building on Nebius.{" "}
+            {allItems.length} cookbook recipes, community projects, hackathon builds, integrations
+            and learning resources for building on Nebius.{" "}
             <a
               className="font-medium text-ink underline decoration-faint/50 underline-offset-2 transition hover:decoration-lime"
               href={submitUrl}
@@ -621,6 +757,7 @@ function ItemCard({ item }: { item: Item }) {
     item.kind === "library" ? item.level : null,
     item.kind === "library" && item.official ? "Official" : null,
     item.kind === "integration" ? item.category : null,
+    item.kind === "cookbook" ? item.stack : null,
     item.teamSize ? (item.teamSize === 1 ? "Solo" : `Team of ${item.teamSize}`) : null,
     ...item.products,
     item.stars ? `★ ${formatStars(item.stars)}` : null,
