@@ -1,0 +1,23 @@
+site/public/compute-cafe-logo.svg
+  s_7c45f33f389bd5::t_c0cb660be9e87b 1-16
+site/src/components/SiteChrome.tsx
+  s_7c45f33f389bd5::t_6e2c2991a7d674 173,178,180-186,189-195
+site/src/routes/__root.tsx
+  s_7c45f33f389bd5::t_f7da7b1375453f 23,28,32-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ac7e16ca5699afb7f9d01a55b0d562ce636a4b02",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
