@@ -1,0 +1,88 @@
+packages/cli/src/lib/commands/models.ts
+  s_7c45f33f389bd5::t_69b9badf832565 1-46
+packages/tests/src/providers.test.ts
+  s_7c45f33f389bd5::t_dc89f0cfc0f713 1-206,208-216,219-261
+  s_7c45f33f389bd5::t_67b899ec841037 207,217-218
+packages/models/src/providers.ts
+  s_7c45f33f389bd5::t_298eead2e82c26 1-288
+README.md
+  s_7c45f33f389bd5::t_b2618769a62f14 116-133,145-146
+package.json
+  s_7c45f33f389bd5::t_7dcad77fa111cf 3
+packages/cli/package.json
+  s_7c45f33f389bd5::t_7665042fc2d965 3
+packages/cli/src/bin/tokenrelay.ts
+  s_7c45f33f389bd5::t_cc73f7d97334ba 2,9-10,75,78,80,187-189,223-231,284,340,357
+packages/cli/src/lib/claude/core.ts
+  s_7c45f33f389bd5::t_21b189679bb317 3,145
+packages/cli/src/lib/claude/defaults.ts
+  s_7c45f33f389bd5::t_a94cc2d4c64409 6-8,29-42,54-56,77-79
+packages/cli/src/lib/claude/proxy.ts
+  s_7c45f33f389bd5::t_0a35b4eb3f309d 2,187
+packages/cli/src/lib/codex-app.ts
+  s_7c45f33f389bd5::t_63e7d642d1aea3 20,78
+packages/cli/src/lib/codex/defaults.ts
+  s_7c45f33f389bd5::t_7c3f4b526c22d9 4,43-45
+packages/cli/src/lib/commands/global.ts
+  s_7c45f33f389bd5::t_882f1d55c6abec 2,10-11,13,21-22,29,32,48,51-52,70-74,98-99,102-109,121-122,127,130,134,136,141,149,151,155,157,161-165
+packages/cli/src/lib/commands/sandbox.ts
+  s_7c45f33f389bd5::t_96b1b8b4427a5f 171-173,175-180,182,512-517,519
+packages/cli/src/lib/daemon/server.ts
+  s_7c45f33f389bd5::t_b1793bf0e0e8f2 25-26,177-190,194,476,478-480,491-494
+packages/cli/src/lib/global-config.ts
+  s_7c45f33f389bd5::t_3260895e87b137 2,13-15,17,35,37,53-86
+packages/cli/src/lib/harness-types.ts
+  s_7c45f33f389bd5::t_f641dedb8601b5 1,8-9
+packages/cli/src/lib/harnesses/claude.ts
+  s_7c45f33f389bd5::t_e4ac91b70062b5 4,32
+packages/cli/src/lib/harnesses/codex.ts
+  s_7c45f33f389bd5::t_77536427b0aa90 5,27
+packages/cli/src/lib/harnesses/opencode.ts
+  s_7c45f33f389bd5::t_9efbca2ab58e92 5,45
+packages/cli/src/lib/harnesses/pi.ts
+  s_7c45f33f389bd5::t_c60ee03cd942c9 9,96
+packages/cli/src/lib/harnesses/spawned.ts
+  s_7c45f33f389bd5::t_f17249ada8ed32 21,43
+packages/cli/src/lib/load-env.ts
+  s_7c45f33f389bd5::t_3a0980eaeacba7 4,10
+packages/cli/src/lib/model-catalog-init.ts
+  s_7c45f33f389bd5::t_4c79800c62345b 2-11,21-25,39-40,44,47-56,59,65-66,77-80,82,85,89-91,93,95-99,110,117,123,128,131,136,146-150,154,161
+packages/cli/src/lib/nebius-client.ts
+  s_7c45f33f389bd5::t_b5e00e2911cf02 7-8,80-84,90,92,94
+packages/cli/src/lib/nebius-core.ts
+  s_7c45f33f389bd5::t_d6e39cef3fe85a 4-9,22-29,31,67-69,74,80,86-87,92-103
+packages/cli/src/lib/parse-args.ts
+  s_7c45f33f389bd5::t_65dc8137670600 1,47-53
+packages/cli/src/lib/provider-select.ts
+  s_7c45f33f389bd5::t_96c617f9d724bf 1-53
+packages/models/src/index.ts
+  s_7c45f33f389bd5::t_fa01aa8d272f6e 28-37,39-41,125,230,354-355,372-381,389,391,398,404,406,409-451,503-504,543-552,554,556-580,585,602,607,612,617,625,655-687
+packages/tests/src/agent-install-prompt.test.ts
+  s_7c45f33f389bd5::t_b2b61bf2cb13fd 22-25
+site/latest.json
+  s_7c45f33f389bd5::t_0770cfcff19ce8 2,4-5
+site/public/llms.txt
+  s_7c45f33f389bd5::t_23350c4d1213a4 54-71,287
+site/public/skill.md
+  s_7c45f33f389bd5::t_bb67247001fa9f 25-30
+site/src/routes/index.tsx
+  s_7c45f33f389bd5::t_0c657bc591c2fa 673-676
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_077d526cae8fa6 3-4,6-7,9-12,14-18,21,24-26,29,32-34,36-39,41,43-45,49-50,52,55-56,59,61-62,64,67,73-74,77,79,81-82,84-86,88-90,93-98,101-104,106-107,109-111,113,115-116,118-120,122,124,127-130,134,154-155,161-163,165,168-170,172,175,177-180,213,255-258,260-265,268-272,274-275,302,304,307-308,314-315,317,319-322,324-325,329-330,334-339,341-353,359,367-369,371,373,375,408-410,413-414,432-436,451,454-456,466-470
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "58ef6c59966aeb360f594c6a4eeeb7909e91b8ab",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
