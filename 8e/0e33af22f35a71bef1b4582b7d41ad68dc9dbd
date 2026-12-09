@@ -1,0 +1,21 @@
+scripts/import-directory.mjs
+  s_7c45f33f389bd5::t_e5c11ebe3b904e 22-23,167-169
+site/src/data/directory.json
+  s_7c45f33f389bd5::t_5b04db955ad01b 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8e0e33af22f35a71bef1b4582b7d41ad68dc9dbd",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
