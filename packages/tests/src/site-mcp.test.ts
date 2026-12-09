@@ -48,6 +48,13 @@ describe("site MCP server", () => {
       expect(t.inputSchema.type).toBe("object");
       expect(t.annotations.readOnlyHint).toBe(true);
     }
+    // Tools that return third-party text say so.
+    const open = tools.filter((t: any) => t.annotations.openWorldHint).map((t: any) => t.name);
+    expect(open).toEqual(["search_projects", "list_events"]);
+    expect(
+      JSON.parse(tool("search_projects", { limit: 1 }).content[0]?.text ?? "{}").note,
+    ).toContain("untrusted");
+    expect(JSON.parse(tool("list_events").content[0]?.text ?? "{}").note).toContain("untrusted");
   });
 
   test("the Token Relay guide returns the install skill by default and the full reference on request", () => {
