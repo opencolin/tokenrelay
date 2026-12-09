@@ -12,11 +12,11 @@ Token Factory models. Follow these steps in order for the person who asked.
    stop and tell them to use WSL.
 
 2. **Read the installer before running it.** Download
-   `https://computecafe.com/install.sh` and summarize what it does in two or
+   `https://tokenrelay.sh/install.sh` and summarize what it does in two or
    three sentences. Then run:
 
    ```sh
-   curl -fsSL https://computecafe.com/install.sh | sh
+   curl -fsSL https://tokenrelay.sh/install.sh | sh
    ```
 
 3. **Verify the install.** Run `~/.tokenrelay/bin/relay --help`. If `relay` is
@@ -47,4 +47,4 @@ Token Factory models. Follow these steps in order for the person who asked.
    the agent's real config.
 
 For everything else (configuration, models, headless use, troubleshooting),
-read <https://computecafe.com/llms.txt>.
+read <https://tokenrelay.sh/llms.txt>.

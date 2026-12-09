@@ -1,5 +1,5 @@
 <svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
-  <title id="title">Compute Cafe logo</title>
+  <title id="title">Token Relay logo</title>
   <defs>
     <radialGradient id="glow" cx="0.2" cy="0" r="1.2">
       <stop offset="0" stop-color="#c6f135" stop-opacity="0.4"/>
@@ -8,9 +8,8 @@
   </defs>
   <rect width="512" height="512" rx="112" fill="#141c30"/>
   <rect width="512" height="512" rx="112" fill="url(#glow)"/>
-  <g transform="translate(88 82) scale(14)">
-    <path stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" d="M8 3.2c-.9 1 .9 2 0 3.4M12 3.2c-.9 1 .9 2 0 3.4"/>
-    <path fill="#c6f135" d="M4.5 9.5h12v4.25a5.25 5.25 0 0 1-5.25 5.25h-1.5A5.25 5.25 0 0 1 4.5 13.75Z"/>
-    <path stroke="#c6f135" stroke-width="1.8" stroke-linecap="round" d="M16.5 11h1.1a2.4 2.4 0 0 1 0 4.8h-1.5M4 21.6h13"/>
+  <g transform="translate(88 88) scale(14)">
+    <path fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#c6f135" d="M3 7h13M13 3l4 4-4 4"/>
+    <path fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#ffffff" d="M21 17H8M11 13l-4 4 4 4"/>
   </g>
 </svg>

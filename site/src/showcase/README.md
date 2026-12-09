@@ -1,6 +1,6 @@
 # Showcase
 
-Projects displayed at [computecafe.com/projects](https://computecafe.com/projects), alongside the hackathon
+Projects displayed at [tokenrelay.sh/projects](https://tokenrelay.sh/projects), alongside the hackathon
 projects, integrations and library. Built
 something with TokenRelay? Add it here with a pull
 request.

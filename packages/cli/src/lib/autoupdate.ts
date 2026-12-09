@@ -34,7 +34,7 @@ import { VERSION } from "./version.js";
 import { refreshLauncherWrappers } from "./wrappers.js";
 
 /** Single origin for the landing page, manifest, and downloadable bundle. */
-const UPDATE_ORIGIN = "https://computecafe.com";
+const UPDATE_ORIGIN = "https://tokenrelay.sh";
 /** Override for testing/local mirrors; normally unset. */
 function resolveManifestUrl(): string {
   return relayEnv("MANIFEST_URL") ?? `${UPDATE_ORIGIN}/latest.json`;

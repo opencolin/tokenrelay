@@ -14,7 +14,6 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ProjectsRouteImport } from './routes/projects'
-import { Route as TokenRelayRouteImport } from './routes/token-relay'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,11 +41,6 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TokenRelayRoute = TokenRelayRouteImport.update({
-  id: '/token-relay',
-  path: '/token-relay',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
   id: '/api/telemetry',
   path: '/api/telemetry',
@@ -59,7 +53,6 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRoute
-  '/token-relay': typeof TokenRelayRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +61,6 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRoute
-  '/token-relay': typeof TokenRelayRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesById {
@@ -78,28 +70,14 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/projects': typeof ProjectsRoute
-  '/token-relay': typeof TokenRelayRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/dashboard'
-    | '/events'
-    | '/mcp'
-    | '/projects'
-    | '/token-relay'
-    | '/api/telemetry'
+    '/' | '/dashboard' | '/events' | '/mcp' | '/projects' | '/api/telemetry'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/dashboard'
-    | '/events'
-    | '/mcp'
-    | '/projects'
-    | '/token-relay'
-    | '/api/telemetry'
+  to: '/' | '/dashboard' | '/events' | '/mcp' | '/projects' | '/api/telemetry'
   id:
     | '__root__'
     | '/'
@@ -107,7 +85,6 @@ export interface FileRouteTypes {
     | '/events'
     | '/mcp'
     | '/projects'
-    | '/token-relay'
     | '/api/telemetry'
   fileRoutesById: FileRoutesById
 }
@@ -117,7 +94,6 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   McpRoute: typeof McpRoute
   ProjectsRoute: typeof ProjectsRoute
-  TokenRelayRoute: typeof TokenRelayRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
 }
 
@@ -158,13 +134,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/token-relay': {
-      id: '/token-relay'
-      path: '/token-relay'
-      fullPath: '/token-relay'
-      preLoaderRoute: typeof TokenRelayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/telemetry': {
       id: '/api/telemetry'
       path: '/api/telemetry'
@@ -181,7 +150,6 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   McpRoute: McpRoute,
   ProjectsRoute: ProjectsRoute,
-  TokenRelayRoute: TokenRelayRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
 }
 export const routeTree = rootRouteImport

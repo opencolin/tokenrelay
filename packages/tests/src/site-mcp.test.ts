@@ -22,7 +22,7 @@ describe("site MCP server", () => {
     const ok = call("initialize", { protocolVersion: "2025-03-26" });
     expect(ok.result.protocolVersion).toBe("2025-03-26");
     expect(ok.result.capabilities).toEqual({ tools: {}, resources: {} });
-    expect(ok.result.serverInfo.name).toBe("compute-cafe");
+    expect(ok.result.serverInfo.name).toBe("token-relay");
     expect(ok.result.instructions).toContain("relay configure");
 
     const unknown = call("initialize", { protocolVersion: "1999-01-01" });

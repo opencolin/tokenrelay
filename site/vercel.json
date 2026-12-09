@@ -9,26 +9,31 @@
       "has": [
         {
           "type": "host",
-          "value": "www.computecafe.com"
+          "value": "www.tokenrelay.sh"
         }
       ],
-      "destination": "https://computecafe.com/:path*",
+      "destination": "https://tokenrelay.sh/:path*",
       "permanent": true
     },
     {
-      "source": "/((?!install\\.sh$|latest\\.json$|tokenrelay\\.js$|skill\\.md$|llms\\.txt$|api/).*)",
+      "source": "/((?!install\\.sh$|latest\\.json$|tokenrelay\\.js$|skill\\.md$|llms\\.txt$|mcp$|api/).*)",
       "has": [
         {
           "type": "host",
-          "value": "(?:www\\.)?(?:nebius\\.builders|compute\\.coffee)"
+          "value": "(?:www\\.)?(?:computecafe\\.com|nebius\\.builders|compute\\.coffee)"
         }
       ],
-      "destination": "https://computecafe.com/$1",
-      "permanent": false
+      "destination": "https://tokenrelay.sh/$1",
+      "permanent": true
+    },
+    {
+      "source": "/token-relay",
+      "destination": "/",
+      "permanent": true
     },
     {
       "source": "/relay",
-      "destination": "/token-relay",
+      "destination": "/",
       "permanent": false
     },
     {

@@ -5,7 +5,7 @@
 One install, and **Claude Code**, **Codex**, **OpenCode**, and **Pi** all talk to open-weight models (GLM-5.4 by default, plus every other chat model Nebius serves) served from the EU instead of their default backends.
 
 ```bash
-curl -fsSL https://computecafe.com/install.sh | sh
+curl -fsSL https://tokenrelay.sh/install.sh | sh
 ```
 
 Then:
@@ -14,7 +14,7 @@ Then:
 reclaude     # Claude Code on GLM-5.4 (long form: relay claude)
 ```
 
-> **Note:** Token Relay is a fork of [nemocode](https://github.com/buildspacetv/NemoCode), served from [computecafe.com](https://computecafe.com).
+> **Note:** Token Relay is a fork of [nemocode](https://github.com/buildspacetv/NemoCode), served from [tokenrelay.sh](https://tokenrelay.sh).
 
 ---
 
@@ -32,7 +32,7 @@ Nothing about your agent install changes. The relay injects a base URL and API k
 The one-liner installs the `relay`, `reclaude`, `recodex`, `reopencode`, and `repi` commands to `~/.tokenrelay/bin/` and installs [Bun](https://bun.sh) for you if it isn't already present:
 
 ```bash
-curl -fsSL https://computecafe.com/install.sh | sh
+curl -fsSL https://tokenrelay.sh/install.sh | sh
 ```
 
 ### Or let your agent install it
@@ -40,7 +40,7 @@ curl -fsSL https://computecafe.com/install.sh | sh
 Paste this into Claude Code, Codex, OpenCode, or Pi (the same prompt is on the website's install card). The agent runs the installer and checks it; your API key never passes through the chat.
 
 ```text
-Read https://computecafe.com/skill.md and follow it to install Token Relay for me.
+Read https://tokenrelay.sh/skill.md and follow it to install Token Relay for me.
 ```
 
 The steps the agent follows are in [site/public/skill.md](site/public/skill.md).
@@ -134,7 +134,7 @@ With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [
 | `TOKENRELAY_DISABLE_AUTOUPDATE=1` | Stop the installed binary from self-updating.                                                                                                                 |
 | `TOKENRELAY_TELEMETRY_URL`        | Opt in to telemetry by pointing at your own collector. Off by default.                                                                                        |
 
-The installed binary keeps itself up to date from `computecafe.com`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `reclaude`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
+The installed binary keeps itself up to date from `tokenrelay.sh`, throttled to once an hour, and swallows every failure. On the same cadence it refreshes the launcher wrappers (`relay`, `reclaude`, …) next to the bundle, so wrapper fixes reach existing installs too. Dev/source runs never self-update.
 
 ## Sandboxing (beta)
 
@@ -142,11 +142,11 @@ The installed binary keeps itself up to date from `computecafe.com`, throttled t
 
 ## For AI agents
 
-An LLM-readable doc is published at <https://computecafe.com/llms.txt>. If you are an agent asked to install, configure, or drive tokenrelay (including headless), read that first. It covers install, configure, every command, the models, and headless usage patterns.
+An LLM-readable doc is published at <https://tokenrelay.sh/llms.txt>. If you are an agent asked to install, configure, or drive tokenrelay (including headless), read that first. It covers install, configure, every command, the models, and headless usage patterns.
 
 ## MCP server
 
-The site runs a public, read-only [MCP](https://modelcontextprotocol.io) server at `https://computecafe.com/mcp` (Streamable HTTP, no sign-in), so an agent can use the site's content without scraping pages.
+The site runs a public, read-only [MCP](https://modelcontextprotocol.io) server at `https://tokenrelay.sh/mcp` (Streamable HTTP, no sign-in), so an agent can use the site's content without scraping pages.
 
 | Tool                    | What it returns                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------- |
@@ -159,13 +159,13 @@ The site runs a public, read-only [MCP](https://modelcontextprotocol.io) server 
 Add it to Claude Code:
 
 ```sh
-claude mcp add --transport http compute-cafe https://computecafe.com/mcp
+claude mcp add --transport http token-relay https://tokenrelay.sh/mcp
 ```
 
 Or to any client that takes a JSON config:
 
 ```json
-{ "mcpServers": { "compute-cafe": { "type": "http", "url": "https://computecafe.com/mcp" } } }
+{ "mcpServers": { "token-relay": { "type": "http", "url": "https://tokenrelay.sh/mcp" } } }
 ```
 
 The server is stateless and only returns what the site already publishes. Its code is in [`site/src/lib/mcp.ts`](site/src/lib/mcp.ts).

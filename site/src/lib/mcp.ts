@@ -15,7 +15,7 @@ import eventsData from "../data/events.json";
 import { SITE_ORIGIN } from "../install";
 import { allItems, hackathonData, type Item, useCases } from "./catalog";
 
-export const MCP_SERVER_NAME = "compute-cafe";
+export const MCP_SERVER_NAME = "token-relay";
 export const MCP_SERVER_VERSION = "1.0.0";
 // Newest first. A client asking for one of these gets it back; any other
 // request is answered with the newest, as the spec asks.
@@ -55,7 +55,7 @@ type SiteEvent = {
 
 class InvalidParams extends Error {}
 
-const instructions = `Compute Cafe (${SITE_ORIGIN}) is a community-run site for people building on Nebius, made by Nebius Fellow Colin Lowenberg. It is not an official Nebius site.
+const instructions = `Token Relay (${SITE_ORIGIN}) is a community-run site for people building on Nebius, made by Nebius Fellow Colin Lowenberg. It is not an official Nebius site.
 
 Use get_token_relay_guide before installing, configuring or running Token Relay (the relay, reclaude, recodex, reopencode and repi commands). Never ask for, read or print a Nebius or Tavily API key: tell the person to run "relay configure" in their own terminal.
 
@@ -68,7 +68,7 @@ const tools = [
     name: "get_site_overview",
     title: "Site overview",
     description:
-      "What Compute Cafe is, its pages with URLs, how much content each holds, and which tool to use for what. Start here if you are unsure.",
+      "What Token Relay is, its pages with URLs, how much content each holds, and which tool to use for what. Start here if you are unsure.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -323,14 +323,14 @@ function siteOverview(now: Date) {
   ).length;
 
   return {
-    name: "Compute Cafe",
+    name: "Token Relay",
     url: SITE_ORIGIN,
     about:
       "A community-run site for people building on Nebius, made by Nebius Fellow Colin Lowenberg. Not an official Nebius site.",
     pages: [
       {
         title: "Token Relay",
-        url: `${SITE_ORIGIN}/token-relay`,
+        url: `${SITE_ORIGIN}/`,
         about:
           "A CLI that runs Claude Code, Codex, OpenCode, Pi and other coding agents on GLM-5.4 or any Nebius Token Factory model.",
         tool: "get_token_relay_guide",
@@ -461,7 +461,7 @@ export function handleMcpMessage(
           capabilities: { tools: {}, resources: {} },
           serverInfo: {
             name: MCP_SERVER_NAME,
-            title: "Compute Cafe",
+            title: "Token Relay",
             version: MCP_SERVER_VERSION,
           },
           instructions,

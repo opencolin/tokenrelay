@@ -364,7 +364,7 @@ function groupFromParams(params: URLSearchParams): GroupId | null {
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects - Compute Cafe" },
+      { title: "Projects - Token Relay" },
       {
         name: "description",
         content:

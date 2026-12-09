@@ -21,18 +21,10 @@ export function SiteNav() {
         <a href="/" className="flex items-center gap-2.5">
           <BrandMark />
           <span className="flex items-baseline gap-1.5">
-            <span className="text-[15.5px] font-semibold tracking-tight text-ink">
-              Compute Cafe
-            </span>
+            <span className="text-[15.5px] font-semibold tracking-tight text-ink">Token Relay</span>
           </span>
         </a>
         <nav className="ml-auto flex items-center gap-1 text-[14px] font-medium text-muted">
-          <Link
-            className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
-            to="/token-relay"
-          >
-            Token Relay
-          </Link>
           <Link
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
             to="/events"
@@ -119,12 +111,9 @@ export function SiteFooter() {
     <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
       <div className="flex items-center gap-2.5">
         <BrandMark />
-        <span className="font-semibold text-ink">Compute Cafe</span>
+        <span className="font-semibold text-ink">Token Relay</span>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
-        <Link className="transition hover:text-ink" to="/token-relay">
-          Token Relay
-        </Link>
         <Link className="transition hover:text-ink" to="/events">
           Events
         </Link>
@@ -210,30 +199,25 @@ export function BrandMark() {
   return (
     <span className="relative flex size-8 items-center justify-center rounded-[9px] bg-surface ring-1 ring-white/10">
       <span className="absolute inset-0 rounded-[9px] bg-[radial-gradient(120%_120%_at_20%_0%,rgba(198,241,53,.4)_0%,rgba(198,241,53,0)_55%)]" />
-      <CoffeeCupMark />
+      <RelayMark />
     </span>
   );
 }
 
-function CoffeeCupMark() {
+// Two opposing arrows: traffic relayed out to a model and back to the agent.
+function RelayMark() {
   return (
-    <svg className="relative size-[19px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        stroke="#ffffff"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        d="M8 3.2c-.9 1 .9 2 0 3.4M12 3.2c-.9 1 .9 2 0 3.4"
-      />
-      <path
-        fill="#c6f135"
-        d="M4.5 9.5h12v4.25a5.25 5.25 0 0 1-5.25 5.25h-1.5A5.25 5.25 0 0 1 4.5 13.75Z"
-      />
-      <path
-        stroke="#c6f135"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        d="M16.5 11h1.1a2.4 2.4 0 0 1 0 4.8h-1.5M4 21.6h13"
-      />
+    <svg
+      className="relative size-[19px]"
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path stroke="#c6f135" d="M3 7h13M13 3l4 4-4 4" />
+      <path stroke="#ffffff" d="M21 17H8M11 13l-4 4 4 4" />
     </svg>
   );
 }
