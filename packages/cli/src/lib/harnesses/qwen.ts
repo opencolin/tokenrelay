@@ -3,7 +3,7 @@ import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
 import {
   agentHome,
-  NEBIUS_KEY_ENV,
+  agentProvider,
   resolveAgentSetup,
   runAgent,
   writeAgentFile,
@@ -22,7 +22,7 @@ export function buildQwenSettings(setup: AgentSetup): Record<string, unknown> {
       openai: setup.models.map((model) => ({
         id: model.id,
         name: model.name,
-        envKey: NEBIUS_KEY_ENV,
+        envKey: agentProvider(setup).keyEnv,
         baseUrl: setup.baseUrl,
       })),
     },

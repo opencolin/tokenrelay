@@ -3,13 +3,17 @@ import {
   applyCatalog,
   buildAisaCatalog,
   buildCatalog,
+  buildModelsDevCatalog,
   getActiveProviderId,
+  isNativeProvider,
+  trimModelsDevModel,
   type AisaApiModel,
+  type ModelsDevModel,
   type NebiusApiModel,
   type NebiusCatalog,
   type ProviderId,
 } from "@tokenrelay/models";
-import { tokenrelayHome } from "./global-config.js";
+import { readGlobalConfig, tokenrelayHome } from "./global-config.js";
 import {
   readJsonIfExists,
   resolveNebiusApiKey,
@@ -31,12 +35,24 @@ import {
  * re-fetch, and a stale cache (or the bundled snapshot) is used when the
  * network is unavailable. This is best-effort: any failure leaves the existing
  * catalog (snapshot at first, or a prior fetch) in place and never throws.
+ *
+ * Every other provider ("catalog" providers) has no bundled snapshot. Its
+ * model list, limits and prices come from https://models.dev/api.json, cached
+ * in `model-catalog-<provider>.json` for a day. That request needs no key and
+ * sends nothing about the user. If models.dev cannot be reached and there is
+ * no cache, the provider's own `GET /models` supplies the ids, with default
+ * limits and no prices.
  */
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 const FETCH_TIMEOUT_MS = 3000;
+const MODELS_DEV_URL = "https://models.dev/api.json";
+const MODELS_DEV_TTL_MS = 24 * 60 * 60 * 1000; // 1 day
+// The models.dev file is several megabytes, and a catalog provider cannot
+// start without it, so it gets longer than the best-effort Nebius refresh.
+const MODELS_DEV_TIMEOUT_MS = 15_000;
 
-type CatalogRow = NebiusApiModel | AisaApiModel;
+type CatalogRow = NebiusApiModel | AisaApiModel | ModelsDevModel;
 
 type CatalogCache = {
   fetchedAt: number;
@@ -50,7 +66,10 @@ function cachePath(home: string | undefined, provider: ProviderId): string {
   return path.join(tokenrelayHome(home), name);
 }
 
-function build(provider: ProviderId, rows: CatalogRow[]): NebiusCatalog {
+function build(provider: ProviderId, rows: CatalogRow[], defaultModelId?: string): NebiusCatalog {
+  if (!isNativeProvider(provider)) {
+    return buildModelsDevCatalog(provider, rows as ModelsDevModel[], { defaultModelId });
+  }
   return provider === "aisa"
     ? buildAisaCatalog(rows as AisaApiModel[])
     : buildCatalog(rows as NebiusApiModel[]);
@@ -98,6 +117,11 @@ async function loadCatalog(
   );
   const file = cachePath(home, provider);
 
+  if (!isNativeProvider(provider)) {
+    await loadCatalogProvider({ ...options, provider, now, baseUrl, file });
+    return;
+  }
+
   const cached = await readJsonIfExists<CatalogCache>(file);
   const cacheFresh =
     cached &&
@@ -141,6 +165,78 @@ async function loadCatalog(
   } satisfies CatalogCache).catch(() => {
     // A cache-write failure is non-fatal; the fetch already succeeded.
   });
+}
+
+/** A catalog provider: models.dev first, then the provider's own model list. */
+async function loadCatalogProvider(
+  options: InitModelCatalogOptions & {
+    provider: ProviderId;
+    now: number;
+    baseUrl: string;
+    file: string;
+  },
+): Promise<void> {
+  const { provider, now, baseUrl, file, home } = options;
+  const defaultModelId = home
+    ? (await readGlobalConfig(home).catch(() => undefined))?.providerModels[provider]
+    : undefined;
+  const install = (rows: CatalogRow[]) => applyCatalog(build(provider, rows, defaultModelId));
+
+  const cached = await readJsonIfExists<CatalogCache>(file);
+  const hasCache = Array.isArray(cached.models) && cached.models.length > 0;
+  if (hasCache && !options.force && now - cached.fetchedAt < MODELS_DEV_TTL_MS) {
+    install(cached.models);
+    return;
+  }
+
+  let rows: CatalogRow[] = await fetchModelsDev(provider);
+  if (rows.length === 0 && hasCache) {
+    install(cached.models);
+    return;
+  }
+  if (rows.length === 0) {
+    // models.dev is unreachable and nothing is cached: ask the provider itself.
+    // Its list has ids only, so every model is assumed to call tools.
+    const apiKey = await resolveNebiusApiKey({
+      ...(options.apiKey !== undefined ? { apiKey: options.apiKey } : {}),
+      ...(home !== undefined ? { home } : {}),
+      provider,
+    });
+    const live = apiKey ? await fetchModels(apiKey, baseUrl, provider).catch(() => []) : [];
+    rows = (live as Array<{ id?: unknown }>)
+      .filter((row) => typeof row?.id === "string")
+      .map((row) => ({ id: row.id as string, tool_call: true }));
+    if (rows.length === 0) {
+      return;
+    }
+    // Not cached: the next launch should try models.dev again.
+    install(rows);
+    return;
+  }
+
+  install(rows);
+  await writeJsonAtomic(file, {
+    fetchedAt: now,
+    baseUrl,
+    models: rows,
+  } satisfies CatalogCache).catch(() => {
+    // A cache-write failure is non-fatal; the fetch already succeeded.
+  });
+}
+
+async function fetchModelsDev(provider: ProviderId): Promise<ModelsDevModel[]> {
+  try {
+    const res = await fetch(MODELS_DEV_URL, { signal: AbortSignal.timeout(MODELS_DEV_TIMEOUT_MS) });
+    if (!res.ok) {
+      return [];
+    }
+    const body = (await res.json()) as Record<string, { models?: Record<string, ModelsDevModel> }>;
+    return Object.values(body[provider]?.models ?? {})
+      .filter((row) => row && typeof row.id === "string")
+      .map(trimModelsDevModel);
+  } catch {
+    return [];
+  }
 }
 
 async function fetchModels(

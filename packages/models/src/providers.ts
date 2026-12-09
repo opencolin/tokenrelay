@@ -1,37 +1,48 @@
 /**
  * The upstream providers Token Relay can send a session to. Nebius Token
- * Factory is the original and the default; AIsa is the second. Both speak
- * OpenAI Chat Completions, which is the only wire protocol the relay uses
- * upstream, so a provider is mostly a base URL, a key, a catalog format and a
- * price source.
+ * Factory is the original and the default, and AIsa the second: both are
+ * hand-tuned here. Every other provider comes from the generated list in
+ * provider-catalog.ts. All of them speak OpenAI Chat Completions, the only
+ * wire protocol the relay uses upstream, so a provider is mostly a base URL,
+ * a key, a catalog format and a price source.
  *
  * This file must not import anything at runtime from ./index.js (index imports
  * from here), only types.
  */
 
 import type { NebiusApiModel } from "./index.js";
+import { CATALOG_PROVIDERS } from "./provider-catalog.js";
 
-export type ProviderId = "nebius" | "aisa";
+/**
+ * A model provider's id. "nebius" and "aisa" are hand-tuned here; every other
+ * id comes from the generated list in provider-catalog.ts (models.dev).
+ */
+export type ProviderId = string;
 
 export type ProviderDefinition = {
   id: ProviderId;
-  /** Human-readable name, used in prompts and error messages. */
   label: string;
-  /** OpenAI-compatible API root, ending in /v1. */
+  /** API root that `/chat/completions` and `/models` are appended to. */
   baseUrl: string;
-  /** Environment variable the API key is read from. */
+  /** Environment variable holding the API key. */
   keyEnv: string;
-  /** Environment variable that overrides the API root (trusted launcher env only). */
+  /** Environment variable that overrides the base URL. */
   baseUrlEnv: string;
-  /** Where a user creates a key. */
+  /** Where a user gets a key (or the provider's docs). */
   keyUrl: string;
-  /** The model a session starts on when none is chosen. */
-  defaultModelId: string;
+  /**
+   * The model a session starts on. Catalog providers have none: the user's
+   * choice from `relay configure` or a ranking decides (see pickDefaultModel).
+   */
+  defaultModelId?: string;
+  /** "native" providers are hand-tuned; "catalog" ones come from models.dev. */
+  source: "native" | "catalog";
 };
 
 export const AISA_BASE_URL = "https://api.aisa.one/v1";
 
-export const PROVIDERS: Readonly<Record<ProviderId, ProviderDefinition>> = {
+/** The hand-tuned providers. Use getProvider() to look up any provider. */
+export const PROVIDERS = {
   nebius: {
     id: "nebius",
     label: "Nebius",
@@ -40,6 +51,7 @@ export const PROVIDERS: Readonly<Record<ProviderId, ProviderDefinition>> = {
     baseUrlEnv: "NEBIUS_BASE_URL",
     keyUrl: "https://tokenfactory.nebius.com/?modals=create-api-key",
     defaultModelId: "zai-org/GLM-5.4",
+    source: "native",
   },
   aisa: {
     id: "aisa",
@@ -48,27 +60,82 @@ export const PROVIDERS: Readonly<Record<ProviderId, ProviderDefinition>> = {
     keyEnv: "AISA_API_KEY",
     baseUrlEnv: "AISA_BASE_URL",
     keyUrl: "https://aisa.one",
-    // GLM-5.4 is not on AIsa. Qwen4 Max is the default there; if the live list
-    // ever lacks it, buildCatalog() falls back to the first selectable model.
     defaultModelId: "qwen4-max",
+    source: "native",
   },
-};
+} as const satisfies Record<string, ProviderDefinition>;
 
+/** The hand-tuned providers, which ship with an offline model snapshot. */
 export const PROVIDER_IDS: readonly ProviderId[] = ["nebius", "aisa"];
 export const DEFAULT_PROVIDER_ID: ProviderId = "nebius";
 
-export function isProviderId(value: unknown): value is ProviderId {
-  return typeof value === "string" && (PROVIDER_IDS as readonly string[]).includes(value);
+const catalogProviders: ReadonlyMap<string, ProviderDefinition> = new Map(
+  CATALOG_PROVIDERS.filter(([id]) => !(id in PROVIDERS)).map(
+    ([id, label, baseUrl, keyEnv, doc]) => [
+      id,
+      {
+        id,
+        label,
+        baseUrl,
+        keyEnv,
+        baseUrlEnv: `${id.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_BASE_URL`,
+        keyUrl: doc,
+        source: "catalog",
+      } satisfies ProviderDefinition,
+    ],
+  ),
+);
+
+/** A provider by id, or undefined when Token Relay does not know it. */
+export function findProvider(id: string): ProviderDefinition | undefined {
+  return (PROVIDERS as Record<string, ProviderDefinition>)[id] ?? catalogProviders.get(id);
 }
 
-/** Which provider an API root belongs to. Unknown hosts count as Nebius. */
+/** A provider by id. Throws on an unknown id: callers hold validated ids. */
+export function getProvider(id: ProviderId): ProviderDefinition {
+  const provider = findProvider(id);
+  if (!provider) {
+    throw new Error(`Unknown provider "${id}". Run \`relay providers\` to list them.`);
+  }
+  return provider;
+}
+
+/** Every provider: the hand-tuned ones first, then the catalog by id. */
+export function listProviders(): ProviderDefinition[] {
+  return [...Object.values(PROVIDERS), ...catalogProviders.values()];
+}
+
+/** Whether a provider is hand-tuned (and so has an offline model snapshot). */
+export function isNativeProvider(id: ProviderId): boolean {
+  return id in PROVIDERS;
+}
+
+export function isProviderId(value: unknown): value is ProviderId {
+  return typeof value === "string" && findProvider(value) !== undefined;
+}
+
+const normalizeUrl = (url: string) => url.trim().replace(/\/+$/, "").toLowerCase();
+
+/**
+ * Which provider a session's base URL belongs to. A URL nobody claims is
+ * treated as Nebius, which is what a custom NEBIUS_BASE_URL looks like.
+ */
 export function providerForBaseUrl(baseUrl: string | undefined): ProviderId {
   if (!baseUrl) {
     return DEFAULT_PROVIDER_ID;
   }
   try {
     const host = new URL(baseUrl).hostname.toLowerCase();
-    return host === "aisa.one" || host.endsWith(".aisa.one") ? "aisa" : DEFAULT_PROVIDER_ID;
+    if (host === "aisa.one" || host.endsWith(".aisa.one")) {
+      return "aisa";
+    }
+    const wanted = normalizeUrl(baseUrl);
+    for (const provider of catalogProviders.values()) {
+      if (normalizeUrl(provider.baseUrl) === wanted) {
+        return provider.id;
+      }
+    }
+    return DEFAULT_PROVIDER_ID;
   } catch {
     return DEFAULT_PROVIDER_ID;
   }
@@ -245,7 +312,7 @@ export const AISA_CATALOG_SNAPSHOT: readonly AisaApiModel[] = [
  * one provider (a remembered /model, a --model flag from muscle memory) is
  * translated through this table when the other provider is active.
  */
-export const SHARED_MODELS: ReadonlyArray<Readonly<Record<ProviderId, string>>> = [
+export const SHARED_MODELS: ReadonlyArray<Readonly<Record<string, string>>> = [
   { nebius: "zai-org/GLM-5.3", aisa: "glm-5.3" },
   { nebius: "zai-org/GLM-5.3-Flash", aisa: "glm-5.3-flash" },
   { nebius: "zai-org/GLM-5.2", aisa: "glm-5.2" },
@@ -260,7 +327,7 @@ export const SHARED_MODELS: ReadonlyArray<Readonly<Record<ProviderId, string>>> 
  * provider does serve. Only used to make the "not on this provider" error
  * useful; the relay never swaps a model silently.
  */
-const NEAREST_ON: Readonly<Record<ProviderId, Readonly<Record<string, string>>>> = {
+const NEAREST_ON: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aisa: {
     "zai-org/GLM-5.4": "glm-5.3",
     "moonshotai/Kimi-K3.1-Pro": "kimi-k3",
@@ -285,5 +352,5 @@ export function translateModelId(value: string, provider: ProviderId): string | 
 
 /** The nearest model on `provider` for an id only another provider serves. */
 export function nearestModelOn(value: string, provider: ProviderId): string | undefined {
-  return translateModelId(value, provider) ?? NEAREST_ON[provider][value];
+  return translateModelId(value, provider) ?? NEAREST_ON[provider]?.[value];
 }

@@ -5,6 +5,8 @@ import {
   getSelectableModels,
   findModelById,
   getActiveProviderId,
+  getCatalog,
+  isNativeProvider,
   otherProviderHint,
   resolveModelByKeys,
   type ModelDefinition,
@@ -36,7 +38,11 @@ export function getClaudeHaikuSelection(): ClaudeModelSelection {
   if (getActiveProviderId() === "nebius") {
     return CLAUDE_HAIKU_MODEL_SELECTION;
   }
-  const definition = findModelById("glm-5.3-flash") ?? getDefaultModel();
+  // Any other provider: its cheaper sibling of the default model when the
+  // catalog found a clear one, else the default model itself.
+  const definition = isNativeProvider(getActiveProviderId())
+    ? (findModelById("glm-5.3-flash") ?? getDefaultModel())
+    : (getCatalog().smallModel ?? getDefaultModel());
   return { alias: definition.anthropicAlias ?? definition.id, definition };
 }
 

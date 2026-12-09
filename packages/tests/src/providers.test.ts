@@ -217,8 +217,8 @@ describe("keys, base URL and config", () => {
     expect(await activateProvider({ home, env: { TOKENRELAY_PROVIDER: "nebius" } })).toBe("nebius");
     expect(await activateProvider({ home, flag: "nebius", env: {} })).toBe("nebius");
     await expect(
-      activateProvider({ home, env: { TOKENRELAY_PROVIDER: "openai" } }),
-    ).rejects.toThrow(/nebius.*aisa/);
+      activateProvider({ home, env: { TOKENRELAY_PROVIDER: "no-such-provider" } }),
+    ).rejects.toThrow(/unknown provider.*no-such-provider/);
   });
 });
 

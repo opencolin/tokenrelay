@@ -165,6 +165,24 @@ function isInteractive(): boolean {
   return Boolean(process.stdin.isTTY && process.stdout.isTTY);
 }
 
+// Commands that never read a model, so a catalog provider's model list (a
+// network fetch the first time) is not loaded for them. `configure` loads it
+// itself, after the key is known.
+const NO_MODEL_COMMANDS = new Set([
+  "help",
+  "--help",
+  "-h",
+  "version",
+  "--version",
+  "-v",
+  "whoami",
+  "providers",
+  "configure",
+  "sandbox",
+  "--daemon",
+  "__telemetry-install-completed",
+]);
+
 async function main() {
   // Self-update first (throttled, bounded, never throws). Placed before arg
   // parsing so even `relay help` keeps an install current, but it's a
@@ -186,7 +204,11 @@ async function main() {
   const [rawCommand, rawVerb] = parsed.positional;
   // Nebius or AIsa for this run. Before any harness module loads: some read
   // the default model at import time.
-  await activateProvider({ flag: parsed.flags.provider, home: process.env.HOME });
+  await activateProvider({
+    flag: parsed.flags.provider,
+    home: process.env.HOME,
+    loadCatalog: !NO_MODEL_COMMANDS.has(rawCommand ?? ""),
+  });
   // `chatgpt` is the canonical command now that the Codex desktop app merged
   // into the ChatGPT desktop app; `codex-app` (and `chatgpt-app`) stay as
   // backward-compatible aliases. The internal command id / config markers /
@@ -229,6 +251,12 @@ async function main() {
   if (command === "models") {
     const { printModels } = await import("../lib/commands/models.js");
     await printModels({ home: os.homedir(), json: parsed.flags.json });
+    return;
+  }
+
+  if (command === "providers") {
+    const { printProviders } = await import("../lib/commands/models.js");
+    printProviders({ search: rawVerb, json: parsed.flags.json });
     return;
   }
 

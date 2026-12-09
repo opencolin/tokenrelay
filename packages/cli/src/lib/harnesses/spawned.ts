@@ -18,19 +18,61 @@ import { getCodexSupportedModels, resolveCodexModel } from "../codex/defaults.js
 import { relayEnv } from "../env.js";
 import { HARNESS_BIN, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import type { HarnessContext, HarnessResult } from "../harness-types.js";
+import { getActiveProviderId, getProvider } from "@tokenrelay/models";
 import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 
 /** The variable every generated config reads the key from. */
 export const NEBIUS_KEY_ENV = "NEBIUS_API_KEY";
 export const NEBIUS_PROVIDER_ID = "nebius";
 export const NEBIUS_PROVIDER_NAME = "Nebius Token Factory";
+/** The key variable for every provider other than Nebius. */
+export const PROVIDER_KEY_ENV = "TOKENRELAY_PROVIDER_KEY";
+
+/** How a generated agent config names the provider it talks to. */
+export type AgentProvider = {
+  /** A config-safe key: letters, digits, "-" and "_" only. */
+  id: string;
+  name: string;
+  /** The variable the agent reads the key from. */
+  keyEnv: string;
+};
+
+const NEBIUS_AGENT_PROVIDER: AgentProvider = {
+  id: NEBIUS_PROVIDER_ID,
+  name: NEBIUS_PROVIDER_NAME,
+  keyEnv: NEBIUS_KEY_ENV,
+};
+
+/** The provider a setup names, Nebius when it names none. */
+export function agentProvider(setup: Pick<AgentSetup, "provider">): AgentProvider {
+  return setup.provider ?? NEBIUS_AGENT_PROVIDER;
+}
+
+/**
+ * The active provider as an agent config names it. Nebius keeps the names it
+ * always had. Any other provider gets a neutral key variable rather than its
+ * own (OPENAI_API_KEY and the like), which an agent might act on by itself.
+ */
+function activeAgentProvider(): AgentProvider {
+  const id = getActiveProviderId();
+  if (id === NEBIUS_PROVIDER_ID) {
+    return NEBIUS_AGENT_PROVIDER;
+  }
+  return {
+    id: id.replace(/[^A-Za-z0-9_-]+/g, "-"),
+    name: getProvider(id).label,
+    keyEnv: PROVIDER_KEY_ENV,
+  };
+}
 
 export type AgentModel = { id: string; name: string; context: number; output: number };
 
 export type AgentSetup = {
   apiKey: string;
-  /** Nebius OpenAI-compatible base URL, ending in /v1. */
+  /** The provider's OpenAI-compatible base URL, with no trailing slash. */
   baseUrl: string;
+  /** The provider behind baseUrl. Omitted means Nebius. */
+  provider?: AgentProvider;
   /** The model this session starts on. */
   model: AgentModel;
   /** Every model the user can switch to, the selected one included. */
@@ -51,6 +93,7 @@ export async function resolveAgentSetup(ctx: HarnessContext): Promise<AgentSetup
   return {
     apiKey,
     baseUrl: resolveNebiusBaseUrl().replace(/\/+$/, ""),
+    provider: activeAgentProvider(),
     model: toAgentModel(resolveCodexModel(ctx.main)),
     models: getCodexSupportedModels().map(toAgentModel),
   };
@@ -89,9 +132,10 @@ export async function runAgent(options: {
     }
   }
 
-  process.stderr.write(`TokenRelay ▸ Launching ${label} with Nebius Token Factory.\n`);
+  const provider = agentProvider(setup);
+  process.stderr.write(`TokenRelay ▸ Launching ${label} with ${provider.name}.\n`);
   const child = spawn(bin, args, {
-    env: { ...process.env, ...options.env, [NEBIUS_KEY_ENV]: setup.apiKey },
+    env: { ...process.env, ...options.env, [provider.keyEnv]: setup.apiKey },
     stdio: "inherit",
   });
 

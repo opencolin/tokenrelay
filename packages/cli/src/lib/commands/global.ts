@@ -1,5 +1,13 @@
 import os from "node:os";
-import { PROVIDERS, getActiveProviderId, type ProviderId } from "@tokenrelay/models";
+import {
+  getActiveProviderId,
+  getCatalogFor,
+  getProvider,
+  hasCatalogFor,
+  isNativeProvider,
+  listProviders,
+  type ProviderId,
+} from "@tokenrelay/models";
 import * as clack from "@clack/prompts";
 import { ALL_HARNESSES, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import { isHarnessImplemented } from "../harness-registry.js";
@@ -9,9 +17,11 @@ import {
   resolveStoredTavilyApiKey,
   setGlobalProvider,
   setGlobalProviderKey,
+  setGlobalProviderModel,
   setGlobalTavilyApiKey,
   storedProviderKey,
 } from "../global-config.js";
+import { initModelCatalog } from "../model-catalog-init.js";
 import { resolveNebiusBaseUrl } from "../nebius-core.js";
 import { VERSION } from "../version.js";
 
@@ -45,11 +55,12 @@ export async function checkNebiusKey(
 }
 
 export function printHelp() {
-  console.log(`tokenrelay v${VERSION} - Nebius Token Factory and AIsa models for coding CLIs
+  console.log(`tokenrelay v${VERSION} - Nebius Token Factory, AIsa and ${listProviders().length - 2} more model providers for coding CLIs
 
 Usage:
-  relay configure [--provider nebius|aisa]
-  relay models [--provider nebius|aisa] [--json]
+  relay configure [--provider <id>]
+  relay models [--provider <id>] [--json]
+  relay providers [search] [--json]       every provider id
   relay whoami
   relay chatgpt [--model <model>] [--restore]  (alpha)
   relay codex [...]       (alias: recodex)
@@ -72,6 +83,11 @@ stores an AIsa key and makes AIsa the default; \`relay --provider aisa claude\`
 uses it for one run (the flag goes before the agent name). Sandboxes always
 run on Nebius.
 
+More providers: \`relay providers\` lists every OpenAI-compatible provider from
+models.dev (OpenAI, Groq, OpenRouter, DeepSeek, ...). Set one up the same way,
+\`relay configure --provider <id>\`, which also asks which model to start on.
+Nebius and AIsa are tuned and tested; the others are not individually tested.
+
 Sandbox sessions (default provider: tenki.cloud - open signup, set TENKI_API_KEY;
 Nebius Token Factory with --provider contree needs Sandboxes beta access):
   reclaude --sandbox -p "<task>"     Claude Code on GLM-5.4 in a disposable microVM, 
@@ -92,6 +108,46 @@ Docs: https://tokenrelay.sh/llms.txt
 `);
 }
 
+/**
+ * A catalog provider names no default model, so ask which one sessions start
+ * on. The ranked pick is preselected. Returns false if the user cancelled.
+ */
+async function chooseStartingModel(
+  home: string,
+  provider: ProviderId,
+  apiKey: string,
+): Promise<boolean> {
+  const { label } = getProvider(provider);
+  await initModelCatalog({ home, provider, apiKey });
+  if (!hasCatalogFor(provider)) {
+    clack.log.warn(
+      `Could not load the model list for ${label} (models.dev and ${label} were both unreachable). Run \`relay configure --provider ${provider}\` again when you are online.`,
+    );
+    return true;
+  }
+  const catalog = getCatalogFor(provider);
+  const price = (value: number) => (value > 0 ? `$${value.toFixed(2)}` : "?");
+  const chosen = await clack.select({
+    message: `Which ${label} model should sessions start on? (change later with /model or --model)`,
+    initialValue: catalog.defaultModel.id,
+    maxItems: 12,
+    options: catalog.selectable.map((model) => ({
+      value: model.id,
+      label: model.id,
+      hint: `${Math.round(model.limit.context / 1000)}K context, ${price(model.cost.input)}/${price(model.cost.output)} per 1M`,
+    })),
+  });
+  if (clack.isCancel(chosen)) {
+    clack.cancel("Cancelled.");
+    return false;
+  }
+  await setGlobalProviderModel(home, provider, chosen);
+  // Rebuild the catalog so this process sees the choice as the default.
+  await initModelCatalog({ home, provider, apiKey, force: true });
+  clack.log.success(`${label} sessions start on ${chosen}.`);
+  return true;
+}
+
 export async function runConfigure(
   home = os.homedir(),
   checkKey: (apiKey: string) => Promise<NebiusKeyCheck> = checkNebiusKey,
@@ -100,7 +156,7 @@ export async function runConfigure(
 ): Promise<boolean> {
   clack.intro("relay configure");
   const provider = providerFlag ?? (await readGlobalConfig(home)).provider;
-  const { label, keyEnv, keyUrl } = PROVIDERS[provider];
+  const { label, keyEnv, keyUrl } = getProvider(provider);
   // The injected checker (tests) takes only the key; the real one needs the
   // provider so an AIsa key is checked against AIsa.
   const check_ =
@@ -162,6 +218,9 @@ export async function runConfigure(
   if (providerFlag) {
     await setGlobalProvider(home, provider);
     clack.log.info(`${label} is now the default provider.`);
+  }
+  if (!isNativeProvider(provider) && !(await chooseStartingModel(home, provider, apiKey))) {
+    return false;
   }
 
   // Tavily powers the proxy's native web_search emulation for Claude Code and

@@ -44,8 +44,9 @@ export function parseArgs(argv: string[]): ParsedArgs {
       flags[BOOLEAN_FLAG_KEYS[token as keyof typeof BOOLEAN_FLAG_KEYS]] = true;
       continue;
     }
-    // `--provider nebius|aisa` picks the model provider. Any other value is
-    // left alone: `relay sandbox --provider tenki` is a different flag.
+    // `--provider <id>` picks the model provider (`relay providers` lists the
+    // ids). Any other value is left alone: `relay sandbox --provider tenki` is
+    // a different flag, and no model provider is called tenki or contree.
     if (token === "--provider" && isProviderId(argv[i + 1])) {
       flags.provider = argv[i + 1] as NonNullable<HarnessContext["provider"]>;
       i += 1;

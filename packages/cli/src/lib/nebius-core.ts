@@ -3,8 +3,9 @@ import path from "node:path";
 import { ensurePrivateDir } from "./paths.js";
 import {
   NEBIUS_BASE_URL as SHARED_NEBIUS_BASE_URL,
-  PROVIDERS,
   getActiveProviderId,
+  getProvider,
+  isNativeProvider,
   type ProviderId,
 } from "@tokenrelay/models";
 import type { HarnessContext } from "./harness-types.js";
@@ -25,12 +26,17 @@ export function resolveNebiusBaseUrl(
 ): string {
   // Despite the name (kept for its many importers), this returns the API root
   // of the active provider: Nebius unless the user chose AIsa.
-  const definition = PROVIDERS[provider];
+  const definition = getProvider(provider);
   const override = env[definition.baseUrlEnv]?.trim();
   if (!override) {
     return definition.baseUrl;
   }
   const normalized = override.replace(/\/+$/, "");
+  // Nebius and AIsa roots end in /v1, so a bare host gets it added. Catalog
+  // providers use other roots too (/v3, /openai, ...): theirs is taken as given.
+  if (!isNativeProvider(provider)) {
+    return normalized;
+  }
   return normalized.endsWith("/v1") ? normalized : `${normalized}/v1`;
 }
 
@@ -89,7 +95,7 @@ export async function resolveNebiusApiKey({
       return globalKey;
     }
   }
-  return process.env[PROVIDERS[provider].keyEnv]?.trim() ?? "";
+  return process.env[getProvider(provider).keyEnv]?.trim() ?? "";
 }
 
 /** The "no key" error for the active provider, naming its own variable. */
@@ -97,7 +103,7 @@ export function missingApiKeyMessage(
   remedy = "Run `relay configure`",
   provider: ProviderId = getActiveProviderId(),
 ): string {
-  const { label, keyEnv } = PROVIDERS[provider];
+  const { label, keyEnv } = getProvider(provider);
   // A bare `relay configure` sets up the saved provider, which may be another one.
   const fix = remedy.replace("`relay configure`", `\`relay configure --provider ${provider}\``);
   return `No ${label} API key found. ${fix} or set ${keyEnv}.`;

@@ -3,8 +3,7 @@ import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
 import {
   agentHome,
-  NEBIUS_KEY_ENV,
-  NEBIUS_PROVIDER_ID,
+  agentProvider,
   resolveAgentSetup,
   runAgent,
   writeAgentFile,
@@ -24,19 +23,20 @@ const toml = (value: string) => JSON.stringify(value);
  * tools unless tagged, and max_context_size is required.
  */
 export function buildKimiConfig(setup: AgentSetup): string {
+  const provider = agentProvider(setup);
   const lines = [
     `default_model = ${toml(kimiAlias(setup.model.id))}`,
     "",
-    `[providers.${NEBIUS_PROVIDER_ID}]`,
+    `[providers.${provider.id}]`,
     `type = "openai"`,
     `base_url = ${toml(setup.baseUrl)}`,
-    `api_key_env = ${toml(NEBIUS_KEY_ENV)}`,
+    `api_key_env = ${toml(provider.keyEnv)}`,
   ];
   for (const model of setup.models) {
     lines.push(
       "",
       `[models.${toml(kimiAlias(model.id))}]`,
-      `provider = ${toml(NEBIUS_PROVIDER_ID)}`,
+      `provider = ${toml(provider.id)}`,
       `model = ${toml(model.id)}`,
       `max_context_size = ${model.context}`,
       `capabilities = ["tool_use"]`,
