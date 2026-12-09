@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "../components/HeroRobot";
 import { ModelsSection } from "../components/ModelsSection";
+import { RelayFlow } from "../components/RelayFlow";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
   ArrowUpRight,
@@ -519,6 +520,19 @@ function Home() {
               <span aria-hidden="true">🚫</span>Zero data retention supported
             </span>
           </div>
+        </section>
+
+        {/* MODELS → RELAY → HARNESSES */}
+        <section className="mt-16" id="any-model-any-harness">
+          <SectionEyebrow>How it fits together</SectionEyebrow>
+          <h2 className="mt-3 max-w-[620px] text-[26px] font-semibold tracking-tight text-ink">
+            Any model. Any harness.
+          </h2>
+          <p className="mt-3 max-w-[700px] text-[15px] leading-relaxed text-muted">
+            Pick a model on Nebius Token Factory and the agent you already use. Token Relay sits
+            between them for one run at a time, so your agent&apos;s own config stays untouched.
+          </p>
+          <RelayFlow />
         </section>
 
         {/* GLM-5.4 */}
