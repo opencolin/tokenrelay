@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   freeCreditsUrl,
   githubUrl,
+  PartnerLogos,
   projectsUrl,
   SiteFooter,
   SiteNav,
@@ -102,6 +103,9 @@ function Home() {
             A community-run home for people building on Nebius. Start with Token Relay, or jump to
             what you came for.
           </p>
+          <div className="mt-8">
+            <PartnerLogos />
+          </div>
         </section>
 
         {/* TOKEN RELAY: the first and largest option */}

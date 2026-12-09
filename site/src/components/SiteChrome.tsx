@@ -74,6 +74,46 @@ export function SiteNav() {
   );
 }
 
+// The two platforms the site is built around. The light Tavily file is the
+// official logo recoloured white for the dark theme.
+export function PartnerLogos({ label = "Built on" }: Readonly<{ label?: string }>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+      <span className="text-[12px] font-semibold tracking-[0.08em] text-faint uppercase">
+        {label}
+      </span>
+      <a
+        href="https://nebius.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="opacity-90 transition hover:opacity-100"
+      >
+        <img
+          src="/logos/nebius.svg"
+          alt="Nebius"
+          width="94"
+          height="26"
+          className="h-[26px] w-auto"
+        />
+      </a>
+      <a
+        href="https://www.tavily.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="opacity-90 transition hover:opacity-100"
+      >
+        <img
+          src="/logos/tavily-light.svg"
+          alt="Tavily"
+          width="93"
+          height="28"
+          className="h-[28px] w-auto"
+        />
+      </a>
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
