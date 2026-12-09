@@ -70,7 +70,7 @@ function dateRange(event: EventItem) {
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
-      { title: "Events - Compute.Coffee" },
+      { title: "Events - Compute Cafe" },
       {
         name: "description",
         content:

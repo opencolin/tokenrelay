@@ -8,13 +8,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Compute.Coffee - tools, events and projects for builders on Nebius" },
+      { title: "Compute Cafe - tools, events and projects for builders on Nebius" },
       {
         name: "description",
         content:
           "A community-run home for people building on Nebius: Token Relay for coding agents, upcoming events, a searchable list of projects and workshops, and free credits.",
       },
-      { property: "og:title", content: "Compute.Coffee" },
+      { property: "og:title", content: "Compute Cafe" },
       {
         property: "og:description",
         content:
@@ -22,9 +22,9 @@ export const Route = createRootRoute({
       },
       { property: "og:image", content: "/nebius-token-factory.png" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Compute.Coffee" },
+      { property: "og:site_name", content: "Compute Cafe" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Compute.Coffee" },
+      { name: "twitter:title", content: "Compute Cafe" },
       { name: "twitter:image", content: "/nebius-token-factory.png" },
     ],
     links: [
