@@ -9,6 +9,7 @@ import {
   SiteNav,
   workshopsUrl,
 } from "../components/SiteChrome";
+import { ClaudeMark, CodexMark, OpenCodeMark, PiMark } from "../components/AgentMarks";
 import data from "../data/events.json";
 
 export const Route = createFileRoute("/")({
@@ -59,7 +60,12 @@ const pages: {
   },
 ];
 
-const relayCommands = ["relay claude", "relay codex", "relay opencode", "relay pi"];
+const relayAgents: { name: string; command: string; mark: ReactNode }[] = [
+  { name: "Claude Code", command: "relay claude", mark: <ClaudeMark /> },
+  { name: "Codex", command: "relay codex", mark: <CodexMark /> },
+  { name: "OpenCode", command: "relay opencode", mark: <OpenCodeMark /> },
+  { name: "Pi", command: "relay pi", mark: <PiMark /> },
+];
 
 function Home() {
   return (
@@ -100,6 +106,10 @@ function Home() {
                 <span className="size-1.5 rounded-full bg-lime" />
                 Start here
               </span>
+              <span className="ml-3 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-code px-2.5 py-1 align-middle text-[12px] font-medium text-muted">
+                <span aria-hidden="true">🔎</span>
+                Web search by Tavily
+              </span>
               <h2 className="mt-3 text-[26px] font-semibold tracking-tight text-ink">
                 Token Relay
               </h2>
@@ -113,16 +123,34 @@ function Home() {
                 <ArrowRight />
               </span>
             </div>
-            <ul className="grid grid-cols-2 gap-2 lg:w-[340px]">
-              {relayCommands.map((command) => (
-                <li
-                  key={command}
-                  className="rounded-lg border border-line-strong bg-code px-3 py-2 font-mono text-[13px] text-violet"
-                >
-                  {command}
-                </li>
-              ))}
-            </ul>
+            <div className="lg:w-[360px]">
+              <ul className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
+                {relayAgents.map((agent) => (
+                  <li
+                    key={agent.command}
+                    className="flex items-center gap-2.5 rounded-lg border border-line-strong bg-code px-3 py-2.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex size-6 shrink-0 items-center justify-center text-ink [&>svg]:size-full"
+                    >
+                      {agent.mark}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13.5px] font-semibold text-ink">
+                        {agent.name}
+                      </span>
+                      <span className="block truncate font-mono text-[12px] text-violet">
+                        {agent.command}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2.5 text-[12.5px] text-faint">
+                Plus Qwen Code, Crush, Goose, Kimi Code and Copilot CLI.
+              </p>
+            </div>
           </div>
         </Link>
 

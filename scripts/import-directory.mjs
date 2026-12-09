@@ -167,6 +167,14 @@ async function main() {
   for (let i = items.length - 1; i >= 0; i--) {
     if (EXCLUDED.test(JSON.stringify(items[i]))) items.splice(i, 1);
   }
+  // The same partner can appear once per product (Token Factory and Tavily),
+  // so make ids unique: the page uses them as list keys.
+  const seen = new Map();
+  for (const item of items) {
+    const n = (seen.get(item.id) ?? 0) + 1;
+    seen.set(item.id, n);
+    if (n > 1) item.id = `${item.id}-${n}`;
+  }
   for (const item of items) counts[item.kind] = (counts[item.kind] ?? 0) + 1;
   console.log(counts);
 
