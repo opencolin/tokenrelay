@@ -1,0 +1,56 @@
+site/src/routes/token-relay.tsx
+  s_89f92482f7fd8e::t_27814bf2a984e1 525-536
+  s_89f92482f7fd8e::t_530d424ef028a4 6
+  s_89f92482f7fd8e::t_47af085fd920bb 524
+site/src/components/RelayFlow.tsx
+  s_89f92482f7fd8e::t_a05e99d9b76aec 1-304
+  s_89f92482f7fd8e::t_9d5f110a7f4325 305-350
+site/public/logos/relay/README.md
+  s_89f92482f7fd8e::t_3a0bb438dd96cc 1-6
+site/public/logos/relay/claudecode.svg
+  s_89f92482f7fd8e::t_d5ff8a35070997 1
+site/public/logos/relay/codex.svg
+  s_89f92482f7fd8e::t_0e73f4d8161384 1
+site/public/logos/relay/deepseek.svg
+  s_89f92482f7fd8e::t_314ba3ae0577e1 1
+site/public/logos/relay/githubcopilot.svg
+  s_89f92482f7fd8e::t_160f7d6e852ca1 1
+site/public/logos/relay/goose.svg
+  s_89f92482f7fd8e::t_90f286fcad1cf1 1
+site/public/logos/relay/kimi.svg
+  s_89f92482f7fd8e::t_c8c212befc1ed5 1
+site/public/logos/relay/meta.svg
+  s_89f92482f7fd8e::t_a744cb98841c23 1
+site/public/logos/relay/minimax.svg
+  s_89f92482f7fd8e::t_8bc9c694784143 1
+site/public/logos/relay/nousresearch.svg
+  s_89f92482f7fd8e::t_ea92d243eb1076 1
+site/public/logos/relay/nvidia.svg
+  s_89f92482f7fd8e::t_08df873778f0b3 1
+site/public/logos/relay/openai.svg
+  s_89f92482f7fd8e::t_9b61bdb40f928e 1
+site/public/logos/relay/opencode.svg
+  s_89f92482f7fd8e::t_917c56064a7419 1
+site/public/logos/relay/qwen.svg
+  s_89f92482f7fd8e::t_f59f1fa787142e 1
+site/public/logos/relay/reflection.svg
+  s_89f92482f7fd8e::t_1dc84e3ed03b58 1
+site/public/logos/relay/zai.svg
+  s_89f92482f7fd8e::t_e6d05182d76ca2 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "794c5bd975b315984b5a37f2334b7d44f5356b95",
+  "prompts": {},
+  "sessions": {
+    "s_89f92482f7fd8e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4778fd84-b15f-4a57-bfef-4126b846e8fb",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
