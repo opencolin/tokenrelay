@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T22:25:00.746Z",
+  "updatedAt": "2026-12-09T09:29:45.503Z",
   "sources": [
     {
       "id": "nebius",
@@ -36,23 +36,6 @@
       "image": "https://assets.nebius.com/assets/934c56c6-b461-4117-b4d6-8857bc0bb847/conference-external.jpg?cache-buster=2024-12-27T12:11:04.828Z",
       "type": "Conference",
       "description": "NeurIPS, the Conference on Neural Information Processing Systems, is one of the largest and most influential AI research conferences, bringing together researchers, engineers and founders from around the world. This yea…",
-      "sources": [
-        "nebius"
-      ]
-    },
-    {
-      "id": "nebius:fortune-brainstorm-ai-2026",
-      "title": "Fortune Brainstorm AI 2026: AI Eats the World",
-      "url": "https://nebius.com/events/fortune-brainstorm-ai-2026",
-      "start": "2026-12-07T00:00:00.000Z",
-      "end": "2026-12-08T23:59:59.000Z",
-      "day": "2026-12-07",
-      "endDay": "2026-12-08",
-      "location": "San Francisco, CA, USA",
-      "online": false,
-      "image": "https://assets.nebius.com/assets/448794f1-6a35-4596-a4c8-8f1dff09319a/conference%20%281%29.jpg?cache-buster=2025-09-11T12:30:35.015Z",
-      "type": "Conference",
-      "description": "Join AI founders, investors, and enterprise leaders at Fortune Brainstorm AI 2026. Explore AI's future and business impact.",
       "sources": [
         "nebius"
       ]
@@ -399,7 +382,7 @@
       "time": "10:00 AM PST",
       "location": "San Francisco, CA",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/0a/ecd65271-9579-4243-af94-ca60b4376bb1.jpg",
+      "image": "https://images.lumacdn.com/api-uploads/kj/ffa11ad6-3a90-489b-86ae-0fbdef0956b4.png",
       "host": "MERRY SHIPMAS 🎄",
       "lat": 37.8,
       "lon": -122.4,
