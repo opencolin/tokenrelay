@@ -210,8 +210,8 @@ const glmHighlights = [
   },
 ];
 
-// Page <head> for the homepage. The Nebius-only edition (nebius.tokenrelay.sh)
-// names its own address as canonical so the two hosts are not read as copies.
+// Page <head> for the Token Relay page. The Nebius-only edition
+// (nebius.tokenrelay.sh/token-relay) names its own address as canonical so the two hosts are not read as copies.
 export function homeHead(nebiusOnly: boolean) {
   return {
     meta: [
@@ -229,7 +229,7 @@ export function homeHead(nebiusOnly: boolean) {
       },
       { name: "twitter:title", content: "Token Relay" },
     ],
-    links: nebiusOnly ? [{ rel: "canonical", href: `https://${NEBIUS_HOST}/` }] : [],
+    links: nebiusOnly ? [{ rel: "canonical", href: `https://${NEBIUS_HOST}/token-relay` }] : [],
   };
 }
 
@@ -313,7 +313,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
 
       <div className="mx-auto max-w-[1120px] px-6 max-[520px]:px-4">
         {/* NAV */}
-        <SiteNav />
+        <SiteNav nebius={nebiusOnly} />
 
         {/* HERO */}
         <section className="relative isolate pt-14 pb-6 text-center max-[520px]:pt-10">
@@ -741,8 +741,11 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
           <ModelsSection />
         </section>
 
-        {/* THE REST OF THE SITE (the old homepage hub) */}
-        <BuilderHub eyebrow={<SectionEyebrow>For builders on Nebius</SectionEyebrow>} />
+        {/* THE REST OF THE SITE (the old homepage hub). On nebius.tokenrelay.sh the
+            hub is the homepage, so this page leaves it out. */}
+        {nebiusOnly ? null : (
+          <BuilderHub eyebrow={<SectionEyebrow>For builders on Nebius</SectionEyebrow>} />
+        )}
 
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">
@@ -768,7 +771,7 @@ export function HomePage({ nebiusOnly = false }: Readonly<{ nebiusOnly?: boolean
         </section>
 
         {/* FOOTER */}
-        <SiteFooter />
+        <SiteFooter nebius={nebiusOnly} />
       </div>
     </div>
   );

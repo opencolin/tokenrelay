@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { isNebiusHost } from "../lib/edition";
 
 export const githubUrl = "https://github.com/opencolin/tokenrelay";
 export const docsUrl = "https://github.com/opencolin/tokenrelay/blob/main/README.md";
@@ -11,7 +13,20 @@ export const freeCreditsUrl = "https://dev.nebius.com/builders";
 export const projectsUrl = "/projects";
 export const workshopsUrl = "/projects?format=workshop";
 
-export function SiteNav() {
+// True on nebius.tokenrelay.sh, where Token Relay is a page of its own and
+// gets a nav link. Pages built only for that host pass `known`; shared pages
+// (events, projects) are prerendered once for both hosts, so they find out
+// after hydration.
+function useNebiusEdition(known: boolean) {
+  const [nebius, setNebius] = useState(known);
+  useEffect(() => {
+    if (isNebiusHost()) setNebius(true);
+  }, []);
+  return nebius;
+}
+
+export function SiteNav({ nebius: known = false }: Readonly<{ nebius?: boolean }>) {
+  const nebius = useNebiusEdition(known);
   return (
     <>
       <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
@@ -25,6 +40,14 @@ export function SiteNav() {
           </span>
         </a>
         <nav className="ml-auto flex items-center gap-1 text-[14px] font-medium text-muted">
+          {nebius ? (
+            <a
+              className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
+              href="/token-relay"
+            >
+              Token Relay
+            </a>
+          ) : null}
           <Link
             className="hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text-ink sm:block"
             to="/events"
@@ -106,7 +129,8 @@ export function PartnerLogos({ label = "Built on" }: Readonly<{ label?: string }
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ nebius: known = false }: Readonly<{ nebius?: boolean }>) {
+  const nebius = useNebiusEdition(known);
   return (
     <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
       <div className="flex items-center gap-2.5">
@@ -114,6 +138,11 @@ export function SiteFooter() {
         <span className="font-semibold text-ink">Token Relay</span>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:ml-auto">
+        {nebius ? (
+          <a className="transition hover:text-ink" href="/token-relay">
+            Token Relay
+          </a>
+        ) : null}
         <Link className="transition hover:text-ink" to="/events">
           Events
         </Link>

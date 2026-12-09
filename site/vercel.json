@@ -28,6 +28,12 @@
     },
     {
       "source": "/token-relay",
+      "missing": [
+        {
+          "type": "host",
+          "value": "nebius.tokenrelay.sh"
+        }
+      ],
       "destination": "/",
       "permanent": true
     },

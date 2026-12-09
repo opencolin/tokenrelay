@@ -86,29 +86,39 @@ export function BuilderHub({ eyebrow }: Readonly<{ eyebrow: ReactNode }>) {
         <PartnerLogos />
       </div>
 
-      <div className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {pages.map((page) => (
-          <PageCard key={page.title} href={page.href} external={page.external}>
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-code text-[21px] leading-none"
-              >
-                {page.emoji}
-              </span>
-              <h3 className="text-[17px] font-semibold text-ink">{page.title}</h3>
-            </div>
-            <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-muted">{page.body}</p>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-violet">
-              {page.action}
-              {page.external ? <ArrowUpRight /> : <ArrowRight />}
-            </span>
-          </PageCard>
-        ))}
-      </div>
+      <HubCards className="mt-7" headingLevel="h3" />
 
       <BuilderProgram />
     </section>
+  );
+}
+
+// The page cards on their own, for pages that bring their own heading.
+export function HubCards({
+  className = "",
+  headingLevel: Heading = "h2",
+}: Readonly<{ className?: string; headingLevel?: "h2" | "h3" }>) {
+  return (
+    <div className={`grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 ${className}`}>
+      {pages.map((page) => (
+        <PageCard key={page.title} href={page.href} external={page.external}>
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-code text-[21px] leading-none"
+            >
+              {page.emoji}
+            </span>
+            <Heading className="text-[17px] font-semibold text-ink">{page.title}</Heading>
+          </div>
+          <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-muted">{page.body}</p>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-violet">
+            {page.action}
+            {page.external ? <ArrowUpRight /> : <ArrowRight />}
+          </span>
+        </PageCard>
+      ))}
+    </div>
   );
 }
 
