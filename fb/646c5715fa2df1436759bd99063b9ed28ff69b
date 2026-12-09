@@ -1,0 +1,25 @@
+site/src/routes/projects.tsx
+  s_09e69fbda8822e::t_5c172d2906f2b4 35
+  s_09e69fbda8822e::t_4d482451ea2b10 19
+  s_09e69fbda8822e::t_6e5f4092cb4174 153-175,186
+  s_09e69fbda8822e::t_87265da57a8b0f 233-243,250,253-257,260-280,283-300,325-340,354-356,360-375,383-401,403,411-429,470
+  s_09e69fbda8822e::t_2804d7ed5af03c 430-435,445,484,521,533-534,760
+site/src/data/directory.json
+  s_09e69fbda8822e::t_f33229ad7fb2de 1-7381
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "fb646c5715fa2df1436759bd99063b9ed28ff69b",
+  "prompts": {},
+  "sessions": {
+    "s_09e69fbda8822e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "575ce1fe-b1d0-4f53-819d-5b913e6b5e7e",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
