@@ -1,29 +1,34 @@
 import { createRouter } from "@tanstack/react-router";
-import { EDITION_HOME, hostEdition } from "./lib/edition";
+import { EDITION_PAGES, hostEdition } from "./lib/edition";
 import { routeTree } from "./routeTree.gen";
 
-// On nebius.tokenrelay.sh and aisa.tokenrelay.sh the address bar says "/"
-// while the router shows that host's own homepage, matching the prerendered
-// page served there (scripts/add-edition-routes.mjs).
-function homeRewrite(home: string) {
+// Some addresses show a page that is prerendered under another path, depending
+// on the host (see lib/edition.ts). The address bar keeps the public address
+// while the router shows that page, matching what the server sent
+// (scripts/add-edition-routes.mjs).
+function pageRewrite(pages: readonly (readonly [string, string])[]) {
+  const shown = new Map(pages.map(([address, page]) => [address, page]));
+  const address = new Map(pages.map(([addr, page]) => [page, addr]));
+  const trim = (pathname: string) => (pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);
   return {
     input: ({ url }: { url: URL }) => {
-      if (url.pathname === "/") url.pathname = home;
+      const page = shown.get(trim(url.pathname));
+      if (page) url.pathname = page;
       return url;
     },
     output: ({ url }: { url: URL }) => {
-      if (url.pathname === home) url.pathname = "/";
+      const addr = address.get(trim(url.pathname));
+      if (addr) url.pathname = addr;
       return url;
     },
   };
 }
 
 export function getRouter() {
-  const edition = hostEdition();
   return createRouter({
     routeTree,
     scrollRestoration: true,
-    rewrite: edition === "any" ? undefined : homeRewrite(EDITION_HOME[edition]),
+    rewrite: typeof window === "undefined" ? undefined : pageRewrite(EDITION_PAGES[hostEdition()]),
   });
 }
 

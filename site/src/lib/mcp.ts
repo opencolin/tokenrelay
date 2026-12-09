@@ -12,10 +12,14 @@ import llmsTxt from "../../public/llms.txt?raw";
 import skillMd from "../../public/skill.md?raw";
 import { benefits, steps } from "../components/BuilderProgram";
 import eventsData from "../data/events.json";
+import { NEBIUS_HOST } from "./edition";
 import { SITE_ORIGIN } from "../install";
 import { allItems, hackathonData, type Item, useCases } from "./catalog";
 
 export const MCP_SERVER_NAME = "token-relay";
+// The Nebius and Tavily events this server lists are shown on the Nebius host;
+// /events on the main site is a different, Bay Area calendar.
+const NEBIUS_EVENTS_URL = `https://${NEBIUS_HOST}/events`;
 export const MCP_SERVER_VERSION = "1.0.0";
 // Newest first. A client asking for one of these gets it back; any other
 // request is answered with the newest, as the spec asks.
@@ -311,7 +315,7 @@ function listEvents(args: Record<string, unknown>, now: Date) {
       description: event.description?.slice(0, 400),
       from: event.sources.map((id) => sourceLabels.get(id) ?? id),
     })),
-    browse: `${SITE_ORIGIN}/events`,
+    browse: NEBIUS_EVENTS_URL,
   };
 }
 
@@ -337,7 +341,7 @@ function siteOverview(now: Date) {
       },
       {
         title: "Events",
-        url: `${SITE_ORIGIN}/events`,
+        url: NEBIUS_EVENTS_URL,
         about: `${upcoming} upcoming events.`,
         tool: "list_events",
       },

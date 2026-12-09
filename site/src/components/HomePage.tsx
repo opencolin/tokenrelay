@@ -308,13 +308,13 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     },
     // All are chat models in the AIsa catalog the relay serves.
     heroModels: [
+      "Qwen4 Max",
       "GLM 5.3",
       "GPT-6.2 Astra",
       "DeepSeek V4 Pro",
       "Kimi K3",
       "MiniMax M3",
       "Grok 4.7",
-      "Qwen4 Max",
     ],
     heroBody:
       "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the models AIsa serves, with one AIsa key, live Tavily web search, short commands, and zero edits to your real tool config.",
@@ -343,23 +343,23 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     keyCard: {
       body: (
         <>
-          One AIsa key powers every agent through a single local proxy, on GLM 5.3 or any chat model
-          AIsa serves. Set it up with{" "}
+          One AIsa key powers every agent through a single local proxy, on Qwen4 Max or any chat
+          model AIsa serves. Set it up with{" "}
           <code className="font-mono text-white/80">relay configure --provider aisa</code>. Add an
           optional Tavily key and every agent gets live web search with real citations.
         </>
       ),
-      chips: ["GLM 5.3", "GLM 5.3 Flash", "GPT-6.2 Astra", "DeepSeek V4 Pro", "Kimi K3"],
+      chips: ["Qwen4 Max", "GLM 5.3", "GPT-6.2 Astra", "DeepSeek V4 Pro", "Kimi K3"],
       cta: "Get an AIsa key",
       href: aisaUrl,
     },
     firstFeature: {
       title: "One relay, four harnesses",
-      body: "Claude Code, Codex, OpenCode, and Pi Code all run on GLM 5.3, or any other chat model AIsa serves, through a single local install.",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on Qwen4 Max, or any other chat model AIsa serves, through a single local install.",
     },
     models: {
       eyebrow: "Every AIsa chat model",
-      heading: "GLM 5.3 by default. Any chat model on AIsa with one flag.",
+      heading: "Qwen4 Max by default. Any chat model on AIsa with one flag.",
       catalog: "AIsa's",
       tables: [{ provider: "aisa" }],
       note: "List prices from aisa.one/models. The relay reaches AIsa models that speak the Chat Completions API.",
@@ -569,9 +569,10 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
           <HeroRobot className="pointer-events-none absolute top-12 right-0 left-0 -z-10 mx-auto h-[220px] w-[190px] opacity-55 min-[1000px]:top-[170px] min-[1000px]:left-auto min-[1000px]:mx-0 min-[1000px]:h-[225px] min-[1000px]:w-[180px] min-[1000px]:opacity-100 min-[1200px]:top-[190px] min-[1200px]:right-[-48px] min-[1200px]:h-[300px] min-[1200px]:w-[240px]" />
 
           <h1 className="mx-auto max-w-[860px] text-balance text-[clamp(36px,6.4vw,60px)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink">
-            {/* every name is laid out invisibly in the same cell so the slot
-                keeps the widest one's width and the line never reflows */}
-            <span className="inline-grid justify-items-end whitespace-nowrap">
+            {/* three centered lines: model, "for", agent. Every name is laid
+                out invisibly in the same cell so each line keeps the widest
+                one's width and nothing below it moves */}
+            <span className="grid justify-items-center whitespace-nowrap">
               {heroModels.map((name) => (
                 <span
                   key={`ghost-${name}`}
@@ -591,9 +592,9 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
                 />
                 <span className="relative">{heroModels[heroModelIndex]}</span>
               </span>
-            </span>{" "}
-            for{" "}
-            <span className="inline-grid justify-items-start text-left">
+            </span>
+            <span className="block">for</span>
+            <span className="grid justify-items-center whitespace-nowrap">
               {heroAgents.map((a) => (
                 <span
                   key={`ghost-${a.name}`}

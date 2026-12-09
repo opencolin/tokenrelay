@@ -66,6 +66,7 @@ const CHAT = "/v1/chat/completions";
 const LIVE_ROWS: AisaApiModel[] = [
   row("glm-5.3", ["chat", "tools", "reasoning"], [CHAT, "/v1/messages"]),
   row("glm-5.3-flash", ["chat", "tools", "vision"], [CHAT]),
+  row("qwen4-max", ["chat", "tools"], [CHAT]),
   row("qwen-mt-flash", ["chat"], [CHAT]),
   row("claude-fable-5-2", ["chat", "tools", "reasoning"], ["/v1/messages"]),
   row("gemini-4-neon", ["chat", "tools"], ["/v1beta/models/{model}:generateContent"]),
@@ -82,6 +83,7 @@ describe("AIsa catalog", () => {
       "glm-5.3",
       "glm-5.3-flash",
       "qwen-mt-flash",
+      "qwen4-max",
     ]);
   });
 
@@ -94,9 +96,9 @@ describe("AIsa catalog", () => {
     expect(catalog.vision.map((m) => m.id)).toEqual(["glm-5.3-flash"]);
   });
 
-  test("defaults to GLM-5.3 and prices models from the curated table", () => {
+  test("defaults to Qwen4 Max and prices models from the curated table", () => {
     const catalog = buildAisaCatalog(LIVE_ROWS);
-    expect(catalog.defaultModel.id).toBe("glm-5.3");
+    expect(catalog.defaultModel.id).toBe("qwen4-max");
     expect(catalog.byId.get("glm-5.3")?.cost).toMatchObject({ input: 1.4, output: 4.4 });
     // A model the price table has not caught up with still loads, at $0.
     expect(catalog.byId.get("brand-new-model")?.cost).toMatchObject({ input: 0, output: 0 });
@@ -119,14 +121,14 @@ describe("active provider", () => {
 
   test("switching provider switches every getter", () => {
     setActiveProvider("aisa");
-    expect(getDefaultModel().id).toBe("glm-5.3");
+    expect(getDefaultModel().id).toBe("qwen4-max");
     expect(getSelectableModels().every((m) => !m.id.includes("/"))).toBe(true);
   });
 
   test("a scope resolver overrides the process-wide provider (daemon requests)", () => {
     let scoped: "aisa" | undefined = "aisa";
     setProviderScopeResolver(() => scoped);
-    expect(getDefaultModel().id).toBe("glm-5.3");
+    expect(getDefaultModel().id).toBe("qwen4-max");
     scoped = undefined;
     expect(getDefaultModel().id).toBe("zai-org/GLM-5.4");
   });

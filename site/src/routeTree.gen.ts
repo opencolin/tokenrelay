@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AisaRouteImport } from './routes/aisa'
+import { Route as BuilderEventsRouteImport } from './routes/builder-events'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AisaRoute = AisaRouteImport.update({
   id: '/aisa',
   path: '/aisa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuilderEventsRoute = BuilderEventsRouteImport.update({
+  id: '/builder-events',
+  path: '/builder-events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -68,6 +74,7 @@ const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aisa': typeof AisaRoute
+  '/builder-events': typeof BuilderEventsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aisa': typeof AisaRoute
+  '/builder-events': typeof BuilderEventsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aisa': typeof AisaRoute
+  '/builder-events': typeof BuilderEventsRoute
   '/dashboard': typeof DashboardRoute
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aisa'
+    | '/builder-events'
     | '/dashboard'
     | '/events'
     | '/mcp'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aisa'
+    | '/builder-events'
     | '/dashboard'
     | '/events'
     | '/mcp'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aisa'
+    | '/builder-events'
     | '/dashboard'
     | '/events'
     | '/mcp'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AisaRoute: typeof AisaRoute
+  BuilderEventsRoute: typeof BuilderEventsRoute
   DashboardRoute: typeof DashboardRoute
   EventsRoute: typeof EventsRoute
   McpRoute: typeof McpRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/aisa'
       fullPath: '/aisa'
       preLoaderRoute: typeof AisaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/builder-events': {
+      id: '/builder-events'
+      path: '/builder-events'
+      fullPath: '/builder-events'
+      preLoaderRoute: typeof BuilderEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AisaRoute: AisaRoute,
+  BuilderEventsRoute: BuilderEventsRoute,
   DashboardRoute: DashboardRoute,
   EventsRoute: EventsRoute,
   McpRoute: McpRoute,

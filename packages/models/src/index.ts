@@ -415,11 +415,12 @@ export function buildCatalog(
  * every other model falls back to the conservative defaults.
  */
 const AISA_OVERRIDES: Record<string, ModelOverride> = {
+  "qwen4-max": { name: "Qwen4 Max · default", order: 0 },
   "glm-5.3": {
-    name: "GLM 5.3 · default",
+    name: "GLM 5.3",
     anthropicAlias: "aisa-glm-5-3",
     outputLimit: 131_072,
-    order: 0,
+    order: 2,
   },
   "glm-5.3-flash": {
     name: "GLM 5.3 Flash · fast",

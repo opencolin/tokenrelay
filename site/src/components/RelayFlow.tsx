@@ -65,27 +65,25 @@ const NEBIUS_ONLY_MODELS: Model[] = [
   },
 ];
 
-// Shown only in the AIsa edition, after the three frontier models (ids from
-// aisa.one/models).
-const AISA_ONLY_MODELS: Model[] = [
-  { logo: "zai", name: "GLM 5.3", id: "glm-5.3", brand: "Z.ai", isDefault: true },
+// The AIsa edition: one model per vendor (ids from aisa.one/models).
+const AISA_EDITION_MODELS: Model[] = [
+  { logo: "qwen", name: "Qwen4 Max", id: "qwen4-max", brand: "Qwen", isDefault: true },
+  ...AISA_MODELS,
+  { logo: "zai", name: "GLM 5.3", id: "glm-5.3", brand: "Z.ai" },
   { logo: "deepseek", name: "DeepSeek V4 Pro", id: "deepseek-v4-pro-0813", brand: "DeepSeek" },
   { logo: "kimi", name: "Kimi K3", id: "kimi-k3", brand: "Moonshot AI" },
   { logo: "minimax", name: "MiniMax M3", id: "MiniMax-M3", brand: "MiniMax" },
-  { logo: "openai", name: "GPT-6.2 Sol", id: "gpt-6.2-sol", brand: "OpenAI" },
-  { logo: "claude", name: "Claude Sonnet 5.5", id: "claude-sonnet-5-5", brand: "Anthropic" },
   { mono: "xAI", tile: "#f4f4f5", name: "Grok 4.7", id: "grok-4.7", brand: "xAI" },
-  { logo: "qwen", name: "Qwen4 Max", id: "qwen4-max", brand: "Qwen" },
 ];
 
 // One list per edition. The "any" list does not say which provider serves
-// which model. All lists must be the same length: the layout below is shared.
+// which model.
 const MODELS: Model[] = [...AISA_MODELS, ...NEBIUS_MODELS];
 const EDITION_MODELS: Readonly<Record<Edition, Model[]>> = {
   // No default badge here: which model is the default depends on the provider.
   any: MODELS.map(({ isDefault: _isDefault, ...model }) => model as Model),
   nebius: [...NEBIUS_MODELS, ...NEBIUS_ONLY_MODELS],
-  aisa: [...AISA_MODELS, ...AISA_ONLY_MODELS],
+  aisa: AISA_EDITION_MODELS,
 };
 
 const CREDIT: Readonly<Record<Edition, string>> = {
@@ -117,32 +115,37 @@ const LEFT_X = 24;
 const RIGHT_X = W - 24 - CARD_W;
 const HUB_W = 320;
 const HUB_H = 212;
-const H = TOP + (MODELS.length - 1) * PITCH + CARD_H + 24;
-const HUB_CY = TOP + CARD_H / 2 + ((MODELS.length - 1) * PITCH) / 2;
 const HUB_X = (W - HUB_W) / 2;
-const HUB_Y = HUB_CY - HUB_H / 2;
-const RIGHT_TOP = HUB_CY - CARD_H / 2 - ((HARNESSES.length - 1) * PITCH) / 2;
 
 const LIME = "#c6f135";
 const CYAN = "#5ce1e6";
 const MONO = "var(--font-mono)";
 
-const modelY = (i: number) => TOP + i * PITCH;
-const harnessY = (i: number) => RIGHT_TOP + i * PITCH;
-const fan = (i: number, n: number, step: number) => HUB_CY + (i - (n - 1) / 2) * step;
-
-const leftPaths = MODELS.map((_, i) => {
-  const x0 = LEFT_X + CARD_W;
-  const y0 = modelY(i) + CARD_H / 2;
-  const y1 = fan(i, MODELS.length, 11);
-  return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${HUB_X - 120} ${y1}, ${HUB_X} ${y1}`;
-});
-const rightPaths = HARNESSES.map((_, i) => {
-  const x0 = HUB_X + HUB_W;
-  const y0 = fan(i, HARNESSES.length, 12);
-  const y1 = harnessY(i) + CARD_H / 2;
-  return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${RIGHT_X - 120} ${y1}, ${RIGHT_X} ${y1}`;
-});
+// Everything that depends on how many models the edition shows. Both columns
+// are centered on the hub, and the taller one sets the height.
+function layoutFor(modelCount: number) {
+  const rows = Math.max(modelCount, HARNESSES.length);
+  const H = TOP + (rows - 1) * PITCH + CARD_H + 24;
+  const HUB_CY = TOP + CARD_H / 2 + ((rows - 1) * PITCH) / 2;
+  const HUB_Y = HUB_CY - HUB_H / 2;
+  const columnTop = (count: number) => HUB_CY - CARD_H / 2 - ((count - 1) * PITCH) / 2;
+  const modelY = (i: number) => columnTop(modelCount) + i * PITCH;
+  const harnessY = (i: number) => columnTop(HARNESSES.length) + i * PITCH;
+  const fan = (i: number, n: number, step: number) => HUB_CY + (i - (n - 1) / 2) * step;
+  const leftPaths = Array.from({ length: modelCount }, (_, i) => {
+    const x0 = LEFT_X + CARD_W;
+    const y0 = modelY(i) + CARD_H / 2;
+    const y1 = fan(i, modelCount, 11);
+    return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${HUB_X - 120} ${y1}, ${HUB_X} ${y1}`;
+  });
+  const rightPaths = HARNESSES.map((_, i) => {
+    const x0 = HUB_X + HUB_W;
+    const y0 = fan(i, HARNESSES.length, 12);
+    const y1 = harnessY(i) + CARD_H / 2;
+    return `M ${x0} ${y0} C ${x0 + 120} ${y0}, ${RIGHT_X - 120} ${y1}, ${RIGHT_X} ${y1}`;
+  });
+  return { H, HUB_Y, modelY, harnessY, leftPaths, rightPaths };
+}
 
 const labelFor = (models: Model[]) =>
   `Diagram: ${models.length} models (${models.map((m) => m.name).join(", ")}) flow through Token Relay to ${HARNESSES.length} coding agents (${HARNESSES.map((h) => h.name).join(", ")}).`;
@@ -241,6 +244,7 @@ function Card({
 
 export function RelayFlow({ edition = "any" }: Readonly<{ edition?: Edition }>) {
   const models = EDITION_MODELS[edition];
+  const { H, HUB_Y, modelY, harnessY, leftPaths, rightPaths } = layoutFor(models.length);
   return (
     <div className="mt-7 overflow-x-auto rounded-2xl border border-line-strong bg-[#0a0e13]">
       <svg

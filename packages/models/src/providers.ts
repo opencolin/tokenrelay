@@ -48,8 +48,9 @@ export const PROVIDERS: Readonly<Record<ProviderId, ProviderDefinition>> = {
     keyEnv: "AISA_API_KEY",
     baseUrlEnv: "AISA_BASE_URL",
     keyUrl: "https://aisa.one",
-    // GLM-5.4 is not on AIsa. GLM-5.3 is the closest model both providers serve.
-    defaultModelId: "glm-5.3",
+    // GLM-5.4 is not on AIsa. Qwen4 Max is the default there; if the live list
+    // ever lacks it, buildCatalog() falls back to the first selectable model.
+    defaultModelId: "qwen4-max",
   },
 };
 

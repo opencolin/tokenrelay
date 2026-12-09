@@ -10,15 +10,26 @@
 // router (router.tsx) maps "/" to that path in the browser, so hydration
 // matches what was served. /token-relay is a real page; vercel.json redirects
 // it to "/" on every host but the Nebius one.
+//
+// /events works the same way: the Nebius host shows the Nebius and Tavily
+// calendars, and every other host shows the Bay Area builder calendar, which
+// is prerendered at /builder-events.
 export type Edition = "any" | "nebius" | "aisa";
 
 export const NEBIUS_HOST = "nebius.tokenrelay.sh";
 export const AISA_HOST = "aisa.tokenrelay.sh";
 
-/** Where each host edition's homepage is prerendered. */
-export const EDITION_HOME: Readonly<Record<Exclude<Edition, "any">, string>> = {
-  nebius: "/nebius",
-  aisa: "/aisa",
+/**
+ * Per edition, the addresses that show a page prerendered somewhere else:
+ * [address in the browser, path of the prerendered page].
+ */
+export const EDITION_PAGES: Readonly<Record<Edition, readonly (readonly [string, string])[]>> = {
+  any: [["/events", "/builder-events"]],
+  nebius: [["/", "/nebius"]],
+  aisa: [
+    ["/", "/aisa"],
+    ["/events", "/builder-events"],
+  ],
 };
 
 /** The edition this browser is on, from the hostname. "any" on the server. */

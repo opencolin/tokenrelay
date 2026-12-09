@@ -1,10 +1,14 @@
 #!/usr/bin/env node
-// Serves each host edition's own homepage at "/": the builder hub on
-// nebius.tokenrelay.sh and the AIsa page on aisa.tokenrelay.sh.
+// Serves the pages that differ by host at their public address:
+//
+// - "/" is the builder hub on nebius.tokenrelay.sh and the AIsa page on
+//   aisa.tokenrelay.sh.
+// - "/events" is the Bay Area builder calendar on every host except
+//   nebius.tokenrelay.sh, which keeps the Nebius and Tavily list.
 //
 // A rewrite in vercel.json cannot do this: Vercel serves a matching static
-// file (index.html) before it looks at rewrites. A route placed ahead of the
-// filesystem step in the Build Output API config runs first.
+// file (index.html, events.html) before it looks at rewrites. A route placed
+// ahead of the filesystem step in the Build Output API config runs first.
 //
 // Keep in step with site/src/lib/edition.ts.
 //
@@ -15,27 +19,22 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const EDITION_HOMES = [
-  { host: "nebius.tokenrelay.sh", dest: "/nebius" },
-  { host: "aisa.tokenrelay.sh", dest: "/aisa" },
+const NEBIUS_HOST = "nebius.tokenrelay.sh";
+const host = (value) => [{ type: "host", value }];
+
+export const EDITION_ROUTES = [
+  { src: "^/$", has: host(NEBIUS_HOST), dest: "/nebius" },
+  { src: "^/$", has: host("aisa.tokenrelay.sh"), dest: "/aisa" },
+  { src: "^/events/?$", missing: host(NEBIUS_HOST), dest: "/builder-events" },
 ];
 
 export function withEditionRoutes(config) {
-  const dests = new Set(EDITION_HOMES.map((home) => home.dest));
+  const dests = new Set(EDITION_ROUTES.map((route) => route.dest));
+  const sources = new Set(EDITION_ROUTES.map((route) => route.src));
   const routes = (config.routes ?? []).filter(
-    (route) => !(route.src === "^/$" && dests.has(route.dest)),
+    (route) => !(sources.has(route.src) && dests.has(route.dest)),
   );
-  return {
-    ...config,
-    routes: [
-      ...EDITION_HOMES.map(({ host, dest }) => ({
-        src: "^/$",
-        has: [{ type: "host", value: host }],
-        dest,
-      })),
-      ...routes,
-    ],
-  };
+  return { ...config, routes: [...EDITION_ROUTES, ...routes] };
 }
 
 function main() {
@@ -43,7 +42,7 @@ function main() {
   const configPath = join(outputDir, "config.json");
   const config = JSON.parse(readFileSync(configPath, "utf8"));
   writeFileSync(configPath, `${JSON.stringify(withEditionRoutes(config), null, 2)}\n`);
-  console.log(`edition routes: ${EDITION_HOMES.length} host homepages added to ${outputDir}`);
+  console.log(`edition routes: ${EDITION_ROUTES.length} host routes added to ${outputDir}`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

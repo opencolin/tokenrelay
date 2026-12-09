@@ -1,7 +1,8 @@
 name: Sync events and projects
 
 # Refreshes site/src/data/events.json from nebius.com/events and the Luma
-# calendars (scripts/sync-events.mjs) and site/src/data/hackathon-projects.json
+# calendars (scripts/sync-events.mjs), site/src/data/builder-events.json from
+# Build Week (scripts/sync-builder-events.mjs) and site/src/data/hackathon-projects.json
 # from the hackathon sites (scripts/sync-projects.mjs), and commits them when
 # they changed. The push redeploys the site, so /events and /projects stay current without
 # anyone touching it.
@@ -39,6 +40,12 @@ jobs:
         continue-on-error: true
         run: node scripts/sync-events.mjs
 
+      - name: Fetch Bay Area builder events
+        id: builder-events
+        # Leaves the existing file untouched and exits 1 if Build Week cannot be read.
+        continue-on-error: true
+        run: node scripts/sync-builder-events.mjs
+
       - name: Fetch hackathon projects
         id: projects
         continue-on-error: true
@@ -58,7 +65,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Fail if a source could not be read
-        if: steps.scrape.outcome == 'failure' || steps.projects.outcome == 'failure'
+        if: steps.scrape.outcome == 'failure' || steps.builder-events.outcome == 'failure' || steps.projects.outcome == 'failure'
         run: |
           echo "::error::At least one source failed; see the steps above."
           exit 1
