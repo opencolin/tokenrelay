@@ -1,0 +1,21 @@
+site/src/components/MoreAgentMarks.tsx
+  s_9a8adeb22ce7e0::t_4e3c7eb86a8ff9 1-89
+site/src/routes/token-relay.tsx
+  s_9a8adeb22ce7e0::t_75da16ee790cf0 15,28,584,586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dd852b17769e3fc8d58a3cc164c5a7e3981fb7a0",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
