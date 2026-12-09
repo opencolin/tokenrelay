@@ -18,7 +18,7 @@ import { getCodexSupportedModels, resolveCodexModel } from "../codex/defaults.js
 import { relayEnv } from "../env.js";
 import { HARNESS_BIN, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import type { HarnessContext, HarnessResult } from "../harness-types.js";
-import { resolveNebiusApiKey, resolveNebiusBaseUrl } from "../nebius-core.js";
+import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 
 /** The variable every generated config reads the key from. */
 export const NEBIUS_KEY_ENV = "NEBIUS_API_KEY";
@@ -40,7 +40,7 @@ export type AgentSetup = {
 export async function resolveAgentSetup(ctx: HarnessContext): Promise<AgentSetup> {
   const apiKey = await resolveNebiusApiKey({ apiKey: ctx.apiKey, home: ctx.home });
   if (!apiKey) {
-    throw new Error("No Nebius API key found. Pass --api-key or set NEBIUS_API_KEY.");
+    throw new Error(missingApiKeyMessage("Pass --api-key"));
   }
   const toAgentModel = ({ definition }: ReturnType<typeof resolveCodexModel>): AgentModel => ({
     id: definition.id,

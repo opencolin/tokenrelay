@@ -1,7 +1,7 @@
 import { resolveClaudeModel } from "../claude/defaults.js";
 import { HARNESS } from "../harness.js";
 import { defineHarness } from "../harness-types.js";
-import { resolveNebiusApiKey, resolveNebiusBaseUrl } from "../nebius-core.js";
+import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 import { claudeRunsInBackground, runClaudeNebius } from "../claude/core.js";
 import {
   cleanupTavilyMcpConfig,
@@ -29,7 +29,7 @@ export default defineHarness({
       home: ctx.home,
     });
     if (!apiKey) {
-      throw new Error("No Nebius API key found. Pass --api-key or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
     // Model precedence: explicit --model/--main wins and is remembered;

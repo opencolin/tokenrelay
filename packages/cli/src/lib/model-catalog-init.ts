@@ -1,5 +1,14 @@
 import path from "node:path";
-import { applyCatalog, buildCatalog, type NebiusApiModel } from "@tokenrelay/models";
+import {
+  applyCatalog,
+  buildAisaCatalog,
+  buildCatalog,
+  getActiveProviderId,
+  type AisaApiModel,
+  type NebiusApiModel,
+  type NebiusCatalog,
+  type ProviderId,
+} from "@tokenrelay/models";
 import { tokenrelayHome } from "./global-config.js";
 import {
   readJsonIfExists,
@@ -9,7 +18,11 @@ import {
 } from "./nebius-core.js";
 
 /**
- * Load the live Nebius model catalog and install it as the active one.
+ * Load a provider's live model catalog and install it.
+ *
+ * With AIsa active the list comes from its `GET /v1/models` (a different row
+ * shape with no prices: see buildAisaCatalog) and is cached in its own file.
+ * The rest of this comment describes Nebius.
  *
  * The catalog (which models exist and, crucially, each model's modality) comes
  * from `GET /v1/models?verbose=true` so it always matches what Nebius serves -
@@ -23,22 +36,34 @@ import {
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
 const FETCH_TIMEOUT_MS = 3000;
 
+type CatalogRow = NebiusApiModel | AisaApiModel;
+
 type CatalogCache = {
   fetchedAt: number;
   baseUrl: string;
-  models: NebiusApiModel[];
+  models: CatalogRow[];
 };
 
-function cachePath(home?: string): string {
-  return path.join(tokenrelayHome(home), "model-catalog.json");
+function cachePath(home: string | undefined, provider: ProviderId): string {
+  // The Nebius file keeps its original name so existing caches stay valid.
+  const name = provider === "nebius" ? "model-catalog.json" : `model-catalog-${provider}.json`;
+  return path.join(tokenrelayHome(home), name);
 }
 
-let inFlight: Promise<void> | undefined;
+function build(provider: ProviderId, rows: CatalogRow[]): NebiusCatalog {
+  return provider === "aisa"
+    ? buildAisaCatalog(rows as AisaApiModel[])
+    : buildCatalog(rows as NebiusApiModel[]);
+}
+
+const inFlight = new Map<ProviderId, Promise<void>>();
 
 export type InitModelCatalogOptions = {
   apiKey?: string;
   home?: string;
   baseUrl?: string;
+  /** Which provider's catalog to load. Defaults to the active one. */
+  provider?: ProviderId;
   /** Ignore a fresh cache and always re-fetch. */
   force?: boolean;
   now?: number;
@@ -49,21 +74,29 @@ export type InitModelCatalogOptions = {
  * both the daemon boot and the CLI entry.
  */
 export async function initModelCatalog(options: InitModelCatalogOptions = {}): Promise<void> {
-  if (inFlight && !options.force) {
-    return inFlight;
+  const provider = options.provider ?? getActiveProviderId();
+  const pending = inFlight.get(provider);
+  if (pending && !options.force) {
+    return pending;
   }
-  const run = loadCatalog(options).catch(() => {
+  const run = loadCatalog({ ...options, provider }).catch(() => {
     // Best-effort: keep whatever catalog is active (snapshot or prior fetch).
   });
-  inFlight = run;
+  inFlight.set(provider, run);
   return run;
 }
 
-async function loadCatalog(options: InitModelCatalogOptions): Promise<void> {
+async function loadCatalog(
+  options: InitModelCatalogOptions & { provider: ProviderId },
+): Promise<void> {
   const home = options.home;
+  const provider = options.provider;
   const now = options.now ?? Date.now();
-  const baseUrl = (options.baseUrl ?? resolveNebiusBaseUrl()).replace(/\/$/, "");
-  const file = cachePath(home);
+  const baseUrl = (options.baseUrl ?? resolveNebiusBaseUrl(process.env, provider)).replace(
+    /\/$/,
+    "",
+  );
+  const file = cachePath(home, provider);
 
   const cached = await readJsonIfExists<CatalogCache>(file);
   const cacheFresh =
@@ -74,32 +107,33 @@ async function loadCatalog(options: InitModelCatalogOptions): Promise<void> {
     now - cached.fetchedAt < CACHE_TTL_MS;
 
   if (cacheFresh && !options.force) {
-    applyCatalog(buildCatalog(cached.models));
+    applyCatalog(build(provider, cached.models));
     return;
   }
 
   const apiKey = await resolveNebiusApiKey({
     ...(options.apiKey !== undefined ? { apiKey: options.apiKey } : {}),
     ...(home !== undefined ? { home } : {}),
+    provider,
   });
   if (!apiKey) {
     // No key yet (e.g. before `configure`). Use a stale cache if present,
     // else leave the bundled snapshot active.
     if (cached && Array.isArray(cached.models) && cached.models.length > 0) {
-      applyCatalog(buildCatalog(cached.models));
+      applyCatalog(build(provider, cached.models));
     }
     return;
   }
 
-  const models = await fetchVerboseModels(apiKey, baseUrl);
+  const models = await fetchModels(apiKey, baseUrl, provider);
   if (models.length === 0) {
     if (cached && Array.isArray(cached.models) && cached.models.length > 0) {
-      applyCatalog(buildCatalog(cached.models));
+      applyCatalog(build(provider, cached.models));
     }
     return;
   }
 
-  applyCatalog(buildCatalog(models));
+  applyCatalog(build(provider, models));
   await writeJsonAtomic(file, {
     fetchedAt: now,
     baseUrl,
@@ -109,18 +143,22 @@ async function loadCatalog(options: InitModelCatalogOptions): Promise<void> {
   });
 }
 
-async function fetchVerboseModels(apiKey: string, baseUrl: string): Promise<NebiusApiModel[]> {
+async function fetchModels(
+  apiKey: string,
+  baseUrl: string,
+  provider: ProviderId,
+): Promise<CatalogRow[]> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(`${baseUrl}/models?verbose=true`, {
+    const res = await fetch(`${baseUrl}/models${provider === "nebius" ? "?verbose=true" : ""}`, {
       headers: { Authorization: `Bearer ${apiKey}` },
       signal: controller.signal,
     });
     if (!res.ok) {
       return [];
     }
-    const body = (await res.json()) as { data?: NebiusApiModel[] };
+    const body = (await res.json()) as { data?: CatalogRow[] };
     return Array.isArray(body.data) ? body.data : [];
   } finally {
     clearTimeout(timer);

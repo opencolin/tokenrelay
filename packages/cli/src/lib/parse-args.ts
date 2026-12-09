@@ -1,3 +1,4 @@
+import { isProviderId } from "@tokenrelay/models";
 import type { HarnessContext } from "./harness-types.js";
 import { ALL_HARNESSES } from "./harness.js";
 
@@ -41,6 +42,13 @@ export function parseArgs(argv: string[]): ParsedArgs {
     }
     if (BOOLEAN_FLAGS.has(token)) {
       flags[BOOLEAN_FLAG_KEYS[token as keyof typeof BOOLEAN_FLAG_KEYS]] = true;
+      continue;
+    }
+    // `--provider nebius|aisa` picks the model provider. Any other value is
+    // left alone: `relay sandbox --provider tenki` is a different flag.
+    if (token === "--provider" && isProviderId(argv[i + 1])) {
+      flags.provider = argv[i + 1] as NonNullable<HarnessContext["provider"]>;
+      i += 1;
       continue;
     }
     if (token in FLAG_ALIASES) {

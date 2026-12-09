@@ -4,6 +4,8 @@ import {
   findModelById,
   markReasoningEffortRejected,
   type ModelDefinition,
+  getActiveProviderId,
+  type ProviderId,
 } from "@tokenrelay/models";
 import { resolveNebiusBaseUrl } from "./nebius-core.js";
 import { backoffMs, parseRetryAfter, sleep } from "./nebius-retry.js";
@@ -75,20 +77,21 @@ const unhealthySince = new Map<string, number>();
  * force the context-fit loop to drop most of it, so the first candidate at
  * least as large as the failing model's window wins.
  */
-const FALLBACK_CANDIDATES = [
-  DEFAULT_FALLBACK_MODEL,
-  "zai-org/GLM-5.3",
-  "nvidia/Nemotron-3-Ultra-550b-a55b",
-] as const;
+const FALLBACK_CANDIDATES: Readonly<Record<ProviderId, readonly string[]>> = {
+  nebius: [DEFAULT_FALLBACK_MODEL, "zai-org/GLM-5.3", "nvidia/Nemotron-3-Ultra-550b-a55b"],
+  // A stand-in must exist on the provider the session is on.
+  aisa: ["glm-5.3-flash", "glm-5.3", "deepseek-v4-pro-0813"],
+};
 
 export function fallbackModel(current?: string): string | undefined {
   const raw = relayEnv("FALLBACK_MODEL");
   if (raw === undefined) {
     const needed = current ? (findModelById(current)?.limit.context ?? 0) : 0;
+    const candidates = FALLBACK_CANDIDATES[getActiveProviderId()];
     return (
-      FALLBACK_CANDIDATES.find(
+      candidates.find(
         (id) => id !== current && (findModelById(id)?.limit.context ?? 0) >= needed,
-      ) ?? DEFAULT_FALLBACK_MODEL
+      ) ?? candidates[0]
     );
   }
   const trimmed = raw.trim();

@@ -19,7 +19,10 @@ describe("agent install prompt", () => {
   test("the skill uses the real installer command and never asks for the key in chat", () => {
     const skill = readFileSync(path.join(repoRoot, "site/public/skill.md"), "utf8");
     expect(skill).toContain(installCommand);
-    expect(skill).toContain("Do not ask for a Nebius API key in the chat");
+    // The rule covers both providers' keys; ignore line wrapping.
+    expect(skill.replace(/\s+/g, " ")).toContain(
+      "Do not ask for a Nebius or AIsa API key in the chat and do not read, print or store one",
+    );
     expect(skill).toContain("~/.tokenrelay/bin/relay --help");
     for (const command of ["reclaude", "recodex", "reopencode", "repi"]) {
       expect(skill).toContain(command);

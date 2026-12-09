@@ -1,9 +1,12 @@
+import type { ProviderId } from "@tokenrelay/models";
 import type { HarnessId } from "./harness.js";
 
 export type HarnessContext = {
   home: string;
   apiKey?: string;
   apiKeyFromFlag?: boolean;
+  /** `--provider nebius|aisa` for this run. */
+  provider?: ProviderId;
   main?: string;
   passthrough?: string[];
   json?: boolean;

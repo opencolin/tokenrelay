@@ -3,6 +3,9 @@ import {
   GLM_5_3_FLASH,
   getDefaultModel,
   getSelectableModels,
+  findModelById,
+  getActiveProviderId,
+  otherProviderHint,
   resolveModelByKeys,
   type ModelDefinition,
 } from "@tokenrelay/models";
@@ -24,6 +27,20 @@ export const CLAUDE_HAIKU_MODEL_SELECTION: ClaudeModelSelection = {
 };
 
 /**
+ * The Haiku-tier backend for the active provider. The constants above are the
+ * Nebius model; on AIsa the same job goes to its GLM-5.3 Flash (or, if AIsa
+ * ever drops it, the default model) so the tier never names a model the
+ * provider does not serve.
+ */
+export function getClaudeHaikuSelection(): ClaudeModelSelection {
+  if (getActiveProviderId() === "nebius") {
+    return CLAUDE_HAIKU_MODEL_SELECTION;
+  }
+  const definition = findModelById("glm-5.3-flash") ?? getDefaultModel();
+  return { alias: definition.anthropicAlias ?? definition.id, definition };
+}
+
+/**
  * Claude-routable models = every model in the live Nebius catalog plus the
  * lightweight Haiku-tier backend Claude Code uses for built-in exploration
  * subagents. Read from the dynamic catalog so it tracks what Nebius serves.
@@ -34,10 +51,9 @@ export function getClaudeSupportedModels(): readonly ClaudeModelSelection[] {
     alias: definition.anthropicAlias ?? definition.id,
     definition,
   }));
-  const hasHaiku = selectable.some(
-    (model) => model.definition.id === CLAUDE_HAIKU_MODEL_SELECTION.definition.id,
-  );
-  return hasHaiku ? selectable : [...selectable, CLAUDE_HAIKU_MODEL_SELECTION];
+  const haiku = getClaudeHaikuSelection();
+  const hasHaiku = selectable.some((model) => model.definition.id === haiku.definition.id);
+  return hasHaiku ? selectable : [...selectable, haiku];
 }
 
 export function resolveClaudeModel(value: string | undefined): ClaudeModelSelection {
@@ -58,7 +74,9 @@ export function resolveClaudeModel(value: string | undefined): ClaudeModelSelect
           `${model.definition.anthropicAlias ?? model.definition.id} (${model.definition.id})`,
       )
       .join(", ");
-    throw new Error(`Unsupported Claude model "${value}". Expected one of: ${expected}.`);
+    throw new Error(
+      `Unsupported Claude model "${value}".${otherProviderHint(value ?? "")} Expected one of: ${expected}.`,
+    );
   }
   return { alias: found.anthropicAlias ?? found.id, definition: found };
 }

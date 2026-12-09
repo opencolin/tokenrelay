@@ -2,7 +2,7 @@ import { relayEnv } from "../env.js";
 import { spawn } from "node:child_process";
 import { OPENCODE_DEFAULT_MODEL, OPENCODE_PROVIDER_ID } from "../opencode/defaults.js";
 import { buildOpencodeConfigJson, buildOpencodeEnv } from "../opencode/core.js";
-import { resolveNebiusApiKey } from "../nebius-core.js";
+import { resolveNebiusApiKey, missingApiKeyMessage } from "../nebius-core.js";
 import { resolveTavilyMcpKey } from "../tavily-mcp-key.js";
 import { defineHarness } from "../harness-types.js";
 import { HARNESS } from "../harness.js";
@@ -42,7 +42,7 @@ export default defineHarness({
       home: ctx.home,
     });
     if (!apiKey) {
-      throw new Error("No Nebius API key found. Pass --api-key or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
     const modelId = ctx.main ?? OPENCODE_DEFAULT_MODEL;

@@ -1,14 +1,16 @@
 import os from "node:os";
+import { PROVIDERS, getActiveProviderId, type ProviderId } from "@tokenrelay/models";
 import * as clack from "@clack/prompts";
 import { ALL_HARNESSES, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import { isHarnessImplemented } from "../harness-registry.js";
 import { detectInstalledHarnesses } from "../detect.js";
 import {
   readGlobalConfig,
-  setGlobalApiKey,
-  resolveStoredApiKey,
   resolveStoredTavilyApiKey,
+  setGlobalProvider,
+  setGlobalProviderKey,
   setGlobalTavilyApiKey,
+  storedProviderKey,
 } from "../global-config.js";
 import { resolveNebiusBaseUrl } from "../nebius-core.js";
 import { VERSION } from "../version.js";
@@ -16,16 +18,18 @@ import { VERSION } from "../version.js";
 export type NebiusKeyCheck = "valid" | "invalid" | "unreachable";
 
 /**
- * Live-check a Nebius key against the models endpoint. Only a definitive
+ * Live-check a provider key (Nebius, or AIsa when `provider` says so) against
+ * the models endpoint. Only a definitive
  * 401/403 marks it invalid - server errors and network failures return
  * "unreachable" so configure never blocks or discards a key it cannot judge.
  */
 export async function checkNebiusKey(
   apiKey: string,
   fetchImpl: typeof fetch = fetch,
+  provider: ProviderId = getActiveProviderId(),
 ): Promise<NebiusKeyCheck> {
   try {
-    const res = await fetchImpl(`${resolveNebiusBaseUrl()}/models`, {
+    const res = await fetchImpl(`${resolveNebiusBaseUrl(process.env, provider)}/models`, {
       headers: { authorization: `Bearer ${apiKey}` },
     });
     if (res.ok) {
@@ -41,10 +45,11 @@ export async function checkNebiusKey(
 }
 
 export function printHelp() {
-  console.log(`tokenrelay v${VERSION} - Nebius Token Factory for coding CLIs
+  console.log(`tokenrelay v${VERSION} - Nebius Token Factory and AIsa models for coding CLIs
 
 Usage:
-  relay configure
+  relay configure [--provider nebius|aisa]
+  relay models [--provider nebius|aisa] [--json]
   relay whoami
   relay chatgpt [--model <model>] [--restore]  (alpha)
   relay codex [...]       (alias: recodex)
@@ -61,6 +66,11 @@ Usage:
                               Nebius Token Factory Sandboxes via --provider contree (gated beta)
 
 Extra args after the agent name are passed through.
+
+Providers: Nebius Token Factory is the default. \`relay configure --provider aisa\`
+stores an AIsa key and makes AIsa the default; \`relay --provider aisa claude\`
+uses it for one run (the flag goes before the agent name). Sandboxes always
+run on Nebius.
 
 Sandbox sessions (default provider: tenki.cloud - open signup, set TENKI_API_KEY;
 Nebius Token Factory with --provider contree needs Sandboxes beta access):
@@ -85,8 +95,18 @@ Docs: https://tokenrelay.sh/llms.txt
 export async function runConfigure(
   home = os.homedir(),
   checkKey: (apiKey: string) => Promise<NebiusKeyCheck> = checkNebiusKey,
+  /** `--provider`: set up this provider and make it the default. */
+  providerFlag?: ProviderId,
 ): Promise<boolean> {
   clack.intro("relay configure");
+  const provider = providerFlag ?? (await readGlobalConfig(home)).provider;
+  const { label, keyEnv, keyUrl } = PROVIDERS[provider];
+  // The injected checker (tests) takes only the key; the real one needs the
+  // provider so an AIsa key is checked against AIsa.
+  const check_ =
+    checkKey === checkNebiusKey
+      ? (apiKey: string) => checkNebiusKey(apiKey, fetch, provider)
+      : checkKey;
 
   const detected = detectInstalledHarnesses();
   const notImplemented = ALL_HARNESSES.filter((h) => !isHarnessImplemented(h));
@@ -98,27 +118,27 @@ export async function runConfigure(
   });
   clack.log.info(`Detected tools:\n${lines.join("\n")}`);
 
-  const existing = resolveStoredApiKey((await readGlobalConfig(home)).apiKey);
-  let apiKey = existing || process.env.NEBIUS_API_KEY || "";
+  const existing = storedProviderKey(await readGlobalConfig(home), provider);
+  let apiKey = existing || process.env[keyEnv] || "";
   // Live-check an existing key so a rotated/revoked one re-opens the prompt -
   // without this, configure silently keeps a dead stored key forever (the
   // stored key beats the environment, so even a fresh export can't fix it).
   if (apiKey) {
-    const check = await checkKey(apiKey);
+    const check = await check_(apiKey);
     if (check === "invalid") {
       clack.log.warn(
-        "Your existing Nebius key was rejected by the API (unauthorized) - it may have been rotated or revoked. Enter a new one.",
+        `Your existing ${label} key was rejected by the API (unauthorized) - it may have been rotated or revoked. Enter a new one.`,
       );
       apiKey = "";
     } else if (check === "valid") {
-      clack.log.success("Nebius key: valid.");
+      clack.log.success(`${label} key: valid.`);
     } else {
-      clack.log.warn("Could not reach Nebius to verify the existing key - keeping it.");
+      clack.log.warn(`Could not reach ${label} to verify the existing key - keeping it.`);
     }
   }
   while (!apiKey) {
     const entered = await clack.password({
-      message: "Nebius API key (from https://tokenfactory.nebius.com/?modals=create-api-key):",
+      message: `${label} API key (from ${keyUrl}):`,
       validate: (value) => (value.trim() ? undefined : "An API key is required"),
     });
     if (clack.isCancel(entered)) {
@@ -126,19 +146,23 @@ export async function runConfigure(
       return false;
     }
     const candidate = entered.trim();
-    const check = await checkKey(candidate);
+    const check = await check_(candidate);
     if (check === "invalid") {
-      clack.log.warn("That key was rejected by Nebius (unauthorized) - check it and try again.");
+      clack.log.warn(`That key was rejected by ${label} (unauthorized) - check it and try again.`);
       continue;
     }
     if (check === "valid") {
-      clack.log.success("Nebius key: valid.");
+      clack.log.success(`${label} key: valid.`);
     } else {
-      clack.log.warn("Could not reach Nebius to verify the key - storing it anyway.");
+      clack.log.warn(`Could not reach ${label} to verify the key - storing it anyway.`);
     }
     apiKey = candidate;
   }
-  await setGlobalApiKey(home, apiKey);
+  await setGlobalProviderKey(home, provider, apiKey);
+  if (providerFlag) {
+    await setGlobalProvider(home, provider);
+    clack.log.info(`${label} is now the default provider.`);
+  }
 
   // Tavily powers the proxy's native web_search emulation for Claude Code and
   // Codex. It's optional - without it, searches return a clear "TAVILY_API_KEY

@@ -1,5 +1,5 @@
 import { type IncomingMessage, type ServerResponse } from "node:http";
-import { CLAUDE_HAIKU_MODEL, getClaudeSupportedModels } from "./defaults.js";
+import { getClaudeHaikuSelection, getClaudeSupportedModels } from "./defaults.js";
 import { recordAgentModel } from "../model-preferences.js";
 import { type ModelDefinition } from "@tokenrelay/models";
 import { CostTracker } from "../cost.js";
@@ -184,7 +184,7 @@ export async function handleProxyRequest(
     const requested = getClaudeSupportedModels().find(
       (m) => m.alias === body.model || m.definition.id === body.model,
     );
-    if (requested && requested.definition.id !== CLAUDE_HAIKU_MODEL.id) {
+    if (requested && requested.definition.id !== getClaudeHaikuSelection().definition.id) {
       void recordAgentModel("claude", requested.definition.id);
     }
   }

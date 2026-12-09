@@ -22,6 +22,8 @@ import { writeAnthropicError, isNebiusApiError } from "../claude/nebius-call.js"
 import { handleCodexProxyRequest, writeOpenAIError } from "../codex/proxy.js";
 import { readAppRegistration } from "./app-registration.js";
 import { tokenrelayHome } from "../paths.js";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { providerForBaseUrl, setProviderScopeResolver, type ProviderId } from "@tokenrelay/models";
 import { initModelCatalog } from "../model-catalog-init.js";
 import {
   sessions as defaultSessions,
@@ -172,9 +174,24 @@ export function renderDaemonError(
  * that session (and its CostTracker) by the presented Bearer token. Runs
  * forever - the http server keeps the event loop alive - until SIGTERM/SIGINT.
  */
+// One daemon serves sessions on different providers at once, so "the active
+// catalog" is per request: each proxied request runs inside this scope and the
+// catalog getters read the provider of the session that owns it.
+const providerScope = new AsyncLocalStorage<ProviderId>();
+
+/** Load a session's provider catalog (best-effort, shared per provider). */
+function loadSessionCatalog(session: { baseUrl: string; apiKey: string }): ProviderId {
+  const provider = providerForBaseUrl(session.baseUrl);
+  if (provider !== "nebius") {
+    void initModelCatalog({ home: os.homedir(), provider, apiKey: session.apiKey });
+  }
+  return provider;
+}
+
 export async function runDaemon(options: DaemonOptions = {}): Promise<void> {
   const port = resolveDaemonPort();
   const debug = options.debug ?? relayEnv("DEBUG") === "1";
+  setProviderScopeResolver(() => providerScope.getStore());
   activeSessions = options.sessions ?? defaultSessions;
   const restored = await activeSessions.restorePersisted();
 
@@ -456,8 +473,11 @@ async function handleDaemonRequest(
   }
 
   if (session.agent === "codex" || session.agent === "codex-app") {
+    const options = session.options;
     try {
-      await handleCodexProxyRequest(req, res, session.options);
+      await providerScope.run(loadSessionCatalog(session), () =>
+        handleCodexProxyRequest(req, res, options),
+      );
     } finally {
       sessionRoute?.restore();
     }
@@ -468,7 +488,10 @@ async function handleDaemonRequest(
   // (its authToken + CostTracker + model fields), so every downstream function
   // keeps working unchanged.
   try {
-    await handleProxyRequest(req, res, session.options);
+    const options = session.options;
+    await providerScope.run(loadSessionCatalog(session), () =>
+      handleProxyRequest(req, res, options),
+    );
   } finally {
     sessionRoute?.restore();
   }

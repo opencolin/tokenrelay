@@ -1,7 +1,12 @@
 import { readFile, writeFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { ensurePrivateDir } from "./paths.js";
-import { NEBIUS_BASE_URL as SHARED_NEBIUS_BASE_URL } from "@tokenrelay/models";
+import {
+  NEBIUS_BASE_URL as SHARED_NEBIUS_BASE_URL,
+  PROVIDERS,
+  getActiveProviderId,
+  type ProviderId,
+} from "@tokenrelay/models";
 import type { HarnessContext } from "./harness-types.js";
 
 // Re-exported from the shared @tokenrelay/models manifest so the base URL
@@ -14,10 +19,16 @@ export const TAVILY_API_KEY_ENV_REF = "{env:TAVILY_API_KEY}";
  * Resolve the Nebius API root from the trusted launcher environment.
  * Repository .env loading intentionally excludes NEBIUS_BASE_URL.
  */
-export function resolveNebiusBaseUrl(env: NodeJS.ProcessEnv = process.env): string {
-  const override = env.NEBIUS_BASE_URL?.trim();
+export function resolveNebiusBaseUrl(
+  env: NodeJS.ProcessEnv = process.env,
+  provider: ProviderId = getActiveProviderId(),
+): string {
+  // Despite the name (kept for its many importers), this returns the API root
+  // of the active provider: Nebius unless the user chose AIsa.
+  const definition = PROVIDERS[provider];
+  const override = env[definition.baseUrlEnv]?.trim();
   if (!override) {
-    return NEBIUS_BASE_URL;
+    return definition.baseUrl;
   }
   const normalized = override.replace(/\/+$/, "");
   return normalized.endsWith("/v1") ? normalized : `${normalized}/v1`;
@@ -53,28 +64,43 @@ export async function writeJsonAtomic(filePath: string, value: unknown): Promise
 }
 
 /**
- * Key resolution order: explicit flag > global config > NEBIUS_API_KEY env var.
+ * Key resolution order: explicit flag > global config > the provider's env var
+ * (NEBIUS_API_KEY or AISA_API_KEY). Despite the name, this resolves the key of
+ * the active provider unless `provider` says otherwise.
  */
 type ResolveNebiusApiKeyOptions = {
   apiKey?: string | undefined;
   home?: string | undefined;
+  provider?: ProviderId | undefined;
 };
 
 export async function resolveNebiusApiKey({
   apiKey,
   home,
+  provider = getActiveProviderId(),
 }: ResolveNebiusApiKeyOptions): Promise<string> {
   if (apiKey?.trim()) {
     return apiKey.trim();
   }
   if (home) {
-    const { readGlobalConfig, resolveStoredApiKey } = await import("./global-config.js");
-    const globalKey = resolveStoredApiKey((await readGlobalConfig(home)).apiKey);
+    const { readGlobalConfig, storedProviderKey } = await import("./global-config.js");
+    const globalKey = storedProviderKey(await readGlobalConfig(home), provider);
     if (globalKey) {
       return globalKey;
     }
   }
-  return process.env.NEBIUS_API_KEY?.trim() ?? "";
+  return process.env[PROVIDERS[provider].keyEnv]?.trim() ?? "";
+}
+
+/** The "no key" error for the active provider, naming its own variable. */
+export function missingApiKeyMessage(
+  remedy = "Run `relay configure`",
+  provider: ProviderId = getActiveProviderId(),
+): string {
+  const { label, keyEnv } = PROVIDERS[provider];
+  // A bare `relay configure` sets up the saved provider, which may be another one.
+  const fix = remedy.replace("`relay configure`", `\`relay configure --provider ${provider}\``);
+  return `No ${label} API key found. ${fix} or set ${keyEnv}.`;
 }
 
 function isNodeError(err: unknown): err is NodeJS.ErrnoException {

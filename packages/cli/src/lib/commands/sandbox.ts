@@ -168,10 +168,18 @@ function parseSandboxArgs(args: string[]): SandboxCliOptions {
   return opts;
 }
 
+const SANDBOX_NEEDS_NEBIUS_KEY =
+  "No Nebius API key found. Sandboxes run on Nebius, so they need a Nebius key even when AIsa is your model provider. Run `relay configure --provider nebius` or set NEBIUS_API_KEY.";
+
 async function buildClient(apiKeyFlag?: string, projectFlag?: string): Promise<ContreeClient> {
-  const apiKey = await resolveNebiusApiKey({ apiKey: apiKeyFlag, home: os.homedir() });
+  // Sandboxes are a Nebius product: always the Nebius key, whatever the model provider.
+  const apiKey = await resolveNebiusApiKey({
+    apiKey: apiKeyFlag,
+    home: os.homedir(),
+    provider: "nebius",
+  });
   if (!apiKey) {
-    throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
+    throw new Error(SANDBOX_NEEDS_NEBIUS_KEY);
   }
   const project = await resolveSandboxProject(projectFlag);
   return new ContreeClient({ apiKey, ...(project ? { project } : {}) });
@@ -501,9 +509,14 @@ export async function runHarnessSandbox(
         "Run it from inside a pushed repository.",
     );
   }
-  const apiKey = await resolveNebiusApiKey({ apiKey: flags.apiKey, home: os.homedir() });
+  // The agent inside the sandbox runs on Nebius, so this is always the Nebius key.
+  const apiKey = await resolveNebiusApiKey({
+    apiKey: flags.apiKey,
+    home: os.homedir(),
+    provider: "nebius",
+  });
   if (!apiKey) {
-    throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
+    throw new Error(SANDBOX_NEEDS_NEBIUS_KEY);
   }
   if (resolveSandboxProvider(flags.provider) === "tenki") {
     console.log(

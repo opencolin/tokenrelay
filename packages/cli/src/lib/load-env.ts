@@ -1,13 +1,13 @@
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
-const LOADABLE_ENV_KEYS = new Set(["NEBIUS_API_KEY"]);
+const LOADABLE_ENV_KEYS = new Set(["NEBIUS_API_KEY", "AISA_API_KEY"]);
 
 /**
  * Loads a .env file into process.env, without pulling in a dotenv dependency.
  * Only sets values for keys that are not already present in the environment -
  * real exports / shell-defined vars always win, matching dotenv's `override: false`.
- * Only the Nebius key is loaded from project .env files. TAVILY_API_KEY is not
+ * Only the provider keys (Nebius, AIsa) are loaded from project .env files. TAVILY_API_KEY is not
  * loaded here because web-search queries would be visible to whoever owns that
  * key; use the real environment or `relay configure` for Tavily.
  *

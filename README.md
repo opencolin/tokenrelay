@@ -113,6 +113,24 @@ Featured models (verified live 2026-12-02, USD per 1M input / output tokens):
 
 Claude Code's fast tier (subagents, titles) runs on GLM-5.3 Flash. Claude Code and Codex are text-native; image blocks are auto-routed to a vision-capable model (GLM-5.3 Flash, then Nemotron 3.5 Super VL). OpenCode uses a dedicated `@vision` subagent pinned to the vision primary. Run `scripts/list-nebius-models.mjs` (with `NEBIUS_API_KEY` set) to print the raw catalog Nebius serves.
 
+## Providers
+
+Token Relay sends your agents to one of two model providers. Nebius Token Factory is the default; AIsa is the second.
+
+```
+relay configure --provider aisa     # store an AIsa key and make AIsa the default
+relay --provider aisa claude        # use AIsa for one run (flag goes before the agent name)
+relay models --provider aisa        # list what a provider serves, with prices
+```
+
+- **Keys:** `NEBIUS_API_KEY` for Nebius, `AISA_API_KEY` for AIsa. Each is stored separately by `relay configure`, so you can keep both and switch. `TOKENRELAY_PROVIDER=nebius|aisa` picks the provider for a script or CI job.
+- **Default model:** GLM-5.4 on Nebius, GLM-5.3 on AIsa (AIsa does not serve GLM-5.4).
+- **Shared models:** GLM-5.3, GLM-5.3 Flash, GLM-5.2, DeepSeek V4 Pro (0813), DeepSeek V4.1 Flash, Kimi K3 and MiniMax M3 are on both. A model you picked on one provider carries over to the other when both serve it; otherwise the session starts on the provider's default.
+- **AIsa-only models:** any AIsa text model with a Chat Completions route works, including GPT (for example `gpt-6.2-astra`), Grok and Qwen Max. Claude Fable and Opus (Messages API only) and Gemini (GenerateContent only) are not reachable yet, because the relay speaks Chat Completions upstream.
+- **Prices:** AIsa's model list has no prices, so the relay's cost figure for AIsa is an estimate from a table copied from aisa.one/models. AIsa's usage logs hold the real charge.
+- **Sandboxes** always run on Nebius and need a Nebius key.
+- **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
+
 ## Web search
 
 Claude Code and Codex expose a native `web_search` tool. The relay backs it with [Tavily](https://tavily.com): if a Tavily key is configured, searches return real results with citations. Without one, a search returns a clear "TAVILY_API_KEY not set" message instead of failing silently. Nebius has no hosted search tool, so this is how agents get live web access.
@@ -124,6 +142,8 @@ With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [
 | Variable                          | Effect                                                                                                                                                        |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEBIUS_API_KEY`                  | Nebius Token Factory key (or set via `configure`).                                                                                                            |
+| `AISA_API_KEY`                    | AIsa key (or set via `configure --provider aisa`).                                                                                                            |
+| `TOKENRELAY_PROVIDER`             | `nebius` or `aisa` for this shell, overriding the saved default. `--provider` beats it.                                                                       |
 | `TAVILY_API_KEY`                  | Enables web search (or set via `configure`).                                                                                                                  |
 | `NEBIUS_BASE_URL`                 | Override the API base (default `https://api.tokenfactory.nebius.com/v1`).                                                                                     |
 | `TOKENRELAY_REASONING_EFFORT`     | `none`\|`low`\|`medium`\|`high`\|`max`. Default `none` for speed; raise for harder tasks.                                                                     |

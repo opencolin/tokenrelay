@@ -670,9 +670,10 @@ function Home() {
                 Every agent.
               </h3>
               <p className="mt-4 max-w-[280px] text-[14.5px] leading-relaxed text-white/65">
-                One Nebius Token Factory key powers all four agents through a single local proxy, on
-                GLM-5.4 or any model Nebius serves. Add an optional Tavily key and every agent gets
-                live web search with real citations.
+                One Nebius Token Factory key powers every agent through a single local proxy, on
+                GLM-5.4 or any model Nebius serves. Prefer AIsa? Bring an AIsa key instead with{" "}
+                <code className="font-mono text-white/80">relay configure --provider aisa</code>.
+                Add an optional Tavily key and every agent gets live web search with real citations.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
                 {[

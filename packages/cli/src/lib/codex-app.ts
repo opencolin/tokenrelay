@@ -17,7 +17,7 @@ import {
 import type { RegisterSessionRequest } from "./daemon/state.js";
 import type { HarnessContext, HarnessResult } from "./harness-types.js";
 import { derivedSessionId, sendTelemetryEvent } from "./telemetry.js";
-import { resolveNebiusApiKey } from "./nebius-core.js";
+import { resolveNebiusApiKey, missingApiKeyMessage } from "./nebius-core.js";
 import { isProcessAlive, tokenrelayHome } from "./paths.js";
 import {
   removeManagedBlock as tomlRemoveManagedBlock,
@@ -75,9 +75,7 @@ export async function runCodexAppCommand(ctx: HarnessContext): Promise<HarnessRe
     ...(ctx.home ? { home: ctx.home } : {}),
   });
   if (!apiKey) {
-    throw new Error(
-      "No Nebius API key found. Pass --api-key, run `relay configure`, or set NEBIUS_API_KEY.",
-    );
+    throw new Error(missingApiKeyMessage("Pass --api-key, run `relay configure`,"));
   }
 
   const selectedModel = resolveCodexModel(ctx.main);

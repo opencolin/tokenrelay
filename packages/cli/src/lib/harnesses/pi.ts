@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { getCodexSupportedModels, resolveCodexModel } from "../codex/defaults.js";
 import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
-import { resolveNebiusApiKey, resolveNebiusBaseUrl } from "../nebius-core.js";
+import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 
 const PI_PROVIDER_ID = "nebius";
 function piSupportedModels(): string {
@@ -93,7 +93,7 @@ export default defineHarness({
       home: ctx.home,
     });
     if (!apiKey) {
-      throw new Error("No Nebius API key found. Pass --api-key or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
     const agentDir = mkdtempSync(join(tmpdir(), "tokenrelay-pi-"));

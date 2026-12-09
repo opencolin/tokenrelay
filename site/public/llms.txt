@@ -51,6 +51,24 @@ relay configure        # stores it (skip prompts with the env present)
 
 The API key is required to actually route traffic; the installer lets you skip it (press Enter) and add it later.
 
+### Providers: Nebius or AIsa
+
+Token Relay sends your agents to one of two model providers. Nebius Token Factory is the default; AIsa is the second.
+
+```
+relay configure --provider aisa     # store an AIsa key and make AIsa the default
+relay --provider aisa claude        # use AIsa for one run (flag goes before the agent name)
+relay models --provider aisa        # list what a provider serves, with prices
+```
+
+- **Keys:** `NEBIUS_API_KEY` for Nebius, `AISA_API_KEY` for AIsa. Each is stored separately by `relay configure`, so you can keep both and switch. `TOKENRELAY_PROVIDER=nebius|aisa` picks the provider for a script or CI job.
+- **Default model:** GLM-5.4 on Nebius, GLM-5.3 on AIsa (AIsa does not serve GLM-5.4).
+- **Shared models:** GLM-5.3, GLM-5.3 Flash, GLM-5.2, DeepSeek V4 Pro (0813), DeepSeek V4.1 Flash, Kimi K3 and MiniMax M3 are on both. A model you picked on one provider carries over to the other when both serve it; otherwise the session starts on the provider's default.
+- **AIsa-only models:** any AIsa text model with a Chat Completions route works, including GPT (for example `gpt-6.2-astra`), Grok and Qwen Max. Claude Fable and Opus (Messages API only) and Gemini (GenerateContent only) are not reachable yet, because the relay speaks Chat Completions upstream.
+- **Prices:** AIsa's model list has no prices, so the relay's cost figure for AIsa is an estimate from a table copied from aisa.one/models. AIsa's usage logs hold the real charge.
+- **Sandboxes** always run on Nebius and need a Nebius key.
+- **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
+
 ## Commands
 
 Running `relay` with no arguments opens an interactive launcher (requires a TTY) that lets you pick a tool. Run a tool directly with a subcommand:
@@ -266,6 +284,7 @@ relay daemon stop
 ## Troubleshooting
 
 - **"No Nebius API key found"** - run `relay configure` or set `NEBIUS_API_KEY`.
+- **"No AIsa API key found"** - AIsa is the active provider: run `relay configure --provider aisa` or set `AISA_API_KEY`, or go back to Nebius with `relay configure --provider nebius`.
 - **A tool command is not found** - tokenrelay does not install the agent CLIs for you. It prints the official install command (e.g. `npm install -g @openai/codex`) and the docs link when the tool is missing; install it, then re-run.
 - **Web search fails in Claude Code** - set a Tavily API key via `relay configure`. Without it, searches return a clear "TAVILY_API_KEY not set" error.
 - **Headless run hangs and produces no edits** - you forgot `< /dev/null`. Close stdin and relaunch; see the Headless usage section.

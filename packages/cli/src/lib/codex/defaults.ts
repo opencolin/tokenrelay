@@ -1,6 +1,7 @@
 import {
   getDefaultModel,
   getSelectableModels,
+  otherProviderHint,
   resolveModelByKeys,
   type ModelDefinition,
 } from "@tokenrelay/models";
@@ -39,7 +40,9 @@ export function resolveCodexModel(value: string | undefined): CodexModelSelectio
   );
   if (!found) {
     const expected = supported.map((model) => model.id).join(", ");
-    throw new Error(`Unsupported Codex model "${value}". Expected one of: ${expected}.`);
+    throw new Error(
+      `Unsupported Codex model "${value}".${otherProviderHint(value ?? "")} Expected one of: ${expected}.`,
+    );
   }
   return { id: found.id, definition: found };
 }

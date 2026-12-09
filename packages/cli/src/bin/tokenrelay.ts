@@ -1,15 +1,13 @@
 #!/usr/bin/env node
+import { missingApiKeyMessage, resolveNebiusApiKey } from "../lib/nebius-core.js";
 import os from "node:os";
 import { loadEnvFile } from "../lib/load-env.js";
 import { parseArgs } from "../lib/parse-args.js";
 import { printHelp, runConfigure } from "../lib/commands/global.js";
 import { dispatchHarnessCommand } from "../lib/commands/harness.js";
 import { isHarnessCommand, resolveHarnessInvocation } from "../lib/commands/harness-invocation.js";
-import {
-  readGlobalConfig,
-  resolveStoredTavilyApiKey,
-  resolveStoredApiKey,
-} from "../lib/global-config.js";
+import { readGlobalConfig, resolveStoredTavilyApiKey } from "../lib/global-config.js";
+import { activateProvider } from "../lib/provider-select.js";
 import { maybeSelfUpdate } from "../lib/autoupdate.js";
 import { detectInstalledHarnesses } from "../lib/detect.js";
 import { HARNESS, HARNESS_LABEL } from "../lib/harness.js";
@@ -74,16 +72,12 @@ async function loadStoredTavilyKey(): Promise<void> {
   }
 }
 
+/** Whether the active provider (Nebius or AIsa) has a key to use. */
 async function hasNebiusApiKey(): Promise<boolean> {
   try {
-    const home = process.env.HOME;
-    if (!home) {
-      return Boolean(process.env.NEBIUS_API_KEY?.trim());
-    }
-    const existing = resolveStoredApiKey((await readGlobalConfig(home)).apiKey);
-    return Boolean(existing || process.env.NEBIUS_API_KEY?.trim());
+    return Boolean(await resolveNebiusApiKey({ home: process.env.HOME }));
   } catch {
-    return Boolean(process.env.NEBIUS_API_KEY?.trim());
+    return Boolean(await resolveNebiusApiKey({}));
   }
 }
 
@@ -190,6 +184,9 @@ async function main() {
 
   const parsed = parseArgs(process.argv.slice(2));
   const [rawCommand, rawVerb] = parsed.positional;
+  // Nebius or AIsa for this run. Before any harness module loads: some read
+  // the default model at import time.
+  await activateProvider({ flag: parsed.flags.provider, home: process.env.HOME });
   // `chatgpt` is the canonical command now that the Codex desktop app merged
   // into the ChatGPT desktop app; `codex-app` (and `chatgpt-app`) stay as
   // backward-compatible aliases. The internal command id / config markers /
@@ -223,7 +220,15 @@ async function main() {
   }
 
   if (command === "configure") {
-    await runConfigure();
+    // `relay configure --provider aisa` sets up that provider and makes it the
+    // default; a bare `relay configure` keeps the current one.
+    await runConfigure(os.homedir(), undefined, parsed.flags.provider);
+    return;
+  }
+
+  if (command === "models") {
+    const { printModels } = await import("../lib/commands/models.js");
+    await printModels({ home: os.homedir(), json: parsed.flags.json });
     return;
   }
 
@@ -276,7 +281,7 @@ async function main() {
 
   if (command === "codex-app") {
     if (!parsed.flags.restore && !(await ensureConfiguredForInteractiveLaunch())) {
-      throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage());
     }
     const { runCodexAppCommand } = await import("../lib/codex-app.js");
     const result = await runCodexAppCommand({ home: os.homedir(), ...parsed.flags });
@@ -332,7 +337,7 @@ async function main() {
       rest = rest.slice(1);
     }
     if (!(await ensureConfiguredForInteractiveLaunch())) {
-      throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage());
     }
     void sendTelemetryEvent({ event: "cli_started", agent: `${invocation.command}-sandbox` });
     const { runHarnessSandbox } = await import("../lib/commands/sandbox.js");
@@ -349,7 +354,7 @@ async function main() {
   // First-run key setup only matters for the harness-launching commands.
   if (isHarnessCommand(invocation.command)) {
     if (!(await ensureConfiguredForInteractiveLaunch())) {
-      throw new Error("No Nebius API key found. Run `relay configure` or set NEBIUS_API_KEY.");
+      throw new Error(missingApiKeyMessage());
     }
   }
 

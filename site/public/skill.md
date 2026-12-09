@@ -22,10 +22,12 @@ Token Factory models. Follow these steps in order for the person who asked.
 3. **Verify the install.** Run `~/.tokenrelay/bin/relay --help`. If `relay` is
    not on their PATH yet, tell them which line to add to their shell profile.
 
-4. **Never handle the API key.** Do not ask for a Nebius API key in the chat
-   and do not read, print or store one. Tell them to run `relay configure` in
-   their own terminal, with a key from
-   <https://tokenfactory.nebius.com/?modals=create-api-key>. A Tavily key for
+4. **Never handle the API key.** Do not ask for a Nebius or AIsa API key in
+   the chat and do not read, print or store one. Tell them to run
+   `relay configure` in their own terminal, with a key from
+   <https://tokenfactory.nebius.com/?modals=create-api-key>. If they would
+   rather use AIsa as the model provider, the command is
+   `relay configure --provider aisa`, with a key from <https://aisa.one>. A Tavily key for
    live web search is optional, from <https://app.tavily.com>.
 
 5. **Finish with the commands they now have:**

@@ -1,6 +1,6 @@
 import { relayEnv } from "../env.js";
 import {
-  CLAUDE_HAIKU_MODEL_SELECTION,
+  getClaudeHaikuSelection,
   CLAUDE_MODEL_CAPABILITIES,
   getClaudeSupportedModels,
   resolveClaudeModel,
@@ -142,7 +142,7 @@ function applyClaudeModelMenuEnv(env: NodeJS.ProcessEnv, selectedAlias: string):
 
   setTierModelEnv(env, "OPUS", defaultModel);
   setTierModelEnv(env, "SONNET", secondaryModel);
-  setTierModelEnv(env, "HAIKU", CLAUDE_HAIKU_MODEL_SELECTION);
+  setTierModelEnv(env, "HAIKU", getClaudeHaikuSelection());
 
   // Claude Code currently exposes a single generic custom-model slot in
   // addition to the three tier slots. Point that at the selected backend so a

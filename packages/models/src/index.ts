@@ -25,8 +25,20 @@
  */
 
 import { CATALOG_SNAPSHOT } from "./catalog-snapshot.js";
+import {
+  AISA_CATALOG_SNAPSHOT,
+  DEFAULT_PROVIDER_ID,
+  PROVIDERS,
+  aisaRowsToApiModels,
+  nearestModelOn,
+  translateModelId,
+  type AisaApiModel,
+  type ProviderId,
+} from "./providers.js";
 
-export const NEBIUS_BASE_URL = "https://api.tokenfactory.nebius.com/v1";
+export * from "./providers.js";
+
+export const NEBIUS_BASE_URL = PROVIDERS.nebius.baseUrl;
 
 export type ModelCost = {
   /** USD per 1M input tokens. */
@@ -110,7 +122,7 @@ export type NebiusApiModel = {
  * picker order, and the vision-failover rank. Models absent from this map still
  * appear, built entirely from their API row with sane defaults.
  */
-type ModelOverride = {
+export type ModelOverride = {
   name?: string;
   anthropicAlias?: string | null;
   /** Max output tokens (the API has no such field). */
@@ -215,7 +227,7 @@ const CURATED_OVERRIDES: Record<string, ModelOverride> = {
  * is forked from, defaults to Nemotron 3 Ultra). If Nebius ever drops it from
  * the live catalog, buildCatalog() falls back to the first selectable model.
  */
-export const DEFAULT_MODEL_ID = "zai-org/GLM-5.4";
+export const DEFAULT_MODEL_ID = PROVIDERS.nebius.defaultModelId;
 
 /**
  * Model ids confirmed to accept the OpenAI `reasoning_effort` parameter. Kept
@@ -339,6 +351,8 @@ function mapApiModel(api: NebiusApiModel, override: ModelOverride | undefined): 
 }
 
 export type NebiusCatalog = {
+  /** The provider these models are served by. */
+  provider: ProviderId;
   /** Every chat model (text output), unordered map access below. */
   all: readonly ModelDefinition[];
   /** Chat models for the picker, flagship-ordered. */
@@ -355,7 +369,16 @@ export type NebiusCatalog = {
  * selectable list is flagship-first (curated `order`) then the rest by name,
  * so a newly added Nebius model appears automatically at the tail.
  */
-export function buildCatalog(apiModels: readonly NebiusApiModel[]): NebiusCatalog {
+export function buildCatalog(
+  apiModels: readonly NebiusApiModel[],
+  options: {
+    provider?: ProviderId;
+    /** Curated facts by model id. Defaults to the Nebius table. */
+    overrides?: Readonly<Record<string, ModelOverride>>;
+  } = {},
+): NebiusCatalog {
+  const provider = options.provider ?? DEFAULT_PROVIDER_ID;
+  const overrides = options.overrides ?? CURATED_OVERRIDES;
   const defs = apiModels
     .filter((m) => m && typeof m.id === "string" && m.id.length > 0)
     // Chat models only: the output side of the modality must be text. This
@@ -363,27 +386,69 @@ export function buildCatalog(apiModels: readonly NebiusApiModel[]): NebiusCatalo
     // agent. Read the raw modality so an unrecognized output token (e.g.
     // "embedding") is excluded rather than defaulting to text.
     .filter((m) => rawOutputIsText(m.architecture?.modality))
-    .map((m) => mapApiModel(m, CURATED_OVERRIDES[m.id]));
+    .map((m) => mapApiModel(m, overrides[m.id]));
 
-  const orderOf = (d: ModelDefinition): number => CURATED_OVERRIDES[d.id]?.order ?? ORDER_FALLBACK;
+  const orderOf = (d: ModelDefinition): number => overrides[d.id]?.order ?? ORDER_FALLBACK;
   // Coding agents are tool loops: a model that can't call tools can't back one.
   const selectable = defs
     .filter((d) => d.tool_call)
     .sort((a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name));
 
   const visionRankOf = (d: ModelDefinition): number =>
-    CURATED_OVERRIDES[d.id]?.visionRank ?? ORDER_FALLBACK;
+    overrides[d.id]?.visionRank ?? ORDER_FALLBACK;
   const vision = defs
     .filter((d) => d.attachment)
     .sort((a, b) => visionRankOf(a) - visionRankOf(b) || a.name.localeCompare(b.name));
 
   const byId = new Map(defs.map((d) => [d.id, d]));
-  const defaultModel = byId.get(DEFAULT_MODEL_ID) ?? selectable[0] ?? defs[0];
+  const defaultModel = byId.get(PROVIDERS[provider].defaultModelId) ?? selectable[0] ?? defs[0];
   if (!defaultModel) {
-    throw new Error("Nebius catalog is empty: no chat models available.");
+    throw new Error(`${PROVIDERS[provider].label} catalog is empty: no chat models available.`);
   }
 
-  return { all: defs, selectable, vision, byId, defaultModel };
+  return { provider, all: defs, selectable, vision, byId, defaultModel };
+}
+
+/**
+ * Curated facts for AIsa ids, the counterpart of CURATED_OVERRIDES. AIsa's
+ * list has no context window or output cap, so the flagships get both here;
+ * every other model falls back to the conservative defaults.
+ */
+const AISA_OVERRIDES: Record<string, ModelOverride> = {
+  "glm-5.3": {
+    name: "GLM 5.3 · default",
+    anthropicAlias: "aisa-glm-5-3",
+    outputLimit: 131_072,
+    order: 0,
+  },
+  "glm-5.3-flash": {
+    name: "GLM 5.3 Flash · fast",
+    anthropicAlias: "aisa-glm-5-3-flash",
+    outputLimit: 65_536,
+    order: 1,
+    visionRank: 0,
+  },
+  "deepseek-v4-pro-0813": { name: "DeepSeek V4 Pro", outputLimit: 131_072, order: 10 },
+  "deepseek-v4.1-flash": { name: "DeepSeek V4.1 Flash", order: 11 },
+  "kimi-k3": { name: "Kimi K3", outputLimit: 131_072, order: 20 },
+  "MiniMax-M3": { name: "MiniMax M3", outputLimit: 128_000, order: 30 },
+  "gpt-6.2-astra": { name: "GPT-6.2 Astra", outputLimit: 131_072, order: 40 },
+  "gpt-6.2-sol": { name: "GPT-6.2 Sol", outputLimit: 131_072, order: 41 },
+  "claude-sonnet-5-5": { name: "Claude Sonnet 5.5", outputLimit: 65_536, order: 50 },
+};
+
+/** Build a catalog from AIsa `GET /v1/models` rows (live or snapshot). */
+export function buildAisaCatalog(rows: readonly AisaApiModel[]): NebiusCatalog {
+  const { models, capabilities } = aisaRowsToApiModels(rows);
+  const overrides: Record<string, ModelOverride> = {};
+  for (const model of models) {
+    const caps = capabilities.get(model.id);
+    overrides[model.id] = {
+      ...(caps ? { tool_call: caps.tool_call, reasoning: caps.reasoning } : {}),
+      ...AISA_OVERRIDES[model.id],
+    };
+  }
+  return buildCatalog(models, { provider: "aisa", overrides });
 }
 
 export class NebiusCatalogError extends Error {
@@ -435,6 +500,8 @@ export async function fetchNebiusCatalog(opts: {
 
 /** The catalog built from the shipped offline snapshot. Deterministic. */
 export const SNAPSHOT_CATALOG: NebiusCatalog = buildCatalog(CATALOG_SNAPSHOT);
+/** The offline AIsa catalog. Deterministic. */
+export const AISA_SNAPSHOT_CATALOG: NebiusCatalog = buildAisaCatalog(AISA_CATALOG_SNAPSHOT);
 
 function fromSnapshot(id: string): ModelDefinition {
   const model = SNAPSHOT_CATALOG.byId.get(id);
@@ -473,16 +540,49 @@ export const VISION_PRIMARY: ModelDefinition = SNAPSHOT_CATALOG.vision[0] ?? GLM
 // The live singleton starts as the snapshot and is replaced by applyCatalog()
 // once the daemon/CLI fetches the real catalog. Getters read it, so every
 // consumer that uses a getter tracks the live data after refresh.
-let activeCatalog: NebiusCatalog = SNAPSHOT_CATALOG;
+//
+// There is one catalog per provider and one active provider. A process that
+// serves several providers at once (the daemon) installs a scope resolver so
+// each request reads the catalog of the provider its session uses.
+const catalogs: Record<ProviderId, NebiusCatalog> = {
+  nebius: SNAPSHOT_CATALOG,
+  aisa: AISA_SNAPSHOT_CATALOG,
+};
+let activeProviderId: ProviderId = DEFAULT_PROVIDER_ID;
+let scopeResolver: (() => ProviderId | undefined) | undefined;
 
-/** Replace the active (live) catalog. Called after a successful fetch. */
+/** Store a provider's (live) catalog. It is read whenever that provider is active. */
 export function applyCatalog(catalog: NebiusCatalog): void {
-  activeCatalog = catalog;
+  catalogs[catalog.provider] = catalog;
+}
+
+/** Choose the provider the getters below read from. */
+export function setActiveProvider(provider: ProviderId): void {
+  activeProviderId = provider;
+}
+
+/** The provider the getters read from right now (scope first, then the process default). */
+export function getActiveProviderId(): ProviderId {
+  return scopeResolver?.() ?? activeProviderId;
+}
+
+/**
+ * Install a function that names the provider for the current unit of work
+ * (the daemon passes one backed by AsyncLocalStorage). Return undefined to
+ * fall back to the process-wide provider.
+ */
+export function setProviderScopeResolver(resolver: (() => ProviderId | undefined) | undefined) {
+  scopeResolver = resolver;
+}
+
+/** A provider's catalog (live if fetched, else its snapshot). */
+export function getCatalogFor(provider: ProviderId): NebiusCatalog {
+  return catalogs[provider];
 }
 
 /** The current active catalog (live if fetched, else snapshot). */
 export function getCatalog(): NebiusCatalog {
-  return activeCatalog;
+  return catalogs[getActiveProviderId()];
 }
 
 /** Fetch the live catalog and install it as the active one. Returns it. */
@@ -499,22 +599,22 @@ export async function refreshCatalog(opts: {
 
 /** Selectable models from the live catalog (falls back to snapshot). */
 export function getSelectableModels(): readonly ModelDefinition[] {
-  return activeCatalog.selectable;
+  return getCatalog().selectable;
 }
 
 /** Vision models from the live catalog (falls back to snapshot). */
 export function getVisionModels(): readonly ModelDefinition[] {
-  return activeCatalog.vision;
+  return getCatalog().vision;
 }
 
 /** Primary vision model from the live catalog. */
 export function getVisionPrimary(): ModelDefinition {
-  return activeCatalog.vision[0] ?? VISION_PRIMARY;
+  return getCatalog().vision[0] ?? VISION_PRIMARY;
 }
 
 /** The default model from the live catalog. */
 export function getDefaultModel(): ModelDefinition {
-  return activeCatalog.defaultModel;
+  return getCatalog().defaultModel;
 }
 
 /**
@@ -522,7 +622,7 @@ export function getDefaultModel(): ModelDefinition {
  * undefined if the model is not in the current catalog.
  */
 export function findModelById(id: string): ModelDefinition | undefined {
-  return activeCatalog.byId.get(id);
+  return getCatalog().byId.get(id);
 }
 
 /**
@@ -552,7 +652,39 @@ export function resolveModelByKeys(
   if (!value) {
     return defaultModel;
   }
-  return list.find((model) => keys.some((key) => key(model) === value));
+  const match = (wanted: string) => list.find((model) => keys.some((key) => key(model) === wanted));
+  const direct = match(value);
+  if (direct) {
+    return direct;
+  }
+  // A choice saved or typed under another provider: the same model here, if
+  // both serve it. "nebius-glm-5-3" and "aisa-glm-5-3" are the same alias.
+  const provider = getActiveProviderId();
+  const twin = translateModelId(value, provider);
+  if (twin) {
+    return match(twin);
+  }
+  const alias = /^(nebius|aisa)-(.+)$/.exec(value);
+  return alias && alias[1] !== provider ? match(`${provider}-${alias[2]}`) : undefined;
+}
+
+/**
+ * A sentence for the "unsupported model" errors when the model exists on
+ * another provider, naming the nearest model on the active one. Empty when
+ * there is nothing useful to say.
+ */
+export function otherProviderHint(value: string): string {
+  const provider = getActiveProviderId();
+  const elsewhere = (Object.keys(catalogs) as ProviderId[]).find(
+    (other) => other !== provider && catalogs[other].byId.has(value),
+  );
+  if (!elsewhere) {
+    return "";
+  }
+  const nearest = nearestModelOn(value, provider);
+  return ` "${value}" is served by ${PROVIDERS[elsewhere].label}, not ${PROVIDERS[provider].label}.${
+    nearest ? ` The nearest model here is ${nearest}.` : ""
+  }`;
 }
 
 /**
