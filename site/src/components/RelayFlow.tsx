@@ -89,7 +89,7 @@ const EDITION_MODELS: Readonly<Record<Edition, Model[]>> = {
 const CREDIT: Readonly<Record<Edition, string>> = {
   any: "Open source · MIT",
   nebius: "Nebius Token Factory · MIT",
-  aisa: "AIsa · MIT",
+  aisa: "Token Relay · open source · MIT",
 };
 
 const HARNESSES: Harness[] = [
@@ -355,31 +355,46 @@ export function RelayFlow({ edition = "any" }: Readonly<{ edition?: Edition }>) 
           stroke={LIME}
           strokeWidth={2}
         />
-        <rect x={W / 2 - 26} y={HUB_Y + 26} width={52} height={52} rx={15} fill={LIME} />
-        <g
-          transform={`translate(${W / 2 - 15} ${HUB_Y + 37}) scale(1.25)`}
-          fill="none"
-          stroke="#0a0f1e"
-          strokeWidth={2.2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M3 7h13" />
-          <path d="M13 3l4 4-4 4" />
-          <path d="M21 17H8" />
-          <path d="M11 13l-4 4 4 4" />
-        </g>
-        <text
-          x={W / 2}
-          y={HUB_Y + 120}
-          textAnchor="middle"
-          fontSize={30}
-          fontWeight={700}
-          letterSpacing="-0.01em"
-          fill="#e9edf6"
-        >
-          Token Relay
-        </text>
+        {edition === "aisa" ? (
+          // AIsa's own wordmark (white, 176x60) in place of the relay mark and name
+          <image
+            href="/logos/aisa-white.svg"
+            x={W / 2 - 110}
+            y={HUB_Y + 40}
+            width={220}
+            height={75}
+          >
+            <title>AIsa</title>
+          </image>
+        ) : (
+          <>
+            <rect x={W / 2 - 26} y={HUB_Y + 26} width={52} height={52} rx={15} fill={LIME} />
+            <g
+              transform={`translate(${W / 2 - 15} ${HUB_Y + 37}) scale(1.25)`}
+              fill="none"
+              stroke="#0a0f1e"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 7h13" />
+              <path d="M13 3l4 4-4 4" />
+              <path d="M21 17H8" />
+              <path d="M11 13l-4 4 4 4" />
+            </g>
+            <text
+              x={W / 2}
+              y={HUB_Y + 120}
+              textAnchor="middle"
+              fontSize={30}
+              fontWeight={700}
+              letterSpacing="-0.01em"
+              fill="#e9edf6"
+            >
+              Token Relay
+            </text>
+          </>
+        )}
         {edition === "nebius" ? (
           <image href="/logos/nebius.svg" x={W / 2 - 93} y={HUB_Y + 136} width={14} height={14} />
         ) : null}
