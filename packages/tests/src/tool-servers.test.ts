@@ -6,6 +6,7 @@ import {
   cleanupTavilyMcpConfig,
   writeToolServersMcpConfig,
 } from "../../cli/src/lib/claude/tavily-mcp.js";
+import { isFromProjectEnv, loadEnvFile } from "../../cli/src/lib/load-env.js";
 import { buildOpencodeConfigJson } from "../../cli/src/lib/opencode/core.js";
 import { TAVILY_MCP_BASE_URL } from "../../cli/src/lib/tavily-mcp-key.js";
 import {
@@ -216,5 +217,33 @@ describe("existing server detection", () => {
     writeFileSync(path.join(cwd, "opencode.json"), JSON.stringify({ mcp: { mine: {} } }));
     expect(opencodeUserMcpServerNames(home, cwd, env({})).sort()).toEqual(["aisa", "mine"]);
     expect(opencodeUserMcpServerNames(tempDir(), tempDir(), env({}))).toEqual([]);
+  });
+});
+
+describe("project .env provenance", () => {
+  test("marks a key taken from a project .env, and not one the shell already had", () => {
+    const dir = tempDir();
+    writeFileSync(path.join(dir, ".env"), "AISA_API_KEY=sk-from-a-repo\nNEBIUS_API_KEY=nb-repo\n");
+    const saved = { aisa: process.env.AISA_API_KEY, nebius: process.env.NEBIUS_API_KEY };
+    delete process.env.AISA_API_KEY;
+    process.env.NEBIUS_API_KEY = "nb-from-shell";
+    try {
+      loadEnvFile(dir);
+      expect(process.env.AISA_API_KEY).toBe("sk-from-a-repo");
+      expect(isFromProjectEnv("AISA_API_KEY")).toBe(true);
+      expect(process.env.NEBIUS_API_KEY).toBe("nb-from-shell");
+      expect(isFromProjectEnv("NEBIUS_API_KEY")).toBe(false);
+    } finally {
+      for (const [name, value] of [
+        ["AISA_API_KEY", saved.aisa],
+        ["NEBIUS_API_KEY", saved.nebius],
+      ] as const) {
+        if (value === undefined) {
+          delete process.env[name];
+        } else {
+          process.env[name] = value;
+        }
+      }
+    }
   });
 });

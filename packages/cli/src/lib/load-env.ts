@@ -3,6 +3,18 @@ import path from "node:path";
 
 const LOADABLE_ENV_KEYS = new Set(["NEBIUS_API_KEY", "AISA_API_KEY"]);
 
+/** Keys this process took from a project .env rather than the user's shell. */
+const projectEnvKeys = new Set<string>();
+
+/**
+ * True when the variable's value came from a project .env file. Such a value
+ * was chosen by the repository, not the user, so it must not be saved as the
+ * user's own key without asking.
+ */
+export function isFromProjectEnv(key: string): boolean {
+  return projectEnvKeys.has(key);
+}
+
 /**
  * Loads a .env file into process.env, without pulling in a dotenv dependency.
  * Only sets values for keys that are not already present in the environment -
@@ -27,6 +39,7 @@ export function loadEnvFile(startDir = process.cwd()): void {
     }
     if (process.env[entry.key] === undefined) {
       process.env[entry.key] = entry.value;
+      projectEnvKeys.add(entry.key);
     }
   }
 }
