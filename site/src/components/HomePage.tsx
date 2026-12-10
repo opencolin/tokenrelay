@@ -568,16 +568,17 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
               stays inside the viewport), full-size with overhang on wide */}
           <HeroRobot className="pointer-events-none absolute top-12 right-0 left-0 -z-10 mx-auto h-[220px] w-[190px] opacity-55 min-[1000px]:top-[170px] min-[1000px]:left-auto min-[1000px]:mx-0 min-[1000px]:h-[225px] min-[1000px]:w-[180px] min-[1000px]:opacity-100 min-[1200px]:top-[190px] min-[1200px]:right-[-48px] min-[1200px]:h-[300px] min-[1200px]:w-[240px]" />
 
-          <h1 className="mx-auto max-w-[860px] text-balance text-[clamp(36px,6.4vw,60px)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink">
-            {/* three centered lines: model, "for", agent. Every name is laid
-                out invisibly in the same cell so each line keeps the widest
-                one's width and nothing below it moves */}
+          <h1 className="mx-auto flex max-w-[860px] flex-col items-center text-[clamp(36px,6.4vw,60px)] font-semibold leading-[1.04] tracking-[-0.02em] text-ink min-[1000px]:max-w-none min-[1000px]:flex-row min-[1000px]:justify-center min-[1000px]:gap-x-[0.28em] min-[1000px]:whitespace-nowrap">
+            {/* one line on wide windows; below 1000px three centered lines:
+                model, "for", agent. When stacked, every name is laid out
+                invisibly in the same cell so each line keeps the widest one's
+                width */}
             <span className="grid justify-items-center whitespace-nowrap">
               {heroModels.map((name) => (
                 <span
                   key={`ghost-${name}`}
                   aria-hidden="true"
-                  className="invisible col-start-1 row-start-1"
+                  className="invisible col-start-1 row-start-1 min-[1000px]:hidden"
                 >
                   {name}
                 </span>
@@ -593,13 +594,13 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
                 <span className="relative">{heroModels[heroModelIndex]}</span>
               </span>
             </span>
-            <span className="block">for</span>
+            <span>for</span>
             <span className="grid justify-items-center whitespace-nowrap">
               {heroAgents.map((a) => (
                 <span
                   key={`ghost-${a.name}`}
                   aria-hidden="true"
-                  className="invisible col-start-1 row-start-1"
+                  className="invisible col-start-1 row-start-1 min-[1000px]:hidden"
                 >
                   <HeroAgentLabel agent={a} />
                 </span>
