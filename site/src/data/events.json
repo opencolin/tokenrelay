@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:29:45.503Z",
+  "updatedAt": "2026-12-10T09:29:40.933Z",
   "sources": [
     {
       "id": "nebius",
@@ -179,7 +179,7 @@
       "time": "10:00 AM GMT",
       "location": "London, United Kingdom",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/os/c12c0ded-bae8-4e36-a1df-cda0f5761b1d.jpg",
+      "image": "https://images.lumacdn.com/uploads/ah/eb1b15c0-de81-413d-9dad-b2c5373ce94a.jpg",
       "host": "MERRY SHIPMAS 🎄",
       "lat": 51.5,
       "lon": -0.2,
@@ -196,9 +196,12 @@
       "day": "2026-12-12",
       "endDay": "2026-12-12",
       "time": "12:00 PM EST",
+      "location": "New York, NY",
       "online": false,
       "image": "https://images.lumacdn.com/api-uploads/2e/8a9943c9-37a6-4d54-a033-420cdfbb5c66.png",
       "host": "Claude Community Events",
+      "lat": 40.8,
+      "lon": -74,
       "sources": [
         "tavily"
       ]
@@ -365,7 +368,7 @@
       "endDay": "2026-12-19",
       "time": "10:00 AM PST",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/fu/40f345d9-792e-49c2-a686-17f3063e357b.jpg",
+      "image": "https://images.lumacdn.com/uploads/8b/a30c6d5e-0295-4e4e-b6df-99690e9689cf.jpg",
       "host": "MERRY SHIPMAS 🎄",
       "sources": [
         "nebius-community"
@@ -382,7 +385,7 @@
       "time": "10:00 AM PST",
       "location": "San Francisco, CA",
       "online": false,
-      "image": "https://images.lumacdn.com/api-uploads/kj/ffa11ad6-3a90-489b-86ae-0fbdef0956b4.png",
+      "image": "https://images.lumacdn.com/uploads/db/49300768-4e7f-465f-bbf5-8675b50fde9b.jpg",
       "host": "MERRY SHIPMAS 🎄",
       "lat": 37.8,
       "lon": -122.4,
@@ -415,7 +418,7 @@
       "time": "6:00 PM EST",
       "location": "Brooklyn, NY",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/zr/1a50e93b-aadd-4eb9-8a8c-657342c5becb.jpg",
+      "image": "https://images.lumacdn.com/uploads/uw/39825db8-b3a2-4fd7-999c-feb28b1934c9.jpg",
       "host": "MERRY SHIPMAS 🎄",
       "lat": 40.7,
       "lon": -73.9,
@@ -481,10 +484,10 @@
       "id": "luma:evt-CsdVnuCiSDSYdXS",
       "title": "/goal-cup: The Championship of Prompting",
       "url": "https://luma.com/pykrqpf1",
-      "start": "2027-01-22T00:00:00.000Z",
-      "end": "2027-01-23T01:00:00.000Z",
-      "day": "2027-01-22",
-      "endDay": "2027-01-23",
+      "start": "2027-01-23T00:00:00.000Z",
+      "end": "2027-01-24T00:00:00.000Z",
+      "day": "2027-01-23",
+      "endDay": "2027-01-24",
       "time": "12:00 AM UTC",
       "online": false,
       "image": "https://images.lumacdn.com/uploads/uo/840e7207-4b25-4a96-831d-a16e39e4eeec.png",

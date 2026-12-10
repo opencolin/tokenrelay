@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T23:07:02.375Z",
+  "updatedAt": "2026-12-10T09:29:42.305Z",
   "sources": [
     {
       "id": "buildweek",
@@ -14,474 +14,6 @@
   ],
   "events": [
     {
-      "id": "buildweek:2526efeb8ac9959a",
-      "title": "[SF] AI Builder Tour with Bluehost",
-      "url": "https://www.meetup.com/artificial-intelligence-deep-learning/events/317572949/",
-      "start": "2026-12-09T17:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "9:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Demo day",
-      "topics": ["AI", "Engineering"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:68e1fae8a11618bd",
-      "title": "Next Version: AI For Boring Industries",
-      "url": "https://luma.com/ncdde41v",
-      "start": "2026-12-09T17:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "9:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Li Jiang",
-      "type": "Hackathon",
-      "topics": ["AI", "B2B"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:c8be711d74958f4c",
-      "title": "AI INFRA SUMMIT 6",
-      "url": "https://www.meetup.com/silicon-valley-startup-idea-to-ipo/events/317106556/",
-      "start": "2026-12-09T17:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "9:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": ["AI", "Infrastructure"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:bcf847af27a93843",
-      "title": "CoffeeRun with AgentRun at Corgi Cafe",
-      "url": "https://luma.com/grepai-yp91",
-      "start": "2026-12-09T18:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "10:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Jucely Marie Rivera, AJ Asver, Miguel Rios Berrios",
-      "type": "Talk",
-      "topics": ["AI", "Other"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:32a5302438c9b65b",
-      "title": "AI robotics open house at Intrinsic",
-      "url": "https://luma.com/mr8j7lpk",
-      "start": "2026-12-09T23:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "3:00 PM PT",
-      "location": "Mountain View",
-      "online": false,
-      "host": "Vivek Srivatsa",
-      "type": "Talk",
-      "topics": ["AI", "Hardware", "Deep Tech"],
-      "lat": 37.4,
-      "lon": -122.1,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:cbfb6523580cd1df",
-      "title": "Anthropic x Sim Hackathon",
-      "url": "https://luma.com/wkbxlawk",
-      "start": "2026-12-10T00:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "4:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Andrew Caslow, Emir Karabeg",
-      "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:d63c1f4cd4c42044",
-      "title": "Design Chat with John Bai, SpaceXSI",
-      "url": "https://luma.com/john-bai-spc",
-      "start": "2026-12-10T00:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "4:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "South Park Commons, Soleio",
-      "type": "Talk",
-      "topics": ["Engineering", "Other"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:007fbc50c8cf6f9d",
-      "title": "SF Tech Holiday Party: AI, Physical AI, Robotics--Angel Launch Partner",
-      "url": "https://luma.com/angellaunchdec9",
-      "start": "2026-12-10T01:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Zahava Stroud, Preethy Padmanabhan",
-      "type": "Social",
-      "topics": ["AI", "Hardware"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:96a1ab63bb3c90d5",
-      "title": "Llama Lounge 28: The AI Startup Event Series @ Adobe SF",
-      "url": "https://luma.com/llamalounge28",
-      "start": "2026-12-10T01:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Jeremiah Owyang",
-      "type": "Demo day",
-      "topics": ["AI", "Fundraising / Investing"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:aabeef4e02e07c22",
-      "title": "WorkOS Agent Night - The Holiday Special",
-      "url": "https://luma.com/agent-night-2026",
-      "start": "2026-12-10T01:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "WorkOS, Michael Grinich",
-      "type": "Social",
-      "topics": ["AI", "B2B"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:0ddb1dc113925891",
-      "title": "AI x Bio Pitch Contest",
-      "url": "https://luma.com/dec9thaixbiopitch",
-      "start": "2026-12-10T01:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Bonneville Labs, Ash Kumra, AWS Builder Loft",
-      "type": "Demo day",
-      "topics": ["AI", "Healthcare / Healthtech", "Deep Tech"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:5f01458bf44bc8d9",
-      "title": "AI Vanguard Collective 2026 Q4 Event - AI vs. AI in Cybersecurity: Are We Doomed?",
-      "url": "https://luma.com/3klwxk2f",
-      "start": "2026-12-10T01:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:30 PM PT",
-      "location": "San Mateo",
-      "online": false,
-      "host": "Andrew Dong, Annie Gherini",
-      "type": "Demo day",
-      "topics": ["AI", "Cybersecurity"],
-      "lat": 37.6,
-      "lon": -122.3,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:79cd800155caeb04",
-      "title": "AI x Hardware Engineering Dinner",
-      "url": "https://luma.com/4u4zole3",
-      "start": "2026-12-10T01:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:30 PM PT",
-      "location": "Mountain View",
-      "online": false,
-      "host": "Ceylin Yenier, Burak Yenier | Scaling AI x Physics",
-      "type": "Demo day",
-      "topics": ["AI", "Hardware", "Engineering"],
-      "lat": 37.4,
-      "lon": -122.1,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:cbf21101078b2195",
-      "title": "When Agents Spend | Zof Agent Control Series",
-      "url": "https://luma.com/l0l2y0e9",
-      "start": "2026-12-10T01:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "5:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Kevin, Zof",
-      "type": "Talk",
-      "topics": ["AI", "Fintech"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:04f823841c71d427",
-      "title": "Codex Community Hack Night — Video Generation Jam",
-      "url": "https://luma.com/video-generation-jam-with-codex-1",
-      "start": "2026-12-10T02:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Cathy, Adam Chan, HackerSquad",
-      "type": "Demo day",
-      "topics": ["AI", "Engineering"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:4b5a5d5b9ae9a876",
-      "title": "AI Tinkerers San Jose _ Demo Night · Dec. 09 🛠🤖",
-      "url": "https://san-jose.aitinkerers.org/p/ai-tinkerers-san-jose-monthly-meetup-dec-09",
-      "start": "2026-12-10T02:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:00 PM PT",
-      "location": "San Jose",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Demo day",
-      "topics": ["AI", "Engineering"],
-      "lat": 37.3,
-      "lon": -121.9,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:63a55a6144abf669",
-      "title": "Hardware Pitch Night @ Studio 45",
-      "url": "https://luma.com/a18ttyex",
-      "start": "2026-12-10T02:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Nate Padgett",
-      "type": "Demo day",
-      "topics": ["Hardware", "Fundraising / Investing"],
-      "lat": 37.7,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:87ea0d71ee48b382",
-      "title": "vLLM x AMD Meetup: Agentic Inference",
-      "url": "https://luma.com/vllm-r0zt",
-      "start": "2026-12-10T02:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Matt D, Chuan Li",
-      "type": "Talk",
-      "topics": ["AI", "Infrastructure", "Hardware"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:dc04fa87f7edff63",
-      "title": "Founders Dinner Club: San Francisco Chapter Launch!!",
-      "url": "https://luma.com/khi4l4mn",
-      "start": "2026-12-10T02:15:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:15 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Jacklyn",
-      "type": "Talk",
-      "topics": ["Other"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:119b9f77875ad864",
-      "title": "How to build products agents want?",
-      "url": "https://luma.com/zfo2h3w6",
-      "start": "2026-12-10T02:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Lisa Akselrod, TinyFish, Sahar Mor (Bond AI)",
-      "type": "Talk",
-      "topics": ["AI", "Engineering"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:147bd94fe490e892",
-      "title": "December 9th SF Python @ Sentry",
-      "url": "https://www.meetup.com/sfpython/events/317545400/",
-      "start": "2026-12-10T02:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": ["Engineering"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:278e111f92d84904",
-      "title": "AI for Education Demo Night @ Antler",
-      "url": "https://luma.com/n69oqvs8",
-      "start": "2026-12-10T02:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Michael Raspuzzi, Dylan Holland",
-      "type": "Demo day",
-      "topics": ["AI", "B2C / Consumer"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:a92aacb469a4fc9d",
-      "title": "Dinner & Demo Night - Physical AI",
-      "url": "https://luma.com/k17yeg7d",
-      "start": "2026-12-10T02:30:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "6:30 PM PT",
-      "location": "San Jose",
-      "online": false,
-      "host": "Asem",
-      "type": "Demo day",
-      "topics": ["AI", "Hardware"],
-      "lat": 37.4,
-      "lon": -121.9,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:0b5d0379c3be4d0a",
-      "title": "dorkbot @ TIAT !!! with talks from Ken Goldberg, Scott Snibbe, and Ahna Girshick",
-      "url": "https://luma.com/dorkbot",
-      "start": "2026-12-10T03:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "ash, Karen Marcello",
-      "type": "Demo day",
-      "topics": ["Media / Entertainment", "Deep Tech"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:a1821c3bf6398bc5",
-      "title": "🧙🏼Build & Chill Project Jam🧙🏾♂:Bring Your Project, Ideas, or Advice🧙🏻♂",
-      "url": "https://www.meetup.com/hackerdojo/events/317167091/",
-      "start": "2026-12-10T03:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "7:00 PM PT",
-      "location": "Santa Clara",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": ["Engineering"],
-      "lat": 37.4,
-      "lon": -122,
-      "sources": ["buildweek"]
-    },
-    {
-      "id": "buildweek:c429204d9793ef88",
-      "title": "Assistant Benchmark Presents: Agent Wars",
-      "url": "https://luma.com/hz1hopu7",
-      "start": "2026-12-10T03:00:00.000Z",
-      "end": "2026-12-10T07:59:00.000Z",
-      "day": "2026-12-09",
-      "endDay": "2026-12-09",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "David Pawlan, Brittney Le Roy",
-      "type": "Talk",
-      "topics": ["AI"],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": ["buildweek"]
-    },
-    {
       "id": "buildweek:91586b6df95509c3",
       "title": "Built for ChatGPT Hackathon",
       "url": "https://cerebralvalley.ai/e/openai-built-for-chatgpt-sf-hackathon",
@@ -494,10 +26,15 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:a6eb5979b47b77da",
@@ -512,10 +49,15 @@
       "online": false,
       "host": "Irsa Amerian",
       "type": "Talk",
-      "topics": ["Fundraising / Investing", "International / Expansion"],
+      "topics": [
+        "Fundraising / Investing",
+        "International / Expansion"
+      ],
       "lat": 37.4,
       "lon": -122.2,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:598432708943d896",
@@ -530,10 +72,14 @@
       "online": false,
       "host": "Richelle Stewart, Nancy Chen",
       "type": "Social",
-      "topics": ["Other"],
+      "topics": [
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:af62af0cc3370d55",
@@ -548,10 +94,16 @@
       "online": false,
       "host": "Sai Prameela Konduru, Kiran Gollu, Sahar Mor (Bond AI)",
       "type": "Talk",
-      "topics": ["AI", "Infrastructure", "Engineering"],
+      "topics": [
+        "AI",
+        "Infrastructure",
+        "Engineering"
+      ],
       "lat": 37.4,
       "lon": -121.9,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:57b83d90dee58f0a",
@@ -566,10 +118,15 @@
       "online": false,
       "host": "Agent37, Amarachi Amaechi, Adam ODonnell",
       "type": "Demo day",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:b7eae6d88c4c5428",
@@ -584,10 +141,15 @@
       "online": false,
       "host": "VentureBeat",
       "type": "Talk",
-      "topics": ["AI", "Infrastructure"],
+      "topics": [
+        "AI",
+        "Infrastructure"
+      ],
       "lat": 37.5,
       "lon": -122.2,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:9f22ba69abce769a",
@@ -602,10 +164,15 @@
       "online": false,
       "host": "Mercedes Bent, Cofounder Premise, Vanessa Larco - Co-founder at Premise",
       "type": "Talk",
-      "topics": ["AI", "Deep Tech"],
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3a00d1961a88b994",
@@ -620,10 +187,15 @@
       "online": false,
       "host": "[SF] HackerSquad",
       "type": "Demo day",
-      "topics": ["Engineering", "Infrastructure"],
+      "topics": [
+        "Engineering",
+        "Infrastructure"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:469d8bc353c95e31",
@@ -638,10 +210,15 @@
       "online": false,
       "host": "Sachi, Rhishi Pethe, Walt Duflock",
       "type": "Social",
-      "topics": ["Climate", "Other"],
+      "topics": [
+        "Climate",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.3,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:7053b6fd9c216b05",
@@ -656,10 +233,15 @@
       "online": false,
       "host": "Josh Alphonse, Melissa Herrera, Temporal Team",
       "type": "Social",
-      "topics": ["AI", "Other"],
+      "topics": [
+        "AI",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:d39a178aa6eab4cd",
@@ -674,10 +256,15 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["AI", "B2B"],
+      "topics": [
+        "AI",
+        "B2B"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:d78b40ebff0c9c80",
@@ -692,10 +279,15 @@
       "online": false,
       "host": "Tomas Pozo, Founders Cafe",
       "type": "Talk",
-      "topics": ["Engineering", "Infrastructure"],
+      "topics": [
+        "Engineering",
+        "Infrastructure"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:0abdeafa8dc1ff05",
@@ -710,10 +302,15 @@
       "online": false,
       "host": "Emile Geeraert, Juliette Ast, Hexa",
       "type": "Demo day",
-      "topics": ["AI", "Deep Tech"],
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:18865e475d85caad",
@@ -728,10 +325,16 @@
       "online": false,
       "host": "Lukas Ziegler, moritz heim, Will Zimmerman",
       "type": "Demo day",
-      "topics": ["AI", "Hardware", "Deep Tech"],
+      "topics": [
+        "AI",
+        "Hardware",
+        "Deep Tech"
+      ],
       "lat": 37.8,
       "lon": -122.3,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:21ed1a9620762021",
@@ -746,10 +349,15 @@
       "online": false,
       "host": "Vizcom, NewDealDesign",
       "type": "Talk",
-      "topics": ["AI", "Other"],
+      "topics": [
+        "AI",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3f794e9583d02768",
@@ -764,10 +372,15 @@
       "online": false,
       "host": "AI Valley, Courtney Ko, Sahar Mor (Bond AI)",
       "type": "Demo day",
-      "topics": ["Women-focused", "Fundraising / Investing"],
+      "topics": [
+        "Women-focused",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:97fef598a22746cc",
@@ -782,10 +395,14 @@
       "online": false,
       "host": "TatianaSF com",
       "type": "Demo day",
-      "topics": ["Fundraising / Investing"],
+      "topics": [
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3832a78cddc081f0",
@@ -800,10 +417,14 @@
       "online": false,
       "host": "Nate Padgett, Michael Raspuzzi, Miguel A Villafuerte",
       "type": "Social",
-      "topics": ["Hardware"],
+      "topics": [
+        "Hardware"
+      ],
       "lat": 37.7,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:91c84d2766475ad1",
@@ -818,10 +439,15 @@
       "online": false,
       "host": "Christian Karren, Scott Bourke, Devin",
       "type": "Talk",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.5,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:ecdbb78eaf90629f",
@@ -836,10 +462,14 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["Engineering"],
+      "topics": [
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:86aa33ffa03aae51",
@@ -854,10 +484,15 @@
       "online": false,
       "host": "Claude Community",
       "type": "Talk",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:ad536a0cf25edbbb",
@@ -872,10 +507,14 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["Other"],
+      "topics": [
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:376bd98c01f50763",
@@ -890,8 +529,13 @@
       "online": false,
       "host": "HackerSquad, Diagrid",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
-      "sources": ["buildweek"]
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:490031cfba4e8910",
@@ -906,10 +550,15 @@
       "online": false,
       "host": "Donna Te, Tim He (Flex), Sarina",
       "type": "Talk",
-      "topics": ["Fundraising / Investing", "GTM"],
+      "topics": [
+        "Fundraising / Investing",
+        "GTM"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:814bf33591d29d0d",
@@ -924,10 +573,15 @@
       "online": false,
       "host": "MotherDuck, LanceDB, Sail Research",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:22ae0f067aeb69cd",
@@ -942,10 +596,15 @@
       "online": false,
       "host": "Melody Yang, Lily Yang, Adrika Guha",
       "type": "Talk",
-      "topics": ["B2B", "SaaS"],
+      "topics": [
+        "B2B",
+        "SaaS"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:c92e3f5a02fc0d7f",
@@ -960,10 +619,15 @@
       "online": false,
       "host": "Laurie Sartain",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:5da31fa643e0d99e",
@@ -978,10 +642,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "GTM"],
+      "topics": [
+        "AI",
+        "GTM"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:a1ac8469b0d41850",
@@ -996,10 +665,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:548794a17394914f",
@@ -1014,10 +688,15 @@
       "online": false,
       "host": "NERDCONF, Sahar Mor (Bond AI), Nebius Developer Community",
       "type": "Social",
-      "topics": ["Engineering", "Other"],
+      "topics": [
+        "Engineering",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:ffcc59b88f5a792a",
@@ -1032,10 +711,15 @@
       "online": false,
       "host": "Juliana C, C K, Div Garg",
       "type": "Talk",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:33fe69519fce6934",
@@ -1050,10 +734,16 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering", "B2C / Consumer"],
+      "topics": [
+        "AI",
+        "Engineering",
+        "B2C / Consumer"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:8ab721ec3c280f73",
@@ -1068,10 +758,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "Deep Tech"],
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3eb5f023c7619bed",
@@ -1086,10 +781,15 @@
       "online": false,
       "host": "Vercel Events, Factory Events",
       "type": "Hackathon",
-      "topics": ["Engineering", "AI"],
+      "topics": [
+        "Engineering",
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:8029e6134f735e9c",
@@ -1104,10 +804,15 @@
       "online": false,
       "host": "NODE",
       "type": "Talk",
-      "topics": ["Media / Entertainment", "AI"],
+      "topics": [
+        "Media / Entertainment",
+        "AI"
+      ],
       "lat": 37.4,
       "lon": -122.2,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:033bee2df45590e2",
@@ -1122,10 +827,15 @@
       "online": false,
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
-      "topics": ["AI", "Fundraising / Investing"],
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:f0bbb175c42b65eb",
@@ -1140,10 +850,14 @@
       "online": false,
       "host": "Yujian Tang",
       "type": "Talk",
-      "topics": ["AI"],
+      "topics": [
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:53ec95eb5104d5c9",
@@ -1158,10 +872,14 @@
       "online": false,
       "host": "WorkOS",
       "type": "Social",
-      "topics": ["Media / Entertainment"],
+      "topics": [
+        "Media / Entertainment"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:e56307fe9b90703f",
@@ -1176,10 +894,15 @@
       "online": false,
       "host": "Arushi Jain, Cris Dobbins",
       "type": "Social",
-      "topics": ["Engineering", "Other"],
+      "topics": [
+        "Engineering",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:baa1239ebb6defbc",
@@ -1194,10 +917,16 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Demo day",
-      "topics": ["Women-focused", "Fintech", "AI"],
+      "topics": [
+        "Women-focused",
+        "Fintech",
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:53e3b4bbe834a5ae",
@@ -1212,10 +941,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:8672812fce7c601d",
@@ -1230,10 +964,15 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["AI", "Healthcare / Healthtech"],
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech"
+      ],
       "lat": 37.7,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:0921557c97a1f9df",
@@ -1248,10 +987,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "GTM"],
+      "topics": [
+        "AI",
+        "GTM"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:2da2a41ddcbf44e1",
@@ -1266,10 +1010,15 @@
       "online": false,
       "host": "Daytona, FounderCoHo",
       "type": "Talk",
-      "topics": ["AI", "Deep Tech"],
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
       "lat": 37.4,
       "lon": -122.2,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:93d79693f6954a7d",
@@ -1284,10 +1033,15 @@
       "online": false,
       "host": "Sherwood Callaway",
       "type": "Talk",
-      "topics": ["Engineering", "AI"],
+      "topics": [
+        "Engineering",
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:0647e3b8119f90ec",
@@ -1302,10 +1056,16 @@
       "online": false,
       "host": "dana, Revati Naik, Naomi Carrigan",
       "type": "Talk",
-      "topics": ["Women-focused", "Hardware", "AI"],
+      "topics": [
+        "Women-focused",
+        "Hardware",
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:788f105d69b247d2",
@@ -1320,10 +1080,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["Hardware", "Engineering"],
+      "topics": [
+        "Hardware",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.3,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:00ab724203f082ee",
@@ -1338,10 +1103,15 @@
       "online": false,
       "host": "Google Antigravity",
       "type": "Talk",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:9d1faa197a3e96ab",
@@ -1356,10 +1126,15 @@
       "online": false,
       "host": "Raj Badarinath, Sarina, Vidya Narayanan",
       "type": "Talk",
-      "topics": ["GTM", "Fundraising / Investing"],
+      "topics": [
+        "GTM",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:c1b381ff01be252d",
@@ -1374,10 +1149,15 @@
       "online": false,
       "host": "Drew Breunig",
       "type": "Talk",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:2e1b854857573bdb",
@@ -1392,10 +1172,15 @@
       "online": false,
       "host": "dana, Naomi Carrigan, Sahar Mor (Bond AI)",
       "type": "Social",
-      "topics": ["AI", "Other"],
+      "topics": [
+        "AI",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:b4781079bb33d0d9",
@@ -1410,10 +1195,15 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["AI", "Other"],
+      "topics": [
+        "AI",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:d73985e01430b132",
@@ -1428,10 +1218,14 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Demo day",
-      "topics": ["Fundraising / Investing"],
+      "topics": [
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:eee6688b711ab4cc",
@@ -1446,10 +1240,15 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["B2B", "Fundraising / Investing"],
+      "topics": [
+        "B2B",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:255ea437769f588d",
@@ -1464,10 +1263,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:16013d5afc0466ce",
@@ -1482,10 +1286,16 @@
       "online": false,
       "host": "Shreya, Adam ODonnell, Graham Hunter",
       "type": "Demo day",
-      "topics": ["Engineering", "GTM", "B2B"],
+      "topics": [
+        "Engineering",
+        "GTM",
+        "B2B"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:6b3e69d46aae8a37",
@@ -1500,10 +1310,15 @@
       "online": false,
       "host": "Together AI",
       "type": "Social",
-      "topics": ["Media / Entertainment", "AI"],
+      "topics": [
+        "Media / Entertainment",
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:d75639a4b8b1aae2",
@@ -1518,10 +1333,15 @@
       "online": false,
       "host": "Niural AI",
       "type": "Talk",
-      "topics": ["Media / Entertainment", "Other"],
+      "topics": [
+        "Media / Entertainment",
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3f71c837722bea17",
@@ -1536,10 +1356,15 @@
       "online": false,
       "host": "Finch ai, Fetch.ai Innovation Lab, Xiao",
       "type": "Hackathon",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:71b9284c4297c4ca",
@@ -1554,10 +1379,16 @@
       "online": false,
       "host": "Boxin Jiang, Silicon Valley AI Hub, LMSYS Org",
       "type": "Talk",
-      "topics": ["AI", "Infrastructure", "Engineering"],
+      "topics": [
+        "AI",
+        "Infrastructure",
+        "Engineering"
+      ],
       "lat": 37.5,
       "lon": -122.2,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:4fae7b394150ee7b",
@@ -1572,10 +1403,14 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["Other"],
+      "topics": [
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.3,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:8b6784259ac1c951",
@@ -1590,10 +1425,14 @@
       "online": false,
       "host": "Denis Belyavsky, Alena Beliauskaya",
       "type": "Social",
-      "topics": ["Other"],
+      "topics": [
+        "Other"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:2a6ff275bf2a1f82",
@@ -1608,10 +1447,15 @@
       "online": false,
       "host": "Sahin Boydas",
       "type": "Demo day",
-      "topics": ["AI", "Engineering"],
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
       "lat": 37.7,
       "lon": -122.5,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:9ae9d2c45e68b83f",
@@ -1626,10 +1470,14 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": ["AI"],
+      "topics": [
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:2612d22c79c00db9",
@@ -1644,10 +1492,15 @@
       "online": false,
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
-      "topics": ["AI", "Fundraising / Investing"],
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:81115f494b4319a7",
@@ -1662,10 +1515,15 @@
       "online": false,
       "host": "HackList SF",
       "type": "Hackathon",
-      "topics": ["Hardware", "Engineering"],
+      "topics": [
+        "Hardware",
+        "Engineering"
+      ],
       "lat": 37.8,
       "lon": -122.3,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:92ab8f4313ac3b70",
@@ -1679,8 +1537,12 @@
       "online": false,
       "host": "Ascent Valley",
       "type": "Demo day",
-      "topics": ["Fundraising / Investing"],
-      "sources": ["buildweek"]
+      "topics": [
+        "Fundraising / Investing"
+      ],
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:3236e4311986dceb",
@@ -1695,8 +1557,12 @@
       "online": false,
       "host": "Startup Ascent",
       "type": "Social",
-      "topics": ["Other"],
-      "sources": ["buildweek"]
+      "topics": [
+        "Other"
+      ],
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:6deacdf51fd69e56",
@@ -1711,8 +1577,12 @@
       "online": false,
       "host": "Ascent Valley",
       "type": "Demo day",
-      "topics": ["Fundraising / Investing"],
-      "sources": ["buildweek"]
+      "topics": [
+        "Fundraising / Investing"
+      ],
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:57ad2fa8b48ac656",
@@ -1727,10 +1597,15 @@
       "online": false,
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
-      "topics": ["AI", "Fundraising / Investing"],
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     },
     {
       "id": "buildweek:6dea3d942360918d",
@@ -1745,10 +1620,14 @@
       "online": false,
       "host": "aicollective.com",
       "type": "Social",
-      "topics": ["AI"],
+      "topics": [
+        "AI"
+      ],
       "lat": 37.8,
       "lon": -122.4,
-      "sources": ["buildweek"]
+      "sources": [
+        "buildweek"
+      ]
     }
   ]
 }
