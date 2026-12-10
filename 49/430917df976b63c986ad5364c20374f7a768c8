@@ -1,0 +1,29 @@
+README.md
+  s_4b33e53a9a3455::t_f8eefaf3383f2d 172-173
+packages/cli/src/bin/tokenrelay.ts
+  s_4b33e53a9a3455::t_1f6d071200bba6 217,357-363
+packages/cli/src/lib/aisa-mcp-client.ts
+  s_4b33e53a9a3455::t_2d69122cd00530 1-161
+packages/cli/src/lib/commands/global.ts
+  s_4b33e53a9a3455::t_3cf8677ba4e766 65
+packages/cli/src/lib/commands/tools.ts
+  s_4b33e53a9a3455::t_caba938ec5ff9a 1-272
+packages/tests/src/tools-command.test.ts
+  s_4b33e53a9a3455::t_9f8269c6b88750 1-268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "49430917df976b63c986ad5364c20374f7a768c8",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
