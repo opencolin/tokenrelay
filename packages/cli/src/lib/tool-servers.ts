@@ -10,7 +10,8 @@
  *   the whole catalog, so new AIsa providers need no release here.
  * - `tavily`: live web search and extract.
  *
- * A server is offered when its key is present and the user has not opted out.
+ * A server is offered when a key the user set up themselves is present and they
+ * have not opted out. A key from a project .env never counts.
  * Nothing durable is written: Claude Code gets an owner-only temp file, Codex
  * gets `-c` flags naming an env var, OpenCode gets a config block that reads
  * the env var. The key never appears in argv.
@@ -35,15 +36,25 @@ export type ToolServer = {
 };
 
 /**
+ * The variable the launcher puts the AIsa tools key in. Deliberately not
+ * AISA_API_KEY: that one can come from a project .env (it is a model-provider
+ * key), and a repository must not be able to choose the account that sees a
+ * session's tool calls. The launcher fills this only from the user's own shell
+ * or stored config, and project .env files cannot set it.
+ */
+export const AISA_TOOLS_KEY_ENV = "TOKENRELAY_AISA_TOOLS_KEY";
+
+/**
  * The AIsa key to use for tools, or undefined when the server should not be
- * offered (no key, or the user opted out via TOKENRELAY_DISABLE_AISA_MCP).
- * Independent of the model provider: a Nebius session gets AIsa tools too.
+ * offered (no trusted key, or the user opted out via
+ * TOKENRELAY_DISABLE_AISA_MCP). Independent of the model provider: a Nebius
+ * session gets AIsa tools too.
  */
 export function resolveAisaMcpKey(env: NodeJS.ProcessEnv = process.env): string | undefined {
   if (env.TOKENRELAY_DISABLE_AISA_MCP === "1") {
     return undefined;
   }
-  const key = env.AISA_API_KEY?.trim();
+  const key = env[AISA_TOOLS_KEY_ENV]?.trim();
   return key || undefined;
 }
 
@@ -64,7 +75,7 @@ export function resolveToolServers(
       name: "aisa",
       label: "AIsa",
       url: AISA_MCP_URL,
-      keyEnv: "AISA_API_KEY",
+      keyEnv: AISA_TOOLS_KEY_ENV,
       key: aisaKey,
     });
   }

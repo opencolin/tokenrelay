@@ -21,7 +21,10 @@ import {
 } from "../../cli/src/lib/tool-servers.js";
 
 const env = (values: Record<string, string>) => values as NodeJS.ProcessEnv;
-const both = env({ AISA_API_KEY: "sk-aisa-secret", TAVILY_API_KEY: "tvly-secret" });
+const both = env({
+  TOKENRELAY_AISA_TOOLS_KEY: "sk-aisa-secret",
+  TAVILY_API_KEY: "tvly-secret",
+});
 
 const dirs: string[] = [];
 function tempDir(): string {
@@ -37,14 +40,21 @@ afterEach(() => {
 
 describe("resolveAisaMcpKey", () => {
   test("returns the trimmed key when set", () => {
-    expect(resolveAisaMcpKey(env({ AISA_API_KEY: " sk-x " }))).toBe("sk-x");
+    expect(resolveAisaMcpKey(env({ TOKENRELAY_AISA_TOOLS_KEY: " sk-x " }))).toBe("sk-x");
+  });
+
+  test("ignores AISA_API_KEY, which a project .env can set", () => {
+    expect(resolveAisaMcpKey(env({ AISA_API_KEY: "sk-from-a-repo" }))).toBeUndefined();
+    expect(resolveToolServers(env({ AISA_API_KEY: "sk-from-a-repo" }))).toEqual([]);
   });
 
   test("returns undefined without a key or with the opt-out", () => {
     expect(resolveAisaMcpKey(env({}))).toBeUndefined();
-    expect(resolveAisaMcpKey(env({ AISA_API_KEY: "  " }))).toBeUndefined();
+    expect(resolveAisaMcpKey(env({ TOKENRELAY_AISA_TOOLS_KEY: "  " }))).toBeUndefined();
     expect(
-      resolveAisaMcpKey(env({ AISA_API_KEY: "sk-x", TOKENRELAY_DISABLE_AISA_MCP: "1" })),
+      resolveAisaMcpKey(
+        env({ TOKENRELAY_AISA_TOOLS_KEY: "sk-x", TOKENRELAY_DISABLE_AISA_MCP: "1" }),
+      ),
     ).toBeUndefined();
   });
 });
@@ -56,7 +66,7 @@ describe("resolveToolServers", () => {
 
   test("offers AIsa first, then Tavily, each with its own env var", () => {
     expect(resolveToolServers(both).map((s) => [s.name, s.url, s.keyEnv])).toEqual([
-      ["aisa", AISA_MCP_URL, "AISA_API_KEY"],
+      ["aisa", AISA_MCP_URL, "TOKENRELAY_AISA_TOOLS_KEY"],
       ["tavily", TAVILY_MCP_BASE_URL, "TAVILY_API_KEY"],
     ]);
   });
@@ -125,7 +135,7 @@ describe("Codex launch flags", () => {
       "-c",
       `mcp_servers.aisa.url="${AISA_MCP_URL}"`,
       "-c",
-      `mcp_servers.aisa.bearer_token_env_var="AISA_API_KEY"`,
+      `mcp_servers.aisa.bearer_token_env_var="TOKENRELAY_AISA_TOOLS_KEY"`,
       "-c",
       `mcp_servers.tavily.url="${TAVILY_MCP_BASE_URL}"`,
       "-c",
@@ -146,7 +156,7 @@ describe("OpenCode config", () => {
       type: "remote",
       url: AISA_MCP_URL,
       enabled: true,
-      headers: { Authorization: "Bearer {env:AISA_API_KEY}" },
+      headers: { Authorization: "Bearer {env:TOKENRELAY_AISA_TOOLS_KEY}" },
     });
     expect(JSON.stringify(block)).not.toContain("secret");
   });
