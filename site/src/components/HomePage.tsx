@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { HeroRobot } from "./HeroRobot";
 import { ModelsSection } from "./ModelsSection";
 import { RelayFlow } from "./RelayFlow";
+import { PROVIDER_IDS, listProviders } from "@tokenrelay/models";
 import { AISA_HOST, NEBIUS_HOST, type Edition } from "../lib/edition";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
@@ -141,6 +142,9 @@ type EditionCopy = {
   closing: string;
 };
 
+// Providers beyond Nebius and AIsa: the OpenAI-compatible ones from models.dev.
+const MORE_PROVIDERS = listProviders().length - PROVIDER_IDS.length;
+
 const COPY: Readonly<Record<Edition, EditionCopy>> = {
   any: {
     title: "Token Relay - any model for Claude Code, Codex, OpenCode & Pi Code",
@@ -152,7 +156,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     badge: {
       href: `${docsUrl}#providers`,
       lead: "Open source",
-      detail: "Bring a key from Nebius Token Factory or AIsa",
+      detail: `Bring a key from Nebius, AIsa or ${MORE_PROVIDERS} more providers`,
     },
     heroModels: [
       "GLM-5.4",
@@ -185,7 +189,9 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
             <a className="link" href={aisaUrl} target="_blank" rel="noopener noreferrer">
               AIsa
             </a>{" "}
-            with <code>--provider aisa</code>. An optional {tavilyLink} key adds live web search.
+            with <code>--provider aisa</code>, or any of {MORE_PROVIDERS} more (OpenAI, Groq,
+            OpenRouter, DeepSeek and others) with <code>--provider &lt;id&gt;</code>. An optional{" "}
+            {tavilyLink} key adds live web search.
           </>
         ),
       },
@@ -194,8 +200,8 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     keyCard: {
       body: (
         <>
-          One provider key powers every agent through a single local proxy. Use Nebius Token Factory
-          or AIsa, and switch with{" "}
+          One provider key powers every agent through a single local proxy. Use Nebius Token
+          Factory, AIsa or any of {MORE_PROVIDERS} more OpenAI-compatible providers, and switch with{" "}
           <code className="font-mono text-white/80">relay configure --provider</code>. Add an
           optional Tavily key and every agent gets live web search with real citations.
         </>
@@ -206,7 +212,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     },
     firstFeature: {
       title: "One relay, four harnesses",
-      body: "Claude Code, Codex, OpenCode, and Pi Code all run on the model you pick, from either provider, through a single local install.",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on the model you pick, from any provider, through a single local install.",
     },
     models: {
       eyebrow: "Every model",
@@ -216,7 +222,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
         { provider: "nebius", label: "Nebius Token Factory" },
         { provider: "aisa", label: "AIsa" },
       ],
-      note: "AIsa prices are list prices from aisa.one/models.",
+      note: "AIsa prices are list prices from aisa.one/models. Every other provider's models are listed by relay models --provider <id>.",
     },
     closing: "Put any model behind your agents in one line.",
   },
