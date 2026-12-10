@@ -1,0 +1,56 @@
+docs/SANDBOX-AGENTS-PLAN.md
+  s_8fb969245fb960::t_57bf322506a57e 1-173
+  s_8fb969245fb960::t_dc49e84e6ac781 174-186
+.github/workflows/ci.yml
+  s_8fb969245fb960::t_3cb8a2e7103c59 37
+.github/workflows/live-agent-gauntlet.yml
+  s_8fb969245fb960::t_9c5536579c6beb 66
+.github/workflows/sync-events.yml
+  s_8fb969245fb960::t_40a14ff593f00a 34
+README.md
+  s_8fb969245fb960::t_924fdaf9475f04 170,179
+docs/SANDBOXES.md
+  s_8fb969245fb960::t_cdc88dd55facc1 16-20,22-30
+package.json
+  s_8fb969245fb960::t_e8e612fc040bec 34
+packages/cli/package.json
+  s_8fb969245fb960::t_15e94d6002a766 24-25,29
+packages/cli/src/bin/tokenrelay.ts
+  s_8fb969245fb960::t_0f0db89f9f23e0 350-355
+packages/cli/src/lib/commands/sandbox.ts
+  s_8fb969245fb960::t_616728d2b3d41b 28-34,62-63,65-66,247-267,274,336-347,352,354,375-382,402-409,468-482,485,584-602,604-605,614,616
+packages/cli/src/lib/sandbox/provider.ts
+  s_8fb969245fb960::t_8aec863bcb19a6 9-36,53-61,65-66
+packages/cli/src/lib/sandbox/run.ts
+  s_8fb969245fb960::t_7c5bbcac271b7e 75-76,121,130-131
+packages/cli/src/lib/sandbox/sdk.ts
+  s_8fb969245fb960::t_e15ce71af2781a 1-203
+packages/cli/src/lib/sandbox/tenki.ts
+  s_8fb969245fb960::t_fccd61dbf82f77 2-3,5-6,15,17-21,23-29,32-33,41,56-57,67-80,92-119,136-137,161,175-178,211-214,228
+packages/models/package.json
+  s_8fb969245fb960::t_3fa08f03aaeeb4 24
+packages/tests/package.json
+  s_8fb969245fb960::t_c4be29c616076e 26
+packages/tests/src/SdkSandbox.test.ts
+  s_8fb969245fb960::t_4b004061e24400 1-136
+packages/tests/src/TenkiSandbox.test.ts
+  s_8fb969245fb960::t_9a187165dc873c 2-5,49-104,113
+pnpm-lock.yaml
+  s_8fb969245fb960::t_5ce42ad5750b05 32-34,36-37,46-48,608-662,1261-1263,2431-2432,2827-2832,3315,3320,3670,3672,4083-4084,4179-4180,4193-4194,4222,4244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b80d403b1db85d6753ca88c55b0669a734c1eaff",
+  "prompts": {},
+  "sessions": {
+    "s_8fb969245fb960": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "796bf2a6-c827-464d-9e8b-9c3974200511",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
