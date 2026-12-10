@@ -202,6 +202,15 @@ async function main() {
 
   const parsed = parseArgs(process.argv.slice(2));
   const [rawCommand, rawVerb] = parsed.positional;
+  // parseArgs only consumes `--provider <id>` for an id it knows, so a mistyped
+  // one is still here as the first word. Say so, rather than "unknown harness".
+  if (rawCommand === "--provider") {
+    throw new Error(
+      rawVerb
+        ? `Unknown provider "${rawVerb}". Run \`relay providers\` to list them.`
+        : "--provider needs a provider id. Run `relay providers` to list them.",
+    );
+  }
   // Nebius or AIsa for this run. Before any harness module loads: some read
   // the default model at import time.
   await activateProvider({
