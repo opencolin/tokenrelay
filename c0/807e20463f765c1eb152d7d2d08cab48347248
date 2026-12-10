@@ -1,0 +1,33 @@
+README.md
+  s_4b33e53a9a3455::t_a6308f1020838a 158-171,185-186
+packages/cli/src/lib/harnesses/copilot.ts
+  s_4b33e53a9a3455::t_d890cc3a2a4ec4 1-3,7-11,33-61
+packages/cli/src/lib/harnesses/crush.ts
+  s_4b33e53a9a3455::t_48b075ee44e49b 12-17,28-31,52,64,67,76
+packages/cli/src/lib/harnesses/kimi.ts
+  s_4b33e53a9a3455::t_f6e93beb7eefe9 12-17,62-69,77
+packages/cli/src/lib/harnesses/qwen.ts
+  s_4b33e53a9a3455::t_339bb793d3ca8e 12-17,24-27,29,50,53,59
+packages/cli/src/lib/harnesses/spawned.ts
+  s_4b33e53a9a3455::t_c28364c1bc8fa2 22,121-122,139,141,143-148
+packages/cli/src/lib/tool-servers.ts
+  s_4b33e53a9a3455::t_edf208068fec0b 15-19,165-251,257,320-364
+packages/tests/src/tool-servers.test.ts
+  s_4b33e53a9a3455::t_9d3edc1ef7aff4 10-12,20-25,29-30,32,187-273,275-313
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c0807e20463f765c1eb152d7d2d08cab48347248",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
