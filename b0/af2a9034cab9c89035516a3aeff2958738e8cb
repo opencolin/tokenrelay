@@ -1,0 +1,23 @@
+packages/cli/src/bin/tokenrelay.ts
+  s_4b33e53a9a3455::t_ea8056e2cba6f4 9-10,76-78,80-85,87-88,91-101,103-105,128,231,238
+packages/cli/src/lib/tool-servers.ts
+  s_4b33e53a9a3455::t_57cc9712a58cde 13-14,38-46,49-51,57,78
+packages/tests/src/tool-servers.test.ts
+  s_4b33e53a9a3455::t_fd343bd3bc74f9 24-27,43-48,53,55-57,69,138,159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b0af2a9034cab9c89035516a3aeff2958738e8cb",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
