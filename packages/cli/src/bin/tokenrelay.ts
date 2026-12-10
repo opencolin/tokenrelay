@@ -214,6 +214,7 @@ const NO_MODEL_COMMANDS = new Set([
   "providers",
   "configure",
   "sandbox",
+  "tools",
   "--daemon",
   "__telemetry-install-completed",
 ]);
@@ -350,6 +351,13 @@ async function main() {
     const { runSandboxCli } = await import("../lib/commands/sandbox.js");
     const index = process.argv.indexOf("sandbox");
     await runSandboxCli(index === -1 ? [] : process.argv.slice(index + 1));
+    return;
+  }
+
+  // `relay tools [list|search <task>|account]`: the session's tool servers.
+  if (command === "tools") {
+    const { runToolsCli } = await import("../lib/commands/tools.js");
+    await runToolsCli({ args: parsed.positional.slice(1), json: parsed.flags.json });
     return;
   }
 

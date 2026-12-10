@@ -169,6 +169,8 @@ With an AIsa key set in your own shell (`AISA_API_KEY`) or saved by `relay confi
 
 A server you already define under the same name (`aisa` or `tavily`) is left as yours. A key that only a project's `.env` sets is never used for the AIsa tool server, because a repository should not choose the account that sees your tool calls. `TOKENRELAY_DISABLE_AISA_MCP=1` turns the AIsa server off.
 
+`relay tools` shows which tool servers are on and why one is off. `relay tools search "<task>"` looks an API up in AIsa's catalog, `relay tools list` shows the tools the server exposes, and `relay tools account` shows the balance tool calls are paid from. These lookups are free; running a paid API happens inside an agent session.
+
 ## Configuration & env vars
 
 | Variable                          | Effect                                                                                                                                                        |

@@ -62,6 +62,7 @@ Usage:
   relay configure [--provider <id>]
   relay models [--provider <id>] [--json]
   relay providers [search] [--json]       every provider id
+  relay tools [list|search <task>|account]   tool servers added to each session
   relay whoami
   relay chatgpt [--model <model>] [--restore]  (alpha)
   relay codex [...]       (alias: recodex)
