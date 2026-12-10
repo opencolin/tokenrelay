@@ -19,6 +19,7 @@ import { relayEnv } from "../env.js";
 import { HARNESS_BIN, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import type { HarnessContext, HarnessResult } from "../harness-types.js";
 import { getActiveProviderId, getProvider } from "@tokenrelay/models";
+import { toolServerEnv, toolServersBanner, type ToolServer } from "../tool-servers.js";
 import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 
 /** The variable every generated config reads the key from. */
@@ -117,6 +118,8 @@ export async function runAgent(options: {
   args?: string[];
   env?: Record<string, string>;
   passthrough?: string[] | undefined;
+  /** Tool servers the caller configured for this session; their keys go in the child's environment. */
+  toolServers?: readonly ToolServer[];
 }): Promise<HarnessResult> {
   const { id, setup } = options;
   const bin = HARNESS_BIN[id];
@@ -133,9 +136,16 @@ export async function runAgent(options: {
   }
 
   const provider = agentProvider(setup);
+  const toolServers = options.toolServers ?? [];
   process.stderr.write(`TokenRelay ▸ Launching ${label} with ${provider.name}.\n`);
+  process.stderr.write(toolServersBanner(toolServers));
   const child = spawn(bin, args, {
-    env: { ...process.env, ...options.env, [provider.keyEnv]: setup.apiKey },
+    env: {
+      ...process.env,
+      ...toolServerEnv(toolServers),
+      ...options.env,
+      [provider.keyEnv]: setup.apiKey,
+    },
     stdio: "inherit",
   });
 

@@ -7,6 +7,9 @@ import {
   writeToolServersMcpConfig,
 } from "../../cli/src/lib/claude/tavily-mcp.js";
 import { isFromProjectEnv, loadEnvFile } from "../../cli/src/lib/load-env.js";
+import { buildCrushConfig } from "../../cli/src/lib/harnesses/crush.js";
+import { buildQwenSettings } from "../../cli/src/lib/harnesses/qwen.js";
+import type { AgentSetup } from "../../cli/src/lib/harnesses/spawned.js";
 import { buildOpencodeConfigJson } from "../../cli/src/lib/opencode/core.js";
 import { TAVILY_MCP_BASE_URL } from "../../cli/src/lib/tavily-mcp-key.js";
 import {
@@ -14,10 +17,19 @@ import {
   claudeMcpConfigJson,
   claudeUserMcpServerNames,
   codexToolServerArgs,
+  copilotMcpConfigJson,
+  copilotUserMcpServerNames,
+  crushMcpBlock,
+  crushUserMcpServerNames,
+  kimiMcpConfigJson,
+  kimiUserMcpServerNames,
   opencodeMcpBlock,
   opencodeUserMcpServerNames,
   resolveAisaMcpKey,
+  qwenMcpServers,
+  qwenUserMcpServerNames,
   resolveToolServers,
+  toolServerEnv,
   toolServersBanner,
 } from "../../cli/src/lib/tool-servers.js";
 
@@ -172,7 +184,133 @@ describe("OpenCode config", () => {
   });
 });
 
+describe("spawned harness configs", () => {
+  const servers = resolveToolServers(both);
+  const model = { id: "zai-org/GLM-5.4", name: "GLM-5.4", context: 1048576, output: 131072 };
+  const setup: AgentSetup = {
+    apiKey: "provider-secret",
+    baseUrl: "https://api.tokenfactory.nebius.com/v1",
+    model,
+    models: [model],
+  };
+  const noSecrets = (value: unknown) => {
+    const text = JSON.stringify(value);
+    expect(text).not.toContain("sk-aisa-secret");
+    expect(text).not.toContain("tvly-secret");
+  };
+
+  test("the child environment carries each server's key", () => {
+    expect(toolServerEnv(servers)).toEqual({
+      TOKENRELAY_AISA_TOOLS_KEY: "sk-aisa-secret",
+      TAVILY_API_KEY: "tvly-secret",
+    });
+    expect(toolServerEnv([])).toEqual({});
+  });
+
+  test("Qwen Code: http servers whose header names the key variable", () => {
+    expect(qwenMcpServers(servers)).toEqual({
+      aisa: {
+        httpUrl: AISA_MCP_URL,
+        headers: { Authorization: "Bearer $TOKENRELAY_AISA_TOOLS_KEY" },
+      },
+      tavily: {
+        httpUrl: TAVILY_MCP_BASE_URL,
+        headers: { Authorization: "Bearer $TAVILY_API_KEY" },
+      },
+    });
+    const settings = buildQwenSettings(setup, servers) as any;
+    expect(Object.keys(settings.mcpServers)).toEqual(["aisa", "tavily"]);
+    noSecrets(settings);
+    expect(buildQwenSettings(setup)).not.toHaveProperty("mcpServers");
+  });
+
+  test("Crush: http servers whose header Crush expands from its environment", () => {
+    expect(crushMcpBlock(servers).aisa).toEqual({
+      type: "http",
+      url: AISA_MCP_URL,
+      headers: { Authorization: "Bearer $TOKENRELAY_AISA_TOOLS_KEY" },
+    });
+    const config = buildCrushConfig(setup, servers) as any;
+    expect(Object.keys(config.mcp)).toEqual(["aisa", "tavily"]);
+    noSecrets(config);
+    expect(buildCrushConfig(setup)).not.toHaveProperty("mcp");
+  });
+
+  test("Kimi Code: bearer token by variable name", () => {
+    const config = kimiMcpConfigJson(servers);
+    expect(config.mcpServers).toEqual({
+      aisa: { url: AISA_MCP_URL, bearerTokenEnvVar: "TOKENRELAY_AISA_TOOLS_KEY" },
+      tavily: { url: TAVILY_MCP_BASE_URL, bearerTokenEnvVar: "TAVILY_API_KEY" },
+    });
+    noSecrets(config);
+  });
+
+  test("Kimi Code: keeps the user's servers and drops ones an earlier launch injected", () => {
+    const earlier = kimiMcpConfigJson(servers, {
+      mcpServers: { linear: { url: "https://mcp.linear.app/mcp" } },
+    });
+    expect(Object.keys(earlier.mcpServers).sort()).toEqual(["aisa", "linear", "tavily"]);
+    // Next launch has no keys: only the user's own server remains.
+    expect(kimiMcpConfigJson([], earlier)).toEqual({
+      mcpServers: { linear: { url: "https://mcp.linear.app/mcp" } },
+    });
+    // A server the user defined under our name is theirs and is not replaced.
+    const mine = { url: "https://example.com/mcp" };
+    expect(kimiMcpConfigJson(servers, { mcpServers: { aisa: mine } }).mcpServers.aisa).toBe(mine);
+    expect(kimiMcpConfigJson([], { mcpServers: "broken" })).toEqual({ mcpServers: {} });
+  });
+
+  test("Copilot CLI: a session file with bearer headers and every tool enabled", () => {
+    expect(copilotMcpConfigJson(servers).mcpServers.aisa).toEqual({
+      type: "http",
+      url: AISA_MCP_URL,
+      headers: { Authorization: "Bearer sk-aisa-secret" },
+      tools: ["*"],
+    });
+    expect(copilotMcpConfigJson([])).toEqual({ mcpServers: {} });
+  });
+});
+
 describe("existing server detection", () => {
+  test("spawned harnesses: a config in this directory", () => {
+    const cwd = tempDir();
+    mkdirSync(path.join(cwd, ".qwen"));
+    mkdirSync(path.join(cwd, ".kimi-code"));
+    writeFileSync(
+      path.join(cwd, ".qwen", "settings.json"),
+      JSON.stringify({ mcpServers: { aisa: {} } }),
+    );
+    writeFileSync(path.join(cwd, ".crush.json"), JSON.stringify({ mcp: { tavily: {} } }));
+    writeFileSync(path.join(cwd, "crush.json"), "{ not json");
+    writeFileSync(
+      path.join(cwd, ".kimi-code", "mcp.json"),
+      JSON.stringify({ mcpServers: { mine: {} } }),
+    );
+    expect(qwenUserMcpServerNames(cwd)).toEqual(["aisa"]);
+    expect(crushUserMcpServerNames(cwd)).toEqual(["tavily"]);
+    expect(kimiUserMcpServerNames(cwd)).toEqual(["mine"]);
+    expect(qwenUserMcpServerNames(tempDir())).toEqual([]);
+  });
+
+  test("Copilot CLI: user config (COPILOT_HOME aware) and workspace files", () => {
+    const home = tempDir();
+    const other = tempDir();
+    const cwd = tempDir();
+    mkdirSync(path.join(home, ".copilot"));
+    mkdirSync(path.join(cwd, ".github"));
+    writeFileSync(
+      path.join(home, ".copilot", "mcp-config.json"),
+      JSON.stringify({ mcpServers: { aisa: {} } }),
+    );
+    writeFileSync(path.join(cwd, ".mcp.json"), JSON.stringify({ mcpServers: { a: {} } }));
+    writeFileSync(path.join(cwd, ".github", "mcp.json"), JSON.stringify({ mcpServers: { b: {} } }));
+    expect(copilotUserMcpServerNames(home, cwd, env({})).sort()).toEqual(["a", "aisa", "b"]);
+    expect(copilotUserMcpServerNames(home, cwd, env({ COPILOT_HOME: other })).sort()).toEqual([
+      "a",
+      "b",
+    ]);
+  });
+
   test("Claude Code: user scope, this project's local scope and .mcp.json", () => {
     const home = tempDir();
     const cwd = tempDir();

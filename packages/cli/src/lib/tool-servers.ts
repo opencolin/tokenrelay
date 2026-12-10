@@ -12,9 +12,11 @@
  *
  * A server is offered when a key the user set up themselves is present and they
  * have not opted out. A key from a project .env never counts.
- * Nothing durable is written: Claude Code gets an owner-only temp file, Codex
- * gets `-c` flags naming an env var, OpenCode gets a config block that reads
- * the env var. The key never appears in argv.
+ * Claude Code and Copilot CLI get an owner-only temp file that is removed when
+ * the session ends. Every other harness is given the name of an environment
+ * variable and reads the key from there: Codex through `-c` flags, OpenCode,
+ * Qwen Code, Crush and Kimi Code through the config Token Relay generates for
+ * them. The key never appears in argv or in a file that outlives the session.
  */
 
 import { existsSync, readFileSync } from "node:fs";
@@ -160,12 +162,99 @@ export function opencodeMcpBlock(
   return block;
 }
 
+/** The key variables a spawned harness needs in its environment. */
+export function toolServerEnv(servers: readonly ToolServer[]): Record<string, string> {
+  return Object.fromEntries(servers.map((server) => [server.keyEnv, server.key]));
+}
+
+/**
+ * Qwen Code `mcpServers` entries. Qwen resolves `$VAR` in settings.json string
+ * values when it loads them, so the file holds the variable's name only.
+ */
+export function qwenMcpServers(
+  servers: readonly ToolServer[],
+): Record<string, Record<string, unknown>> {
+  const block: Record<string, Record<string, unknown>> = {};
+  for (const server of servers) {
+    block[server.name] = {
+      httpUrl: server.url,
+      headers: { Authorization: `Bearer $${server.keyEnv}` },
+    };
+  }
+  return block;
+}
+
+/** Crush `mcp` block; Crush shell-expands `$VAR` in header values. */
+export function crushMcpBlock(
+  servers: readonly ToolServer[],
+): Record<string, Record<string, unknown>> {
+  const block: Record<string, Record<string, unknown>> = {};
+  for (const server of servers) {
+    block[server.name] = {
+      type: "http",
+      url: server.url,
+      headers: { Authorization: `Bearer $${server.keyEnv}` },
+    };
+  }
+  return block;
+}
+
+/**
+ * Kimi Code `mcp.json` for the config home Token Relay owns. `existing` is the
+ * file's current content: servers the user added there from inside a session
+ * are kept, and entries an earlier launch injected (recognised by our key
+ * variable) are replaced, so a key that has since been removed or opted out
+ * stops being offered.
+ */
+export function kimiMcpConfigJson(
+  servers: readonly ToolServer[],
+  existing?: Record<string, unknown>,
+): { mcpServers: Record<string, unknown> } {
+  const ours = new Set<string>([AISA_TOOLS_KEY_ENV, "TAVILY_API_KEY"]);
+  const mcpServers: Record<string, unknown> = {};
+  const previous = existing?.mcpServers;
+  if (previous && typeof previous === "object" && !Array.isArray(previous)) {
+    for (const [name, entry] of Object.entries(previous)) {
+      const env = (entry as { bearerTokenEnvVar?: unknown } | null)?.bearerTokenEnvVar;
+      if (typeof env === "string" && ours.has(env)) {
+        continue;
+      }
+      mcpServers[name] = entry;
+    }
+  }
+  for (const server of servers) {
+    if (!(server.name in mcpServers)) {
+      mcpServers[server.name] = { url: server.url, bearerTokenEnvVar: server.keyEnv };
+    }
+  }
+  return { mcpServers };
+}
+
+/**
+ * Copilot CLI `--additional-mcp-config` content. Like Claude Code's file this
+ * holds the keys, so the caller must create it owner-only and remove it.
+ */
+export function copilotMcpConfigJson(servers: readonly ToolServer[]): {
+  mcpServers: Record<string, Record<string, unknown>>;
+} {
+  const mcpServers: Record<string, Record<string, unknown>> = {};
+  for (const server of servers) {
+    mcpServers[server.name] = {
+      type: "http",
+      url: server.url,
+      headers: { Authorization: `Bearer ${server.key}` },
+      tools: ["*"],
+    };
+  }
+  return { mcpServers };
+}
+
 function objectKeys(value: unknown): string[] {
   return value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
 }
 
 /** Parse a JSON file, or undefined if it is missing or not plain JSON. */
-function readJsonFile(file: string): Record<string, unknown> | undefined {
+export function readJsonFile(file: string): Record<string, unknown> | undefined {
   try {
     if (!existsSync(file)) {
       return undefined;
@@ -227,4 +316,49 @@ export function opencodeUserMcpServerNames(
     }
   }
   return [...names];
+}
+
+/** Server names found under `field` in each of the given JSON files. */
+function serverNamesIn(files: readonly string[], field: string): string[] {
+  const names = new Set<string>();
+  for (const file of files) {
+    for (const name of objectKeys(readJsonFile(file)?.[field])) {
+      names.add(name);
+    }
+  }
+  return [...names];
+}
+
+/**
+ * The spawned harnesses below run on a config home Token Relay owns, so the
+ * user's global servers are not loaded; only a config in this directory can
+ * already define a server of the same name.
+ */
+export function qwenUserMcpServerNames(cwd: string): string[] {
+  return serverNamesIn([path.join(cwd, ".qwen", "settings.json")], "mcpServers");
+}
+
+export function crushUserMcpServerNames(cwd: string): string[] {
+  return serverNamesIn([path.join(cwd, "crush.json"), path.join(cwd, ".crush.json")], "mcp");
+}
+
+export function kimiUserMcpServerNames(cwd: string): string[] {
+  return serverNamesIn([path.join(cwd, ".kimi-code", "mcp.json")], "mcpServers");
+}
+
+/** Copilot CLI keeps the user's own home, so its user config counts too. */
+export function copilotUserMcpServerNames(
+  home: string,
+  cwd: string,
+  env: NodeJS.ProcessEnv = process.env,
+): string[] {
+  const copilotHome = env.COPILOT_HOME?.trim() || path.join(home, ".copilot");
+  return serverNamesIn(
+    [
+      path.join(copilotHome, "mcp-config.json"),
+      path.join(cwd, ".mcp.json"),
+      path.join(cwd, ".github", "mcp.json"),
+    ],
+    "mcpServers",
+  );
 }
