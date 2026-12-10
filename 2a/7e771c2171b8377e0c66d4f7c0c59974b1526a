@@ -1,0 +1,29 @@
+package.json
+  s_7c45f33f389bd5::t_27c88ec60535d3 3
+packages/cli/package.json
+  s_7c45f33f389bd5::t_fcf516f3ec4a17 3,23
+packages/cli/src/lib/commands/global.ts
+  s_7c45f33f389bd5::t_334ad29bedf8ee 198,204,240-241
+pnpm-lock.yaml
+  s_7c45f33f389bd5::t_3470682b043253 30-31,219-221,223-225,1608-1616,2059-2061,2543,2545-2547,2549,2551-2554,3621-3630,4020
+site/latest.json
+  s_7c45f33f389bd5::t_561628397da034 2,4-5
+site/tokenrelay.js
+  s_7c45f33f389bd5::t_d24540f744f3e1 3-12,14-119,121-172,174-185,188-191,193-194,196-198,200,202-203,205-207,209-211,214-217,221,241-242,248-250,252,255-257,259-260,262,264-267,300,342-345,347-353,355-359,361-362,389,391-392,394-395,397,400-402,404-409,411-413,416-426,428-432,434,437-439,441,443,447-449,455,463-465,467,469,471,504-506,556-558,568-572
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2a7e771c2171b8377e0c66d4f7c0c59974b1526a",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
