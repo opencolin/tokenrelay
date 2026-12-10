@@ -1,0 +1,27 @@
+package.json
+  s_9a8adeb22ce7e0::t_c0bfeed50b5832 3
+packages/cli/package.json
+  s_9a8adeb22ce7e0::t_78e56176f82571 3
+packages/cli/src/bin/tokenrelay.ts
+  s_9a8adeb22ce7e0::t_27f1b661e32dc1 205-213
+site/latest.json
+  s_9a8adeb22ce7e0::t_b31f5da8ba318a 2,4-5
+site/tokenrelay.js
+  s_9a8adeb22ce7e0::t_c7a94731c24c37 3-4,6-7,9-12,14-18,21,24-26,29,32-34,36-39,41,43-45,49-50,52,55-56,59,61-62,64,67,73-74,77,79,81-82,84-86,88-90,93-98,101-104,106-107,109-111,113,115-116,118-120,122,124,127-130,134,154-155,161-163,165,168-170,172,175,177-180,213,255-258,260-265,268-272,274-275,302,304,307-308,313-315,317-322,324-325,329-330,334-339,341-345,350-362,368,376-378,380,382,384,417-419,422-424,447-451,469-471,481-485
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "909b9f13e36d4933cc6bc436fa9360d69a3aa4fe",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
