@@ -1,0 +1,89 @@
+packages/cli/src/lib/sandbox/tenki.ts
+  s_8fb969245fb960::t_fccd61dbf82f77 2-3,5-6,15,17-21,23-29,32-33,41,56-57,67-80,92-119,136-137,161,175-178,211-214,228
+packages/tests/package.json
+  s_8fb969245fb960::t_c4be29c616076e 26
+docs/SANDBOXES.md
+  s_8fb969245fb960::t_cdc88dd55facc1 16-20,22-30
+packages/tests/src/TenkiSandbox.test.ts
+  s_8fb969245fb960::t_9a187165dc873c 2-5,49-104,113
+packages/tests/src/SdkSandbox.test.ts
+  s_8fb969245fb960::t_4b004061e24400 1-136
+packages/cli/src/bin/tokenrelay.ts
+  s_8fb969245fb960::t_0f0db89f9f23e0 350-355
+pnpm-lock.yaml
+  s_8fb969245fb960::t_5ce42ad5750b05 32-34,36-37,46-48,610-664,1263-1265,2443-2444,2841-2846,3329,3334,3694,3696,4107-4108,4203-4204,4217-4218,4246,4268
+packages/cli/src/lib/sandbox/provider.ts
+  s_8fb969245fb960::t_8aec863bcb19a6 9-36,53-61,65-66
+packages/models/package.json
+  s_8fb969245fb960::t_3fa08f03aaeeb4 24
+README.md
+  s_8fb969245fb960::t_924fdaf9475f04 170,179
+packages/cli/package.json
+  s_7c45f33f389bd5::t_fcf516f3ec4a17 3
+  s_8fb969245fb960::t_15e94d6002a766 24-25,29
+.github/workflows/sync-events.yml
+  s_8fb969245fb960::t_40a14ff593f00a 34
+site/latest.json
+  s_7c45f33f389bd5::t_561628397da034 2,4-5
+.github/workflows/ci.yml
+  s_8fb969245fb960::t_3cb8a2e7103c59 37
+packages/cli/src/lib/sandbox/sdk.ts
+  s_8fb969245fb960::t_e15ce71af2781a 1-203
+site/tokenrelay.js
+  404f8b00852dee26 226
+  s_7c45f33f389bd5::t_4c0288d0a81328 346,390,393,396,398-399
+  s_7c45f33f389bd5::t_077d526cae8fa6 433,436
+  f50c1ab62403e0c8 1170-1171
+  9b6bfe6d1b72c6aa 13,1249
+  s_9a8adeb22ce7e0::t_1be80cedbc3bec 403
+  s_7c45f33f389bd5::t_d24540f744f3e1 3-12,14-24,26-28,30,32-91,93-119,121-140,142-172,174-203,205-207,241-242,248-250,252,255-257,259-260,262,264-267,300,305,310,342-345,347-359,361-362,389,391-392,394-395,397,400-402,404-409,411-413,416-426,428-432,434,437-439,441-443,447-449,455,1186-1188,1238-1240,1250-1254
+  5aa7d14c55c0088e 253,451
+  s_9a8adeb22ce7e0::t_c7a94731c24c37 440
+  s_8fb969245fb960::t_4e6c20c2f1f013 208-212,214-217,219,221,463-1145,1147,1149,1151,1173-1174
+packages/cli/src/lib/commands/sandbox.ts
+  s_8fb969245fb960::t_616728d2b3d41b 28-34,62-63,65-66,247-267,274,336-347,352,354,375-382,402-409,468-482,485,584-602,604-605,614,616
+packages/cli/src/lib/sandbox/run.ts
+  s_8fb969245fb960::t_7c5bbcac271b7e 75-76,121,130-131
+.github/workflows/live-agent-gauntlet.yml
+  s_8fb969245fb960::t_9c5536579c6beb 66
+package.json
+  s_8fb969245fb960::t_e8e612fc040bec 34
+  s_7c45f33f389bd5::t_27c88ec60535d3 3
+docs/SANDBOX-AGENTS-PLAN.md
+  s_8fb969245fb960::t_57bf322506a57e 1-173
+  s_8fb969245fb960::t_dc49e84e6ac781 174-186
+site/src/data/builder-events.json
+  s_8fb969245fb960::t_16b0ccefffb358 29,32,47,50,65,68,83,86,101,104,119,122,137,140,155,158,173,176,191,194,209,212,227,230,245,248,263,266,281,284,299,302,317,320,335,338,353,356,371,374,389,392,407,410,425-426,441,444,459,462,477,480,495,498,513,516,531,534,549,552,567,570,585,588,603,606,621,624,639,642,657,660,675,678,693,696,711,714,729,732,747,750,765,768,783,786,801,804,819,822,837,840,855,858,873,876,891,894,909,912,927,930,945,948,963,966,981,984,999,1002,1017,1020,1035,1038,1053,1056,1071,1074,1089,1092,1107,1110,1125,1128,1143,1146,1161,1164,1179,1182,1197,1200,1214-1215,1230-1231,1246-1247,1262,1265,1280,1283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0502b9e9b23915d99a526b5ae4434ea85f1599b2",
+  "prompts": {},
+  "sessions": {
+    "s_7c45f33f389bd5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4db942c6-ad5e-4eaa-a797-59961fd1a222",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    },
+    "s_8fb969245fb960": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "796bf2a6-c827-464d-9e8b-9c3974200511",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    },
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
