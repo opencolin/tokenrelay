@@ -1,0 +1,23 @@
+packages/cli/src/lib/commands/global.ts
+  s_4b33e53a9a3455::t_c60cd4cedbc3fc 15,180-195
+packages/cli/src/lib/load-env.ts
+  s_4b33e53a9a3455::t_de44b80c517ba9 6-17,42
+packages/tests/src/tool-servers.test.ts
+  s_4b33e53a9a3455::t_d2eeaf8756b4a5 9,222-249
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c174d4d5c0254ecd7e256fdfda0d1c6cadae9067",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
