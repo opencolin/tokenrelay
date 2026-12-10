@@ -3,7 +3,11 @@ import { spawn } from "node:child_process";
 import { OPENCODE_DEFAULT_MODEL, OPENCODE_PROVIDER_ID } from "../opencode/defaults.js";
 import { buildOpencodeConfigJson, buildOpencodeEnv } from "../opencode/core.js";
 import { resolveNebiusApiKey, missingApiKeyMessage } from "../nebius-core.js";
-import { resolveTavilyMcpKey } from "../tavily-mcp-key.js";
+import {
+  opencodeUserMcpServerNames,
+  resolveToolServers,
+  toolServersBanner,
+} from "../tool-servers.js";
 import { defineHarness } from "../harness-types.js";
 import { HARNESS } from "../harness.js";
 import type { HarnessContext, HarnessResult } from "../harness-types.js";
@@ -46,17 +50,17 @@ export default defineHarness({
     }
 
     const modelId = ctx.main ?? OPENCODE_DEFAULT_MODEL;
-    // Tavily MCP auto-inject: OpenCode talks straight to Nebius (no relay
-    // proxy, no emulated web_search), so the injected Tavily server is its
-    // only live-web path. Config-only; the key resolves from the environment.
-    const tavilyMcp = Boolean(resolveTavilyMcpKey());
-    const configJson = buildOpencodeConfigJson({ modelId, tavilyMcp });
+    // Tool-server auto-inject: OpenCode talks straight to the provider (no
+    // relay proxy, no emulated web_search), so the injected AIsa and Tavily
+    // servers are its only live-data path. Config-only; keys resolve from the
+    // environment. A server the user already defines is left to them.
+    const toolServers = resolveToolServers(
+      process.env,
+      opencodeUserMcpServerNames(ctx.home, process.cwd()),
+    );
+    const configJson = buildOpencodeConfigJson({ modelId, toolServers });
     const env = buildOpencodeEnv({ apiKey, configJson });
-    if (tavilyMcp) {
-      process.stderr.write(
-        "TokenRelay ▸ Tavily MCP injected for this session (ephemeral - config is never written to disk).\n",
-      );
-    }
+    process.stderr.write(toolServersBanner(toolServers));
 
     if (relayEnv("DEBUG") === "1") {
       process.stderr.write(`[relay opencode] custom model: ${modelId}\n`);

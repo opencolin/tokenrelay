@@ -9,6 +9,12 @@ import {
   writeAgentFile,
   type AgentSetup,
 } from "./spawned.js";
+import {
+  crushMcpBlock,
+  crushUserMcpServerNames,
+  resolveToolServers,
+  type ToolServer,
+} from "../tool-servers.js";
 
 // Crush's own cap on a single reply; Nebius models allow far more than an
 // interactive turn needs.
@@ -19,7 +25,10 @@ const CRUSH_MAX_TOKENS = 32000;
  * own. `$NEBIUS_API_KEY` is expanded by Crush from its environment. Setting
  * both the large and small model is what skips the provider picker.
  */
-export function buildCrushConfig(setup: AgentSetup): Record<string, unknown> {
+export function buildCrushConfig(
+  setup: AgentSetup,
+  toolServers: readonly ToolServer[] = [],
+): Record<string, unknown> {
   const provider = agentProvider(setup);
   const selected = { provider: provider.id, model: setup.model.id };
   return {
@@ -40,6 +49,7 @@ export function buildCrushConfig(setup: AgentSetup): Record<string, unknown> {
     },
     models: { large: selected, small: selected },
     options: { disable_provider_auto_update: true },
+    ...(toolServers.length > 0 ? { mcp: crushMcpBlock(toolServers) } : {}),
   };
 }
 
@@ -51,9 +61,10 @@ export default defineHarness({
     const setup = await resolveAgentSetup(ctx);
     const home = agentHome(ctx, HARNESS.CRUSH);
     const configDir = join(home, "config");
+    const toolServers = resolveToolServers(process.env, crushUserMcpServerNames(process.cwd()));
     writeAgentFile(
       join(configDir, "crush.json"),
-      `${JSON.stringify(buildCrushConfig(setup), null, 2)}\n`,
+      `${JSON.stringify(buildCrushConfig(setup, toolServers), null, 2)}\n`,
     );
     return runAgent({
       id: HARNESS.CRUSH,
@@ -62,6 +73,7 @@ export default defineHarness({
       // otherwise override this config with the user's usual provider.
       env: { CRUSH_GLOBAL_CONFIG: configDir, CRUSH_GLOBAL_DATA: join(home, "data") },
       passthrough: ctx.passthrough,
+      toolServers,
     });
   },
 });

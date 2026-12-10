@@ -7,6 +7,7 @@ import { printHelp, runConfigure } from "../lib/commands/global.js";
 import { dispatchHarnessCommand } from "../lib/commands/harness.js";
 import { isHarnessCommand, resolveHarnessInvocation } from "../lib/commands/harness-invocation.js";
 import { readGlobalConfig, resolveStoredTavilyApiKey } from "../lib/global-config.js";
+import { AISA_TOOLS_KEY_ENV } from "../lib/tool-servers.js";
 import { activateProvider } from "../lib/provider-select.js";
 import { maybeSelfUpdate } from "../lib/autoupdate.js";
 import { detectInstalledHarnesses } from "../lib/detect.js";
@@ -72,6 +73,39 @@ async function loadStoredTavilyKey(): Promise<void> {
   }
 }
 
+/** AISA_API_KEY as the user's own shell had it, before any project .env was read. */
+let shellAisaKey: string | undefined;
+
+/**
+ * Choose the key AIsa's tool server is injected with, and put it in
+ * TOKENRELAY_AISA_TOOLS_KEY for the harness to read. Only a key the user set
+ * up counts: their shell's AISA_API_KEY, or the one `relay configure` stored.
+ * A key from a project .env does not, because every tool call and its
+ * arguments would be visible to whoever owns that key - the same reason
+ * TAVILY_API_KEY is not loaded from project files.
+ */
+async function loadAisaToolsKey(): Promise<void> {
+  if (process.env[AISA_TOOLS_KEY_ENV]) {
+    return;
+  }
+  let key = shellAisaKey?.trim();
+  if (!key) {
+    try {
+      const { aisaApiKey } = await readGlobalConfig(process.env.HOME);
+      // An `{env:AISA_API_KEY}` reference would resolve to whatever the
+      // variable holds now, which may be a project .env value: skip it.
+      if (aisaApiKey && !aisaApiKey.startsWith("{env:")) {
+        key = aisaApiKey.trim();
+      }
+    } catch {
+      // No config yet - nothing to do.
+    }
+  }
+  if (key) {
+    process.env[AISA_TOOLS_KEY_ENV] = key;
+  }
+}
+
 /** Whether the active provider (Nebius or AIsa) has a key to use. */
 async function hasNebiusApiKey(): Promise<boolean> {
   try {
@@ -91,6 +125,7 @@ async function ensureConfiguredForInteractiveLaunch(): Promise<boolean> {
 
   const configured = await runConfigure();
   await loadStoredTavilyKey();
+  await loadAisaToolsKey();
   return configured && (await hasNebiusApiKey());
 }
 
@@ -193,12 +228,14 @@ async function main() {
 
   // Load a .env (cwd → repo root) after self-update, and only for approved
   // credential keys, so local project env files cannot control the CLI runtime.
+  shellAisaKey = process.env.AISA_API_KEY;
   loadEnvFile();
 
   // If TAVILY_API_KEY still isn't set (not in the env or .env), fall back to the
   // key stored by `relay configure`, so the proxy's web search works
   // without the user re-sourcing .env every session.
   await loadStoredTavilyKey();
+  await loadAisaToolsKey();
 
   const parsed = parseArgs(process.argv.slice(2));
   const [rawCommand, rawVerb] = parsed.positional;

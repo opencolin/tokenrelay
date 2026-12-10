@@ -155,6 +155,20 @@ Claude Code and Codex expose a native `web_search` tool. The relay backs it with
 
 With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [Tavily's remote MCP server](https://docs.tavily.com) injected per session, adding the explicit `tavily_search` / `tavily_extract` toolset. Each harness uses its native ephemeral mechanism (reclaude: a temp `--mcp-config` file; recodex: `-c` launch flags with env-var bearer auth; reopencode: the generated config) - nothing durable is written and the key never appears in argv. For OpenCode this is notable: as a spawned harness it has no relay-emulated `web_search`, so the MCP server is its only live-web path. `repi` is excluded on purpose - Pi has no MCP support by design. The inject is skipped when you pass `--strict-mcp-config` (reclaude) or `--no-mcp` (recodex), and `TOKENRELAY_DISABLE_TAVILY_MCP=1` disables it everywhere.
 
+## Tools
+
+With an AIsa key set in your own shell (`AISA_API_KEY`) or saved by `relay configure --provider aisa`, a session also gets [AIsa's tool server](https://aisa.one) (`https://mcp.aisa.one/mcp`): one MCP server through which the agent can search AIsa's catalog of data APIs, read a schema, get a price and run a call. It works whichever provider serves the model, and it is added the same per-session way as Tavily's server.
+
+| Harness                    | How the servers are added                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Claude Code, Copilot CLI   | An owner-only temp file passed by flag and removed when the session ends.                                |
+| Codex                      | `-c` launch flags that name the key's environment variable.                                              |
+| OpenCode, Qwen Code, Crush | The generated config, which names the key's environment variable.                                        |
+| Kimi Code                  | `mcp.json` in the config home Token Relay owns, naming the variable.                                     |
+| Goose, Pi                  | Not added. Goose cannot send a header to a remote server it is given by flag, and Pi has no MCP support. |
+
+A server you already define under the same name (`aisa` or `tavily`) is left as yours. A key that only a project's `.env` sets is never used for the AIsa tool server, because a repository should not choose the account that sees your tool calls. `TOKENRELAY_DISABLE_AISA_MCP=1` turns the AIsa server off.
+
 ## Configuration & env vars
 
 | Variable                          | Effect                                                                                                                                                        |
@@ -168,7 +182,8 @@ With a Tavily key configured, `reclaude`, `recodex`, and `reopencode` also get [
 | `TOKENRELAY_FALLBACK_MODEL`       | Model to fail over to when the target model returns no response headers (down/overloaded). Default `nvidia/nemotron-3-super-120b-a12b`; set `off` to disable. |
 | `NEBIUS_PROJECT`                  | Nebius project id for Token Factory Sandboxes calls (or `--project`, or store once: `relay sandbox project <id>`).                                            |
 | `TENKI_API_KEY`                   | tenki.cloud credential (`tk_…`) for the default (tenki) sandbox provider.                                                                                     |
-| `TOKENRELAY_DISABLE_TAVILY_MCP=1` | Skip the Tavily MCP server auto-inject (reclaude, recodex, reopencode).                                                                                       |
+| `TOKENRELAY_DISABLE_TAVILY_MCP=1` | Skip the Tavily MCP server auto-inject.                                                                                                                       |
+| `TOKENRELAY_DISABLE_AISA_MCP=1`   | Skip the AIsa tool server auto-inject.                                                                                                                        |
 | `TOKENRELAY_DISABLE_AUTOUPDATE=1` | Stop the installed binary from self-updating.                                                                                                                 |
 | `TOKENRELAY_TELEMETRY_URL`        | Opt in to telemetry by pointing at your own collector. Off by default.                                                                                        |
 

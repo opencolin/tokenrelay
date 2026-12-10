@@ -9,6 +9,12 @@ import {
   writeAgentFile,
   type AgentSetup,
 } from "./spawned.js";
+import {
+  kimiMcpConfigJson,
+  kimiUserMcpServerNames,
+  readJsonFile,
+  resolveToolServers,
+} from "../tool-servers.js";
 
 /** Kimi Code names models by alias; a Nebius id has slashes, so flatten it. */
 export function kimiAlias(modelId: string): string {
@@ -53,6 +59,14 @@ export default defineHarness({
     const setup = await resolveAgentSetup(ctx);
     const home = agentHome(ctx, HARNESS.KIMI);
     writeAgentFile(join(home, "config.toml"), buildKimiConfig(setup));
+    // Rewritten every launch, so a server stops being offered once its key is
+    // gone. It names the key's variable; the key itself is never in the file.
+    const toolServers = resolveToolServers(process.env, kimiUserMcpServerNames(process.cwd()));
+    const mcpFile = join(home, "mcp.json");
+    writeAgentFile(
+      mcpFile,
+      `${JSON.stringify(kimiMcpConfigJson(toolServers, readJsonFile(mcpFile)), null, 2)}\n`,
+    );
     // Declines Kimi's offer to import a legacy ~/.kimi setup into this home.
     writeAgentFile(join(home, ".skip-migration-from-kimi-cli"), "");
     return runAgent({
@@ -60,6 +74,7 @@ export default defineHarness({
       setup,
       env: { KIMI_CODE_HOME: home },
       passthrough: ctx.passthrough,
+      toolServers,
     });
   },
 });

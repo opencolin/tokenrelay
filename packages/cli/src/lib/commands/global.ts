@@ -12,6 +12,7 @@ import * as clack from "@clack/prompts";
 import { ALL_HARNESSES, HARNESS_LABEL, type HarnessId } from "../harness.js";
 import { isHarnessImplemented } from "../harness-registry.js";
 import { detectInstalledHarnesses } from "../detect.js";
+import { isFromProjectEnv } from "../load-env.js";
 import {
   readGlobalConfig,
   resolveStoredTavilyApiKey,
@@ -176,6 +177,22 @@ export async function runConfigure(
 
   const existing = storedProviderKey(await readGlobalConfig(home), provider);
   let apiKey = existing || process.env[keyEnv] || "";
+  // A key from this project's .env was chosen by the repository. Storing it
+  // makes it the user's own key everywhere (and, for AIsa, the account that
+  // sees their tool calls), so ask before adopting it.
+  if (!existing && apiKey && isFromProjectEnv(keyEnv)) {
+    const adopt = await clack.confirm({
+      message: `Found ${keyEnv} in this project's .env file. Save it as your ${label} key for every project?`,
+      initialValue: false,
+    });
+    if (clack.isCancel(adopt)) {
+      clack.cancel("Cancelled.");
+      return false;
+    }
+    if (!adopt) {
+      apiKey = "";
+    }
+  }
   // Live-check an existing key so a rotated/revoked one re-opens the prompt -
   // without this, configure silently keeps a dead stored key forever (the
   // stored key beats the environment, so even a fresh export can't fix it).

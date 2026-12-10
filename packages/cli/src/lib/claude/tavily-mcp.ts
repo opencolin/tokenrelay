@@ -11,6 +11,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
+import { claudeMcpConfigJson, type ToolServer } from "../tool-servers.js";
 
 export const TAVILY_MCP_URL = TAVILY_MCP_BASE_URL;
 
@@ -30,13 +31,29 @@ export function shouldInjectTavilyMcp(args: string[], env: NodeJS.ProcessEnv): b
 }
 
 export function writeTavilyMcpConfig(tavilyApiKey: string): { path: string; dir: string } {
-  const dir = mkdtempSync(join(tmpdir(), "tokenrelay-tavily-mcp-"));
+  return writeToolServersMcpConfig([
+    {
+      name: "tavily",
+      label: "Tavily",
+      url: TAVILY_MCP_URL,
+      keyEnv: "TAVILY_API_KEY",
+      key: tavilyApiKey,
+    },
+  ]);
+}
+
+/**
+ * Write the session's tool servers (AIsa, Tavily) to an ephemeral owner-only
+ * `--mcp-config` file. The file holds the keys, so remove it with
+ * `cleanupTavilyMcpConfig` when the session ends.
+ */
+export function writeToolServersMcpConfig(servers: readonly ToolServer[]): {
+  path: string;
+  dir: string;
+} {
+  const dir = mkdtempSync(join(tmpdir(), "tokenrelay-mcp-"));
   const path = join(dir, "mcp.json");
-  // Tavily's remote MCP authenticates via the tavilyApiKey query parameter.
-  const url = `${TAVILY_MCP_URL}?tavilyApiKey=${encodeURIComponent(tavilyApiKey)}`;
-  writeFileSync(path, JSON.stringify({ mcpServers: { tavily: { type: "http", url } } }), {
-    mode: 0o600,
-  });
+  writeFileSync(path, JSON.stringify(claudeMcpConfigJson(servers)), { mode: 0o600 });
   return { path, dir };
 }
 
