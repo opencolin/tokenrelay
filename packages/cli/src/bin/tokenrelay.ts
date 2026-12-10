@@ -6,7 +6,11 @@ import { parseArgs } from "../lib/parse-args.js";
 import { printHelp, runConfigure } from "../lib/commands/global.js";
 import { dispatchHarnessCommand } from "../lib/commands/harness.js";
 import { isHarnessCommand, resolveHarnessInvocation } from "../lib/commands/harness-invocation.js";
-import { readGlobalConfig, resolveStoredTavilyApiKey } from "../lib/global-config.js";
+import {
+  readGlobalConfig,
+  resolveStoredTavilyApiKey,
+  storedProviderKey,
+} from "../lib/global-config.js";
 import { activateProvider } from "../lib/provider-select.js";
 import { maybeSelfUpdate } from "../lib/autoupdate.js";
 import { detectInstalledHarnesses } from "../lib/detect.js";
@@ -72,6 +76,25 @@ async function loadStoredTavilyKey(): Promise<void> {
   }
 }
 
+/**
+ * Put the stored AIsa key in AISA_API_KEY when it isn't set, so AIsa's tool
+ * server can be injected whichever model provider this run uses: Codex and
+ * OpenCode read the key from that variable themselves.
+ */
+async function loadStoredAisaKey(): Promise<void> {
+  if (process.env.AISA_API_KEY) {
+    return;
+  }
+  try {
+    const resolved = storedProviderKey(await readGlobalConfig(process.env.HOME), "aisa");
+    if (resolved) {
+      process.env.AISA_API_KEY = resolved;
+    }
+  } catch {
+    // No config yet - nothing to do.
+  }
+}
+
 /** Whether the active provider (Nebius or AIsa) has a key to use. */
 async function hasNebiusApiKey(): Promise<boolean> {
   try {
@@ -91,6 +114,7 @@ async function ensureConfiguredForInteractiveLaunch(): Promise<boolean> {
 
   const configured = await runConfigure();
   await loadStoredTavilyKey();
+  await loadStoredAisaKey();
   return configured && (await hasNebiusApiKey());
 }
 
@@ -199,6 +223,7 @@ async function main() {
   // key stored by `relay configure`, so the proxy's web search works
   // without the user re-sourcing .env every session.
   await loadStoredTavilyKey();
+  await loadStoredAisaKey();
 
   const parsed = parseArgs(process.argv.slice(2));
   const [rawCommand, rawVerb] = parsed.positional;

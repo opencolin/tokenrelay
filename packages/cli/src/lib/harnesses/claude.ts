@@ -3,11 +3,13 @@ import { HARNESS } from "../harness.js";
 import { defineHarness } from "../harness-types.js";
 import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
 import { claudeRunsInBackground, runClaudeNebius } from "../claude/core.js";
+import { cleanupTavilyMcpConfig, writeToolServersMcpConfig } from "../claude/tavily-mcp.js";
 import {
-  cleanupTavilyMcpConfig,
-  shouldInjectTavilyMcp,
-  writeTavilyMcpConfig,
-} from "../claude/tavily-mcp.js";
+  claudeUserMcpServerNames,
+  hasToolServer,
+  resolveToolServers,
+  toolServersBanner,
+} from "../tool-servers.js";
 import { readAgentModelPreference, recordAgentModel } from "../model-preferences.js";
 
 /** Resolve a Claude model, falling back to the default if the value is invalid. */
@@ -40,23 +42,24 @@ export default defineHarness({
     if (ctx.main) {
       await recordAgentModel("claude", selectedModel.definition.id);
     }
-    // Tavily MCP auto-inject: when a Tavily key is configured, hand the
-    // session Tavily's remote MCP server via an ephemeral --mcp-config (see
-    // claude/tavily-mcp.ts for the skip conditions and key handling).
+    // Tool-server auto-inject: hand the session AIsa's and Tavily's remote MCP
+    // servers (whichever have a key) via an ephemeral --mcp-config. Skipped
+    // under --strict-mcp-config ("use exactly the servers I passed"), and for
+    // any server the user already has under the same name.
     const passthrough = ctx.passthrough ?? [];
-    const tavilyKey = process.env.TAVILY_API_KEY?.trim();
-    const tavilyMcp =
-      tavilyKey && shouldInjectTavilyMcp(passthrough, process.env)
-        ? writeTavilyMcpConfig(tavilyKey)
-        : undefined;
-    const args = tavilyMcp ? [...passthrough, "--mcp-config", tavilyMcp.path] : passthrough;
+    const servers = passthrough.includes("--strict-mcp-config")
+      ? []
+      : resolveToolServers(process.env, claudeUserMcpServerNames(ctx.home, process.cwd()));
+    const mcpConfig = servers.length > 0 ? writeToolServersMcpConfig(servers) : undefined;
+    const args = mcpConfig ? [...passthrough, "--mcp-config", mcpConfig.path] : passthrough;
 
     const launchOptions = {
       apiKey,
       baseUrl: resolveNebiusBaseUrl(),
       modelId: selectedModel.alias,
       ...(args.length > 0 ? { args } : {}),
-      ...(tavilyMcp ? { tavilyMcpInjected: true } : {}),
+      ...(hasToolServer(servers, "tavily") ? { tavilyMcpInjected: true } : {}),
+      ...(mcpConfig ? { toolsBanner: toolServersBanner(servers, "claude mcp list") } : {}),
     };
     try {
       const result = await runClaudeNebius(launchOptions);
@@ -66,8 +69,8 @@ export default defineHarness({
     } finally {
       // In --bg mode Claude Code outlives the foreground process; leave the
       // config file for the detached worker (tmpdir cleanup owns it then).
-      if (tavilyMcp && !claudeRunsInBackground(args)) {
-        cleanupTavilyMcpConfig(tavilyMcp.dir);
+      if (mcpConfig && !claudeRunsInBackground(args)) {
+        cleanupTavilyMcpConfig(mcpConfig.dir);
       }
     }
     return {};

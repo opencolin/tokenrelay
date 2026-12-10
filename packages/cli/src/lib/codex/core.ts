@@ -9,7 +9,13 @@ import {
   ensureCodexGenericUserDefaults,
   readCodexUserConfig,
 } from "./user-config.js";
-import { TAVILY_MCP_BASE_URL, resolveTavilyMcpKey } from "../tavily-mcp-key.js";
+import { TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
+import {
+  codexToolServerArgs,
+  hasToolServer,
+  resolveToolServers,
+  toolServersBanner,
+} from "../tool-servers.js";
 import {} from "../daemon/launch.js";
 import { runProxiedSession, type ProxiedSessionResult } from "../proxied-session.js";
 
@@ -63,18 +69,18 @@ export async function runCodexNebius(options: CodexLaunchOptions): Promise<Codex
   }
   const userConfig = ignoreUserConfig ? "" : await readCodexUserConfig(options.home);
   const args = codexNoMcpArgs(rawArgs, userConfig);
-  // Tavily MCP auto-inject, mirroring reclaude: hand the session Tavily's remote
-  // MCP server when a key is configured. Codex sends the key itself via
-  // bearer_token_env_var, so the launch flags carry only the env var NAME -
-  // never the key. Skipped under --no-mcp / --ignore-user-config (the user
-  // asked for an MCP-free or config-free startup), and when the user already
-  // defines a `tavily` server: our `-c` keys would merge into their table and
-  // Codex rejects the mix ("url is not supported for stdio"), failing to start.
-  const tavilyMcpInjected =
-    Boolean(resolveTavilyMcpKey()) &&
-    !noMcp &&
-    !ignoreUserConfig &&
-    !codexUserMcpServerNames(userConfig).includes("tavily");
+  // Tool-server auto-inject, mirroring reclaude: hand the session AIsa's and
+  // Tavily's remote MCP servers (whichever have a key). Codex sends each key
+  // itself via bearer_token_env_var, so the launch flags carry only the env var
+  // NAME - never the key. Skipped under --no-mcp / --ignore-user-config (the
+  // user asked for an MCP-free or config-free startup), and for a server the
+  // user already defines: our `-c` keys would merge into their table and Codex
+  // rejects the mix ("url is not supported for stdio"), failing to start.
+  const toolServers =
+    noMcp || ignoreUserConfig
+      ? []
+      : resolveToolServers(process.env, codexUserMcpServerNames(userConfig));
+  const tavilyMcpInjected = hasToolServer(toolServers, "tavily");
 
   const selectedModel = resolveCodexModel(options.modelId);
   let catalog: { path: string; cleanup: () => void } | undefined;
@@ -92,9 +98,7 @@ export async function runCodexNebius(options: CodexLaunchOptions): Promise<Codex
     ...(tavilyMcpInjected ? { extraRegistration: { tavilyMcpInjected: true } } : {}),
     banner: (modelName) =>
       `TokenRelay ▸ Routing Codex → Nebius Token Factory (${modelName}). Not OpenAI.\n` +
-      (tavilyMcpInjected
-        ? "TokenRelay ▸ Tavily MCP injected for this session (ephemeral - won't appear in `codex mcp list`).\n"
-        : ""),
+      toolServersBanner(toolServers, "codex mcp list"),
     beforeSpawn: () => {
       catalog = writeCodexModelCatalog();
       return catalog;
@@ -108,7 +112,7 @@ export async function runCodexNebius(options: CodexLaunchOptions): Promise<Codex
         modelId,
         (beforeSpawnResult as { path: string; cleanup: () => void } | undefined)?.path ?? "",
       ),
-      ...(tavilyMcpInjected ? codexTavilyMcpConfigArgs() : []),
+      ...codexToolServerArgs(toolServers),
     ],
     afterDeregister: () => catalog?.cleanup(),
   });

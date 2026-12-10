@@ -1,5 +1,6 @@
 import { NEBIUS_API_KEY_ENV_REF, resolveNebiusBaseUrl } from "../nebius-core.js";
-import { TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
+import { resolveTavilyMcpKey, TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
+import { opencodeMcpBlock, type ToolServer } from "../tool-servers.js";
 import {
   OPENCODE_PROVIDER_ID,
   OPENCODE_DEFAULT_MODEL,
@@ -69,6 +70,7 @@ export function buildOpencodeConfigJson({
   buildPrompt = OPENCODE_BUILD_PROMPT,
   visionPrompt = OPENCODE_VISION_AGENT_PROMPT,
   tavilyMcp = false,
+  toolServers,
 }: {
   modelId?: string;
   apiKeyEnvRef?: string;
@@ -76,7 +78,22 @@ export function buildOpencodeConfigJson({
   visionPrompt?: string;
   /** Add Tavily's remote MCP server (auth via `{env:TAVILY_API_KEY}`). */
   tavilyMcp?: boolean;
+  /** Remote tool servers to add (AIsa, Tavily); takes precedence over `tavilyMcp`. */
+  toolServers?: readonly ToolServer[];
 } = {}): OpencodeConfig {
+  const mcpServers: readonly ToolServer[] =
+    toolServers ??
+    (tavilyMcp
+      ? [
+          {
+            name: "tavily",
+            label: "Tavily",
+            url: TAVILY_MCP_BASE_URL,
+            keyEnv: "TAVILY_API_KEY",
+            key: resolveTavilyMcpKey() ?? "",
+          },
+        ]
+      : []);
   // Register every model in the live Nebius catalog (the full set /models
   // shows) with their real metadata + tip-bearing display names. The `@vision`
   // subagent's model is part of this set, so it's covered too.
@@ -108,24 +125,12 @@ export function buildOpencodeConfigJson({
     provider: {
       [OPENCODE_PROVIDER_ID]: provider,
     },
-    // Tavily MCP auto-inject, mirroring reclaude/recodex. OpenCode is a spawned
-    // harness that talks straight to Nebius - there is no relay proxy to
-    // emulate web_search - so this is its only live-web path. The key stays in
-    // the environment: `{env:TAVILY_API_KEY}` resolves inside opencode
-    // (verified live: Tavily's MCP endpoint accepts `Authorization: Bearer`),
-    // and this config itself rides OPENCODE_CONFIG_CONTENT, never disk.
-    ...(tavilyMcp
-      ? {
-          mcp: {
-            tavily: {
-              type: "remote",
-              url: TAVILY_MCP_BASE_URL,
-              enabled: true,
-              headers: { Authorization: "Bearer {env:TAVILY_API_KEY}" },
-            },
-          },
-        }
-      : {}),
+    // Tool-server auto-inject, mirroring reclaude/recodex. OpenCode is a spawned
+    // harness that talks straight to the provider - there is no relay proxy to
+    // emulate web_search - so these are its only live-data path. Keys stay in
+    // the environment: `{env:...}` resolves inside opencode, and this config
+    // itself rides OPENCODE_CONFIG_CONTENT, never disk.
+    ...(mcpServers.length > 0 ? { mcp: opencodeMcpBlock(mcpServers) } : {}),
     // Slash form: provider/model. The selected model is the primary; sub-agents
     // without an explicit model inherit it automatically. The `vision` subagent
     // explicitly pins a vision-capable Nebius model (Cosmos3-Super-Reasoner) so a

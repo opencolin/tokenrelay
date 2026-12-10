@@ -41,6 +41,8 @@ export type ClaudeLaunchOptions = {
   args?: string[];
   /** True when the launcher injected the ephemeral Tavily MCP server. */
   tavilyMcpInjected?: boolean;
+  /** Launch-banner line naming the injected tool servers, if any. */
+  toolsBanner?: string;
 };
 
 export type ClaudeLaunchResult = {
@@ -190,9 +192,7 @@ export async function runClaudeNebius(options: ClaudeLaunchOptions): Promise<Cla
     preserveSessionAfterExit: claudeRunsInBackground(args),
     banner: (modelName) =>
       `TokenRelay ▸ Routing Claude Code → Nebius Token Factory (${modelName}). Not Anthropic.\n` +
-      (options.tavilyMcpInjected
-        ? "TokenRelay ▸ Tavily MCP injected for this session (ephemeral - won't appear in `claude mcp list`).\n"
-        : ""),
+      (options.toolsBanner ?? ""),
     buildEnv: ({ proxyUrl, authToken, modelId, modelName }) =>
       buildClaudeEnv({ ...options, modelId, modelName, proxyUrl, authToken }),
     buildArgs: ({ args: launchArgs, authToken }) => buildClaudeLaunchArgs(launchArgs, authToken),
