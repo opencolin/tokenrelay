@@ -1,6 +1,6 @@
 {
   "name": "@tokenrelay/cli",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "description": "CLI for routing Claude Code, OpenCode, Codex, and Pi Code through Nebius Token Factory",
   "license": "MIT",
   "bin": {
@@ -20,7 +20,7 @@
     "test": "pnpm typecheck"
   },
   "dependencies": {
-    "@clack/prompts": "^0.8.2",
+    "@clack/prompts": "^1.9.0",
     "@tenkicloud/sandbox": "^0.5.4",
     "@tokenrelay/models": "workspace:*"
   },

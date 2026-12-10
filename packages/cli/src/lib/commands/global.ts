@@ -195,13 +195,13 @@ export async function runConfigure(
   while (!apiKey) {
     const entered = await clack.password({
       message: `${label} API key (from ${keyUrl}):`,
-      validate: (value) => (value.trim() ? undefined : "An API key is required"),
+      validate: (value) => (value?.trim() ? undefined : "An API key is required"),
     });
     if (clack.isCancel(entered)) {
       clack.cancel("Cancelled.");
       return false;
     }
-    const candidate = entered.trim();
+    const candidate = (entered ?? "").trim();
     const check = await check_(candidate);
     if (check === "invalid") {
       clack.log.warn(`That key was rejected by ${label} (unauthorized) - check it and try again.`);
@@ -232,13 +232,13 @@ export async function runConfigure(
     const enteredTavily = await clack.password({
       message:
         "Tavily API key - OPTIONAL, press Enter to skip (recommended: unlocks live web search + Tavily tools; free key at https://app.tavily.com):",
-      validate: (value) => (value.trim() || value === "" ? undefined : undefined),
     });
     if (clack.isCancel(enteredTavily)) {
       clack.cancel("Cancelled.");
       return false;
     }
-    tavilyApiKey = enteredTavily.trim();
+    // An empty answer comes back as undefined from newer prompt versions.
+    tavilyApiKey = (enteredTavily ?? "").trim();
   }
   // `configure` is the explicit persistent-credential flow. Store the resolved
   // Tavily key just like the Nebius key above so it survives a cold start even
