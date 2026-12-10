@@ -72,6 +72,8 @@ export type HarnessSandboxSpec = {
   timeoutSeconds?: number | undefined;
   /** Keep a result-image snapshot for artifact download (default disposable). */
   keep?: boolean | undefined;
+  /** Where the repo is cloned inside the sandbox (default /work). */
+  workDir?: string | undefined;
 };
 
 /** Per-harness agent CLI install command used inside the sandbox bootstrap. */
@@ -116,6 +118,7 @@ export function buildHarnessBootstrap(spec: HarnessSandboxSpec): string {
   const { install, bin, binary } = HARNESS_INSTALL[spec.harness];
   const branchArg = spec.branch ? `-b ${shellQuote(spec.branch)} ` : "";
   const args = spec.passthrough.map(shellQuote).join(" ");
+  const workDir = spec.workDir ? shellQuote(spec.workDir) : "/work";
   return [
     ...bootstrapPreamble(),
     `command -v ${binary} >/dev/null 2>&1 || ${install}`,
@@ -124,8 +127,8 @@ export function buildHarnessBootstrap(spec: HarnessSandboxSpec): string {
     // user happens to be sitting in, so a hostile checkout can set it to
     // something like `--upload-pack=…` and turn a clone into command execution.
     // The end-of-options marker makes the URL a positional argument, always.
-    `git clone --depth 1 ${branchArg}-- ${shellQuote(spec.repoUrl)} /work`,
-    "cd /work",
+    `git clone --depth 1 ${branchArg}-- ${shellQuote(spec.repoUrl)} ${workDir}`,
+    `cd ${workDir}`,
     `${bin} ${args}`.trim(),
   ].join("\n");
 }

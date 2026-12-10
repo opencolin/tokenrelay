@@ -6,7 +6,34 @@ import { relayEnv } from "../env.js";
  * docs/TENKI-SANDBOXES-PRD.md for the design and rationale.
  */
 
-export type SandboxProviderName = "contree" | "tenki";
+export type SandboxProviderName = "contree" | "tenki" | SdkSandboxProviderName;
+
+/**
+ * Providers reached through Sandbox SDK (`@opencoredev/sandbox-sdk`, see
+ * ./sdk.ts and docs/SANDBOX-AGENTS-PLAN.md). Tenki/Luxor is deliberately NOT
+ * in this list: it keeps its own direct backend (./tenki.ts).
+ */
+export const SDK_SANDBOX_PROVIDERS = ["e2b", "daytona", "docker"] as const;
+export type SdkSandboxProviderName = (typeof SDK_SANDBOX_PROVIDERS)[number];
+
+/**
+ * True for a word that names a sandbox provider ("luxor", "tenki", "contree",
+ * "e2b", "daytona", "docker"). Lets `--sandbox luxor` stand for
+ * `--sandbox --provider luxor`.
+ */
+export function isSandboxProviderWord(value: string | undefined): value is string {
+  const word = value?.trim().toLowerCase();
+  return (
+    word === "luxor" ||
+    word === "tenki" ||
+    word === "contree" ||
+    (SDK_SANDBOX_PROVIDERS as readonly string[]).includes(word ?? "")
+  );
+}
+
+export function isSdkSandboxProvider(name: SandboxProviderName): name is SdkSandboxProviderName {
+  return (SDK_SANDBOX_PROVIDERS as readonly string[]).includes(name);
+}
 
 export const SANDBOX_DEFAULT_TENKI_CPU = 2;
 export const SANDBOX_DEFAULT_TENKI_MEMORY_MB = 4096;
@@ -23,13 +50,20 @@ export function resolveSandboxProvider(
   flag: string | undefined,
   env: NodeJS.ProcessEnv = process.env,
 ): SandboxProviderName {
-  const requested = (flag ?? env.TOKENRELAY_SANDBOX_PROVIDER)?.trim().toLowerCase();
-  if (requested === "tenki" || requested === "contree") {
-    return requested;
+  const raw = (flag ?? env.TOKENRELAY_SANDBOX_PROVIDER)?.trim().toLowerCase();
+  // Tenki Cloud is now Luxor; both names select the same backend.
+  const requested = raw === "luxor" ? "tenki" : raw;
+  if (
+    requested === "tenki" ||
+    requested === "contree" ||
+    (SDK_SANDBOX_PROVIDERS as readonly string[]).includes(requested ?? "")
+  ) {
+    return requested as SandboxProviderName;
   }
   if (requested) {
     throw new Error(
-      `Unknown sandbox provider "${requested}". Expected "tenki" (tenki.cloud) or "contree" (Nebius Token Factory).`,
+      `Unknown sandbox provider "${requested}". Expected "luxor" (luxor.ai; "tenki" also works), "contree" (Nebius Token Factory), ` +
+        `or one of ${SDK_SANDBOX_PROVIDERS.join(", ")} (via Sandbox SDK).`,
     );
   }
   return "tenki";

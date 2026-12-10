@@ -347,6 +347,12 @@ async function main() {
     let project: string | undefined;
     let provider: string | undefined;
     let keep = false;
+    // `--sandbox luxor` is shorthand for `--sandbox --provider luxor`.
+    const { isSandboxProviderWord } = await import("../lib/sandbox/provider.js");
+    if (isSandboxProviderWord(rest[0])) {
+      provider = rest[0];
+      rest = rest.slice(1);
+    }
     for (;;) {
       if (rest[0] === "--image" && rest[1] !== undefined) {
         image = rest[1];

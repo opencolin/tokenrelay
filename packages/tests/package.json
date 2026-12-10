@@ -23,6 +23,7 @@
     "capture:proxy-fixtures": "pnpm -F @tokenrelay/cli build && node scripts/capture-proxy-fixtures.mjs"
   },
   "devDependencies": {
+    "@opencoredev/sandbox-sdk": "1.5.0",
     "@tokenrelay/cli": "workspace:*",
     "@tokenrelay/models": "workspace:*",
     "@types/node": "^26.0.0",

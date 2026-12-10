@@ -29,9 +29,12 @@ importers:
       '@clack/prompts':
         specifier: ^1.9.0
         version: 1.9.0
+      '@opencoredev/sandbox-sdk':
+        specifier: 1.5.0
+        version: 1.5.0(@tenkicloud/sandbox@1.10.0)(vitest@4.1.9(@types/node@26.0.0)(vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.33.0)))(zod@4.6.7)
       '@tenkicloud/sandbox':
-        specifier: ^0.5.4
-        version: 0.5.4
+        specifier: 1.10.0
+        version: 1.10.0
       '@tokenrelay/models':
         specifier: workspace:*
         version: link:../models
@@ -40,6 +43,9 @@ importers:
 
   packages/tests:
     devDependencies:
+      '@opencoredev/sandbox-sdk':
+        specifier: 1.5.0
+        version: 1.5.0(@tenkicloud/sandbox@1.10.0)(vitest@4.1.9(@types/node@26.0.0)(vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.33.0)))(zod@4.6.7)
       '@tokenrelay/cli':
         specifier: workspace:*
         version: link:../cli
@@ -600,6 +606,61 @@ packages:
   '@oozcitak/util@10.0.0':
     resolution: {integrity: sha512-hAX0pT/73190NLqBPPWSdBVGtbY6VOhWYK3qqHqtXQ1gK7kS2yz4+ivsN07hpJ6I3aeMtKP6J6npsEKOAzuTLA==}
     engines: {node: '>=20.0'}
+
+  '@opencoredev/sandbox-sdk@1.5.0':
+    resolution: {integrity: sha512-jUaOiNRGOytxURLTGHr42sDHAgJ6sTs0kcdtf4AFFyY6F7kSUxC+hXL7Ke+vUlKRNnuLY6XNtlK3JHwGE/uTSg==}
+    engines: {bun: '>=1.3', node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      '@basetenlabs/sandbox': ^0.5.0
+      '@beamcloud/beam-js': ^1.1.6
+      '@boxd-sh/sdk': '>=0.2.17 <0.4.0'
+      '@mastra/core': ^1.78.0
+      '@openai/agents': ^0.20.0
+      '@rivet-dev/agentos-core': 0.4.1
+      '@tenkicloud/sandbox': ^1.4.1
+      '@upstash/box': ^0.7.9
+      '@vercel/sandbox': ^3.8.0
+      ai: ^7.0.143
+      disk: ^1.12.1
+      microsandbox: ^0.8.1
+      modal: ^0.11.1
+      railway: ^3.16.0
+      vitest: '>=3'
+      zod: ^4.6.7
+    peerDependenciesMeta:
+      '@basetenlabs/sandbox':
+        optional: true
+      '@beamcloud/beam-js':
+        optional: true
+      '@boxd-sh/sdk':
+        optional: true
+      '@mastra/core':
+        optional: true
+      '@openai/agents':
+        optional: true
+      '@rivet-dev/agentos-core':
+        optional: true
+      '@tenkicloud/sandbox':
+        optional: true
+      '@upstash/box':
+        optional: true
+      '@vercel/sandbox':
+        optional: true
+      ai:
+        optional: true
+      disk:
+        optional: true
+      microsandbox:
+        optional: true
+      modal:
+        optional: true
+      railway:
+        optional: true
+      vitest:
+        optional: true
+      zod:
+        optional: true
 
   '@oxc-project/types@0.137.0':
     resolution: {integrity: sha512-WT+Gb24i8hmvo85AIv2oEYouEXkRlKAlT9WaCa3TfLgNCN+GhrJOGZuIlMouAh38Qe4QOx26eUOVsq70qXrywA==}
@@ -1199,9 +1260,9 @@ packages:
     resolution: {integrity: sha512-uhOeFyxLcU41HzvrxsGpiWdcMbScY1EDgbZ5K7DVRMYInbLYWAC0EA/kx9wXAoSM8q82bUG2hRl8+EAjE6XAbA==}
     engines: {node: '>=20.19'}
 
-  '@tenkicloud/sandbox@0.5.4':
-    resolution: {integrity: sha512-U/oV8TAB1rjpXHuo9DIrpxnd2tlO2MojNjzLjqKgx4+zkD4NjgpR6QzRv5awoXib0DND3bnu0qoQCIgsfcXTCw==}
-    engines: {node: '>=18'}
+  '@tenkicloud/sandbox@1.10.0':
+    resolution: {integrity: sha512-Y7aEj39MwC2uqpIlbj7DPk/UG88JLuB/npEcZyL1UbCR7Q/dAe8zpiPoA7jeP3g1H7kWlceC3KGEtCC9yYvudQ==}
+    engines: {node: '>=22'}
 
   '@turbo/darwin-64@2.10.1':
     resolution: {integrity: sha512-EjfrTXVmT0r4Spv+nu1KRcvjqavCq35F5GRCvoxQi83uoX3wxQ2QTgDkSxO8O4HVXyi28dW0of/y2RFBOD4emA==}
@@ -1984,10 +2045,6 @@ packages:
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
-  picomatch@4.0.4:
-    resolution: {integrity: sha512-QP88BAKvMam/3NxH6vj2o21R6MjxZUAd6nlwAS/pnGvN9IVLocLHxGYIzFhg6fUQ+5th6P4dv4eW9jX3DSIj7A==}
-    engines: {node: '>=12'}
-
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
@@ -2383,8 +2440,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.21.1:
-    resolution: {integrity: sha512-+0NTnW77fFN/DjQi6k/Sq/Yvk4Sgajw7urW8V+asjXnRgDs9gyGkdb7EzgfhA4goXsRIZKE28fzIXBHEzhuiWw==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2780,6 +2837,12 @@ snapshots:
       '@oozcitak/util': 10.0.0
 
   '@oozcitak/util@10.0.0': {}
+
+  '@opencoredev/sandbox-sdk@1.5.0(@tenkicloud/sandbox@1.10.0)(vitest@4.1.9(@types/node@26.0.0)(vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.33.0)))(zod@4.6.7)':
+    optionalDependencies:
+      '@tenkicloud/sandbox': 1.10.0
+      vitest: 4.1.9(@types/node@26.0.0)(vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.33.0))
+      zod: 4.6.7
 
   '@oxc-project/types@0.137.0': {}
 
@@ -3263,12 +3326,12 @@ snapshots:
 
   '@tanstack/virtual-file-routes@1.162.0': {}
 
-  '@tenkicloud/sandbox@0.5.4':
+  '@tenkicloud/sandbox@1.10.0':
     dependencies:
       '@bufbuild/protobuf': 2.12.1
       '@connectrpc/connect': 2.1.2(@bufbuild/protobuf@2.12.1)
       '@connectrpc/connect-node': 2.1.2(@bufbuild/protobuf@2.12.1)(@connectrpc/connect@2.1.2(@bufbuild/protobuf@2.12.1))
-      ws: 8.21.1
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -3628,9 +3691,9 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
 
-  fdir@6.5.0(picomatch@4.0.4):
+  fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
-      picomatch: 4.0.4
+      picomatch: 4.0.7
 
   fetchdts@0.1.7: {}
 
@@ -3926,8 +3989,6 @@ snapshots:
 
   picocolors@1.1.1: {}
 
-  picomatch@4.0.4: {}
-
   picomatch@4.0.7: {}
 
   postcss@8.5.15:
@@ -4043,8 +4104,8 @@ snapshots:
 
   tinyglobby@0.2.17:
     dependencies:
-      fdir: 6.5.0(picomatch@4.0.4)
-      picomatch: 4.0.4
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
 
   tinypool@2.1.0: {}
 
@@ -4139,8 +4200,8 @@ snapshots:
   vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.32.0):
     dependencies:
       esbuild: 0.27.7
-      fdir: 6.5.0(picomatch@4.0.4)
-      picomatch: 4.0.4
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
       postcss: 8.5.15
       rollup: 4.62.2
       tinyglobby: 0.2.17
@@ -4153,8 +4214,8 @@ snapshots:
   vite@7.3.5(@types/node@26.0.0)(jiti@2.7.0)(lightningcss@1.33.0):
     dependencies:
       esbuild: 0.27.7
-      fdir: 6.5.0(picomatch@4.0.4)
-      picomatch: 4.0.4
+      fdir: 6.5.0(picomatch@4.0.7)
+      picomatch: 4.0.7
       postcss: 8.5.15
       rollup: 4.62.2
       tinyglobby: 0.2.17
@@ -4182,7 +4243,7 @@ snapshots:
       magic-string: 0.30.21
       obug: 2.1.3
       pathe: 2.0.3
-      picomatch: 4.0.4
+      picomatch: 4.0.7
       std-env: 4.1.0
       tinybench: 2.9.0
       tinyexec: 1.2.4
@@ -4204,7 +4265,7 @@ snapshots:
 
   ws@8.21.0: {}
 
-  ws@8.21.1: {}
+  ws@8.23.1: {}
 
   xmlbuilder2@4.0.3:
     dependencies:

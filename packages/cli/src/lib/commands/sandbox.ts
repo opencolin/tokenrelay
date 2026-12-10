@@ -25,7 +25,13 @@ import {
   runSandboxCommand,
   writeAdvisoryBlock,
 } from "../sandbox/run.js";
-import { resolveSandboxProvider, type SandboxProviderName } from "../sandbox/provider.js";
+import { isSdkSandboxProvider, resolveSandboxProvider } from "../sandbox/provider.js";
+import {
+  SDK_PROVIDER_INFO,
+  runSdkCommand,
+  runSdkHarness,
+  sdkProviderConfigured,
+} from "../sandbox/sdk.js";
 import {
   TENKI_DOCS_URL,
   resolveTenkiAuth,
@@ -53,9 +59,11 @@ const USAGE = `Usage:
   relay sandbox advisory [--write]        Print (or append) the agent-instructions
                                               block steering agents toward sandboxes
 
-Providers: tenki.cloud (tenki, open signup - set TENKI_API_KEY) and Nebius
-Token Factory Sandboxes (contree, gated beta). Default is tenki; select
+Providers: Luxor (luxor or tenki, open signup - set LUXOR_API_KEY) and Nebius
+Token Factory Sandboxes (contree, gated beta). Default is Luxor; select
 Nebius with --provider contree or TOKENRELAY_SANDBOX_PROVIDER=contree.
+Also, through Sandbox SDK: --provider e2b (E2B_API_KEY), daytona
+(DAYTONA_API_KEY) or docker (a local Docker daemon, no account).
 See docs/TENKI-SANDBOXES-PRD.md.
 
 Some accounts require a Nebius project on every contree call; pass it with
@@ -236,17 +244,34 @@ export async function runSandboxCli(args: string[]): Promise<void> {
     const opts = parseSandboxArgs(rest);
     const provider = resolveSandboxProvider(opts.provider);
     const tenkiAuth = resolveTenkiAuth();
-    console.log(
-      `Provider: ${provider}${opts.provider || relayEnv("SANDBOX_PROVIDER") ? "" : " (default)"}. ` +
-        `Tenki credential: ${tenkiAuth ? "set" : `not set (get one at tenki.cloud - ${TENKI_DOCS_URL})`}.`,
-    );
+    if (isSdkSandboxProvider(provider)) {
+      console.log(`Provider: ${provider} (via Sandbox SDK).`);
+    } else {
+      console.log(
+        `Provider: ${provider}${opts.provider || relayEnv("SANDBOX_PROVIDER") ? "" : " (default)"}. ` +
+          `Luxor credential: ${tenkiAuth ? "set" : `not set (get one at luxor.ai - ${TENKI_DOCS_URL})`}.`,
+      );
+    }
+    if (isSdkSandboxProvider(provider)) {
+      const info = SDK_PROVIDER_INFO[provider];
+      if (!sdkProviderConfigured(provider)) {
+        console.log(`${info.label}: ${info.credential} is not set (${info.docs}).`);
+        process.exitCode = 1;
+        return;
+      }
+      console.log(
+        `${info.label} (via Sandbox SDK): ${info.credential ? "credential present" : "no credential needed"}; ` +
+          `prove it end to end with: relay sandbox run --provider ${provider} -- echo ok`,
+      );
+      return;
+    }
     if (provider === "tenki") {
       if (!tenkiAuth) {
         process.exitCode = 1;
         return;
       }
       console.log(
-        "Tenki sandboxes: credential present; prove it end to end with: " +
+        "Luxor sandboxes: credential present; prove it end to end with: " +
           "relay sandbox run -- echo ok",
       );
       return;
@@ -308,13 +333,25 @@ export async function runSandboxCli(args: string[]): Promise<void> {
     if (!command) {
       throw new Error(`sandbox run needs a command.\n\n${USAGE}`);
     }
-    if (resolveSandboxProvider(opts.provider) === "tenki") {
-      const result = await runTenkiCommand({
+    const runProvider = resolveSandboxProvider(opts.provider);
+    if (isSdkSandboxProvider(runProvider)) {
+      const result = await runSdkCommand({
+        provider: runProvider,
         command,
         timeoutSeconds: opts.timeoutSeconds,
         fetches: opts.fetches,
       });
-      await renderTenkiResult(result, opts.out);
+      await renderTenkiResult(result, opts.out, { streamed: true });
+      return;
+    }
+    if (runProvider === "tenki") {
+      const result = await runTenkiCommand({
+        command,
+        timeoutSeconds: opts.timeoutSeconds,
+        fetches: opts.fetches,
+        onOutput: writeLiveOutput,
+      });
+      await renderTenkiResult(result, opts.out, { streamed: true });
       return;
     }
     const keep = Boolean(opts.keep) || opts.fetches.length > 0;
@@ -335,7 +372,14 @@ export async function runSandboxCli(args: string[]): Promise<void> {
 
   if (verb === "fetch") {
     const opts = parseSandboxArgs(rest);
-    if (resolveSandboxProvider(opts.provider) === "tenki") {
+    const fetchProvider = resolveSandboxProvider(opts.provider);
+    if (isSdkSandboxProvider(fetchProvider)) {
+      throw new Error(
+        `Post-hoc fetch is not available on ${fetchProvider}: its sandboxes are deleted when the run ends. ` +
+          "Pass --fetch <path> on the run itself.",
+      );
+    }
+    if (fetchProvider === "tenki") {
       throw new Error(
         "Post-hoc fetch on tenki lands with snapshots (PRD milestone 2). For now pass " +
           "--fetch <path> on the run itself - tenki reads files from the live session.",
@@ -355,7 +399,14 @@ export async function runSandboxCli(args: string[]): Promise<void> {
 
   if (verb === "prebake") {
     const opts = parseSandboxArgs(rest);
-    if (resolveSandboxProvider(opts.provider) === "tenki") {
+    const prebakeProvider = resolveSandboxProvider(opts.provider);
+    if (isSdkSandboxProvider(prebakeProvider)) {
+      throw new Error(
+        `Prebake is not available on ${prebakeProvider} yet (docs/SANDBOX-AGENTS-PLAN.md, phase 5); ` +
+          "the bootstrap already skips tooling that is installed.",
+      );
+    }
+    if (prebakeProvider === "tenki") {
       throw new Error(
         "Prebake on tenki lands with templates/snapshots (PRD milestone 2); tenki's " +
           "bootstrap already skips installed tooling via the command -v guards.",
@@ -414,12 +465,24 @@ export async function runSandboxCli(args: string[]): Promise<void> {
   throw new Error(`Unknown "sandbox ${verb}" command.\n\n${USAGE}`);
 }
 
-/** Renders a tenki run: buffered output, artifact writes, exit code. */
-async function renderTenkiResult(result: TenkiRunResult, outDir?: string): Promise<void> {
-  if (result.status.stdout) {
+/** Writes sandbox output to this process's own streams as it arrives. */
+function writeLiveOutput(stream: "stdout" | "stderr", bytes: Uint8Array): void {
+  (stream === "stderr" ? process.stderr : process.stdout).write(bytes);
+}
+
+/**
+ * Renders a tenki or Sandbox SDK run: output (unless it was already streamed
+ * live), artifact writes, exit code.
+ */
+async function renderTenkiResult(
+  result: TenkiRunResult,
+  outDir?: string,
+  options: { streamed?: boolean } = {},
+): Promise<void> {
+  if (!options.streamed && result.status.stdout) {
     process.stdout.write(result.status.stdout);
   }
-  if (result.status.stderr) {
+  if (!options.streamed && result.status.stderr) {
     process.stderr.write(result.status.stderr);
   }
   if (result.status.exitCode !== undefined && result.status.exitCode !== 0) {
@@ -518,10 +581,28 @@ export async function runHarnessSandbox(
   if (!apiKey) {
     throw new Error(SANDBOX_NEEDS_NEBIUS_KEY);
   }
-  if (resolveSandboxProvider(flags.provider) === "tenki") {
+  const harnessProvider = resolveSandboxProvider(flags.provider);
+  if (isSdkSandboxProvider(harnessProvider)) {
     console.log(
-      `Tenki sandbox session: cloning ${origin.repoUrl}${origin.branch ? ` (${origin.branch})` : ""} - ` +
-        `local uncommitted changes are NOT included; output arrives when the run completes.`,
+      `${SDK_PROVIDER_INFO[harnessProvider].label} sandbox session: cloning ${origin.repoUrl}${origin.branch ? ` (${origin.branch})` : ""} - ` +
+        `local uncommitted changes are NOT included.`,
+    );
+    const result = await runSdkHarness({
+      provider: harnessProvider,
+      harness,
+      passthrough,
+      repoUrl: origin.repoUrl,
+      branch: origin.branch || undefined,
+      apiKey,
+      tavilyApiKey: await resolveTavilyKey(),
+    });
+    await renderTenkiResult(result, undefined, { streamed: true });
+    return;
+  }
+  if (harnessProvider === "tenki") {
+    console.log(
+      `Luxor sandbox session: cloning ${origin.repoUrl}${origin.branch ? ` (${origin.branch})` : ""} - ` +
+        `local uncommitted changes are NOT included.`,
     );
     const result = await runTenkiHarness({
       harness,
@@ -530,8 +611,9 @@ export async function runHarnessSandbox(
       branch: origin.branch || undefined,
       apiKey,
       tavilyApiKey: await resolveTavilyKey(),
+      onOutput: writeLiveOutput,
     });
-    await renderTenkiResult(result);
+    await renderTenkiResult(result, undefined, { streamed: true });
     return;
   }
   const project = await resolveSandboxProject(flags.project);

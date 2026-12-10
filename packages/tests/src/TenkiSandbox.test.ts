@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { resolveSandboxProvider } from "../../cli/src/lib/sandbox/provider.js";
+import {
+  isSandboxProviderWord,
+  resolveSandboxProvider,
+} from "../../cli/src/lib/sandbox/provider.js";
 import {
   resolveTenkiAuth,
   runTenkiCommand,
@@ -43,6 +46,62 @@ function fakeFactory(overrides?: {
   return { factory, calls };
 }
 
+describe("Luxor naming", () => {
+  test("luxor is an alias for the tenki backend", () => {
+    expect(resolveSandboxProvider("luxor", {} as NodeJS.ProcessEnv)).toBe("tenki");
+    expect(
+      resolveSandboxProvider(undefined, {
+        TOKENRELAY_SANDBOX_PROVIDER: "Luxor",
+      } as NodeJS.ProcessEnv),
+    ).toBe("tenki");
+  });
+
+  test("provider words are recognised after --sandbox, other words are not", () => {
+    for (const word of ["luxor", "Tenki", "contree", "e2b", "daytona", "docker"]) {
+      expect(isSandboxProviderWord(word)).toBe(true);
+    }
+    for (const word of ["exec", "-p", "fix the test", "", undefined]) {
+      expect(isSandboxProviderWord(word)).toBe(false);
+    }
+  });
+
+  test("LUXOR_* credentials win over TENKI_*, which still work", () => {
+    expect(resolveTenkiAuth({ TENKI_API_KEY: "tk_old" } as NodeJS.ProcessEnv)).toBe("tk_old");
+    expect(
+      resolveTenkiAuth({ TENKI_API_KEY: "tk_old", LUXOR_API_KEY: "lx_new" } as NodeJS.ProcessEnv),
+    ).toBe("lx_new");
+    expect(
+      resolveTenkiAuth({
+        LUXOR_API_KEY: "lx_new",
+        LUXOR_AUTH_TOKEN: "lx_token",
+      } as NodeJS.ProcessEnv),
+    ).toBe("lx_token");
+    expect(resolveTenkiAuth({} as NodeJS.ProcessEnv)).toBeUndefined();
+  });
+
+  test("a live-output listener is handed to the session and the result keeps the output", async () => {
+    const seen: string[] = [];
+    const factory: TenkiSessionFactory = async () => ({
+      run: async (_argv, opts) => {
+        opts?.onOutput?.("stdout", encoder.encode("live\n"));
+        return { exitCode: 0, stdout: encoder.encode("live\n"), stderr: new Uint8Array(0) };
+      },
+      readFile: async () => new Uint8Array(0),
+      close: async () => {},
+    });
+    const result = await runTenkiCommand(
+      {
+        command: "echo live",
+        onOutput: (stream, bytes) => seen.push(`${stream}:${new TextDecoder().decode(bytes)}`),
+      },
+      factory,
+      "lx_test",
+    );
+    expect(seen).toEqual(["stdout:live\n"]);
+    expect(result.status.stdout).toBe("live\n");
+  });
+});
+
 describe("resolveSandboxProvider", () => {
   test("explicit flag and env win, invalid values throw", () => {
     expect(resolveSandboxProvider("tenki", {} as NodeJS.ProcessEnv)).toBe("tenki");
@@ -51,7 +110,7 @@ describe("resolveSandboxProvider", () => {
         TOKENRELAY_SANDBOX_PROVIDER: "tenki",
       } as NodeJS.ProcessEnv),
     ).toBe("tenki");
-    expect(() => resolveSandboxProvider("docker", {} as NodeJS.ProcessEnv)).toThrow(
+    expect(() => resolveSandboxProvider("podman", {} as NodeJS.ProcessEnv)).toThrow(
       /Unknown sandbox provider/,
     );
   });

@@ -13,11 +13,21 @@ Two sandbox backends share this surface (see `docs/TENKI-SANDBOXES-PRD.md`):
 
 - **contree** - Nebius Token Factory Sandboxes: same `NEBIUS_API_KEY` as
   inference, but a gated beta (access request + per-key permission grants).
-- **tenki** - [tenki.cloud](https://tenki.cloud): open signup; set
-  `TENKI_API_KEY` (a `tk_…` key). `--fetch` reads files from the live
-  session; post-hoc fetch/prebake land with snapshots (PRD milestone 2).
+- **tenki** (alias **luxor**) - [Luxor](https://luxor.ai), formerly
+  tenki.cloud: open signup; set `LUXOR_API_KEY` (an `lx_…` key;
+  `TENKI_API_KEY` and `tk_…` keys still work). Built on
+  `@tenkicloud/sandbox` 1.x. Output streams live. `--fetch` reads files
+  from the live session; post-hoc fetch/prebake land with snapshots (PRD milestone 2).
 
-Select with `--provider <tenki|contree>` or `TOKENRELAY_SANDBOX_PROVIDER`.
+- **e2b**, **daytona**, **docker** - through
+  [Sandbox SDK](https://sandbox-sdk.app) (`@opencoredev/sandbox-sdk`), one
+  backend for all three. Set `E2B_API_KEY` or `DAYTONA_API_KEY`; `docker`
+  uses the local Docker daemon (the active `docker context`) and needs no
+  account. Output streams live, `--fetch` reads from the live sandbox, and
+  the sandbox is deleted when the run ends. No post-hoc `fetch` or `prebake`
+  yet. Tenki keeps its own direct backend; it does not go through Sandbox SDK.
+
+Select with `--provider <tenki|contree|e2b|daytona|docker>` or `TOKENRELAY_SANDBOX_PROVIDER`.
 The default is tenki (open signup, CI-verified live); select Nebius with
 `--provider contree`. Credentials in the env never switch providers on
 their own. Harness keys reach tenki sessions via the create request body
