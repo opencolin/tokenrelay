@@ -1,0 +1,35 @@
+packages/cli/src/lib/tool-servers.ts
+  s_4b33e53a9a3455::t_b3e99a0a85a7c6 1-219
+packages/cli/src/bin/tokenrelay.ts
+  s_4b33e53a9a3455::t_526135614d60e6 9-13,79-97,117,226
+packages/cli/src/lib/claude/core.ts
+  s_4b33e53a9a3455::t_f9c7bee92d8a66 44-45,195
+packages/cli/src/lib/claude/tavily-mcp.ts
+  s_4b33e53a9a3455::t_2aa0c30d2084ed 14,34-54,56
+packages/cli/src/lib/codex/core.ts
+  s_4b33e53a9a3455::t_03e635e87b62f2 12-18,72-83,101,115
+packages/cli/src/lib/harnesses/claude.ts
+  s_4b33e53a9a3455::t_cd0bd378d1513a 6,8-12,45-48,50-54,61-62,72-73
+packages/cli/src/lib/harnesses/opencode.ts
+  s_4b33e53a9a3455::t_f63fd50a1ad124 6-10,53-61,63
+packages/cli/src/lib/opencode/core.ts
+  s_4b33e53a9a3455::t_1716fb76b78a2b 2-3,73,81-82,84-96,128-133
+packages/tests/src/tool-servers.test.ts
+  s_4b33e53a9a3455::t_275fbd30705985 1-210
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1f817b7374846678f99c699e482062aa792d6a95",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
