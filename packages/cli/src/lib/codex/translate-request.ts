@@ -1,3 +1,4 @@
+import { AISA_TOOLS_GUIDANCE, hasAisaTools } from "../aisa-guidance.js";
 import { relayEnv } from "../env.js";
 import { randomUUID } from "node:crypto";
 import {
@@ -150,6 +151,9 @@ function toChatMessages(
   ];
   if (body.instructions) {
     messages.push({ role: "system", content: body.instructions });
+  }
+  if (hasAisaTools(body.tools)) {
+    messages.push({ role: "system", content: AISA_TOOLS_GUIDANCE });
   }
   if (typeof body.input === "string") {
     messages.push({ role: "user", content: body.input });

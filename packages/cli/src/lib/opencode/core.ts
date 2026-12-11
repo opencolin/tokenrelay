@@ -1,3 +1,4 @@
+import { AISA_TOOLS_GUIDANCE } from "../aisa-guidance.js";
 import { NEBIUS_API_KEY_ENV_REF, resolveNebiusBaseUrl } from "../nebius-core.js";
 import { resolveTavilyMcpKey, TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
 import { opencodeMcpBlock, type ToolServer } from "../tool-servers.js";
@@ -147,7 +148,11 @@ export function buildOpencodeConfigJson({
     disabled_providers: ["opencode"],
     agent: {
       build: {
-        prompt: buildPrompt,
+        // OpenCode talks straight to the provider, so guidance for the AIsa
+        // server goes in the agent prompt rather than through a proxy.
+        prompt: mcpServers.some((server) => server.name === "aisa")
+          ? `${buildPrompt}\n\n${AISA_TOOLS_GUIDANCE}`
+          : buildPrompt,
       },
       // Describes images the primary model can't see. NOTE: due to opencode
       // issue #25553, images attached via clipboard/@mention aren't forwarded to

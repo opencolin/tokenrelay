@@ -171,6 +171,8 @@ A server you already define under the same name (`aisa` or `tavily`) is left as 
 
 `relay tools` shows which tool servers are on and why one is off. `relay tools search "<task>"` looks an API up in AIsa's catalog, `relay tools list` shows the tools the server exposes, and `relay tools account` shows the balance tool calls are paid from. These lookups are free; running a paid API happens inside an agent session.
 
+Claude Code, Codex and OpenCode sessions that have the AIsa server also get a short instruction block that spells out AIsa's order of calls (search, schema, quote, run) and its spending rule, because smaller open models skip steps when they only have the tool descriptions to go on. For Claude Code and Codex the relay adds it whenever a request's tool list includes the `aisa` server; for OpenCode it is part of the generated agent prompt.
+
 ## Configuration & env vars
 
 | Variable                          | Effect                                                                                                                                                        |
