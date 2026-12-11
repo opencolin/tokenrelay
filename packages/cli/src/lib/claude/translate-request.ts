@@ -1,4 +1,4 @@
-import { AISA_TOOLS_GUIDANCE, hasAisaTools } from "../aisa-guidance.js";
+import { AISA_TOOLS_GUIDANCE, hasAisaTools, mentionsAisaTools } from "../aisa-guidance.js";
 import { relayEnv } from "../env.js";
 import { acceptsReasoningEffort, type ModelDefinition } from "@tokenrelay/models";
 import {
@@ -257,7 +257,7 @@ export function toOpenAIMessages(
     systemParts.push(system);
   }
   // Last, so it reads as the most specific instruction about those tools.
-  if (hasAisaTools(body.tools)) {
+  if (hasAisaTools(body.tools) || mentionsAisaTools(body.messages)) {
     systemParts.push(AISA_TOOLS_GUIDANCE);
   }
   const messages: OpenAIMessage[] = [{ role: "system", content: systemParts.join("\n\n") }];

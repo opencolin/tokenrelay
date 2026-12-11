@@ -216,7 +216,12 @@ describe("relay tools list / search / account", () => {
         ok: true,
         key: { prefix: "sk-aisa-...-ret" },
         balance: { available_usd: 12.5 },
-        usage: { today: 0.02, last_7d: 1.25, last_30d: null },
+        usage: {
+          today: { requests: 4, charged_usd: 0.02 },
+          last_7d: { requests: 203, charged_usd: 1.25 },
+          last_30d: null,
+          scope: "key",
+        },
       }),
     );
     expect(out).toBe("Available: $12.50\nSpent: today $0.02, 7 days $1.25\n");

@@ -45,3 +45,34 @@ export function hasAisaTools(tools: readonly NamedTool[] | undefined | null): bo
       (tool.name === "mcp__aisa" || tool.name.startsWith("mcp__aisa__")),
   );
 }
+
+type TextPart = { text?: unknown; name?: unknown };
+type AnyMessage = { content?: unknown };
+
+/**
+ * Whether the conversation itself names AIsa's tools. Claude Code loads MCP
+ * tools lazily when tool search is on: a new session's tool list holds only
+ * the built-in tools, and the MCP tool names are listed in a message for the
+ * model to load on demand. The guidance has to be there before that first
+ * load, so the names in the conversation count as well as the tool list.
+ */
+export function mentionsAisaTools(messages: readonly AnyMessage[] | undefined | null): boolean {
+  if (!Array.isArray(messages)) {
+    return false;
+  }
+  const marker = "mcp__aisa__";
+  return messages.some((message) => {
+    const content = message?.content;
+    if (typeof content === "string") {
+      return content.includes(marker);
+    }
+    if (!Array.isArray(content)) {
+      return false;
+    }
+    return (content as TextPart[]).some(
+      (part) =>
+        (typeof part?.text === "string" && part.text.includes(marker)) ||
+        (typeof part?.name === "string" && part.name.startsWith(marker)),
+    );
+  });
+}

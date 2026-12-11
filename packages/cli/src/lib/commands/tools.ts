@@ -194,7 +194,11 @@ export function formatAccountResult(result: McpToolResult): string {
     ["7 days", usage.last_7d],
     ["30 days", usage.last_30d],
   ]
-    .map(([label, value]) => [label, usd(value)])
+    // AIsa reports each period as { requests, charged_usd }.
+    .map(([label, value]) => [
+      label,
+      usd((value as { charged_usd?: unknown } | null)?.charged_usd ?? value),
+    ])
     .filter(([, value]) => value)
     .map(([label, value]) => `${label} ${value}`);
   if (spent.length > 0) {

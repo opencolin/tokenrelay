@@ -79,6 +79,17 @@ describe("Claude Code requests", () => {
     expect(content.indexOf("You are Claude Code.")).toBeLessThan(content.indexOf(HEADING));
   });
 
+  test("guidance is present when the tools are only listed for lazy loading", () => {
+    const listing = "Deferred tools: WebFetch mcp__aisa__account mcp__aisa__search";
+    for (const content of [listing, [{ type: "text" as const, text: listing }]]) {
+      const [first] = toOpenAIMessages(
+        { messages: [{ role: "user", content }], tools: [{ name: "Read" }] },
+        model,
+      );
+      expect(String(first?.content).endsWith(AISA_TOOLS_GUIDANCE)).toBe(true);
+    }
+  });
+
   test("no guidance without them", () => {
     expect(system([{ name: "Read" }])).not.toContain(HEADING);
     expect(system()).not.toContain(HEADING);
