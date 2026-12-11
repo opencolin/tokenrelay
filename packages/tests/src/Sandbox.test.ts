@@ -299,7 +299,7 @@ describe("round 2: artifacts, whoami, prebake", () => {
     });
     expect(script).toContain("command -v tokenrelay >/dev/null 2>&1 || curl -fsSL");
     expect(script).toContain(
-      "command -v claude >/dev/null 2>&1 || npm install -g @anthropic-ai/claude-code",
+      "command -v claude >/dev/null 2>&1 || $SUDO npm install -g @anthropic-ai/claude-code",
     );
     expect(script).not.toContain("secret-key");
   });

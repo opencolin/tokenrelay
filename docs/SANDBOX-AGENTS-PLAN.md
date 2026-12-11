@@ -4,7 +4,15 @@ Status: 2026-12-09. Phase 1 is built on the `sandbox-sdk` branch in a narrower
 form than first written: Sandbox SDK was added **beside** the Luxor backend,
 not in place of it. `--provider e2b | daytona | docker` go through Sandbox SDK
 (`packages/cli/src/lib/sandbox/sdk.ts`); Luxor (`tenki`) and ConTree are
-unchanged. Verified live on local Docker only. Phases 2 to 7 are not started.
+unchanged. Verified live on local Docker only.
+
+A first cut of phases 2 and 3 is built for Luxor only
+(`packages/cli/src/lib/sandbox/luxor-session.ts`): `reclaude --sandbox luxor`
+with no task keeps a named sandbox, runs the harness in tmux and attaches over
+`luxor sandbox ssh`; `relay sandbox ls | pause | rm` manage it. Run live on
+2026-12-10: create, attach, detach, pause, resume-on-attach and remove all
+worked. Not built: `relay agent` naming, agent records, other providers,
+working-tree upload, `pull`. Phases 4 to 7 are not started.
 
 Luxor stays on its direct backend by choice. That backend is now on
 `@tenkicloud/sandbox` 1.10.0 (was 0.5): `LuxorSandbox` client, `LUXOR_*`

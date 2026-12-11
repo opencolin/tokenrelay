@@ -33,6 +33,42 @@ The default is tenki (open signup, CI-verified live); select Nebius with
 their own. Harness keys reach tenki sessions via the create request body
 over TLS - never argv, never disk.
 
+## Interactive sessions (Luxor)
+
+`reclaude --sandbox luxor` (or `recodex --sandbox luxor`) with no task opens
+an interactive session instead of a headless run:
+
+1. A Luxor sandbox named after the harness and repository
+   (`relay-claude-<repo>`) is created, or found again if it already exists,
+   and resumed if Luxor paused it.
+2. Tooling is installed once, the repository is cloned once into
+   `/home/tenki/work`, and the harness is started in a tmux session.
+3. Your terminal is attached to that tmux session over `luxor sandbox ssh`.
+
+Detach with Ctrl-b d: the agent keeps running. Run the same command again to
+re-attach. This needs the [Luxor CLI](https://luxor.ai/docs/sandbox/cli) on
+your PATH, because a real terminal is the point; headless runs do not.
+
+```sh
+relay sandbox ls              # the sandboxes kept by interactive sessions
+relay sandbox pause <name>    # pause one now (the next attach resumes it)
+relay sandbox rm <name>       # terminate it; anything not pushed is gone
+```
+
+A kept sandbox costs money while it runs. Luxor pauses it two hours after it
+was created or last resumed; a paused sandbox keeps its memory and disk, so
+the agent is exactly where it was. `ls`, `pause` and `rm` only ever touch
+sandboxes carrying the `tokenrelay` tag.
+
+Limits: Luxor only; the agent inside runs on Nebius whatever provider you use
+locally; the code arrives by `git clone`, so uncommitted local changes are not
+in the sandbox, and a branch that is not on `origin` falls back to the
+repository's default branch.
+
+Credentials: `LUXOR_API_KEY` / `LUXOR_AUTH_TOKEN` if set, otherwise the login
+saved by `luxor login`. This applies to every Luxor command, not only the
+interactive one.
+
 ## Project header
 
 Some Nebius accounts require a project on every Sandboxes call (the API

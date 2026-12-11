@@ -29,6 +29,9 @@ export function resolveTenkiAuth(env: NodeJS.ProcessEnv = process.env): string |
   );
 }
 
+/** Luxor's guest user (`tenki`) owns its home; `/work` is not writable there. */
+export const LUXOR_WORK_DIR = "/home/tenki/work";
+
 export type TenkiOutputListener = (stream: "stdout" | "stderr", bytes: Uint8Array) => void;
 
 /**
@@ -221,7 +224,7 @@ export async function runTenkiHarness(
   };
   return runTenkiCommand(
     {
-      command: buildHarnessBootstrap(spec),
+      command: buildHarnessBootstrap({ ...spec, workDir: spec.workDir ?? LUXOR_WORK_DIR }),
       env,
       timeoutSeconds: spec.timeoutSeconds ?? 1800,
       fetches: spec.fetches,

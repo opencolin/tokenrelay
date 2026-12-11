@@ -21,6 +21,7 @@ import {
   buildPrebakeBootstrap,
   createOutputRenderer,
   detectGitOrigin,
+  remoteHasBranch,
   runHarnessInSandbox,
   runSandboxCommand,
   writeAdvisoryBlock,
@@ -33,8 +34,14 @@ import {
   sdkProviderConfigured,
 } from "../sandbox/sdk.js";
 import {
+  NO_LUXOR_CREDENTIAL,
+  changeLuxorSession,
+  listLuxorSessions,
+  openInteractiveLuxorSession,
+  resolveLuxorCredential,
+} from "../sandbox/luxor-session.js";
+import {
   TENKI_DOCS_URL,
-  resolveTenkiAuth,
   runTenkiCommand,
   runTenkiHarness,
   type TenkiRunResult,
@@ -58,6 +65,10 @@ const USAGE = `Usage:
                                               bootstrap
   relay sandbox advisory [--write]        Print (or append) the agent-instructions
                                               block steering agents toward sandboxes
+  relay sandbox ls                        List the Luxor sandboxes kept by interactive
+                                              sessions (reclaude --sandbox luxor)
+  relay sandbox pause <name>              Pause one of them (the next attach resumes it)
+  relay sandbox rm <name>                 Terminate one of them for good
 
 Providers: Luxor (luxor or tenki, open signup - set LUXOR_API_KEY) and Nebius
 Token Factory Sandboxes (contree, gated beta). Default is Luxor; select
@@ -71,9 +82,12 @@ Some accounts require a Nebius project on every contree call; pass it with
 "relay sandbox project <id>" (the id is in the Token Factory console -
 there is no API to discover it).
 
-Remote harness sessions (headless, requires a pushed git repo):
-  reclaude --sandbox -p "<task>"                Claude Code on GLM-5.4 inside a sandbox 
-  recodex --sandbox exec "<task>"               Codex inside a sandbox
+Remote harness sessions (require a pushed git repo):
+  reclaude --sandbox -p "<task>"                Claude Code on GLM-5.4 inside a sandbox, headless
+  recodex --sandbox exec "<task>"               Codex inside a sandbox, headless
+  reclaude --sandbox luxor                      Interactive: a kept Luxor sandbox with the agent
+                                                in tmux, attached to this terminal (needs the
+                                                Luxor CLI). Run it again to re-attach.
 
 Sandboxes is a Nebius Token Factory beta; access: https://tokenfactory.nebius.com/sandboxes/about`;
 
@@ -243,13 +257,20 @@ export async function runSandboxCli(args: string[]): Promise<void> {
   if (verb === "status") {
     const opts = parseSandboxArgs(rest);
     const provider = resolveSandboxProvider(opts.provider);
-    const tenkiAuth = resolveTenkiAuth();
+    const luxorCredential = await resolveLuxorCredential();
+    const tenkiAuth = luxorCredential?.token;
     if (isSdkSandboxProvider(provider)) {
       console.log(`Provider: ${provider} (via Sandbox SDK).`);
     } else {
       console.log(
         `Provider: ${provider}${opts.provider || relayEnv("SANDBOX_PROVIDER") ? "" : " (default)"}. ` +
-          `Luxor credential: ${tenkiAuth ? "set" : `not set (get one at luxor.ai - ${TENKI_DOCS_URL})`}.`,
+          `Luxor credential: ${
+            luxorCredential
+              ? luxorCredential.source === "luxor-cli"
+                ? "from your `luxor login`"
+                : "set in the environment"
+              : `not set (run \`luxor login\` or set LUXOR_API_KEY - ${TENKI_DOCS_URL})`
+          }.`,
       );
     }
     if (isSdkSandboxProvider(provider)) {
@@ -345,12 +366,16 @@ export async function runSandboxCli(args: string[]): Promise<void> {
       return;
     }
     if (runProvider === "tenki") {
-      const result = await runTenkiCommand({
-        command,
-        timeoutSeconds: opts.timeoutSeconds,
-        fetches: opts.fetches,
-        onOutput: writeLiveOutput,
-      });
+      const result = await runTenkiCommand(
+        {
+          command,
+          timeoutSeconds: opts.timeoutSeconds,
+          fetches: opts.fetches,
+          onOutput: writeLiveOutput,
+        },
+        undefined,
+        await requireLuxorToken(),
+      );
       await renderTenkiResult(result, opts.out, { streamed: true });
       return;
     }
@@ -367,6 +392,36 @@ export async function runSandboxCli(args: string[]): Promise<void> {
       process.exitCode = 1;
     }
     await handleRunArtifacts(client, status, opts);
+    return;
+  }
+
+  if (verb === "ls" || verb === "list") {
+    const sessions = await listLuxorSessions(await requireLuxorToken());
+    if (sessions.length === 0) {
+      console.log("No kept Luxor sandboxes. Start one with: reclaude --sandbox luxor");
+      return;
+    }
+    for (const session of sessions) {
+      console.log(`${session.name}  ${session.state.toLowerCase()}  ${session.id}`);
+    }
+    console.log(
+      "A running sandbox costs money until it is paused or removed: " +
+        "relay sandbox pause <name> | relay sandbox rm <name>",
+    );
+    return;
+  }
+
+  if (verb === "pause" || verb === "rm") {
+    const [nameOrId] = parseSandboxArgs(rest).rest;
+    if (!nameOrId) {
+      throw new Error(`sandbox ${verb} needs a sandbox name (see: relay sandbox ls).`);
+    }
+    const target = await changeLuxorSession(verb, nameOrId, await requireLuxorToken());
+    console.log(
+      verb === "pause"
+        ? `Paused ${target.name}. The next attach resumes it.`
+        : `Terminated ${target.name}. Anything not pushed from it is gone.`,
+    );
     return;
   }
 
@@ -465,6 +520,15 @@ export async function runSandboxCli(args: string[]): Promise<void> {
   throw new Error(`Unknown "sandbox ${verb}" command.\n\n${USAGE}`);
 }
 
+/** The Luxor credential (environment, then `luxor login`), or a clear error. */
+async function requireLuxorToken(): Promise<string> {
+  const credential = await resolveLuxorCredential();
+  if (!credential) {
+    throw new Error(NO_LUXOR_CREDENTIAL);
+  }
+  return credential.token;
+}
+
 /** Writes sandbox output to this process's own streams as it arrives. */
 function writeLiveOutput(stream: "stdout" | "stderr", bytes: Uint8Array): void {
   (stream === "stderr" ? process.stderr : process.stdout).write(bytes);
@@ -557,12 +621,19 @@ export async function runHarnessSandbox(
     provider?: string | undefined;
   },
 ): Promise<void> {
-  if (passthrough.length === 0) {
+  const interactive = passthrough.length === 0;
+  if (interactive && resolveSandboxProvider(flags.provider) !== "tenki") {
     throw new Error(
-      `--sandbox runs are headless: pass the harness a task, e.g. ` +
+      `Interactive sandbox sessions run on Luxor only (--sandbox luxor). On ${resolveSandboxProvider(flags.provider)}, ` +
+        `pass the harness a task, e.g. ` +
         (harness === "claude"
           ? `reclaude --sandbox -p "fix the failing test"`
           : `recodex --sandbox exec "fix the failing test"`),
+    );
+  }
+  if (interactive && !process.stdin.isTTY) {
+    throw new Error(
+      "An interactive sandbox session needs a terminal. Pass the harness a task to run headless.",
     );
   }
   const origin = detectGitOrigin(process.cwd());
@@ -571,6 +642,13 @@ export async function runHarnessSandbox(
       "--sandbox needs a git repo with an `origin` remote (the sandbox clones your pushed state). " +
         "Run it from inside a pushed repository.",
     );
+  }
+  if (origin.branch && !remoteHasBranch(process.cwd(), origin.branch)) {
+    console.log(
+      `Branch ${origin.branch} is not on origin, so the sandbox will clone the repository's default branch instead. ` +
+        `Push the branch first to work on it there.`,
+    );
+    origin.branch = "";
   }
   // The agent inside the sandbox runs on Nebius, so this is always the Nebius key.
   const apiKey = await resolveNebiusApiKey({
@@ -582,6 +660,30 @@ export async function runHarnessSandbox(
     throw new Error(SANDBOX_NEEDS_NEBIUS_KEY);
   }
   const harnessProvider = resolveSandboxProvider(flags.provider);
+  if (interactive) {
+    const opened = await openInteractiveLuxorSession(
+      {
+        harness,
+        passthrough,
+        repoUrl: origin.repoUrl,
+        branch: origin.branch || undefined,
+        apiKey,
+        tavilyApiKey: await resolveTavilyKey(),
+        authToken: await requireLuxorToken(),
+      },
+      { onOutput: writeLiveOutput },
+    );
+    console.log(
+      `\nLeft ${opened.name}; it is still running on Luxor and pauses by itself after two hours.\n` +
+        `  Re-attach:  re${harness} --sandbox luxor\n` +
+        `  Pause now:  relay sandbox pause ${opened.name}\n` +
+        `  Remove:     relay sandbox rm ${opened.name}`,
+    );
+    if (opened.exitCode !== 0) {
+      process.exitCode = opened.exitCode;
+    }
+    return;
+  }
   if (isSdkSandboxProvider(harnessProvider)) {
     console.log(
       `${SDK_PROVIDER_INFO[harnessProvider].label} sandbox session: cloning ${origin.repoUrl}${origin.branch ? ` (${origin.branch})` : ""} - ` +
@@ -604,15 +706,19 @@ export async function runHarnessSandbox(
       `Luxor sandbox session: cloning ${origin.repoUrl}${origin.branch ? ` (${origin.branch})` : ""} - ` +
         `local uncommitted changes are NOT included.`,
     );
-    const result = await runTenkiHarness({
-      harness,
-      passthrough,
-      repoUrl: origin.repoUrl,
-      branch: origin.branch || undefined,
-      apiKey,
-      tavilyApiKey: await resolveTavilyKey(),
-      onOutput: writeLiveOutput,
-    });
+    const result = await runTenkiHarness(
+      {
+        harness,
+        passthrough,
+        repoUrl: origin.repoUrl,
+        branch: origin.branch || undefined,
+        apiKey,
+        tavilyApiKey: await resolveTavilyKey(),
+        onOutput: writeLiveOutput,
+      },
+      undefined,
+      await requireLuxorToken(),
+    );
     await renderTenkiResult(result, undefined, { streamed: true });
     return;
   }

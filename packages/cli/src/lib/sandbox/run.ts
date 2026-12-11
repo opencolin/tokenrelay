@@ -82,11 +82,11 @@ const HARNESS_INSTALL: Record<
   { install: string; bin: string; binary: string }
 > = {
   claude: {
-    install: "npm install -g @anthropic-ai/claude-code",
+    install: "$SUDO npm install -g @anthropic-ai/claude-code",
     bin: "reclaude",
     binary: "claude",
   },
-  codex: { install: "npm install -g @openai/codex", bin: "recodex", binary: "codex" },
+  codex: { install: "$SUDO npm install -g @openai/codex", bin: "recodex", binary: "codex" },
 };
 
 /**
@@ -100,10 +100,14 @@ function bootstrapPreamble(): string[] {
     "set -eu",
     "export DEBIAN_FRONTEND=noninteractive",
     'export PATH="$HOME/.tokenrelay/bin:$HOME/.bun/bin:$PATH"',
+    // Some sandboxes run as root (ConTree, Docker), others as an unprivileged
+    // user with passwordless sudo (Luxor's `tenki`). System installs go
+    // through $SUDO, which is empty for root.
+    'SUDO=""; if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then SUDO="sudo -n"; fi',
     // ubuntu base ships without curl/git/node; install quietly when missing.
-    "command -v curl >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq curl ca-certificates; }",
-    "command -v git >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq git; }",
-    "command -v npm >/dev/null 2>&1 || { curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null && apt-get install -y -qq nodejs; }",
+    "command -v curl >/dev/null 2>&1 || { $SUDO apt-get update -qq && $SUDO apt-get install -y -qq curl ca-certificates; }",
+    "command -v git >/dev/null 2>&1 || { $SUDO apt-get update -qq && $SUDO apt-get install -y -qq git; }",
+    "command -v npm >/dev/null 2>&1 || { curl -fsSL https://deb.nodesource.com/setup_22.x | $SUDO bash - >/dev/null && $SUDO apt-get install -y -qq nodejs; }",
     "command -v tokenrelay >/dev/null 2>&1 || curl -fsSL https://tokenrelay.sh/install.sh | sh",
   ];
 }
@@ -130,6 +134,38 @@ export function buildHarnessBootstrap(spec: HarnessSandboxSpec): string {
     `git clone --depth 1 ${branchArg}-- ${shellQuote(spec.repoUrl)} ${workDir}`,
     `cd ${workDir}`,
     `${bin} ${args}`.trim(),
+  ].join("\n");
+}
+
+/** The tmux session an interactive sandbox agent runs in. */
+export const SANDBOX_TMUX_SESSION = "relay";
+
+/**
+ * Builds the script that prepares a persistent sandbox for an interactive
+ * session and leaves the harness running in tmux. Every step is guarded, so
+ * running it again against the same sandbox (a re-attach, or after a resume)
+ * changes nothing: tooling is installed once, the repo is cloned once, and an
+ * agent that is already running is left alone.
+ */
+export function buildInteractiveBootstrap(
+  spec: Pick<HarnessSandboxSpec, "harness" | "passthrough" | "repoUrl" | "branch"> & {
+    workDir: string;
+  },
+): string {
+  const { install, bin, binary } = HARNESS_INSTALL[spec.harness];
+  const branchArg = spec.branch ? `-b ${shellQuote(spec.branch)} ` : "";
+  const workDir = shellQuote(spec.workDir);
+  const launch = `${bin} ${spec.passthrough.map(shellQuote).join(" ")}`.trim();
+  return [
+    ...bootstrapPreamble(),
+    "command -v tmux >/dev/null 2>&1 || { $SUDO apt-get update -qq && $SUDO apt-get install -y -qq tmux; }",
+    `command -v ${binary} >/dev/null 2>&1 || ${install}`,
+    // `--` before the URL for the same reason as buildHarnessBootstrap.
+    `[ -d ${workDir}/.git ] || git clone ${branchArg}-- ${shellQuote(spec.repoUrl)} ${workDir}`,
+    `cd ${workDir}`,
+    // The tmux server inherits this shell's environment (PATH and the keys).
+    `tmux has-session -t =${SANDBOX_TMUX_SESSION} 2>/dev/null || tmux new-session -d -s ${SANDBOX_TMUX_SESSION} ${shellQuote(launch)}`,
+    "echo tokenrelay-session-ready",
   ].join("\n");
 }
 
@@ -173,6 +209,25 @@ export async function runHarnessInSandbox(
 }
 
 /** Resolves the origin URL + current branch of the git repo containing cwd. */
+/**
+ * Whether `branch` exists on `origin`. The sandbox clones from the remote, so
+ * a branch that was never pushed cannot be cloned. Answers `true` when it
+ * cannot tell (offline, auth prompt, timeout), leaving the clone to report it.
+ */
+export function remoteHasBranch(cwd: string, branch: string): boolean {
+  if (!branch || branch === "HEAD") {
+    return false;
+  }
+  const result = spawnSync("git", ["ls-remote", "--exit-code", "--heads", "origin", branch], {
+    cwd,
+    encoding: "utf8",
+    timeout: 15_000,
+    env: { ...process.env, GIT_TERMINAL_PROMPT: "0" },
+  });
+  // `--exit-code` gives 2 when the ref is absent; anything else is "unknown".
+  return result.status !== 2;
+}
+
 export function detectGitOrigin(cwd: string): { repoUrl: string; branch: string } | undefined {
   const url = spawnSync("git", ["remote", "get-url", "origin"], { cwd, encoding: "utf8" });
   if (url.status !== 0) {
