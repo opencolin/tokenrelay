@@ -1,0 +1,28 @@
+packages/cli/src/lib/aisa-guidance.ts
+  s_4b33e53a9a3455::t_824ddfd964441d 1-47
+packages/tests/src/aisa-guidance.test.ts
+  s_4b33e53a9a3455::t_dac7f52ae90676 1-34,36-54,57-115,117-138,140-143
+  s_4b33e53a9a3455::t_4f7c5bd5fd291f 35,55-56,116,139
+packages/cli/src/lib/claude/translate-request.ts
+  s_4b33e53a9a3455::t_f63afe27a8dbd2 1,259-262
+packages/cli/src/lib/codex/translate-request.ts
+  s_4b33e53a9a3455::t_d4b43bec016056 1,155-157
+packages/cli/src/lib/opencode/core.ts
+  s_4b33e53a9a3455::t_f40c2184cf6bd6 1,151-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3da70982772727983ae131a7aaf8ab8bf75381e4",
+  "prompts": {},
+  "sessions": {
+    "s_4b33e53a9a3455": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e2fc5d38-143a-4479-8336-b292379e9f01",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
