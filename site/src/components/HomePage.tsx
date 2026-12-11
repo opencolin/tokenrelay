@@ -222,7 +222,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
         { provider: "nebius", label: "Nebius Token Factory" },
         { provider: "aisa", label: "AIsa" },
       ],
-      note: "AIsa prices are list prices from aisa.one/models. Every other provider's models are listed by relay models --provider <id>.",
+      note: "Every other provider's models are listed by relay models --provider <id>.",
     },
     closing: "Put any model behind your agents in one line.",
   },
@@ -368,7 +368,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
       heading: "Qwen4 Max by default. Any chat model on AIsa with one flag.",
       catalog: "AIsa's",
       tables: [{ provider: "aisa" }],
-      note: "List prices from aisa.one/models. The relay reaches AIsa models that speak the Chat Completions API.",
+      note: "The relay reaches AIsa models that speak the Chat Completions API.",
     },
     closing: "Add AIsa models to your agents in one line.",
   },
@@ -433,7 +433,7 @@ const glmCookbookUrl = "https://dev.nebius.com/cookbook/glm-5-4-token-factory";
 const artificialAnalysisUrl = "https://artificialanalysis.ai/models";
 
 // Facts from the Nebius GLM-5.4 cookbook and the live Token Factory catalog
-// (2026-12-02). Capability statements and list prices only - no benchmark
+// (2026-12-02). Capability statements only - no prices and no benchmark
 // scores until there are sourced ones.
 const glmHighlights = [
   {
@@ -454,9 +454,9 @@ const glmHighlights = [
       "Function calling, JSON mode, and strict structured outputs, verified on Token Factory.",
   },
   {
-    icon: "💶",
-    label: "$1.40 / $4.40 per 1M",
-    detail: "Input / output list price, with cached input at $0.26. Served from the EU.",
+    icon: "🇪🇺",
+    label: "Served from the EU",
+    detail: "Hosted on Nebius Token Factory.",
   },
 ];
 
@@ -955,7 +955,7 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
             <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
               --model
             </code>{" "}
-            at launch. These are the models that can drive a coding agent today, at list prices.
+            at launch. These are the models that can drive a coding agent today.
           </p>
           {copy.models.tables.map((table) => (
             <div key={table.provider}>

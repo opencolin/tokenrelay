@@ -7,7 +7,8 @@ import { AISA_SNAPSHOT_CATALOG, SNAPSHOT_CATALOG, type ModelDefinition } from "@
  * the site catches up).
  *
  * AIsa's model list gives no context length or vision flag, so its table shows
- * ids and list prices only.
+ * names and ids only. Prices are left out on purpose: the provider's own page
+ * is the place for them.
  */
 const CATALOGS = { nebius: SNAPSHOT_CATALOG, aisa: AISA_SNAPSHOT_CATALOG };
 
@@ -15,10 +16,6 @@ function formatContext(tokens: number): string {
   return tokens >= 1_000_000
     ? `${Math.round(tokens / 1_048_576)}M`
     : `${Math.round(tokens / 1024)}K`;
-}
-
-function formatPrice(perMillion: number): string {
-  return `$${perMillion.toFixed(2)}`;
 }
 
 function ModelId({ model }: Readonly<{ model: ModelDefinition }>) {
@@ -41,7 +38,7 @@ export function ModelsSection({
   return (
     <div className="mt-7 overflow-x-auto rounded-2xl border border-line-strong bg-canvas">
       <table
-        className={`w-full ${specs ? "min-w-[640px]" : "min-w-[480px]"} text-left text-[13.5px]`}
+        className={`w-full ${specs ? "min-w-[480px]" : "min-w-[320px]"} text-left text-[13.5px]`}
       >
         <thead>
           <tr className="border-b border-line-strong text-[11.5px] font-semibold tracking-[0.06em] text-faint uppercase">
@@ -52,8 +49,6 @@ export function ModelsSection({
                 <th className="px-3 py-3 font-semibold">Vision</th>
               </>
             ) : null}
-            <th className="px-3 py-3 text-right font-semibold">Input / 1M</th>
-            <th className="px-5 py-3 text-right font-semibold">Output / 1M</th>
           </tr>
         </thead>
         <tbody>
@@ -87,12 +82,6 @@ export function ModelsSection({
                   <td className="px-3 py-3 text-muted">{m.attachment ? "Yes" : "–"}</td>
                 </>
               ) : null}
-              <td className="px-3 py-3 text-right font-mono text-muted tabular-nums">
-                {formatPrice(m.cost.input)}
-              </td>
-              <td className="px-5 py-3 text-right font-mono text-muted tabular-nums">
-                {formatPrice(m.cost.output)}
-              </td>
             </tr>
           ))}
         </tbody>
