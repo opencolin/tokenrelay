@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:29:04.933Z",
+  "updatedAt": "2026-12-12T09:26:40.878Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,141 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:86aa33ffa03aae51",
-      "title": "San Francisco | Claude & Coffee at Antler",
-      "url": "https://luma.com/claude-sf-coffee",
-      "start": "2026-12-11T17:00:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "9:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Claude Community",
-      "type": "Talk",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:ad536a0cf25edbbb",
-      "title": "Bootstrappers Breakfast for San Francisco Startups",
-      "url": "https://www.meetup.com/bootstrappers-breakfast-san-francisco/events/317393274/",
-      "start": "2026-12-11T17:00:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "9:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:376bd98c01f50763",
-      "title": "Durable Agents Hack Day: Agents That Won’t Quit",
-      "url": "https://luma.com/sf-2pgv",
-      "start": "2026-12-11T17:30:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "9:30 AM PT",
-      "location": "Bay Area",
-      "online": false,
-      "host": "HackerSquad, Diagrid",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:814bf33591d29d0d",
-      "title": "The Great Business Bake Off: an AI Agent Hackathon",
-      "url": "https://luma.com/bakeoff",
-      "start": "2026-12-11T21:00:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "1:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "MotherDuck, LanceDB, Sail Research",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "B2B"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:65b67a3a5da99ab8",
-      "title": "Agent Factories: Alpha, Moats & the Next Wave of AI (Drinks & Debate)",
-      "url": "https://luma.com/tw49f5tt",
-      "start": "2026-12-12T01:00:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Anurag Verma",
-      "type": "Social",
-      "topics": [
-        "AI",
-        "Fundraising / Investing"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:22ae0f067aeb69cd",
-      "title": "Poker Night for B2B Founders",
-      "url": "https://luma.com/b2b-founders-poker",
-      "start": "2026-12-12T02:30:00.000Z",
-      "end": "2026-12-12T07:59:00.000Z",
-      "day": "2026-12-11",
-      "endDay": "2026-12-11",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Melody Yang, Lily Yang, Adrika Guha",
-      "type": "Talk",
-      "topics": [
-        "B2B",
-        "SaaS"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:c92e3f5a02fc0d7f",
       "title": "San Francisco | Claude Community x Tavily Build Day",
@@ -219,7 +84,7 @@
     },
     {
       "id": "buildweek:548794a17394914f",
-      "title": "Merry Shipmas · San Francisco",
+      "title": "Merry Shipmas | +U$10,000 in prizes | San Francisco",
       "url": "https://luma.com/5623x3ae",
       "start": "2026-12-12T18:00:00.000Z",
       "end": "2026-12-13T07:59:00.000Z",
@@ -255,10 +120,77 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Deep Tech"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:d0d05f0102c48c91",
+      "title": "Hikma Health Presents American Doctor: A Screening & Conversation on Gaza with Dr. Feroze Sidhwa",
+      "url": "https://luma.com/pc1njemo",
+      "start": "2026-12-13T01:00:00.000Z",
+      "end": "2026-12-13T07:59:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Hikma Health, Sasha Nouri, Senan Ebrahim",
+      "type": "Demo day",
+      "topics": [
+        "Healthcare / Healthtech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:d34880dc3e3764ba",
+      "title": "[26.e2] Aureum Laurea Gala",
+      "url": "https://luma.com/78gnto9j",
+      "start": "2026-12-13T01:00:00.000Z",
+      "end": "2026-12-13T07:59:00.000Z",
+      "day": "2026-12-12",
+      "endDay": "2026-12-12",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Aureum Circle, Mohammad Hasham, Imad Ansari",
+      "type": "Social",
+      "topics": [
+        "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:17eadae0aecf3825",
+      "title": "RoboHouse Hack",
+      "url": "https://luma.com/up1xgmv1",
+      "start": "2026-12-13T16:00:00.000Z",
+      "end": "2026-12-14T07:59:00.000Z",
+      "day": "2026-12-13",
+      "endDay": "2026-12-13",
+      "time": "8:00 AM PT",
+      "location": "Menlo Park",
+      "online": false,
+      "host": "Dhruv Diddi",
+      "type": "Hackathon",
+      "topics": [
+        "Hardware",
+        "Engineering"
+      ],
+      "lat": 37.5,
+      "lon": -122.2,
       "sources": [
         "buildweek"
       ]
@@ -298,7 +230,7 @@
       "time": "9:00 AM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "HackList SF",
+      "host": "Lenka Huang, Anna Hong, B.E.L.L.E",
       "type": "Hackathon",
       "topics": [
         "AI",
@@ -370,7 +302,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Other"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -434,7 +367,7 @@
       "time": "5:00 PM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "WorkOS",
+      "host": "WorkOS Events",
       "type": "Social",
       "topics": [
         "Media / Entertainment"
@@ -552,8 +485,7 @@
       "host": "Shaya Deaton, Ascension - by AGI House SF",
       "type": "Talk",
       "topics": [
-        "AI",
-        "Deep Tech"
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.5,
@@ -622,7 +554,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Deep Tech"
+        "Infrastructure"
       ],
       "lat": 37.4,
       "lon": -122.2,
@@ -646,6 +578,29 @@
       "topics": [
         "Engineering",
         "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:63f97f6e79bf5024",
+      "title": "What Stays Human: The Decisions Builder Teams Must Make Now (w/Steve Yegge and Ajit Banerjee)",
+      "url": "https://luma.com/q84vyxqw",
+      "start": "2026-12-16T01:45:00.000Z",
+      "end": "2026-12-16T07:59:00.000Z",
+      "day": "2026-12-15",
+      "endDay": "2026-12-15",
+      "time": "5:45 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Maniti Shah, Milkana Brace",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -738,7 +693,7 @@
       "type": "Talk",
       "topics": [
         "GTM",
-        "B2B"
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -784,7 +739,30 @@
       "type": "Social",
       "topics": [
         "AI",
-        "Other"
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:8e6acb3713917bdd",
+      "title": "Dune: Part Three [Pre-release Screening] - Fireworks x LangChain",
+      "url": "https://luma.com/fireworks-imk2",
+      "start": "2026-12-17T02:00:00.000Z",
+      "end": "2026-12-17T07:59:00.000Z",
+      "day": "2026-12-16",
+      "endDay": "2026-12-16",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Michaela O'Reilly, Fireworks, Liam Bush",
+      "type": "Demo day",
+      "topics": [
+        "Media / Entertainment",
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -806,7 +784,7 @@
       "host": "Emergent Team, Kyle Morrison, Tina Park",
       "type": "Social",
       "topics": [
-        "Other"
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -966,8 +944,7 @@
       "host": "Niural AI",
       "type": "Talk",
       "topics": [
-        "Media / Entertainment",
-        "AI"
+        "Media / Entertainment"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1125,7 +1102,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Other"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1229,7 +1207,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Other"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1275,6 +1254,28 @@
       "topics": [
         "Hardware",
         "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:bca3e7634dd1e301",
+      "title": "⚕ HealthTech Week ⚕ VIP Reception @ Equinox Sports Club SF (@JPM)",
+      "url": "https://luma.com/HT27VIP",
+      "start": "2027-01-12T01:00:00.000Z",
+      "end": "2027-01-12T07:59:00.000Z",
+      "day": "2027-01-11",
+      "endDay": "2027-01-11",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Demo day",
+      "topics": [
+        "Healthcare / Healthtech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1342,8 +1343,7 @@
       "host": "Donna Te, Tim He (Flex), Sarina",
       "type": "Talk",
       "topics": [
-        "Fundraising / Investing",
-        "B2B"
+        "Other"
       ],
       "lat": 37.8,
       "lon": -122.4,
