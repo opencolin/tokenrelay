@@ -66,7 +66,7 @@ relay models --provider aisa        # list what a provider serves, with prices
 - **Shared models:** GLM-5.3, GLM-5.3 Flash, GLM-5.2, DeepSeek V4 Pro (0813), DeepSeek V4.1 Flash, Kimi K3 and MiniMax M3 are on both. A model you picked on one provider carries over to the other when both serve it; otherwise the session starts on the provider's default.
 - **AIsa-only models:** any AIsa text model with a Chat Completions route works, including GPT (for example `gpt-6.2-astra`), Grok and Qwen Max. Claude Fable and Opus (Messages API only) and Gemini (GenerateContent only) are not reachable yet, because the relay speaks Chat Completions upstream.
 - **Prices:** AIsa's model list has no prices, so the relay's cost figure for AIsa is an estimate from a table copied from aisa.one/models. AIsa's usage logs hold the real charge.
-- **Sandboxes** always run on Nebius and need a Nebius key.
+- **Sandbox sessions** always run their model on Nebius and need a Nebius key, whichever sandbox backend is used.
 - **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
 
 ### More providers (from models.dev)
@@ -249,25 +249,29 @@ Per-task cost varies a lot with how verbose the agent is. Mechanical, well-scope
 
 ## Sandboxes (beta)
 
-Two providers: tenki.cloud (the default; open signup, `TENKI_API_KEY`) and Nebius Token Factory Sandboxes (gated beta, `NEBIUS_API_KEY`; select with `--provider contree` or `TOKENRELAY_SANDBOX_PROVIDER=contree`; some accounts also need `relay sandbox project <id>`).
+Run one command, or a whole agent session, in a disposable cloud machine instead of on the local computer. Sessions run against pushed git state - local uncommitted changes do not travel - and the agent's model runs on a Nebius key.
 
-Token Factory Sandboxes support (disposable microVMs on the same Nebius key):
+Backends, selected with `--provider <name>` or `TOKENRELAY_SANDBOX_PROVIDER`:
+
+- `luxor` (alias `tenki`) - Luxor, formerly tenki.cloud. The default; open signup; `LUXOR_API_KEY` (`TENKI_API_KEY` still works).
+- `contree` - Nebius Token Factory Sandboxes. Gated beta behind an access request (https://tokenfactory.nebius.com/sandboxes/about); uses `NEBIUS_API_KEY`; some accounts also need `relay sandbox project <id>`. Without access the commands fail with a message pointing at the request form.
+- `e2b`, `daytona` - `E2B_API_KEY` or `DAYTONA_API_KEY`.
+- `docker` - the local Docker daemon; no account.
 
 ```
-relay sandbox status            # check Sandboxes access for your key
+relay sandbox status            # check sandbox access for your key
 relay sandbox run <command...>  # one shell command in a disposable sandbox
+relay sandbox run --fetch <path> -- <command>   # and bring a file back
 relay sandbox advisory --write  # append the sandbox-preference advisory to
                                     # ~/.claude/CLAUDE.md and ~/.codex/AGENTS.md
 reclaude --sandbox -p "<task>"        # headless Claude Code session in a sandbox,
                                     # cloned from your repo's pushed origin state
 recodex --sandbox exec "<task>"       # same for Codex
+reclaude --sandbox luxor              # interactive session in a kept Luxor sandbox
+relay sandbox ls | pause <name> | rm <name>   # manage kept sandboxes
 ```
 
-Sandboxes is a Nebius beta behind an access request
-(https://tokenfactory.nebius.com/sandboxes/about); without access these
-commands fail with a message pointing at the request form. Sandbox harness
-sessions are headless-only and run against pushed git state - local
-uncommitted changes do not travel.
+Interactive sessions are Luxor only and need the Luxor CLI on PATH. Detach with Ctrl-b d and the agent keeps running; run the same command to re-attach. A kept sandbox costs money while it runs; `relay sandbox rm` ends it, and anything not pushed is gone. Agents running headless should use the `-p` / `exec` forms, not the interactive one.
 
 ## Keeping tokenrelay up to date
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { FeatureSections, featureLinks } from "./FeatureSections";
 import { HeroRobot } from "./HeroRobot";
 import { ModelsSection } from "./ModelsSection";
 import { RelayFlow } from "./RelayFlow";
@@ -98,9 +99,22 @@ const launchStep = (settings: string) => ({
   ),
 });
 
+const providersFeature = {
+  title: "Hundreds of providers",
+  body: "Nebius, AIsa, OpenAI, Groq, OpenRouter and the rest of models.dev. Keep a key for each and switch with one flag.",
+  href: "#providers",
+};
+
+const sandboxFeature = {
+  title: "Cloud sandboxes",
+  body: "Add --sandbox and the agent works in a disposable cloud machine on your pushed branch, not on your laptop.",
+  href: "#sandboxes",
+};
+
 const sharedFeatures = [
   {
     title: "Live web search, built in",
+    href: "#tools",
     body: "The proxy emulates native web_search with Tavily and streams real Anthropic citation blocks straight into your agent.",
   },
   {
@@ -149,9 +163,9 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
   any: {
     title: "Token Relay - any model for Claude Code, Codex, OpenCode & Pi Code",
     description:
-      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the model you choose, from the provider you choose - short commands, live web search, zero edits to your real tool config.",
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the model you choose, from the provider you choose - hundreds of providers, cloud sandboxes, live web search, zero edits to your real tool config.",
     ogDescription:
-      "Run your coding agents on the model and provider you choose. One install, nine agents, config-free.",
+      "Run your coding agents on the model and provider you choose, with cloud sandboxes and live web search. One install, nine agents, config-free.",
     upstream: "your provider",
     badge: {
       href: `${docsUrl}#providers`,
@@ -480,7 +494,12 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
   const copy = COPY[edition];
   const heroModels = copy.heroModels;
   const agents = agentsFor(copy.upstream);
-  const features = [copy.firstFeature, ...sharedFeatures];
+  const features: { title: string; body: string; href?: string }[] = [
+    copy.firstFeature,
+    ...(edition === "any" ? [providersFeature] : []),
+    ...(edition === "aisa" ? [] : [sandboxFeature]),
+    ...sharedFeatures,
+  ];
   const [copyState, setCopyState] = useState<"idle" | "copied" | "select">("idle");
   const [installMode, setInstallMode] = useState<"terminal" | "agent">("terminal");
   const [release, setRelease] = useState<{ version?: string; age?: string }>({});
@@ -764,6 +783,21 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
             {copy.flowBody}
           </p>
           <RelayFlow edition={edition} />
+          <nav
+            aria-label="More than models"
+            className="mt-6 flex flex-wrap items-center gap-2 text-[13.5px] text-muted"
+          >
+            <span className="mr-1">And beyond the model:</span>
+            {featureLinks(edition).map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="rounded-full border border-line-strong bg-white/[.04] px-3.5 py-1.5 font-medium text-ink transition hover:border-faint"
+              >
+                {l.label} <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </nav>
         </section>
 
         {/* GLM-5.4: facts about the model as Nebius serves it, so this is on
@@ -928,16 +962,32 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
         {/* FEATURES */}
         <section className="mt-20">
           <SectionEyebrow>Why route through the Relay</SectionEyebrow>
-          <div className="mt-6 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-line-strong bg-canvas p-5">
+          <div
+            className={`mt-6 grid gap-3.5 sm:grid-cols-2 ${features.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}
+          >
+            {features.map((f, i) => (
+              <div
+                key={f.title}
+                className={`rounded-2xl border border-line-strong bg-canvas p-5 ${features.length === 5 && i === 0 ? "lg:col-span-2" : ""}`}
+              >
                 <span className="mb-4 block h-1 w-8 rounded-full bg-lime" />
                 <h3 className="text-[15px] font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{f.body}</p>
+                {f.href ? (
+                  <a
+                    href={f.href}
+                    className="mt-3 inline-block text-[13px] font-medium text-violet underline decoration-violet/30 underline-offset-2 hover:decoration-violet"
+                  >
+                    How it works
+                  </a>
+                ) : null}
               </div>
             ))}
           </div>
         </section>
+
+        {/* PROVIDERS / SANDBOXES / TOOLS */}
+        <FeatureSections edition={edition} />
 
         {/* EVERY MODEL */}
         <section className="mt-20" id="models">

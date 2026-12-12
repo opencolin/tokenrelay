@@ -128,7 +128,7 @@ relay models --provider aisa        # list what a provider serves, with prices
 - **Shared models:** GLM-5.3, GLM-5.3 Flash, GLM-5.2, DeepSeek V4 Pro (0813), DeepSeek V4.1 Flash, Kimi K3 and MiniMax M3 are on both. A model you picked on one provider carries over to the other when both serve it; otherwise the session starts on the provider's default.
 - **AIsa-only models:** any AIsa text model with a Chat Completions route works, including GPT (for example `gpt-6.2-astra`), Grok and Qwen Max. Claude Fable and Opus (Messages API only) and Gemini (GenerateContent only) are not reachable yet, because the relay speaks Chat Completions upstream.
 - **Prices:** AIsa's model list has no prices, so the relay's cost figure for AIsa is an estimate from a table copied from aisa.one/models. AIsa's usage logs hold the real charge.
-- **Sandboxes** always run on Nebius and need a Nebius key.
+- **Sandbox sessions** always run their model on Nebius and need a Nebius key, whichever sandbox backend is used.
 - **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
 
 ### More providers (from models.dev)
