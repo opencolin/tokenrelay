@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { FeatureSections, featureLinks } from "./FeatureSections";
 import { HeroRobot } from "./HeroRobot";
-import { ModelsSection } from "./ModelsSection";
 import { RelayFlow } from "./RelayFlow";
 import { PROVIDER_IDS, listProviders } from "@tokenrelay/models";
 import { AISA_HOST, NEBIUS_HOST, type Edition } from "../lib/edition";
@@ -150,7 +149,6 @@ type EditionCopy = {
     eyebrow: string;
     heading: string;
     catalog: string;
-    tables: { provider: "nebius" | "aisa"; label?: string }[];
     note?: string;
   };
   closing: string;
@@ -232,11 +230,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
       eyebrow: "Every model",
       heading: "Any model your provider serves, with one flag.",
       catalog: "your provider's",
-      tables: [
-        { provider: "nebius", label: "Nebius Token Factory" },
-        { provider: "aisa", label: "AIsa" },
-      ],
-      note: "Every other provider's models are listed by relay models --provider <id>.",
+      note: "Add --provider <id> to list another provider's models.",
     },
     closing: "Put any model behind your agents in one line.",
   },
@@ -309,7 +303,6 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
       eyebrow: "Every Nebius model",
       heading: "GLM-5.4 by default. Any model on Token Factory with one flag.",
       catalog: "Nebius's",
-      tables: [{ provider: "nebius" }],
     },
     closing: "Add GLM-5.4 to your agents in one line.",
   },
@@ -381,7 +374,6 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
       eyebrow: "Every AIsa chat model",
       heading: "Qwen4 Max by default. Any chat model on AIsa with one flag.",
       catalog: "AIsa's",
-      tables: [{ provider: "aisa" }],
       note: "The relay reaches AIsa models that speak the Chat Completions API.",
     },
     closing: "Add AIsa models to your agents in one line.",
@@ -1005,16 +997,12 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
             <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
               --model
             </code>{" "}
-            at launch. These are the models that can drive a coding agent today.
+            at launch. See what you can run with{" "}
+            <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[13px] text-ink">
+              relay models
+            </code>
+            .
           </p>
-          {copy.models.tables.map((table) => (
-            <div key={table.provider}>
-              {table.label ? (
-                <h3 className="mt-8 text-[15px] font-semibold text-ink">{table.label}</h3>
-              ) : null}
-              <ModelsSection provider={table.provider} />
-            </div>
-          ))}
           {copy.models.note ? (
             <p className="mt-4 text-[13px] text-faint">{copy.models.note}</p>
           ) : null}
