@@ -800,6 +800,9 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
           </nav>
         </section>
 
+        {/* PROVIDERS / SANDBOXES / TOOLS */}
+        <FeatureSections edition={edition} />
+
         {/* GLM-5.4: facts about the model as Nebius serves it, so this is on
             the Nebius edition only */}
         {edition === "nebius" ? (
@@ -985,9 +988,6 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
             ))}
           </div>
         </section>
-
-        {/* PROVIDERS / SANDBOXES / TOOLS */}
-        <FeatureSections edition={edition} />
 
         {/* EVERY MODEL */}
         <section className="mt-20" id="models">
