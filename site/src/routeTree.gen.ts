@@ -18,6 +18,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NebiusRouteImport } from './routes/nebius'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TokenRelayRouteImport } from './routes/token-relay'
+import { Route as TrustedRouteImport } from './routes/trusted'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const TokenRelayRoute = TokenRelayRouteImport.update({
   path: '/token-relay',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrustedRoute = TrustedRouteImport.update({
+  id: '/trusted',
+  path: '/trusted',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
   id: '/api/telemetry',
   path: '/api/telemetry',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
+  '/trusted': typeof TrustedRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
+  '/trusted': typeof TrustedRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/nebius': typeof NebiusRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
+  '/trusted': typeof TrustedRoute
   '/api/telemetry': typeof ApiTelemetryRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/nebius'
     | '/projects'
     | '/token-relay'
+    | '/trusted'
     | '/api/telemetry'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/nebius'
     | '/projects'
     | '/token-relay'
+    | '/trusted'
     | '/api/telemetry'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/nebius'
     | '/projects'
     | '/token-relay'
+    | '/trusted'
     | '/api/telemetry'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   NebiusRoute: typeof NebiusRoute
   ProjectsRoute: typeof ProjectsRoute
   TokenRelayRoute: typeof TokenRelayRoute
+  TrustedRoute: typeof TrustedRoute
   ApiTelemetryRoute: typeof ApiTelemetryRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TokenRelayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trusted': {
+      id: '/trusted'
+      path: '/trusted'
+      fullPath: '/trusted'
+      preLoaderRoute: typeof TrustedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/telemetry': {
       id: '/api/telemetry'
       path: '/api/telemetry'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   NebiusRoute: NebiusRoute,
   ProjectsRoute: ProjectsRoute,
   TokenRelayRoute: TokenRelayRoute,
+  TrustedRoute: TrustedRoute,
   ApiTelemetryRoute: ApiTelemetryRoute,
 }
 export const routeTree = rootRouteImport

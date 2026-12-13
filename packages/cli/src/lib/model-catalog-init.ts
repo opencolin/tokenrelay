@@ -5,12 +5,15 @@ import {
   buildCatalog,
   buildModelsDevCatalog,
   getActiveProviderId,
+  getProvider,
   isNativeProvider,
+  openRouterRowToModelsDev,
   trimModelsDevModel,
   type AisaApiModel,
   type ModelsDevModel,
   type NebiusApiModel,
   type NebiusCatalog,
+  type OpenRouterApiModel,
   type ProviderId,
 } from "@tokenrelay/models";
 import { readGlobalConfig, tokenrelayHome } from "./global-config.js";
@@ -42,6 +45,11 @@ import {
  * sends nothing about the user. If models.dev cannot be reached and there is
  * no cache, the provider's own `GET /models` supplies the ids, with default
  * limits and no prices.
+ *
+ * TrustedRouter is the exception among them: models.dev lists only its routing
+ * aliases, while its own `GET /models` is public and complete (windows, prices,
+ * tool support), so that is read first and models.dev is the fallback. That
+ * request sends no key either.
  */
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
@@ -189,7 +197,11 @@ async function loadCatalogProvider(
     return;
   }
 
-  let rows: CatalogRow[] = await fetchModelsDev(provider);
+  let rows: CatalogRow[] =
+    getProvider(provider).modelsFormat === "openrouter" ? await fetchOpenRouterModels(baseUrl) : [];
+  if (rows.length === 0) {
+    rows = await fetchModelsDev(provider);
+  }
   if (rows.length === 0 && hasCache) {
     install(cached.models);
     return;
@@ -222,6 +234,24 @@ async function loadCatalogProvider(
   } satisfies CatalogCache).catch(() => {
     // A cache-write failure is non-fatal; the fetch already succeeded.
   });
+}
+
+/** A provider's own public, OpenRouter-format model list. Sends no key. */
+async function fetchOpenRouterModels(baseUrl: string): Promise<ModelsDevModel[]> {
+  try {
+    const res = await fetch(`${baseUrl}/models`, {
+      signal: AbortSignal.timeout(MODELS_DEV_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      return [];
+    }
+    const body = (await res.json()) as { data?: OpenRouterApiModel[] };
+    return (Array.isArray(body.data) ? body.data : [])
+      .filter((row) => row && typeof row.id === "string")
+      .map((row) => trimModelsDevModel(openRouterRowToModelsDev(row)));
+  } catch {
+    return [];
+  }
 }
 
 async function fetchModelsDev(provider: ProviderId): Promise<ModelsDevModel[]> {

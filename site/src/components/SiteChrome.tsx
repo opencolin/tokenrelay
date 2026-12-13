@@ -1,11 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { hostEdition, type Edition } from "../lib/edition";
+import { hostEdition, type Edition, type ProviderEdition } from "../lib/edition";
 
 export const githubUrl = "https://github.com/opencolin/tokenrelay";
 export const docsUrl = "https://github.com/opencolin/tokenrelay/blob/main/README.md";
 export const nebiusApiKeysUrl = "https://tokenfactory.nebius.com/?modals=create-api-key";
 export const aisaUrl = "https://aisa.one";
+export const trustedRouterUrl = "https://trustedrouter.com";
+
+// What the nav and footer of a provider's own edition name and link to.
+const PROVIDER_EDITION: Readonly<Record<ProviderEdition, { name: string; href: string }>> = {
+  aisa: { name: "AIsa", href: aisaUrl },
+  trusted: { name: "TrustedRouter", href: trustedRouterUrl },
+};
 export const llmsUrl = "/llms.txt";
 export const tavilyKeysUrl = "https://app.tavily.com";
 export const freeCreditsUrl = "https://dev.nebius.com/builders";
@@ -26,12 +33,13 @@ function useNebiusEdition(known: boolean) {
   return nebius;
 }
 
-// Pages shared by tokenrelay.sh and aisa.tokenrelay.sh (events) are prerendered
-// once as "any"; on the AIsa host they switch to its nav after hydration.
-function useAisaEdition(known: "any" | "aisa") {
+// Pages shared by tokenrelay.sh and the provider hosts (events) are prerendered
+// once as "any"; on a provider's host they switch to its nav after hydration.
+function useProviderEdition(known: "any" | ProviderEdition) {
   const [edition, setEdition] = useState(known);
   useEffect(() => {
-    if (hostEdition() === "aisa") setEdition("aisa");
+    const host = hostEdition();
+    if (host === "aisa" || host === "trusted") setEdition(host);
   }, []);
   return edition;
 }
@@ -40,10 +48,11 @@ const navLink = "hidden rounded-lg px-3 py-2 transition hover:bg-code hover:text
 const navCta =
   "ml-1 inline-flex items-center gap-1.5 rounded-lg bg-violet px-3.5 py-2 text-[13.5px] font-semibold text-white shadow-[0_1px_2px_rgba(10,10,10,.14),0_8px_20px_-8px_rgba(106,92,243,.7)] transition hover:brightness-[1.06] active:scale-[.98]";
 
-// The nav of the Token Relay page on tokenrelay.sh and aisa.tokenrelay.sh:
+// The nav of the Token Relay page on tokenrelay.sh and the provider hosts:
 // the relay only, without the Nebius community pages.
-function RelayNav({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) {
-  const edition = useAisaEdition(known);
+function RelayNav({ edition: known }: Readonly<{ edition: "any" | ProviderEdition }>) {
+  const edition = useProviderEdition(known);
+  const provider = edition === "any" ? undefined : PROVIDER_EDITION[edition];
   return (
     <>
       <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
@@ -54,8 +63,8 @@ function RelayNav({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) {
           <BrandMark />
           <span className="flex items-baseline gap-1.5">
             <span className="text-[15.5px] font-semibold tracking-tight text-ink">Token Relay</span>
-            {edition === "aisa" ? (
-              <span className="text-[13px] font-medium text-faint">for AIsa</span>
+            {provider ? (
+              <span className="text-[13px] font-medium text-faint">for {provider.name}</span>
             ) : null}
           </span>
         </a>
@@ -69,13 +78,13 @@ function RelayNav({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) {
           <a className={navLink} href={githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          {edition === "aisa" ? (
+          {provider ? (
             <>
               <a className={navLink} href={docsUrl} target="_blank" rel="noopener noreferrer">
                 Docs
               </a>
-              <a className={navCta} href={aisaUrl} target="_blank" rel="noopener noreferrer">
-                Get AIsa key
+              <a className={navCta} href={provider.href} target="_blank" rel="noopener noreferrer">
+                Get {provider.name} key
                 <ArrowUpRight />
               </a>
             </>
@@ -93,7 +102,9 @@ function RelayNav({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) {
 
 export function SiteNav({ edition }: Readonly<{ edition?: Edition }>) {
   const nebius = useNebiusEdition(edition === "nebius");
-  if (edition === "any" || edition === "aisa") return <RelayNav edition={edition} />;
+  if (edition === "any" || edition === "aisa" || edition === "trusted") {
+    return <RelayNav edition={edition} />;
+  }
   return (
     <>
       <p className="mx-[calc(50%-50vw)] border-b border-line bg-lime/10 px-6 py-2 text-center text-[13px] font-medium text-lime">
@@ -199,14 +210,15 @@ export function PartnerLogos({ label = "Built on" }: Readonly<{ label?: string }
 const footerLink = "transition hover:text-ink";
 
 // The footer that goes with RelayNav.
-function RelayFooter({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) {
-  const edition = useAisaEdition(known);
+function RelayFooter({ edition: known }: Readonly<{ edition: "any" | ProviderEdition }>) {
+  const edition = useProviderEdition(known);
   const links: { label: string; href: string }[] = [
     { label: "Docs", href: docsUrl },
     { label: "GitHub", href: githubUrl },
     { label: "llms.txt", href: llmsUrl },
     ...(edition === "any" ? [{ label: "Nebius keys", href: nebiusApiKeysUrl }] : []),
-    { label: "AIsa keys", href: aisaUrl },
+    ...(edition === "trusted" ? [] : [{ label: "AIsa keys", href: aisaUrl }]),
+    ...(edition === "aisa" ? [] : [{ label: "TrustedRouter keys", href: trustedRouterUrl }]),
     { label: "Tavily keys", href: tavilyKeysUrl },
   ];
   return (
@@ -245,7 +257,9 @@ function RelayFooter({ edition: known }: Readonly<{ edition: "any" | "aisa" }>) 
 
 export function SiteFooter({ edition }: Readonly<{ edition?: Edition }>) {
   const nebius = useNebiusEdition(edition === "nebius");
-  if (edition === "any" || edition === "aisa") return <RelayFooter edition={edition} />;
+  if (edition === "any" || edition === "aisa" || edition === "trusted") {
+    return <RelayFooter edition={edition} />;
+  }
   return (
     <footer className="mt-4 flex flex-col gap-4 border-t border-line py-8 text-[13px] text-muted sm:flex-row sm:items-center">
       <div className="flex items-center gap-2.5">

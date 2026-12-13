@@ -37,6 +37,17 @@ export type ProviderDefinition = {
   defaultModelId?: string;
   /** "native" providers are hand-tuned; "catalog" ones come from models.dev. */
   source: "native" | "catalog";
+  /**
+   * A catalog provider Token Relay names as a primary one: it has a starting
+   * model, leads `relay providers` and has its own edition of the site.
+   */
+  featured?: boolean;
+  /**
+   * "openrouter": the provider's own `GET /models` is public and lists every
+   * model with its window, price and supported parameters, so it is read in
+   * place of models.dev.
+   */
+  modelsFormat?: "openrouter";
 };
 
 export const AISA_BASE_URL = "https://api.aisa.one/v1";
@@ -69,6 +80,23 @@ export const PROVIDERS = {
 export const PROVIDER_IDS: readonly ProviderId[] = ["nebius", "aisa"];
 export const DEFAULT_PROVIDER_ID: ProviderId = "nebius";
 
+export const TRUSTEDROUTER_ID = "trustedrouter";
+
+/**
+ * Catalog providers with settings of their own. TrustedRouter is an
+ * OpenAI-compatible router; models.dev lists only its routing aliases, so the
+ * model list comes from its public catalog, and sessions start on its
+ * automatic route (the default its docs name).
+ */
+const FEATURED: Readonly<Record<string, Partial<ProviderDefinition>>> = {
+  [TRUSTEDROUTER_ID]: {
+    keyUrl: "https://trustedrouter.com",
+    defaultModelId: "trustedrouter/auto",
+    featured: true,
+    modelsFormat: "openrouter",
+  },
+};
+
 const catalogProviders: ReadonlyMap<string, ProviderDefinition> = new Map(
   CATALOG_PROVIDERS.filter(([id]) => !(id in PROVIDERS)).map(
     ([id, label, baseUrl, keyEnv, doc]) => [
@@ -81,6 +109,7 @@ const catalogProviders: ReadonlyMap<string, ProviderDefinition> = new Map(
         baseUrlEnv: `${id.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}_BASE_URL`,
         keyUrl: doc,
         source: "catalog",
+        ...FEATURED[id],
       } satisfies ProviderDefinition,
     ],
   ),
@@ -100,9 +129,19 @@ export function getProvider(id: ProviderId): ProviderDefinition {
   return provider;
 }
 
-/** Every provider: the hand-tuned ones first, then the catalog by id. */
+/** Every provider: the hand-tuned ones, then the featured, then the rest by id. */
 export function listProviders(): ProviderDefinition[] {
-  return [...Object.values(PROVIDERS), ...catalogProviders.values()];
+  const catalog = [...catalogProviders.values()];
+  return [
+    ...Object.values(PROVIDERS),
+    ...catalog.filter((provider) => provider.featured),
+    ...catalog.filter((provider) => !provider.featured),
+  ];
+}
+
+/** The providers Token Relay names first: the hand-tuned and the featured. */
+export function primaryProviders(): ProviderDefinition[] {
+  return listProviders().filter((provider) => provider.source === "native" || provider.featured);
 }
 
 /** Whether a provider is hand-tuned (and so has an offline model snapshot). */

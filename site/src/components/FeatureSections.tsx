@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { PROVIDER_IDS, listProviders } from "@tokenrelay/models";
+import { listProviders, primaryProviders } from "@tokenrelay/models";
 import type { Edition } from "../lib/edition";
 import { docsUrl } from "./SiteChrome";
 
@@ -9,12 +9,14 @@ import { docsUrl } from "./SiteChrome";
  * has not been run against a live key is said so on the page.
  *
  * Editions: "any" shows all three. "nebius" drops Providers (that page is
- * about Nebius only). "aisa" drops Providers and Sandboxes, because a sandbox
- * session runs its model on a Nebius key.
+ * about Nebius only). "aisa" and "trusted" drop Providers and Sandboxes,
+ * because a sandbox session runs its model on a Nebius key.
  */
 
-// Providers beyond Nebius and AIsa: the OpenAI-compatible ones from models.dev.
-const MORE_PROVIDERS = listProviders().length - PROVIDER_IDS.length;
+// Providers beyond the primary three: the OpenAI-compatible ones from models.dev.
+const MORE_PROVIDERS = listProviders().length - primaryProviders().length;
+
+const isProviderEdition = (edition: Edition) => edition === "aisa" || edition === "trusted";
 
 // Names as models.dev lists them; every id here is in the bundled provider list.
 const MORE_PROVIDER_NAMES = [
@@ -38,7 +40,7 @@ const SANDBOX_BACKENDS = [
 export const featureLinks = (edition: Edition) =>
   [
     edition === "any" ? { href: "#providers", label: "Providers" } : null,
-    edition === "aisa" ? null : { href: "#sandboxes", label: "Sandboxes" },
+    isProviderEdition(edition) ? null : { href: "#sandboxes", label: "Sandboxes" },
     { href: "#tools", label: "Tools" },
   ].filter((l): l is { href: string; label: string } => l !== null);
 
@@ -46,7 +48,7 @@ export function FeatureSections({ edition }: Readonly<{ edition: Edition }>) {
   return (
     <>
       {edition === "any" ? <ProvidersSection /> : null}
-      {edition === "aisa" ? null : <SandboxesSection />}
+      {isProviderEdition(edition) ? null : <SandboxesSection />}
       <ToolsSection />
     </>
   );
@@ -70,6 +72,10 @@ function ProvidersSection() {
           </Card>
           <Card title="AIsa">
             Qwen4 Max by default, plus any AIsa chat model that speaks the Chat Completions API.
+          </Card>
+          <Card title="TrustedRouter">
+            An OpenAI-compatible router. Starts on its automatic route, with its zero-data-retention
+            route and every tool-calling model it lists one flag away.
           </Card>
           <div className="rounded-2xl border border-line-strong bg-canvas p-5 sm:col-span-2 lg:col-span-1 xl:col-span-2">
             <h3 className="text-[15px] font-semibold text-ink">

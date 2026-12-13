@@ -115,7 +115,7 @@ Claude Code's fast tier (subagents, titles) runs on GLM-5.3 Flash. Claude Code a
 
 ## Providers
 
-Token Relay sends your agents to one of two model providers. Nebius Token Factory is the default; AIsa is the second.
+Token Relay has three primary model providers. Nebius Token Factory is the default; AIsa and TrustedRouter are the others.
 
 ```
 relay configure --provider aisa     # store an AIsa key and make AIsa the default
@@ -130,6 +130,22 @@ relay models --provider aisa        # list what a provider serves, with prices
 - **Prices:** AIsa's model list has no prices, so the relay's cost figure for AIsa is an estimate from a table copied from aisa.one/models. AIsa's usage logs hold the real charge.
 - **Sandbox sessions** always run their model on Nebius and need a Nebius key, whichever sandbox backend is used.
 - **Not yet verified against a live AIsa key:** streaming, tool calls and context trimming on AIsa were built from its public docs. Context-overflow recovery reads Nebius's error text and may not trigger on AIsa.
+
+### TrustedRouter
+
+[TrustedRouter](https://trustedrouter.com) is the third primary provider: an OpenAI-compatible router at `https://api.trustedrouter.com/v1`.
+
+```bash
+relay configure --provider trustedrouter   # store the key, pick a starting model, make it the default
+relay --provider trustedrouter claude      # use it for one run
+relay models --provider trustedrouter      # what it lists, with prices
+```
+
+- **Key:** `TRUSTEDROUTER_API_KEY`, stored separately by `relay configure`. A project `.env` may hold it.
+- **Starting model:** `trustedrouter/auto`, the default its docs name. For code you want kept off provider logs, choose `trustedrouter/zdr` (zero-data-retention routes) in `relay configure` or with `--model`.
+- **Model list:** read from TrustedRouter's public `GET /v1/models` (no key sent) and cached for a day. Only models that call tools are offered.
+- **Not yet verified against a live TrustedRouter key:** no agent session has been run on it. Retry, context-trimming and reasoning-effort handling were written for Nebius.
+- **Its own page:** [trusted.tokenrelay.sh](https://trusted.tokenrelay.sh).
 
 ### More providers (from models.dev)
 

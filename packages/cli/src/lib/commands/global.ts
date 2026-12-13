@@ -55,7 +55,7 @@ export async function checkNebiusKey(
 }
 
 export function printHelp() {
-  console.log(`tokenrelay v${VERSION} - Nebius Token Factory, AIsa and ${listProviders().length - 2} more model providers for coding CLIs
+  console.log(`tokenrelay v${VERSION} - Nebius Token Factory, AIsa, TrustedRouter and ${listProviders().length - 3} more model providers for coding CLIs
 
 Usage:
   relay configure [--provider <id>]
@@ -82,6 +82,10 @@ Providers: Nebius Token Factory is the default. \`relay configure --provider ais
 stores an AIsa key and makes AIsa the default; \`relay --provider aisa claude\`
 uses it for one run (the flag goes before the agent name). Sandboxes always
 run on Nebius.
+
+TrustedRouter: \`relay configure --provider trustedrouter\` stores a
+TrustedRouter key (TRUSTEDROUTER_API_KEY). Sessions start on trustedrouter/auto;
+pick trustedrouter/zdr for zero-data-retention routes or any model it lists.
 
 More providers: \`relay providers\` lists every OpenAI-compatible provider from
 models.dev (OpenAI, Groq, OpenRouter, DeepSeek, ...). Set one up the same way,

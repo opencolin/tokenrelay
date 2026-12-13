@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Serves the pages that differ by host at their public address:
 //
-// - "/" is the builder hub on nebius.tokenrelay.sh and the AIsa page on
-//   aisa.tokenrelay.sh.
+// - "/" is the builder hub on nebius.tokenrelay.sh, the AIsa page on
+//   aisa.tokenrelay.sh and the TrustedRouter page on trusted.tokenrelay.sh.
 // - "/events" is the Bay Area builder calendar on every host except
 //   nebius.tokenrelay.sh, which keeps the Nebius and Tavily list.
 //
@@ -25,6 +25,7 @@ const host = (value) => [{ type: "host", value }];
 export const EDITION_ROUTES = [
   { src: "^/$", has: host(NEBIUS_HOST), dest: "/nebius" },
   { src: "^/$", has: host("aisa.tokenrelay.sh"), dest: "/aisa" },
+  { src: "^/$", has: host("trusted.tokenrelay.sh"), dest: "/trusted" },
   { src: "^/events/?$", missing: host(NEBIUS_HOST), dest: "/builder-events" },
 ];
 
