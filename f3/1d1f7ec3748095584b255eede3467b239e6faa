@@ -1,0 +1,53 @@
+packages/tests/src/trustedrouter.test.ts
+  s_9a8adeb22ce7e0::t_35d3e4fe7b9e85 1-200
+README.md
+  s_9a8adeb22ce7e0::t_c06258ed8101d3 118,134-149
+packages/cli/src/lib/commands/global.ts
+  s_9a8adeb22ce7e0::t_1f5123b3667f86 58,86-89
+packages/cli/src/lib/commands/models.ts
+  s_9a8adeb22ce7e0::t_d709ed27bc6af6 53-57,102
+packages/cli/src/lib/load-env.ts
+  s_9a8adeb22ce7e0::t_8ef0087dc94e61 4,10
+packages/cli/src/lib/model-catalog-init.ts
+  s_9a8adeb22ce7e0::t_f9b40a503fe4f0 8,10,16,48-52,200-204,239-256
+packages/models/src/index.ts
+  s_9a8adeb22ce7e0::t_e5877fc7dbafec 490-546,705,718-721
+packages/models/src/providers.ts
+  s_9a8adeb22ce7e0::t_eccaf8198ef310 40-50,83-99,112,132,134-144
+packages/tests/src/edition-routes.test.ts
+  s_9a8adeb22ce7e0::t_869b8d9e196799 11-15
+scripts/add-edition-routes.mjs
+  s_9a8adeb22ce7e0::t_facb541821cc8c 4-5,28
+site/public/llms.txt
+  s_9a8adeb22ce7e0::t_f6811883a30ff1 56,72-87
+site/src/components/FeatureSections.tsx
+  s_9a8adeb22ce7e0::t_a139a7f3905cfa 2,12-13,16-19,43,51,76-79
+site/src/components/HomePage.tsx
+  s_9a8adeb22ce7e0::t_1deeb0ce9811ae 6-7,11,104,158-159,172,205-211,221-222,387-461,573,841-845,848-851
+site/src/components/RelayFlow.tsx
+  s_9a8adeb22ce7e0::t_810bcbd42f3425 79-103,112,119
+site/src/components/SiteChrome.tsx
+  s_9a8adeb22ce7e0::t_8486a8e8fe64e8 3,9-15,36-38,41-42,51,53-55,66-67,81,86-87,105-107,213-214,220-221,260-262
+site/src/lib/edition.ts
+  s_9a8adeb22ce7e0::t_740a1ece515c74 1,7,9-10,19-22,26,39-42,51
+site/src/routes/trusted.tsx
+  s_9a8adeb22ce7e0::t_3c75abe7110b5d 1-13
+site/src/routeTree.gen.ts
+  s_9a8adeb22ce7e0::t_159f6d18f93b98 21,69-73,90,103,117,132,145,158,172,241-247,268
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f31d1f7ec3748095584b255eede3467b239e6faa",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
