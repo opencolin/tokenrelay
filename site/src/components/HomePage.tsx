@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { FeatureSections, featureLinks } from "./FeatureSections";
 import { HeroRobot } from "./HeroRobot";
 import { RelayFlow } from "./RelayFlow";
-import { PROVIDER_IDS, listProviders } from "@tokenrelay/models";
-import { AISA_HOST, NEBIUS_HOST, type Edition } from "../lib/edition";
+import { listProviders, primaryProviders } from "@tokenrelay/models";
+import { AISA_HOST, NEBIUS_HOST, TRUSTED_HOST, type Edition } from "../lib/edition";
 import { agentInstallPrompt, installCommand, SITE_ORIGIN } from "../install";
 import {
   aisaUrl,
+  trustedRouterUrl,
   ArrowUpRight,
   docsUrl,
   nebiusApiKeysUrl,
@@ -100,7 +101,7 @@ const launchStep = (settings: string) => ({
 
 const providersFeature = {
   title: "Hundreds of providers",
-  body: "Nebius, AIsa, OpenAI, Groq, OpenRouter and the rest of models.dev. Keep a key for each and switch with one flag.",
+  body: "Nebius, AIsa, TrustedRouter, OpenAI, Groq, OpenRouter and the rest of models.dev. Keep a key for each and switch with one flag.",
   href: "#providers",
 };
 
@@ -154,8 +155,8 @@ type EditionCopy = {
   closing: string;
 };
 
-// Providers beyond Nebius and AIsa: the OpenAI-compatible ones from models.dev.
-const MORE_PROVIDERS = listProviders().length - PROVIDER_IDS.length;
+// Providers beyond the primary three: the OpenAI-compatible ones from models.dev.
+const MORE_PROVIDERS = listProviders().length - primaryProviders().length;
 
 const COPY: Readonly<Record<Edition, EditionCopy>> = {
   any: {
@@ -168,7 +169,7 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     badge: {
       href: `${docsUrl}#providers`,
       lead: "Open source",
-      detail: `Bring a key from Nebius, AIsa or ${MORE_PROVIDERS} more providers`,
+      detail: `Bring a key from Nebius, AIsa, TrustedRouter or ${MORE_PROVIDERS} more providers`,
     },
     heroModels: [
       "GLM-5.4",
@@ -201,9 +202,13 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
             <a className="link" href={aisaUrl} target="_blank" rel="noopener noreferrer">
               AIsa
             </a>{" "}
-            with <code>--provider aisa</code>, or any of {MORE_PROVIDERS} more (OpenAI, Groq,
-            OpenRouter, DeepSeek and others) with <code>--provider &lt;id&gt;</code>. An optional{" "}
-            {tavilyLink} key adds live web search.
+            with <code>--provider aisa</code>,{" "}
+            <a className="link" href={trustedRouterUrl} target="_blank" rel="noopener noreferrer">
+              TrustedRouter
+            </a>{" "}
+            with <code>--provider trustedrouter</code>, or any of {MORE_PROVIDERS} more (OpenAI,
+            Groq, OpenRouter, DeepSeek and others) with <code>--provider &lt;id&gt;</code>. An
+            optional {tavilyLink} key adds live web search.
           </>
         ),
       },
@@ -213,7 +218,8 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
       body: (
         <>
           One provider key powers every agent through a single local proxy. Use Nebius Token
-          Factory, AIsa or any of {MORE_PROVIDERS} more OpenAI-compatible providers, and switch with{" "}
+          Factory, AIsa, TrustedRouter or any of {MORE_PROVIDERS} more OpenAI-compatible providers,
+          and switch with{" "}
           <code className="font-mono text-white/80">relay configure --provider</code>. Add an
           optional Tavily key and every agent gets live web search with real citations.
         </>
@@ -378,6 +384,81 @@ const COPY: Readonly<Record<Edition, EditionCopy>> = {
     },
     closing: "Add AIsa models to your agents in one line.",
   },
+  trusted: {
+    title:
+      "Token Relay for TrustedRouter - Claude Code, Codex, OpenCode & Pi Code on TrustedRouter models",
+    description:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the models TrustedRouter routes to, with one TrustedRouter key - short commands, live web search, zero edits to your real tool config.",
+    ogDescription:
+      "Run your coding agents through TrustedRouter with one key. One install, nine agents, config-free.",
+    canonical: `https://${TRUSTED_HOST}/`,
+    upstream: "TrustedRouter",
+    badge: {
+      href: trustedRouterUrl,
+      lead: "Powered by TrustedRouter",
+      detail: "Claude, GPT, Gemini, GLM, Kimi and more on one key",
+    },
+    // All are tool-calling models in TrustedRouter's public model list.
+    heroModels: [
+      "Claude Fable 5.2",
+      "GPT-6.2 Astra",
+      "Gemini 4 Neon",
+      "GLM 5.4",
+      "Kimi K3.1 Pro",
+      "DeepSeek V4 Pro",
+      "Qwen4 Max",
+    ],
+    heroBody:
+      "A local relay that runs Claude Code, Codex, OpenCode, and Pi Code on the models TrustedRouter routes to, with one TrustedRouter key, live Tavily web search, short commands, and zero edits to your real tool config.",
+    flowBody:
+      "Pick a model on TrustedRouter and the agent you already use. Token Relay sits between them for one run at a time, so your agent's own config stays untouched.",
+    agentsHeading: "The coding agents you already use, on TrustedRouter models.",
+    alsoRuns:
+      "Five more agents, each launched with TrustedRouter set for that session and your own settings for it left alone.",
+    steps: [
+      installStep,
+      {
+        title: "Add your keys",
+        body: (
+          <>
+            Run <code>relay configure --provider trustedrouter</code>. It asks for your{" "}
+            <a className="link" href={trustedRouterUrl} target="_blank" rel="noopener noreferrer">
+              TrustedRouter
+            </a>{" "}
+            key, which model to start on, and an optional {tavilyLink} key for live web search, and
+            makes TrustedRouter your default provider.
+          </>
+        ),
+      },
+      launchStep("TrustedRouter settings"),
+    ],
+    keyCard: {
+      body: (
+        <>
+          One TrustedRouter key powers every agent through a single local proxy, on{" "}
+          <code className="font-mono text-white/80">trustedrouter/auto</code> or any tool-calling
+          model it lists. For code you want kept off provider logs, start on{" "}
+          <code className="font-mono text-white/80">trustedrouter/zdr</code>, its
+          zero-data-retention route. Set it up with{" "}
+          <code className="font-mono text-white/80">relay configure --provider trustedrouter</code>.
+        </>
+      ),
+      chips: ["Auto", "ZDR", "Claude Fable 5.2", "GPT-6.2 Astra", "GLM 5.4"],
+      cta: "Get a TrustedRouter key",
+      href: trustedRouterUrl,
+    },
+    firstFeature: {
+      title: "One relay, four harnesses",
+      body: "Claude Code, Codex, OpenCode, and Pi Code all run on TrustedRouter's automatic route, or any other model it lists, through a single local install.",
+    },
+    models: {
+      eyebrow: "Every TrustedRouter model",
+      heading: "trustedrouter/auto by default. Any model it lists with one flag.",
+      catalog: "TrustedRouter's",
+      note: "The relay reaches TrustedRouter models that call tools over the Chat Completions API.",
+    },
+    closing: "Add TrustedRouter models to your agents in one line.",
+  },
 };
 
 type HeroAgent = { name: string; mark: ReactNode };
@@ -489,7 +570,7 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
   const features: { title: string; body: string; href?: string }[] = [
     copy.firstFeature,
     ...(edition === "any" ? [providersFeature] : []),
-    ...(edition === "aisa" ? [] : [sandboxFeature]),
+    ...(edition === "aisa" || edition === "trusted" ? [] : [sandboxFeature]),
     ...sharedFeatures,
   ];
   const [copyState, setCopyState] = useState<"idle" | "copied" | "select">("idle");
@@ -757,10 +838,17 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
           {/* trust row */}
           <div className="mx-auto mt-6 flex max-w-[640px] flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12.5px] text-faint">
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true">🔒</span>SOC 2-compliant data centers
+              <span aria-hidden="true">🔒</span>
+              {/* the trusted line is what TrustedRouter says of its own gateway */}
+              {edition === "trusted"
+                ? "Attested, open-source gateway"
+                : "SOC 2-compliant data centers"}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span aria-hidden="true">🚫</span>Zero data retention supported
+              <span aria-hidden="true">🚫</span>
+              {edition === "trusted"
+                ? "Zero-data-retention routes"
+                : "Zero data retention supported"}
             </span>
           </div>
         </section>

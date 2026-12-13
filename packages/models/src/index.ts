@@ -487,6 +487,63 @@ export type ModelsDevModel = {
   cost?: { input?: number | null; output?: number | null; cache_read?: number | null } | null;
 };
 
+/** A row of an OpenRouter-format `GET /models`, as TrustedRouter serves it. */
+export type OpenRouterApiModel = {
+  id: string;
+  name?: string | null;
+  created?: number | null;
+  context_length?: number | null;
+  architecture?: {
+    input_modalities?: readonly string[] | null;
+    output_modalities?: readonly string[] | null;
+  } | null;
+  /** Dollars per token, as decimal strings. */
+  pricing?: {
+    prompt?: string | null;
+    completion?: string | null;
+    input_cache_read?: string | null;
+  } | null;
+  top_provider?: { context_length?: number | null; max_completion_tokens?: number | null } | null;
+  supported_parameters?: readonly string[] | null;
+};
+
+const perMillion = (perToken: string | null | undefined): number | null => {
+  const value = Number(perToken);
+  // Rounded so 0.00000002532 * 1e6 reads 0.02532, not 0.025320000000000002.
+  return perToken != null && Number.isFinite(value) && value >= 0
+    ? Math.round(value * 1e12) / 1e6
+    : null;
+};
+
+/** An OpenRouter-format model row in the shape the models.dev catalog builder reads. */
+export function openRouterRowToModelsDev(row: OpenRouterApiModel): ModelsDevModel {
+  const params = row.supported_parameters ?? [];
+  const input = row.architecture?.input_modalities ?? ["text"];
+  const output = row.architecture?.output_modalities ?? ["text"];
+  const created = row.created && row.created > 0 ? new Date(row.created * 1000) : undefined;
+  return {
+    id: row.id,
+    name: row.name ?? null,
+    attachment: input.includes("image"),
+    reasoning: params.includes("reasoning") || params.includes("include_reasoning"),
+    tool_call: params.includes("tools"),
+    temperature: params.includes("temperature"),
+    release_date: created ? created.toISOString().slice(0, 10) : null,
+    // Anything that does not write text (images, speech, embeddings) is not a chat model.
+    type: output.includes("text") ? "chat" : "other",
+    modalities: { input, output },
+    limit: {
+      context: row.context_length ?? row.top_provider?.context_length ?? null,
+      output: row.top_provider?.max_completion_tokens ?? null,
+    },
+    cost: {
+      input: perMillion(row.pricing?.prompt),
+      output: perMillion(row.pricing?.completion),
+      cache_read: perMillion(row.pricing?.input_cache_read),
+    },
+  };
+}
+
 /** Keep only the fields ModelsDevModel names, so the on-disk cache stays small. */
 export function trimModelsDevModel(row: ModelsDevModel): ModelsDevModel {
   return {
@@ -645,7 +702,7 @@ export function buildModelsDevCatalog(
   rows: readonly ModelsDevModel[],
   options: { defaultModelId?: string | undefined } = {},
 ): NebiusCatalog {
-  const { label } = getProvider(provider);
+  const { label, defaultModelId: providerDefault } = getProvider(provider);
   const valid = rows.filter(
     (row) =>
       row &&
@@ -658,8 +715,10 @@ export function buildModelsDevCatalog(
   const byId = new Map(defs.map((d) => [d.id, d]));
   const usableIds = new Set(valid.filter(isUsableModelsDevModel).map((row) => row.id));
 
-  const saved = options.defaultModelId;
-  const defaultId = saved && usableIds.has(saved) ? saved : pickDefaultModel(valid);
+  // The user's saved choice, then the provider's own starting model, then a ranking.
+  const defaultId =
+    [options.defaultModelId, providerDefault].find((id) => id && usableIds.has(id)) ??
+    pickDefaultModel(valid);
   const defaultModel = (defaultId ? byId.get(defaultId) : undefined) ?? defs[0];
   if (!defaultModel) {
     throw new Error(`${label} catalog is empty: no chat models available.`);

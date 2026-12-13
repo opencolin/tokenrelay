@@ -76,6 +76,31 @@ const AISA_EDITION_MODELS: Model[] = [
   { mono: "xAI", tile: "#f4f4f5", name: "Grok 4.7", id: "grok-4.7", brand: "xAI" },
 ];
 
+// The TrustedRouter edition (ids from api.trustedrouter.com/v1/models).
+const TRUSTED_EDITION_MODELS: Model[] = [
+  {
+    mono: "TR",
+    tile: "#f4f4f5",
+    name: "TrustedRouter Auto",
+    id: "trustedrouter/auto",
+    brand: "TrustedRouter",
+    isDefault: true,
+  },
+  {
+    logo: "claude",
+    name: "Claude Fable 5.2",
+    id: "anthropic/claude-fable-5.2",
+    brand: "Anthropic",
+  },
+  { logo: "openai", name: "GPT-6.2 Astra", id: "openai/gpt-6.2-astra", brand: "OpenAI" },
+  { logo: "gemini", name: "Gemini 4 Neon", id: "google/gemini-4-neon", brand: "Google" },
+  { logo: "zai", name: "GLM 5.4", id: "z-ai/glm-5.4", brand: "Z.ai" },
+  { logo: "kimi", name: "Kimi K3.1 Pro", id: "moonshotai/kimi-k3.1-pro", brand: "Moonshot AI" },
+  { logo: "deepseek", name: "DeepSeek V4 Pro", id: "deepseek/deepseek-v4-pro", brand: "DeepSeek" },
+  { logo: "qwen", name: "Qwen4 Max", id: "qwen/qwen4-max", brand: "Qwen" },
+  { logo: "minimax", name: "MiniMax M3", id: "minimax/minimax-m3", brand: "MiniMax" },
+];
+
 // One list per edition. The "any" list does not say which provider serves
 // which model.
 const MODELS: Model[] = [...AISA_MODELS, ...NEBIUS_MODELS];
@@ -84,12 +109,14 @@ const EDITION_MODELS: Readonly<Record<Edition, Model[]>> = {
   any: MODELS.map(({ isDefault: _isDefault, ...model }) => model as Model),
   nebius: [...NEBIUS_MODELS, ...NEBIUS_ONLY_MODELS],
   aisa: AISA_EDITION_MODELS,
+  trusted: TRUSTED_EDITION_MODELS,
 };
 
 const CREDIT: Readonly<Record<Edition, string>> = {
   any: "Open source · MIT",
   nebius: "Nebius Token Factory · MIT",
   aisa: "Token Relay · open source · MIT",
+  trusted: "Token Relay · open source · MIT",
 };
 
 const HARNESSES: Harness[] = [

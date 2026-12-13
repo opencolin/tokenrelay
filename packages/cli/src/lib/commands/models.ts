@@ -50,7 +50,11 @@ export async function printModels(options: { home: string; json?: boolean }): Pr
       `  ${"model".padEnd(width)}  ${"in/1M".padStart(7)} ${"out/1M".padStart(7)}  name\n` +
       `${lines.join("\n")}\n` +
       (active === "aisa" ? "AIsa prices are estimates from aisa.one/models.\n" : "") +
-      (isNativeProvider(active) ? "" : "Limits and prices are from models.dev.\n") +
+      (isNativeProvider(active)
+        ? ""
+        : getProvider(active).modelsFormat === "openrouter"
+          ? `Limits and prices are from ${getProvider(active).label}'s own model list.\n`
+          : "Limits and prices are from models.dev.\n") +
       `Other providers: ${others}; ${listProviders().length - PROVIDER_IDS.length} more (relay providers)\n`,
   );
 }
@@ -95,6 +99,6 @@ export function printProviders(options: { search?: string | undefined; json?: bo
       `  ${"id".padEnd(width)}  ${"name".padEnd(nameWidth)}  key variable\n` +
       `${lines.join("\n")}\n` +
       "Set one up with: relay configure --provider <id>\n" +
-      "Nebius and AIsa are tuned and tested. The rest come from models.dev and are not individually tested.\n",
+      "Nebius, AIsa and TrustedRouter are the primary providers. Nebius and AIsa are tuned and tested; the rest come from models.dev and are not individually tested.\n",
   );
 }

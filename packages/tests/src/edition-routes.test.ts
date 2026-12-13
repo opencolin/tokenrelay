@@ -9,6 +9,11 @@ describe("edition routes", () => {
       { src: "^/$", has: [{ type: "host", value: "nebius.tokenrelay.sh" }], dest: "/nebius" },
       { src: "^/$", has: [{ type: "host", value: "aisa.tokenrelay.sh" }], dest: "/aisa" },
       {
+        src: "^/$",
+        has: [{ type: "host", value: "trusted.tokenrelay.sh" }],
+        dest: "/trusted",
+      },
+      {
         src: "^/events/?$",
         missing: [{ type: "host", value: "nebius.tokenrelay.sh" }],
         dest: "/builder-events",

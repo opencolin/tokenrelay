@@ -1,11 +1,13 @@
-// The site has three editions, one per host.
+// The site has four editions, one per host.
 //
 // - tokenrelay.sh ("any"): Token Relay as the homepage, not tied to a provider.
 // - nebius.tokenrelay.sh ("nebius"): the builder hub as the homepage and a
 //   Nebius-only Token Relay page at /token-relay.
 // - aisa.tokenrelay.sh ("aisa"): an AIsa-only Token Relay page as the homepage.
+// - trusted.tokenrelay.sh ("trusted"): the same for TrustedRouter.
 //
-// The nebius and aisa homepages are prerendered at /nebius and /aisa. On their
+// The nebius, aisa and trusted homepages are prerendered at /nebius, /aisa and
+// /trusted. On their
 // hosts the build (scripts/add-edition-routes.mjs) serves them at "/", and the
 // router (router.tsx) maps "/" to that path in the browser, so hydration
 // matches what was served. /token-relay is a real page; vercel.json redirects
@@ -14,10 +16,14 @@
 // /events works the same way: the Nebius host shows the Nebius and Tavily
 // calendars, and every other host shows the Bay Area builder calendar, which
 // is prerendered at /builder-events.
-export type Edition = "any" | "nebius" | "aisa";
+export type Edition = "any" | "nebius" | "aisa" | "trusted";
+
+/** The editions that are the Token Relay page for one provider other than Nebius. */
+export type ProviderEdition = "aisa" | "trusted";
 
 export const NEBIUS_HOST = "nebius.tokenrelay.sh";
 export const AISA_HOST = "aisa.tokenrelay.sh";
+export const TRUSTED_HOST = "trusted.tokenrelay.sh";
 
 /**
  * Per edition, the addresses that show a page prerendered somewhere else:
@@ -30,6 +36,10 @@ export const EDITION_PAGES: Readonly<Record<Edition, readonly (readonly [string,
     ["/", "/aisa"],
     ["/events", "/builder-events"],
   ],
+  trusted: [
+    ["/", "/trusted"],
+    ["/events", "/builder-events"],
+  ],
 };
 
 /** The edition this browser is on, from the hostname. "any" on the server. */
@@ -38,5 +48,6 @@ export function hostEdition(): Edition {
   const host = window.location.hostname;
   if (host.startsWith("nebius.")) return "nebius";
   if (host.startsWith("aisa.")) return "aisa";
+  if (host.startsWith("trusted.")) return "trusted";
   return "any";
 }
