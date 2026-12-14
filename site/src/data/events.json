@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:26:51.913Z",
+  "updatedAt": "2026-12-14T09:33:41.211Z",
   "sources": [
     {
       "id": "nebius",
@@ -23,36 +23,6 @@
     }
   ],
   "events": [
-    {
-      "id": "luma:evt-7KrdLibm9384q2k",
-      "title": "Merry Shipmas | +U$10,000 in prizes | Online",
-      "url": "https://luma.com/26pn0mh3",
-      "start": "2026-12-12T18:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-12",
-      "endDay": "2026-12-19",
-      "time": "10:00 AM PST",
-      "online": false,
-      "image": "https://images.lumacdn.com/uploads/iw/c64d1907-68fa-4359-9a39-f5c61aedd571.jpg",
-      "host": "MERRY SHIPMAS 🎄",
-      "sources": [
-        "nebius-community"
-      ]
-    },
-    {
-      "id": "luma:calev-ypOOwbiG0MeeFxC",
-      "title": "FDE Hackathon",
-      "url": "https://www.algosoup.ai/hackathon",
-      "start": "2026-12-13T13:00:00.000Z",
-      "end": "2026-12-14T01:00:00.000Z",
-      "day": "2026-12-13",
-      "endDay": "2026-12-13",
-      "time": "8:00 AM EST",
-      "online": false,
-      "sources": [
-        "tavily"
-      ]
-    },
     {
       "id": "luma:evt-3gzuKFNCH0KcOrV",
       "title": "Merry Shipmas | +U$10,000 in prizes | New York",
@@ -99,7 +69,7 @@
       "time": "11:00 AM GMT+5:30",
       "location": "Varikoli, India",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/a9/f7923c2e-6376-477e-8824-819b1ecab595.png",
+      "image": "https://images.lumacdn.com/uploads/i1/d35e1f8c-93cc-4de9-ac83-a7ddb3bde3a0.png",
       "host": "SpaceXSI for Kochi, India",
       "lat": 10,
       "lon": 76.4,
