@@ -1,0 +1,21 @@
+site/src/components/ProjectsPage.tsx
+  s_9a8adeb22ce7e0::t_6131834076b11d 1-738
+site/src/routes/projects.tsx
+  s_9a8adeb22ce7e0::t_12e3cba82a2b89 2,4-6,18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1b0d556c24458f3a337ff087c448618189e2157e",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
