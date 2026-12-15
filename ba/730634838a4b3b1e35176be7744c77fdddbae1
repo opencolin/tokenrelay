@@ -1,0 +1,29 @@
+packages/tests/src/edition-routes.test.ts
+  s_9a8adeb22ce7e0::t_2c1c003b779953 21-25
+scripts/add-edition-routes.mjs
+  s_9a8adeb22ce7e0::t_a3fee9c05f006d 8,31
+site/src/components/ProjectsPage.tsx
+  s_9a8adeb22ce7e0::t_fe20fa0da506db 319-362,364-396,398,432,434,442-443,454,457,464-465,469,473,485-488,538,542
+site/src/lib/edition.ts
+  s_9a8adeb22ce7e0::t_6691013266d7a8 18-19,35-38
+site/src/routeTree.gen.ts
+  s_9a8adeb22ce7e0::t_742f6e934fa8c4 19,60-64,94,108,123,139,153,167,182,240-246,286
+site/src/routes/nebius-projects.tsx
+  s_9a8adeb22ce7e0::t_13c5c35f2f292c 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ba730634838a4b3b1e35176be7744c77fdddbae1",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
