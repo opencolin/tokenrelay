@@ -421,7 +421,7 @@ function FilterChip(props: {
   );
 }
 
-function EventCard({
+export function EventCard({
   event,
   sourceLabels,
 }: Readonly<{ event: EventItem; sourceLabels?: Map<string, string> | undefined }>) {

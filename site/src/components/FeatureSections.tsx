@@ -42,6 +42,8 @@ export const featureLinks = (edition: Edition) =>
     edition === "any" ? { href: "#providers", label: "Providers" } : null,
     isProviderEdition(edition) ? null : { href: "#sandboxes", label: "Sandboxes" },
     { href: "#tools", label: "Tools" },
+    edition === "any" ? { href: "#events", label: "Events" } : null,
+    edition === "any" ? { href: "#projects", label: "Projects" } : null,
   ].filter((l): l is { href: string; label: string } => l !== null);
 
 export function FeatureSections({ edition }: Readonly<{ edition: Edition }>) {

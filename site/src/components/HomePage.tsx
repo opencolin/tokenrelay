@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { CommunitySections } from "./CommunitySections";
 import { FeatureSections, featureLinks } from "./FeatureSections";
 import { HeroRobot } from "./HeroRobot";
 import { RelayFlow } from "./RelayFlow";
@@ -1095,6 +1096,9 @@ export function HomePage({ edition = "any" }: Readonly<{ edition?: Edition }>) {
             <p className="mt-4 text-[13px] text-faint">{copy.models.note}</p>
           ) : null}
         </section>
+
+        {/* EVENTS / PROJECTS: the main page only, not the provider editions */}
+        {edition === "any" ? <CommunitySections /> : null}
 
         {/* CLOSING CTA */}
         <section className="mt-20 mb-6 overflow-hidden rounded-2xl border border-line-strong bg-canvas px-8 py-12 text-center max-[520px]:px-5">

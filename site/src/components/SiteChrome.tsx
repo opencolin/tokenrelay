@@ -75,6 +75,11 @@ function RelayNav({ edition: known }: Readonly<{ edition: "any" | ProviderEditio
           <a className={navLink} href="/events">
             Events
           </a>
+          {provider ? null : (
+            <a className={navLink} href={projectsUrl}>
+              Projects
+            </a>
+          )}
           <a className={navLink} href={githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
