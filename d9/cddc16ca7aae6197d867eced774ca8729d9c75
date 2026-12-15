@@ -1,0 +1,27 @@
+site/src/components/CommunitySections.tsx
+  s_9a8adeb22ce7e0::t_4f3b645e4d7bf8 1-188
+site/src/components/EventsPage.tsx
+  s_9a8adeb22ce7e0::t_b7ab0c06cf2c68 424
+site/src/components/FeatureSections.tsx
+  s_9a8adeb22ce7e0::t_80efdfcf6657d9 45-46
+site/src/components/HomePage.tsx
+  s_9a8adeb22ce7e0::t_6366bf63ba57a7 3,1100-1102
+site/src/components/SiteChrome.tsx
+  s_9a8adeb22ce7e0::t_8d127ed4023371 78-82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d9cddc16ca7aae6197d867eced774ca8729d9c75",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
