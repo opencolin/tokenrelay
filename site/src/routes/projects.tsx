@@ -10,6 +10,8 @@ import { allItems, hackathonData, type Item, OTHER_USE_CASE, useCases } from "..
 //    refreshed on a schedule (scripts/sync-projects.mjs)
 //  - site/src/showcase/projects/*.json: community submissions, one JSON file
 //    per project, added by pull request (see site/src/showcase/README.md)
+//  - site/src/data/colin-projects.json and open-source-projects.json: the site
+//    author's own projects, and the open source list on colinslist
 //
 // The layout follows an example picker: small section labels over a dense grid
 // of icon-led cards. The icon is the only colour on a card; everything else is
@@ -67,12 +69,31 @@ const cookbookEmoji: Record<string, string> = {
   notebooks: "📓",
 };
 
+// The open source list, in the order its sections appear.
+const openSourceCategories: [category: string, emoji: string][] = [
+  ["AI agents", "🤖"],
+  ["AI coding", "💻"],
+  ["MCP", "🔌"],
+  ["AI", "🧠"],
+  ["Dev tools", "🛠️"],
+  ["CLI", "⌨️"],
+  ["Web frameworks", "🌐"],
+  ["Databases", "🗄️"],
+  ["Data", "📊"],
+  ["DevOps", "🚀"],
+  ["Automation", "⚙️"],
+  ["Security", "🛡️"],
+  ["Self-hosted", "🏠"],
+];
+const openSourceEmoji = new Map(openSourceCategories);
+
 const useCaseEmoji = new Map(useCases.map((u) => [u.id, u.emoji]));
 
 /** The emoji shown when an item has no image, or its image fails to load. */
 function emojiFor(item: Item) {
   if (item.emoji) return item.emoji;
   if (item.kind === "cookbook") return cookbookEmoji[item.category ?? ""] ?? "🍳";
+  if (item.kind === "opensource") return openSourceEmoji.get(item.category ?? "") ?? "📦";
   if (item.kind === "library") return formatEmoji[item.type ?? ""] ?? "📄";
   if (item.kind === "integration") return categoryEmoji[item.category ?? ""] ?? "🔌";
   if (item.hackathon) return useCaseEmoji.get(item.useCase ?? "") ?? "🏁";
@@ -103,7 +124,9 @@ for (const item of allItems) {
  * rarely who the resource is about.
  */
 function imageFor(item: Item): string | undefined {
-  if (item.kind === "project") {
+  // The author's own projects would all get the same avatar.
+  if (item.kind === "project" && item.colin !== undefined && item.emoji) return undefined;
+  if (item.kind === "project" || item.kind === "opensource") {
     for (const link of [item.url, item.repo]) {
       const owner = link?.match(/^https:\/\/github\.com\/([A-Za-z0-9-]+)(\/|$)/)?.[1];
       if (owner) return `https://github.com/${owner}.png?size=96`;
@@ -121,6 +144,8 @@ function imageFor(item: Item): string | undefined {
 
 type GroupId =
   | "featured"
+  | "colin"
+  | "opensource"
   | "hackathons"
   | "cookbook"
   | "community"
@@ -136,8 +161,10 @@ type Section = { id: string; group: GroupId; label: string; items: Item[] };
 const groups: { id: GroupId; label: string }[] = [
   { id: "featured", label: "Featured" },
   { id: "hackathons", label: "Hackathons" },
+  { id: "colin", label: "Colin's projects" },
   { id: "cookbook", label: "Cookbook" },
   { id: "community", label: "Community" },
+  { id: "opensource", label: "Open source" },
   { id: "integrations", label: "Integrations" },
   { id: "academy", label: "Academy" },
   { id: "blogs", label: "Blogs" },
@@ -172,6 +199,7 @@ const cookbookCategories: [key: string, label: string][] = [
 // Tavily is a cross-cutting partner tag, not a content type: an item belongs to
 // it when Tavily appears anywhere in its text (title, summary, tech stack, …).
 function isTavily(item: Item) {
+  if (item.kind === "opensource") return false;
   return [
     item.title,
     item.summary,
@@ -209,6 +237,13 @@ function buildSections(items: Item[]): Section[] {
     add(`use-case:${useCase.id}`, "hackathons", useCase.label, list);
   }
 
+  add(
+    "colin",
+    "colin",
+    "Colin's projects",
+    items.filter((i) => i.colin !== undefined).sort((a, b) => (a.colin ?? 0) - (b.colin ?? 0)),
+  );
+
   // Cookbook: official recipes by category, then reference repos and cookbooks.
   for (const [key, label] of cookbookCategories) {
     add(
@@ -229,8 +264,18 @@ function buildSections(items: Item[]): Section[] {
     "community",
     "community",
     "Community projects",
-    items.filter((i) => i.kind === "project" && !i.hackathon),
+    // The author's own projects have their own section, unless they came in
+    // through the directory or as a submission.
+    items.filter((i) => i.kind === "project" && !i.hackathon && !i.id.startsWith("colin:")),
   );
+  for (const [category] of openSourceCategories) {
+    add(
+      `opensource:${category}`,
+      "opensource",
+      category,
+      items.filter((i) => i.kind === "opensource" && i.category === category),
+    );
+  }
   add(
     "integrations",
     "integrations",
@@ -295,27 +340,29 @@ const groupCounts = new Map(
   groups.map((g) => [g.id, allItems.filter((item) => inGroup(item, g.id)).length]),
 );
 
-// The overview collapses the cookbook's many category sections into one; the
-// per-category breakdown appears when the Cookbook chip is selected.
+// The overview collapses the many category sections of these groups into one;
+// the per-category breakdown appears when the group's chip is selected.
+const collapsed = new Map<GroupId, string>([
+  ["cookbook", "Cookbook"],
+  ["opensource", "Open source"],
+]);
+
 function sectionsForView(group: GroupId | null): Section[] {
   if (group === "tavily") return tavilySections;
   if (group) return allSections.filter((s) => s.group === group);
   const out: Section[] = [];
-  let cookbookDone = false;
   for (const s of allSections) {
-    if (s.group === "cookbook") {
-      if (!cookbookDone) {
-        out.push({
-          id: "cookbook:all",
-          group: "cookbook",
-          label: "Cookbook",
-          items: allItems.filter((i) => inGroup(i, "cookbook")),
-        });
-        cookbookDone = true;
-      }
-      continue;
+    const label = collapsed.get(s.group);
+    if (!label) {
+      out.push(s);
+    } else if (!out.some((section) => section.group === s.group)) {
+      out.push({
+        id: `${s.group}:all`,
+        group: s.group,
+        label,
+        items: allItems.filter((i) => inGroup(i, s.group)),
+      });
     }
-    out.push(s);
   }
   return out;
 }
@@ -368,7 +415,7 @@ export const Route = createFileRoute("/projects")({
       {
         name: "description",
         content:
-          "One searchable list of Token Factory Cookbook recipes, community projects, hackathon builds, partner integrations and learning resources for building on Nebius.",
+          "One searchable list of community projects, hackathon builds, open source tools, Token Factory Cookbook recipes, partner integrations and learning resources.",
       },
     ],
   }),
@@ -417,8 +464,8 @@ function Projects() {
             Projects
           </h1>
           <p className="mt-3 max-w-[640px] text-pretty text-[15.5px] leading-relaxed text-muted">
-            {allItems.length} cookbook recipes, community projects, hackathon builds, integrations
-            and learning resources for building on Nebius.{" "}
+            {allItems.length.toLocaleString("en-US")} hackathon builds, community projects, open
+            source tools, integrations, cookbook recipes and learning resources.{" "}
             <a
               className="font-medium text-ink underline decoration-faint/50 underline-offset-2 transition hover:decoration-lime"
               href={submitUrl}
@@ -521,7 +568,8 @@ function Projects() {
           <div className="mt-5 mb-12">
             {sections.map((section) => {
               // A chosen section is shown whole; the overview shows two rows of each.
-              const open = group !== null || expanded.has(section.id);
+              // Open source has over a thousand cards, so its categories open one by one.
+              const open = (group !== null && group !== "opensource") || expanded.has(section.id);
               const shown = open ? section.items : section.items.slice(0, PREVIEW);
               return (
                 <section key={section.id} className="mb-9">
@@ -644,7 +692,7 @@ function ItemCard({ item }: { item: Item }) {
     item.kind === "library" ? item.level : null,
     item.kind === "library" && item.official ? "Official" : null,
     item.kind === "integration" ? item.category : null,
-    item.kind === "cookbook" ? item.stack : null,
+    item.kind === "cookbook" || item.kind === "opensource" ? item.stack : null,
     item.hackathon ?? null,
     item.teamSize ? (item.teamSize === 1 ? "Solo" : `Team of ${item.teamSize}`) : null,
     ...item.products,

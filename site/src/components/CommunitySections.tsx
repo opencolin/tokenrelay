@@ -119,7 +119,7 @@ function ProjectsSection() {
         action="Browse all projects"
       >
         A few of the {projectCount} projects from recent hackathons. The full list adds community
-        projects, integrations and guides.
+        projects, open source tools, integrations and guides.
       </SectionHead>
       <div className="mt-7 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (

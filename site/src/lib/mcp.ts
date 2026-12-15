@@ -96,7 +96,7 @@ const tools = [
     name: "search_projects",
     title: "Search projects and resources",
     description:
-      "Search the catalog of things built on or for Nebius: hackathon and community projects, partner integrations, cookbooks, workshops, blog posts, videos and docs. All filters are optional and combine. Results are ordered featured first, then by GitHub stars.",
+      "Search the project catalog: hackathon and community projects, partner integrations, cookbooks, workshops, blog posts, videos and docs for building on Nebius, plus a general list of open source projects on GitHub (kind 'opensource'). All filters are optional and combine. Results are ordered featured first, then by GitHub stars, with the open source list last.",
     inputSchema: {
       type: "object",
       properties: {
@@ -107,7 +107,7 @@ const tools = [
         },
         kind: {
           type: "string",
-          enum: ["project", "integration", "library", "cookbook"],
+          enum: ["project", "integration", "library", "cookbook", "opensource"],
           description: "Restrict to one kind of entry.",
         },
         type: {

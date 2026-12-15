@@ -1,0 +1,753 @@
+[
+  {
+    "name": "colin.chat",
+    "description": "Tell it what you're building and it introduces you to the right person from my events",
+    "url": "https://colin.chat",
+    "emoji": "💬"
+  },
+  {
+    "name": "colinslist",
+    "description": "The Bay Area tech scene as a classifieds page: companies, investors, jobs, events, bounties and startup programs",
+    "url": "https://colinslist.org",
+    "emoji": "📋"
+  },
+  {
+    "name": "colincode",
+    "description": "One command creates or resumes a Luxor sandbox and drops you into your coding agent",
+    "url": "https://colincode.org",
+    "repo": "https://github.com/opencolin/colincode",
+    "emoji": "💻"
+  },
+  {
+    "name": "Token Relay",
+    "description": "Run Claude Code, Codex, OpenCode and Pi Code on the model and provider you choose",
+    "url": "https://tokenrelay.sh",
+    "repo": "https://github.com/opencolin/tokenrelay",
+    "emoji": "🔀"
+  },
+  {
+    "name": "AgentCamp",
+    "description": "A real Linux machine in a browser tab, with the coding agents already installed",
+    "url": "https://agentcamp.dev",
+    "emoji": "🏕️"
+  },
+  {
+    "name": "Bob",
+    "description": "An AI coworker for Slack, Teams, iMessage and WhatsApp",
+    "url": "https://www.bob.chat",
+    "repo": "https://github.com/opencolin/openbob",
+    "emoji": "🤖"
+  },
+  {
+    "name": "Build Week",
+    "description": "A daily front page of every hackathon, demo night and pitch night in San Francisco",
+    "url": "https://buildweek.ai",
+    "emoji": "🗞️"
+  },
+  {
+    "name": "ship.builders",
+    "description": "The Blue Angels, by yacht, during SF Tech Week",
+    "url": "https://ship.builders",
+    "repo": "https://github.com/opencolin/buildership",
+    "emoji": "🛥️"
+  },
+  {
+    "name": "wassup.dog",
+    "description": "An open-source assistant in your iMessage thread that does chores on real websites",
+    "url": "https://wassup.dog",
+    "emoji": "🐶"
+  },
+  {
+    "name": "trigger.community",
+    "description": "The Trigger.dev-themed AgentCamp, showing the runs behind every machine",
+    "url": "https://trigger.community",
+    "emoji": "⚡"
+  },
+  {
+    "name": "Moltypass",
+    "description": "A local encrypted vault for your AI API keys",
+    "url": "https://moltypass.app",
+    "repo": "https://github.com/opencolin/moltypass",
+    "emoji": "🔒"
+  },
+  {
+    "name": "Superslide",
+    "description": "Drop in a PPTX, PDF or Keynote and get back an interactive web slideshow",
+    "url": "https://superslide.fun",
+    "repo": "https://github.com/opencolin/superslide",
+    "emoji": "🖼️"
+  },
+  {
+    "name": "airplay.dev",
+    "description": "Put anything on your smart TVs from Claude or Codex",
+    "url": "https://airplay.dev",
+    "repo": "https://github.com/opencolin/airplay.dev",
+    "emoji": "📺"
+  },
+  {
+    "name": "GTA:BRC",
+    "description": "Ride round Black Rock City: sound camps, art cars, the Man and the Temple",
+    "url": "https://burningman.chat",
+    "repo": "https://github.com/opencolin/gta-brc",
+    "emoji": "🚲"
+  },
+  {
+    "name": "The Free Credit Guy",
+    "description": "Weekly drops of real credits for the AI tools builders want to try",
+    "url": "https://freecreditguy.vercel.app",
+    "emoji": "🎁"
+  },
+  {
+    "name": "RevOps Agent Factory",
+    "description": "Nine open-source RevOps agents that write to the CRM through one approved gateway",
+    "url": "https://revops-agent.vercel.app",
+    "emoji": "🏭"
+  },
+  {
+    "name": "The Build Log",
+    "description": "How each of these apps was built on, or moved to, Trigger.dev with a coding agent",
+    "url": "https://trigger.blog",
+    "repo": "https://github.com/opencolin/trigger-blog",
+    "emoji": "📝"
+  },
+  {
+    "name": "sandboxmaxxing",
+    "description": "Competing teams of AI coding agents in disposable cloud sandboxes: watch, steer, pick a winner.",
+    "url": "https://sandboxmaxxing.com",
+    "repo": "https://github.com/opencolin/sandboxmaxxing",
+    "emoji": "🥊"
+  },
+  {
+    "name": "Luxor Cookbook",
+    "description": "Runnable examples for building on Luxor microVM sandboxes, every one verified in CI",
+    "url": "https://github.com/LuxorLabs/cookbook",
+    "emoji": "📚"
+  },
+  {
+    "name": "darwin",
+    "description": "Self-improving, safety-governed agent harness on MongoDB Atlas.",
+    "url": "https://darwin.voyage",
+    "repo": "https://github.com/opencolin/darwin",
+    "emoji": "🧬"
+  },
+  {
+    "name": "kimi-relay",
+    "description": "Run Kimi K3 in Claude Code, Codex, OpenCode and Pi on Nebius Token Factory (EU hosting)",
+    "url": "https://github.com/opencolin/kimi-relay",
+    "emoji": "🌙"
+  },
+  {
+    "name": "ClawCamp",
+    "description": "Global network of AI builder camps: workshops, demo days, hackathons",
+    "url": "https://claw.camp",
+    "repo": "https://github.com/opencolin/clawcamp-site",
+    "emoji": "🤞"
+  },
+  {
+    "name": "luxcode",
+    "description": "A coding agent in a Luxor sandbox, one command away: Claude Code, Codex or any of 26 agents in a box of its own. Close the laptop, pick it up from your phone.",
+    "url": "https://luxcode.org",
+    "repo": "https://github.com/opencolin/luxcode",
+    "emoji": "💻"
+  },
+  {
+    "name": "tenki-studio",
+    "description": "Canvas-first agent automation studio: build CrewAI crews visually and run each in a disposable Tenki sandbox",
+    "url": "https://github.com/opencolin/tenki-studio",
+    "emoji": "🎨"
+  },
+  {
+    "name": "tenki-eve-sandbox",
+    "description": "Drop-in sandbox backend for Vercel eve agents on Tenki microVMs: ~2s boot, per-second billing",
+    "url": "https://github.com/opencolin/tenki-eve-sandbox",
+    "emoji": "🔺"
+  },
+  {
+    "name": "hermes-tenki",
+    "description": "Hermes Agent + Tenki sandbox backend",
+    "url": "https://github.com/opencolin/hermes-tenki",
+    "emoji": "🪶"
+  },
+  {
+    "name": "nemo-gym-tenki",
+    "description": "Tenki (Firecracker microVM) sandbox provider for NVIDIA NeMo Gym",
+    "url": "https://github.com/opencolin/nemo-gym-tenki",
+    "emoji": "🏋️"
+  },
+  {
+    "name": "tenki-openclaw",
+    "description": "OpenClaw sandbox backend for Tenki Cloud VM sessions",
+    "url": "https://github.com/LuxorLabs/tenki-openclaw",
+    "emoji": "🦞"
+  },
+  {
+    "name": "tenki-convex",
+    "description": "Tenki sandbox integration for Convex",
+    "url": "https://github.com/LuxorLabs/tenki-convex",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-harbor",
+    "description": "Tenki sandbox integration for Harbor evals",
+    "url": "https://github.com/LuxorLabs/luxor-harbor",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-prefect",
+    "description": "Tenki sandbox integration for Prefect",
+    "url": "https://github.com/LuxorLabs/tenki-prefect",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-open-webui",
+    "description": "Tenki sandbox integration for Open WebUI",
+    "url": "https://github.com/LuxorLabs/tenki-open-webui",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-agentbox-provider",
+    "description": "Tenki sandbox provider for AgentBox",
+    "url": "https://github.com/LuxorLabs/tenki-agentbox-provider",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-composio-tools",
+    "description": "Tenki sandbox tools for Composio",
+    "url": "https://github.com/LuxorLabs/tenki-composio-tools",
+    "emoji": "🔗"
+  },
+  {
+    "name": "tenki-covalent-plugin",
+    "description": "Tenki sandbox plugin for Covalent",
+    "url": "https://github.com/LuxorLabs/tenki-covalent-plugin",
+    "emoji": "🔗"
+  },
+  {
+    "name": "orca-tenki-plugin",
+    "description": "Plan for Tenki sandboxes in orca via environment recipes",
+    "url": "https://github.com/opencolin/orca-tenki-plugin",
+    "emoji": "🐋"
+  },
+  {
+    "name": "whisper-tenki",
+    "description": "Dictation-tolerance wrappers so voice-driven agents can say \"tenki\" any way they hear it",
+    "url": "https://github.com/opencolin/whisper-tenki",
+    "emoji": "🎤"
+  },
+  {
+    "name": "muse-aisa-x402",
+    "description": "Muse pays AIsa APIs with USDC on Arc via Circle Agent Stack and x402",
+    "url": "https://github.com/opencolin/muse-aisa-x402",
+    "emoji": "💸"
+  },
+  {
+    "name": "ice",
+    "description": "Open-source collaborative IDE: humans + AI agents code together in one shared live workspace. Voice, chat, and its own git server. Self-hostable, Apache-2.0",
+    "url": "https://github.com/opencolin/ice",
+    "emoji": "🧳"
+  },
+  {
+    "name": "ensemble",
+    "description": "ixio, a coding-agent leaderboard (interface × compute). Aggregates public benchmarks + ConTree-sandbox runs.",
+    "url": "https://github.com/opencolin/ensemble",
+    "emoji": "🏆"
+  },
+  {
+    "name": "dockingstation",
+    "description": "One container with 30 AI coding tools, web dashboard, browser terminal, and JSON API",
+    "url": "https://github.com/opencolin/dockingstation",
+    "emoji": "🖥️"
+  },
+  {
+    "name": "xo-monorepo",
+    "description": "XO platform monorepo: agent-workspace apps, control-plane services, and agent runtime kits (pnpm + Turborepo)",
+    "url": "https://github.com/opencolin/xo-monorepo",
+    "emoji": "📦"
+  },
+  {
+    "name": "aid-resolver",
+    "description": "AID (Agent Identity & Discovery) v2 resolver/client in TypeScript: DNS discovery, .well-known fallback, PKA proof",
+    "url": "https://github.com/opencolin/aid-resolver",
+    "emoji": "🪪"
+  },
+  {
+    "name": "agentic-engineering",
+    "description": "Agentic Engineering reference: autonomous coding agents, patterns, and infrastructure",
+    "url": "https://github.com/opencolin/agentic-engineering",
+    "emoji": "🤖"
+  },
+  {
+    "name": "massive",
+    "description": "Daily brand-visibility tracker built on Massive's Web Render AI API",
+    "url": "https://github.com/opencolin/massive",
+    "emoji": "📊"
+  },
+  {
+    "name": "massive-consensus",
+    "description": "Multi-LLM consensus and lead enrichment built on Massive's AI Chat API",
+    "url": "https://github.com/opencolin/massive-consensus",
+    "emoji": "🧠"
+  },
+  {
+    "name": "codeview",
+    "description": "View opencode sessions on Even Realities G2 smart glasses",
+    "url": "https://github.com/opencolin/codeview",
+    "emoji": "👓"
+  },
+  {
+    "name": "contree-skill",
+    "description": "Claude Code skill for using ConTree: sandboxed container execution with Git-like branching",
+    "url": "https://github.com/opencolin/contree-skill",
+    "emoji": "🧠"
+  },
+  {
+    "name": "opencode-cloud",
+    "description": "Cloud infrastructure for opencode",
+    "url": "https://github.com/opencolin/opencode-cloud",
+    "emoji": "🌐"
+  },
+  {
+    "name": "dockingstation-cloud",
+    "description": "Cloud infrastructure for dockingstation",
+    "url": "https://github.com/opencolin/dockingstation-cloud",
+    "emoji": "☁️"
+  },
+  {
+    "name": "openclaw-nebius",
+    "description": "OpenClaw + Nebius: provider plugin, deployment UI, and Claude Code skill",
+    "url": "https://github.com/opencolin/openclaw-nebius",
+    "emoji": "🤞"
+  },
+  {
+    "name": "openclaw-deploy",
+    "description": "Deploy OpenClaw AI agents with Token Factory and Nebius Cloud",
+    "url": "https://github.com/opencolin/openclaw-deploy",
+    "emoji": "🤞"
+  },
+  {
+    "name": "openclaw-nebius-plugin",
+    "description": "Nebius Token Factory provider plugin for OpenClaw: 44+ open-source models via single endpoint",
+    "url": "https://github.com/opencolin/openclaw-nebius-plugin",
+    "emoji": "🔌"
+  },
+  {
+    "name": "kubeclaw",
+    "description": "Production-ready toolkit for deploying OpenClaw/NemoClaw on Nebius Managed Kubernetes: Helm chart, GPU config, monitoring, security hardening",
+    "url": "https://github.com/opencolin/kubeclaw",
+    "emoji": "🐙"
+  },
+  {
+    "name": "clawcamp",
+    "description": "ClawCamp community platform",
+    "url": "https://github.com/opencolin/clawcamp",
+    "emoji": "📧"
+  },
+  {
+    "name": "clawcam",
+    "description": "Clawcam: live claw machine camera feed",
+    "url": "https://github.com/opencolin/clawcam",
+    "emoji": "📸"
+  },
+  {
+    "name": "clawsout",
+    "description": "Turn any transcript into a realistic multi-voice podcast, with a comedy dial that goes claws out. BYO API keys",
+    "url": "https://github.com/opencolin/clawsout",
+    "emoji": "🎙️"
+  },
+  {
+    "name": "nemoclaw-nebius",
+    "description": "NemoClaw on Nebius: one-script GPU deploy",
+    "url": "https://github.com/opencolin/nemoclaw-nebius",
+    "emoji": "🤞"
+  },
+  {
+    "name": "kimi-proxy",
+    "description": "Claude Code + Codex on Kimi K3 via Token Factory, with observability dashboard, ensemble racing, statusline and Tavily web search",
+    "url": "https://github.com/opencolin/kimi-proxy",
+    "emoji": "🔌"
+  },
+  {
+    "name": "token-factory-agent-swarm-workshop",
+    "description": "Workshop: build a multi-agent swarm on Token Factory, coordinated with Cotal",
+    "url": "https://github.com/opencolin/token-factory-agent-swarm-workshop",
+    "emoji": "🐝"
+  },
+  {
+    "name": "inference-pricing-comparison",
+    "description": "DeepSeek V4 Flash inference cost at high throughput: Baseten vs Nebius Token Factory",
+    "url": "https://github.com/opencolin/inference-pricing-comparison",
+    "emoji": "💰"
+  },
+  {
+    "name": "nebius-skill",
+    "description": "Dual-compatible Claude Code + OpenClaw skill for managing Nebius AI Cloud via CLI",
+    "url": "https://github.com/opencolin/nebius-skill",
+    "emoji": "🧠"
+  },
+  {
+    "name": "NemoClaw-Cloud",
+    "description": "One-script setup: NemoClaw + Nemotron on Nebius GPU VMs",
+    "url": "https://github.com/opencolin/NemoClaw-Cloud",
+    "emoji": "☁️"
+  },
+  {
+    "name": "codex-nebius",
+    "description": "Nebius tooling for Codex workflows",
+    "url": "https://github.com/opencolin/codex-nebius",
+    "emoji": "🧰"
+  },
+  {
+    "name": "nebius-devsite",
+    "description": "Nebius Builders Network mockup: Next.js + Gravity UI + Directus + Typesense",
+    "url": "https://github.com/opencolin/nebius-devsite",
+    "emoji": "🌐"
+  },
+  {
+    "name": "nebius-ecosystem-cookbook",
+    "description": "Nebius Ecosystem & Partners page + the full Token Factory Cookbook",
+    "url": "https://github.com/opencolin/nebius-ecosystem-cookbook",
+    "emoji": "📖"
+  },
+  {
+    "name": "ConferenceAgent",
+    "description": "Book meetings at conferences handling all team calendars and room assignments",
+    "url": "https://github.com/nebiusbuild/ConferenceAgent",
+    "emoji": "📅"
+  },
+  {
+    "name": "nebius-build-site",
+    "description": "Nebius.Build SF event site",
+    "url": "https://github.com/opencolin/nebius-build-site",
+    "emoji": "🌐"
+  },
+  {
+    "name": "accenture-adm-crew",
+    "description": "Accenture ADM CrewAI autonomous development agent",
+    "url": "https://github.com/opencolin/accenture-adm-crew",
+    "emoji": "🎯"
+  },
+  {
+    "name": "Wearable-Crew-AI",
+    "description": "Multi-agent AI platform dashboard for wearable device integrations",
+    "url": "https://github.com/opencolin/Wearable-Crew-AI",
+    "emoji": "⌚"
+  },
+  {
+    "name": "crewai-devrel",
+    "description": "Developer relations strategy for CrewAI",
+    "url": "https://github.com/opencolin/crewai-devrel",
+    "emoji": "🐸"
+  },
+  {
+    "name": "ralphwiggum",
+    "description": "Autonomous iterative development using CrewAI",
+    "url": "https://github.com/opencolin/ralphwiggum",
+    "emoji": "🤖"
+  },
+  {
+    "name": "ralphcrew",
+    "description": "CrewAI Flows + Crews iterative dev loop",
+    "url": "https://github.com/opencolin/ralphcrew",
+    "emoji": "🔄"
+  },
+  {
+    "name": "crew-contributors",
+    "description": "CrewAI Contributors Leaderboard",
+    "url": "https://github.com/opencolin/crew-contributors",
+    "emoji": "🏆"
+  },
+  {
+    "name": "agave",
+    "description": "Static clone of the Agave Lounge camp site.",
+    "url": "https://github.com/opencolin/agave",
+    "emoji": "🌵"
+  },
+  {
+    "name": "brewvenue",
+    "description": "Venue scouting HQ for the Builders & Brews: Hack Edition tour, with vetted venues in 16 cities",
+    "url": "https://github.com/opencolin/brewvenue",
+    "emoji": "☕"
+  },
+  {
+    "name": "jardin-a-la-francaise",
+    "description": "A jardin à la française in Three.js: every plant individually grown",
+    "url": "https://github.com/opencolin/jardin-a-la-francaise",
+    "emoji": "🌳"
+  },
+  {
+    "name": "aisa-review",
+    "description": "Agent-readiness and visibility report for AIsa, with every recommendation tracked as an issue",
+    "url": "https://github.com/opencolin/aisa-review",
+    "emoji": "🔎"
+  },
+  {
+    "name": "aisa-credits",
+    "description": "Event promo codes and landing pages for AIsa: budget-capped signup credits",
+    "url": "https://github.com/opencolin/aisa-credits",
+    "emoji": "🎟️"
+  },
+  {
+    "name": "Bastion",
+    "description": "Hardware-agnostic fleet control plane for event-connectivity companies: one screen across their Starlink, Peplink & Ubiquiti gear, remote access, and white-label SLA reports",
+    "url": "https://bastion-bice.vercel.app",
+    "emoji": "📡"
+  },
+  {
+    "name": "luma-clone",
+    "description": "Open-source, self-hostable clone of Luma: event pages, RSVPs, calendars & discovery. Next.js 16 + Drizzle + libSQL",
+    "url": "https://github.com/opencolin/luma-clone",
+    "emoji": "🎟️"
+  },
+  {
+    "name": "demohunt",
+    "description": "Doomscroll startup demo pitches. Vote, watch, contact",
+    "url": "https://github.com/opencolin/demohunt",
+    "emoji": "🎬"
+  },
+  {
+    "name": "flourishing-garden",
+    "description": "Community & events space for human flourishing: a house in SoMa, SF",
+    "url": "https://github.com/opencolin/flourishing-garden",
+    "emoji": "🌱"
+  },
+  {
+    "name": "hermes-garden",
+    "description": "Brand & design homage to Nous Research / Hermes Agent: guide + matching website",
+    "url": "https://github.com/opencolin/hermes-garden",
+    "emoji": "🪶"
+  },
+  {
+    "name": "aisa-devrel-site",
+    "description": "Outside-in DevRel strategy for AISA.one: the transaction network for the AI agent economy",
+    "url": "https://github.com/opencolin/aisa-devrel-site",
+    "emoji": "📣"
+  },
+  {
+    "name": "sponsorship",
+    "description": "How to get sponsorships: a reusable Claude skill",
+    "url": "https://github.com/opencolin/sponsorship",
+    "emoji": "🤝"
+  },
+  {
+    "name": "sidecar-logos",
+    "description": "472 sidecar logo designs + voting site for the Sidecar startup",
+    "url": "https://github.com/opencolin/sidecar-logos",
+    "emoji": "🎨"
+  },
+  {
+    "name": "massive-meetup",
+    "description": "Meetup and event tooling built with TypeScript",
+    "url": "https://github.com/opencolin/massive-meetup",
+    "emoji": "📅"
+  },
+  {
+    "name": "foss-affiliate-dashboard",
+    "description": "Live comparison dashboard for FOSS affiliate tools: Mautic, Raider, and Weferral",
+    "url": "https://github.com/opencolin/foss-affiliate-dashboard",
+    "emoji": "📊"
+  },
+  {
+    "name": "Eventsea-Landing-Page",
+    "description": "Landing page for Eventsy, AI copilot for event organizers",
+    "url": "https://github.com/opencolin/Eventsea-Landing-Page",
+    "emoji": "🚀"
+  },
+  {
+    "name": "laundrylobster",
+    "description": "LaundryLobster: wholesome laundry pickup + delivery (Next.js)",
+    "url": "https://github.com/opencolin/laundrylobster",
+    "emoji": "🧲"
+  },
+  {
+    "name": "cue2",
+    "description": "Your next move, on cue",
+    "url": "https://github.com/opencolin/cue2",
+    "emoji": "🎮"
+  },
+  {
+    "name": "365-castle-logos",
+    "description": "365 unique castle logo designs: one for every day of the year",
+    "url": "https://github.com/sandbox-safemode/365-castle-logos",
+    "emoji": "🏰"
+  },
+  {
+    "name": "nebius-mcp",
+    "description": "MCP tooling for Nebius workflows",
+    "url": "https://github.com/opencolin/nebius-mcp",
+    "emoji": "🧩"
+  },
+  {
+    "name": "memori-mcp",
+    "description": "Security-first MCP server exposing Memori-backed remember/recall tools for IDE agents",
+    "url": "https://github.com/opencolin/memori-mcp",
+    "emoji": "🧩"
+  },
+  {
+    "name": "MinecraftPortal",
+    "description": "Omi MCP server dashboard for managing conversations and memories",
+    "url": "https://github.com/opencolin/MinecraftPortal",
+    "emoji": "🔮"
+  },
+  {
+    "name": "polygon-mcp",
+    "description": "Polygon MCP server",
+    "url": "https://github.com/Dablclub/polygon-mcp",
+    "emoji": "🟣"
+  },
+  {
+    "name": "Meraki MCP Server",
+    "description": "MCP server for Cisco Meraki",
+    "url": "https://github.com/merakimiles/mcp-server",
+    "emoji": "🧩"
+  },
+  {
+    "name": "dabl-kit",
+    "description": "AI x Onchain Kit for Polygon Builders",
+    "url": "https://github.com/Dablclub/dabl-kit",
+    "emoji": "🛠️"
+  },
+  {
+    "name": "dabl-dev-camp",
+    "description": "Developer camp",
+    "url": "https://github.com/Dablclub/dabl-dev-camp",
+    "emoji": "🏕️"
+  },
+  {
+    "name": "frames-polygon-tx-demo",
+    "description": "Farcaster Frames transaction demo on Polygon",
+    "url": "https://github.com/Dablclub/frames-polygon-tx-demo",
+    "emoji": "🖼️"
+  },
+  {
+    "name": "polygon-hackathon-starter",
+    "description": "Starter for Polygon hackathon bounties",
+    "url": "https://github.com/Dablclub/polygon-hackathon-starter",
+    "emoji": "🏁"
+  },
+  {
+    "name": "agentcamp-eliza",
+    "description": "ElizaOS agent for AgentCamp",
+    "url": "https://github.com/Dablclub/agentcamp-eliza",
+    "emoji": "🤖"
+  },
+  {
+    "name": "agent-token-launcher",
+    "description": "Launch tokens with AI agents",
+    "url": "https://github.com/Dablclub/agent-token-launcher",
+    "emoji": "🚀"
+  },
+  {
+    "name": "dabl-agents",
+    "description": "Dabl Club AI agents",
+    "url": "https://github.com/Dablclub/dabl-agents",
+    "emoji": "🤝"
+  },
+  {
+    "name": "cdp-sdk-mass-payments-ts",
+    "description": "Mass payments with Coinbase Developer Platform SDK",
+    "url": "https://github.com/Dablclub/cdp-sdk-mass-payments-ts",
+    "emoji": "💰"
+  },
+  {
+    "name": "flow-contracts",
+    "description": "Flow blockchain contracts (Cadence)",
+    "url": "https://github.com/Dablclub/flow-contracts",
+    "emoji": "🌊"
+  },
+  {
+    "name": "onchain-fundamentals-demo",
+    "description": "Onchain fundamentals demo",
+    "url": "https://github.com/Dablclub/onchain-fundamentals-demo",
+    "emoji": "📐"
+  },
+  {
+    "name": "dabl-kit-hedera-contracts",
+    "description": "Smart contracts for hackathon project on Hedera",
+    "url": "https://github.com/Dablclub/dabl-kit-hedera-contracts",
+    "emoji": "🎓"
+  },
+  {
+    "name": "polygon-farcaster-grants-frames",
+    "description": "Farcaster grants frames",
+    "url": "https://github.com/Dablclub/polygon-farcaster-grants-frames",
+    "emoji": "🗳️"
+  },
+  {
+    "name": "etherstart",
+    "description": "Ethereum starter",
+    "url": "https://github.com/Dablclub/etherstart",
+    "emoji": "🌐"
+  },
+  {
+    "name": "safemode-site",
+    "description": "SafeMode: Deploy AI Agents for $1/month",
+    "url": "https://github.com/opencolin/safemode-site",
+    "emoji": "🌐"
+  },
+  {
+    "name": "floorfinder",
+    "description": "Internal maps of Frontier Tower",
+    "url": "https://github.com/frontiertower/floorfinder",
+    "emoji": "🗺️"
+  },
+  {
+    "name": "frontierwifi",
+    "description": "Captive portal system managing WiFi access for Frontier Tower",
+    "url": "https://github.com/opencolin/frontierwifi",
+    "emoji": "📶"
+  },
+  {
+    "name": "ftreport",
+    "description": "Frontier Tower report",
+    "url": "https://github.com/opencolin/ftreport",
+    "emoji": "📰"
+  },
+  {
+    "name": "Meraki alerts",
+    "description": "Webhook alerts UI",
+    "url": "https://github.com/merakimiles/alerts",
+    "emoji": "🔔"
+  },
+  {
+    "name": "Meraki AI Chat",
+    "description": "Meraki AI Chat",
+    "url": "https://github.com/merakimiles/chat",
+    "emoji": "💬"
+  },
+  {
+    "name": "recordstick",
+    "description": "Ask Claude or ChatGPT to build themed DJ playlists from your rekordbox USB stick (MCP server)",
+    "url": "https://github.com/opencolin/recordstick",
+    "emoji": "🎧"
+  },
+  {
+    "name": "openinstinct",
+    "description": "OpenInstinct (iMessage assistant with a cloud browser and encrypted vault) rebuilt on Trigger.dev",
+    "url": "https://github.com/opencolin/openinstinct",
+    "emoji": "💬"
+  },
+  {
+    "name": "aisa-skill",
+    "description": "One agent skill for connecting to AIsa: data APIs, LLMs and x402/MPP pay-per-call routes.",
+    "url": "https://github.com/opencolin/aisa-skill",
+    "emoji": "🧩"
+  },
+  {
+    "name": "nebius-emergence",
+    "description": "Nebius Token Factory skill for the Emergence × Nebius Enterprise Agent Hackathon (CRAFT edition)",
+    "url": "https://github.com/opencolin/nebius-emergence",
+    "emoji": "🧠"
+  },
+  {
+    "name": "autoinvoice",
+    "description": "Automatically generate invoices based on receipts.",
+    "url": "https://github.com/opencolin/autoinvoice",
+    "emoji": "🧾"
+  },
+  {
+    "name": "ABIloadoutcalculator",
+    "description": "Works out your break-even loadout value for Arena Breakout Infinite from your in-game statistics",
+    "url": "https://github.com/opencolin/ABIloadoutcalculator",
+    "emoji": "🎮"
+  }
+]
