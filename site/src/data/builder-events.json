@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T09:33:42.179Z",
+  "updatedAt": "2026-12-15T09:29:54.581Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,120 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:f0bbb175c42b65eb",
-      "title": "Agents in 2027 and Beyond",
-      "url": "https://luma.com/abzyfbxm",
-      "start": "2026-12-14T17:30:00.000Z",
-      "end": "2026-12-15T07:59:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "9:30 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Yujian Tang",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:f4974d3950d7dd91",
-      "title": "Robots In The Loop",
-      "url": "https://luma.com/3rdx4xpx",
-      "start": "2026-12-15T00:30:00.000Z",
-      "end": "2026-12-15T07:59:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "4:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Shreepath Jain, Thane Hunt, Emerson Standish",
-      "type": "Talk",
-      "topics": [
-        "Hardware",
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:53ec95eb5104d5c9",
-      "title": "Banff Mountain Film Festival World Tour - San Francisco",
-      "url": "https://luma.com/banff",
-      "start": "2026-12-15T01:00:00.000Z",
-      "end": "2026-12-15T07:59:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "WorkOS Events",
-      "type": "Social",
-      "topics": [
-        "Media / Entertainment"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:e56307fe9b90703f",
-      "title": "Design & Be Merry | Holiday Party For Builders",
-      "url": "https://luma.com/adq8c2lm",
-      "start": "2026-12-15T02:00:00.000Z",
-      "end": "2026-12-15T07:59:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Arushi Jain, Cris Dobbins",
-      "type": "Social",
-      "topics": [
-        "Engineering",
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:baa1239ebb6defbc",
-      "title": "Women in Tech, Fintech, AI, Startups, Networking Event & Elevator Pitch SF",
-      "url": "https://www.meetup.com/sanfrancisco-startup-pitch-and-networking/events/317312350/",
-      "start": "2026-12-15T03:00:00.000Z",
-      "end": "2026-12-15T07:59:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Demo day",
-      "topics": [
-        "Women-focused",
-        "Fintech",
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:53e3b4bbe834a5ae",
       "title": "Agentic AI Hackathon 2.0 - SF",

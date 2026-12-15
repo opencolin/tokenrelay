@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T09:33:41.211Z",
+  "updatedAt": "2026-12-15T09:29:53.523Z",
   "sources": [
     {
       "id": "nebius",
@@ -23,25 +23,6 @@
     }
   ],
   "events": [
-    {
-      "id": "luma:evt-3gzuKFNCH0KcOrV",
-      "title": "Merry Shipmas | +U$10,000 in prizes | New York",
-      "url": "https://luma.com/9t2p2jjs",
-      "start": "2026-12-14T23:00:00.000Z",
-      "end": "2026-12-15T02:00:00.000Z",
-      "day": "2026-12-14",
-      "endDay": "2026-12-14",
-      "time": "6:00 PM EST",
-      "location": "Brooklyn, NY",
-      "online": false,
-      "image": "https://images.lumacdn.com/uploads/w1/8bb5c749-0567-46fe-bbf6-82aa9cc02fac.jpg",
-      "host": "MERRY SHIPMAS 🎄",
-      "lat": 40.7,
-      "lon": -73.9,
-      "sources": [
-        "nebius-community"
-      ]
-    },
     {
       "id": "nebius:webinar-faster-physical-ai-workflows",
       "title": "Faster physical AI workflows: How Sereact is shortening the learning loop with Nebius",
