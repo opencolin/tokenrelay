@@ -15,7 +15,8 @@
 //
 // /events works the same way: the Nebius host shows the Nebius and Tavily
 // calendars, and every other host shows the Bay Area builder calendar, which
-// is prerendered at /builder-events.
+// is prerendered at /builder-events. So does /projects: the Nebius host shows
+// /nebius-projects, without the general open source list.
 export type Edition = "any" | "nebius" | "aisa" | "trusted";
 
 /** The editions that are the Token Relay page for one provider other than Nebius. */
@@ -31,7 +32,10 @@ export const TRUSTED_HOST = "trusted.tokenrelay.sh";
  */
 export const EDITION_PAGES: Readonly<Record<Edition, readonly (readonly [string, string])[]>> = {
   any: [["/events", "/builder-events"]],
-  nebius: [["/", "/nebius"]],
+  nebius: [
+    ["/", "/nebius"],
+    ["/projects", "/nebius-projects"],
+  ],
   aisa: [
     ["/", "/aisa"],
     ["/events", "/builder-events"],

@@ -16,6 +16,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NebiusRouteImport } from './routes/nebius'
+import { Route as NebiusProjectsRouteImport } from './routes/nebius-projects'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TokenRelayRouteImport } from './routes/token-relay'
 import { Route as TrustedRouteImport } from './routes/trusted'
@@ -56,6 +57,11 @@ const NebiusRoute = NebiusRouteImport.update({
   path: '/nebius',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NebiusProjectsRoute = NebiusProjectsRouteImport.update({
+  id: '/nebius-projects',
+  path: '/nebius-projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/nebius': typeof NebiusRoute
+  '/nebius-projects': typeof NebiusProjectsRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
   '/trusted': typeof TrustedRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/nebius': typeof NebiusRoute
+  '/nebius-projects': typeof NebiusProjectsRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
   '/trusted': typeof TrustedRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/mcp': typeof McpRoute
   '/nebius': typeof NebiusRoute
+  '/nebius-projects': typeof NebiusProjectsRoute
   '/projects': typeof ProjectsRoute
   '/token-relay': typeof TokenRelayRoute
   '/trusted': typeof TrustedRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/mcp'
     | '/nebius'
+    | '/nebius-projects'
     | '/projects'
     | '/token-relay'
     | '/trusted'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/mcp'
     | '/nebius'
+    | '/nebius-projects'
     | '/projects'
     | '/token-relay'
     | '/trusted'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/mcp'
     | '/nebius'
+    | '/nebius-projects'
     | '/projects'
     | '/token-relay'
     | '/trusted'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   McpRoute: typeof McpRoute
   NebiusRoute: typeof NebiusRoute
+  NebiusProjectsRoute: typeof NebiusProjectsRoute
   ProjectsRoute: typeof ProjectsRoute
   TokenRelayRoute: typeof TokenRelayRoute
   TrustedRoute: typeof TrustedRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NebiusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nebius-projects': {
+      id: '/nebius-projects'
+      path: '/nebius-projects'
+      fullPath: '/nebius-projects'
+      preLoaderRoute: typeof NebiusProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   McpRoute: McpRoute,
   NebiusRoute: NebiusRoute,
+  NebiusProjectsRoute: NebiusProjectsRoute,
   ProjectsRoute: ProjectsRoute,
   TokenRelayRoute: TokenRelayRoute,
   TrustedRoute: TrustedRoute,

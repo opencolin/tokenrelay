@@ -18,6 +18,11 @@ describe("edition routes", () => {
         missing: [{ type: "host", value: "nebius.tokenrelay.sh" }],
         dest: "/builder-events",
       },
+      {
+        src: "^/projects/?$",
+        has: [{ type: "host", value: "nebius.tokenrelay.sh" }],
+        dest: "/nebius-projects",
+      },
       { handle: "filesystem" },
     ]);
   });

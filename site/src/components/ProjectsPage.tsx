@@ -309,36 +309,6 @@ function buildSections(items: Item[]): Section[] {
   return sections;
 }
 
-const allSections = buildSections(allItems);
-
-// Tavily spans every kind, so it is filtered live rather than built into the
-// section list (which would duplicate its items throughout the overview).
-const tavilyItems = allItems.filter(isTavily);
-const tavilySections: Section[] = (
-  [
-    ["tavily:projects", "Projects", (i: Item) => i.kind === "project"],
-    ["tavily:cookbook", "Cookbook recipes", (i: Item) => i.kind === "cookbook"],
-    ["tavily:integrations", "Integrations", (i: Item) => i.kind === "integration"],
-    ["tavily:library", "Guides & resources", (i: Item) => i.kind === "library"],
-  ] as const
-)
-  .map(([id, label, pred]) => ({
-    id,
-    group: "tavily" as GroupId,
-    label,
-    items: tavilyItems.filter(pred),
-  }))
-  .filter((s) => s.items.length > 0);
-
-function inGroup(item: Item, group: GroupId) {
-  if (group === "tavily") return isTavily(item);
-  return allSections.some((s) => s.group === group && s.items.includes(item));
-}
-
-const groupCounts = new Map(
-  groups.map((g) => [g.id, allItems.filter((item) => inGroup(item, g.id)).length]),
-);
-
 // The overview collapses the many category sections of these groups into one;
 // the per-category breakdown appears when the group's chip is selected.
 const collapsed = new Map<GroupId, string>([
@@ -346,24 +316,86 @@ const collapsed = new Map<GroupId, string>([
   ["opensource", "Open source"],
 ]);
 
-function sectionsForView(group: GroupId | null): Section[] {
-  if (group === "tavily") return tavilySections;
-  if (group) return allSections.filter((s) => s.group === group);
-  const out: Section[] = [];
-  for (const s of allSections) {
-    const label = collapsed.get(s.group);
-    if (!label) {
-      out.push(s);
-    } else if (!out.some((section) => section.group === s.group)) {
-      out.push({
-        id: `${s.group}:all`,
-        group: s.group,
-        label,
-        items: allItems.filter((i) => inGroup(i, s.group)),
-      });
+/** The items one version of the page lists, and how they are grouped. */
+function buildView(items: Item[]) {
+  const allSections = buildSections(items);
+
+  // Tavily spans every kind, so it is filtered live rather than built into the
+  // section list (which would duplicate its items throughout the overview).
+  const tavilyItems = items.filter(isTavily);
+  const tavilySections: Section[] = (
+    [
+      ["tavily:projects", "Projects", (i: Item) => i.kind === "project"],
+      ["tavily:cookbook", "Cookbook recipes", (i: Item) => i.kind === "cookbook"],
+      ["tavily:integrations", "Integrations", (i: Item) => i.kind === "integration"],
+      ["tavily:library", "Guides & resources", (i: Item) => i.kind === "library"],
+    ] as const
+  )
+    .map(([id, label, pred]) => ({
+      id,
+      group: "tavily" as GroupId,
+      label,
+      items: tavilyItems.filter(pred),
+    }))
+    .filter((s) => s.items.length > 0);
+
+  const inGroup = (item: Item, group: GroupId) =>
+    group === "tavily"
+      ? isTavily(item)
+      : allSections.some((s) => s.group === group && s.items.includes(item));
+
+  const sectionsFor = (group: GroupId | null): Section[] => {
+    if (group === "tavily") return tavilySections;
+    if (group) return allSections.filter((s) => s.group === group);
+    const out: Section[] = [];
+    for (const s of allSections) {
+      const label = collapsed.get(s.group);
+      if (!label) {
+        out.push(s);
+      } else if (!out.some((section) => section.group === s.group)) {
+        out.push({
+          id: `${s.group}:all`,
+          group: s.group,
+          label,
+          items: items.filter((i) => inGroup(i, s.group)),
+        });
+      }
     }
+    return out;
+  };
+
+  return {
+    items,
+    inGroup,
+    sectionsFor,
+    // Groups without items get no chip.
+    groups: groups
+      .map((g) => ({ ...g, count: items.filter((item) => inGroup(item, g.id)).length }))
+      .filter((g) => g.count > 0),
+  };
+}
+
+type View = ReturnType<typeof buildView>;
+const views = new Map<"any" | "nebius", View>();
+
+/**
+ * nebius.tokenrelay.sh leaves out the author's own projects and the general
+ * open source list, which are not about Nebius. One of the author's projects
+ * that is also in the directory or was submitted stays in its usual section.
+ */
+function viewFor(edition: "any" | "nebius"): View {
+  let view = views.get(edition);
+  if (!view) {
+    view = buildView(
+      edition === "nebius"
+        ? allItems
+            .filter((item) => item.kind !== "opensource" && !item.id.startsWith("colin:"))
+            .map((item) => ({ ...item, colin: undefined }))
+        : allItems,
+    );
+    views.set(edition, view);
   }
-  return out;
+  return view;
 }
 
 const searchIndex = new Map(
@@ -397,9 +429,9 @@ function formatStars(stars: number) {
 }
 
 /** Query strings from older links and the redirects in vercel.json. */
-function groupFromParams(params: URLSearchParams): GroupId | null {
+function groupFromParams(params: URLSearchParams, view: View): GroupId | null {
   const wanted = params.get("group");
-  if (groups.some((g) => g.id === wanted)) return wanted as GroupId;
+  if (view.groups.some((g) => g.id === wanted)) return wanted as GroupId;
   if (params.get("format")?.toLowerCase() === "workshop") return "academy";
   const kind = params.get("kind");
   if (kind === "integration") return "integrations";
@@ -407,7 +439,8 @@ function groupFromParams(params: URLSearchParams): GroupId | null {
   return null;
 }
 
-export function ProjectsPage() {
+export function ProjectsPage({ edition = "any" }: { edition?: "any" | "nebius" }) {
+  const view = viewFor(edition);
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState<GroupId | null>(null);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
@@ -418,26 +451,26 @@ export function ProjectsPage() {
   // client render match.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setGroup(groupFromParams(params));
+    setGroup(groupFromParams(params, view));
     const q = params.get("q");
     if (q) setQuery(q);
-  }, []);
+  }, [view]);
 
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const searching = words.length > 0;
 
   const matches = useMemo(() => {
     if (!searching) return [];
-    return allItems.filter((item) => {
-      if (group && !inGroup(item, group)) return false;
+    return view.items.filter((item) => {
+      if (group && !view.inGroup(item, group)) return false;
       const text = searchIndex.get(item.id) ?? "";
       return words.every((word) => text.includes(word));
     });
-  }, [words, searching, group]);
+  }, [words, searching, group, view]);
 
   useEffect(() => setLimit(SEARCH_PAGE), [query, group]);
 
-  const sections = sectionsForView(group);
+  const sections = view.sectionsFor(group);
 
   return (
     <div className="theme-dark min-h-screen">
@@ -449,8 +482,10 @@ export function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-3 max-w-[640px] text-pretty text-[15.5px] leading-relaxed text-muted">
-            {allItems.length.toLocaleString("en-US")} hackathon builds, community projects, open
-            source tools, integrations, cookbook recipes and learning resources.{" "}
+            {view.items.length.toLocaleString("en-US")}{" "}
+            {edition === "nebius"
+              ? "cookbook recipes, community projects, hackathon builds, integrations and learning resources for building on Nebius."
+              : "hackathon builds, community projects, open source tools, integrations, cookbook recipes and learning resources."}{" "}
             <a
               className="font-medium text-ink underline decoration-faint/50 underline-offset-2 transition hover:decoration-lime"
               href={submitUrl}
@@ -500,11 +535,11 @@ export function ProjectsPage() {
               />
             </label>
             <GroupChip label="All" selected={group === null} onClick={() => setGroup(null)} />
-            {groups.map((g) => (
+            {view.groups.map((g) => (
               <GroupChip
                 key={g.id}
                 label={g.label}
-                count={groupCounts.get(g.id)}
+                count={g.count}
                 selected={group === g.id}
                 onClick={() => setGroup(group === g.id ? null : g.id)}
               />

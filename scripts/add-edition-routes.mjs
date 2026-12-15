@@ -5,6 +5,7 @@
 //   aisa.tokenrelay.sh and the TrustedRouter page on trusted.tokenrelay.sh.
 // - "/events" is the Bay Area builder calendar on every host except
 //   nebius.tokenrelay.sh, which keeps the Nebius and Tavily list.
+// - "/projects" on nebius.tokenrelay.sh leaves out the general open source list.
 //
 // A rewrite in vercel.json cannot do this: Vercel serves a matching static
 // file (index.html, events.html) before it looks at rewrites. A route placed
@@ -27,6 +28,7 @@ export const EDITION_ROUTES = [
   { src: "^/$", has: host("aisa.tokenrelay.sh"), dest: "/aisa" },
   { src: "^/$", has: host("trusted.tokenrelay.sh"), dest: "/trusted" },
   { src: "^/events/?$", missing: host(NEBIUS_HOST), dest: "/builder-events" },
+  { src: "^/projects/?$", has: host(NEBIUS_HOST), dest: "/nebius-projects" },
 ];
 
 export function withEditionRoutes(config) {
