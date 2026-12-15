@@ -1,0 +1,33 @@
+packages/tests/src/sync-open-source.test.ts
+  s_9a8adeb22ce7e0::t_37b3f5a4d97b1d 1-82
+scripts/sync-open-source.mjs
+  s_9a8adeb22ce7e0::t_8588c406464645 1-102
+site/src/components/CommunitySections.tsx
+  s_9a8adeb22ce7e0::t_bf1a57dbce58ae 122
+site/src/data/colin-projects.json
+  s_9a8adeb22ce7e0::t_e0dcbbd53dae63 1-753
+site/src/data/open-source-projects.json
+  s_9a8adeb22ce7e0::t_03e72a9aa2a147 1-8809
+site/src/lib/catalog.ts
+  s_9a8adeb22ce7e0::t_95bcfbf6499754 9-12,14,17,20,43-44,83-173,175,216-219,222
+site/src/lib/mcp.ts
+  s_9a8adeb22ce7e0::t_ca078885ab8c52 99,110
+site/src/routes/projects.tsx
+  s_9a8adeb22ce7e0::t_c4fcb4ecddac20 13-14,72-89,96,127-129,147-148,164,167,202,240-246,267-269,271-278,343-349,355-364,418,467-468,571-572,695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "bee3cd67b90547b0f542187f8d366a14ffc5843a",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
