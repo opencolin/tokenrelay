@@ -8,16 +8,7 @@ import {
   shouldInjectTavilyMcp,
   writeTavilyMcpConfig,
 } from "../claude/tavily-mcp.js";
-import { readAgentModelPreference, recordAgentModel } from "../model-preferences.js";
-
-/** Resolve a Claude model, falling back to the default if the value is invalid. */
-function resolveClaudeModelSafe(value: string | undefined) {
-  try {
-    return resolveClaudeModel(value);
-  } catch {
-    return resolveClaudeModel(undefined);
-  }
-}
+import { chooseAgentModel } from "../model-flag.js";
 
 export default defineHarness({
   id: HARNESS.CLAUDE,
@@ -32,14 +23,7 @@ export default defineHarness({
       throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
-    // Model precedence: explicit --model/--main wins and is remembered;
-    // otherwise the last model used (persisted by the daemon on /model changes),
-    // then the default. A stale/invalid stored id safely falls back.
-    const requested = ctx.main ?? (await readAgentModelPreference("claude"));
-    const selectedModel = resolveClaudeModelSafe(requested);
-    if (ctx.main) {
-      await recordAgentModel("claude", selectedModel.definition.id);
-    }
+    const selectedModel = await chooseAgentModel("claude", ctx.main, resolveClaudeModel);
     // Tavily MCP auto-inject: when a Tavily key is configured, hand the
     // session Tavily's remote MCP server via an ephemeral --mcp-config (see
     // claude/tavily-mcp.ts for the skip conditions and key handling).

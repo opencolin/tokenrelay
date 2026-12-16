@@ -1,4 +1,8 @@
-import { NEBIUS_API_KEY_ENV_REF, resolveNebiusBaseUrl } from "../nebius-core.js";
+import {
+  NEBIUS_API_KEY_ENV_REF,
+  activeProviderName,
+  resolveNebiusBaseUrl,
+} from "../nebius-core.js";
 import { TAVILY_MCP_BASE_URL } from "../tavily-mcp-key.js";
 import {
   OPENCODE_PROVIDER_ID,
@@ -93,7 +97,7 @@ export function buildOpencodeConfigJson({
     // as the full brand name; the model display names are kept short so the
     // full suffix still fits without hitting the picker's truncation width
     // (opencode #20968).
-    name: "Nebius Token Factory",
+    name: activeProviderName(),
     options: { apiKey: apiKeyEnvRef, baseURL: resolveNebiusBaseUrl() },
     models,
     // Restrict /models to exactly the curated set. Without this, OpenCode also

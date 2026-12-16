@@ -1,4 +1,5 @@
 import { type ModelDefinition } from "@tokenrelay/models";
+import { activeProviderName } from "../nebius-core.js";
 import { getCodexSupportedModels } from "./defaults.js";
 
 const CODEX_BASE_INSTRUCTIONS =
@@ -59,7 +60,7 @@ export function toCodexModelCatalogEntry(
   return {
     slug: model.id,
     display_name: model.definition.name,
-    description: `Nebius Token Factory model via tokenrelay (${model.definition.id})`,
+    description: `${activeProviderName()} model via tokenrelay (${model.definition.id})`,
     // Default hybrid reasoners to "low" so trivial turns stay snappy; without
     // a default Codex picks "medium" and even "hi" spends seconds reasoning.
     // Not "minimal": the proxy maps that to "none", which some models refuse

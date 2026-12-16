@@ -11,6 +11,7 @@ import {
   startDaemonSessionKeepalive,
   updateDaemonSessionPid,
 } from "./daemon/launch.js";
+import { activeProviderName } from "./nebius-core.js";
 import { sendTelemetryEvent, randomSessionId } from "./telemetry.js";
 import type { RegisterSessionRequest } from "./daemon/state.js";
 
@@ -199,7 +200,7 @@ export async function runProxiedSession(spec: ProxiedSessionSpec): Promise<Proxi
   keepalive.stop();
   if (detachedSessionActive) {
     process.stderr.write(
-      "TokenRelay ▸ Background Claude session remains routed through Nebius Token Factory.\n",
+      `TokenRelay ▸ Background Claude session remains routed through ${activeProviderName()}.\n`,
     );
     return result;
   }

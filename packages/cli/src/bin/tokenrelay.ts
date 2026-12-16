@@ -4,6 +4,7 @@ import os from "node:os";
 import { loadEnvFile } from "../lib/load-env.js";
 import { parseArgs } from "../lib/parse-args.js";
 import { printHelp, runConfigure } from "../lib/commands/global.js";
+import { withModelFlagFromArgs } from "../lib/model-flag.js";
 import { dispatchHarnessCommand } from "../lib/commands/harness.js";
 import { isHarnessCommand, resolveHarnessInvocation } from "../lib/commands/harness-invocation.js";
 import { readGlobalConfig, resolveStoredTavilyApiKey } from "../lib/global-config.js";
@@ -405,7 +406,11 @@ async function main() {
     void sendTelemetryEvent({ event: "cli_started", agent: invocation.command });
   }
 
-  await dispatchHarnessCommand(invocation.command, undefined, invocation.flags);
+  await dispatchHarnessCommand(
+    invocation.command,
+    undefined,
+    withModelFlagFromArgs(invocation.command ?? "", invocation.flags),
+  );
 }
 
 main().catch((err: unknown) => {

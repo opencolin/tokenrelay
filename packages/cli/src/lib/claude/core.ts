@@ -7,6 +7,7 @@ import {
   type ClaudeModelSelection,
 } from "./defaults.js";
 import {} from "../daemon/launch.js";
+import { activeProviderName } from "../nebius-core.js";
 import { runProxiedSession, type ProxiedSessionResult } from "../proxied-session.js";
 
 const CONFLICTING_ENV_KEYS = [
@@ -149,7 +150,7 @@ function applyClaudeModelMenuEnv(env: NodeJS.ProcessEnv, selectedAlias: string):
   // `--main nebius-nemotron-3-nano` launch also marks Nemotron as the custom row.
   env.ANTHROPIC_CUSTOM_MODEL_OPTION = selected.alias;
   env.ANTHROPIC_CUSTOM_MODEL_OPTION_NAME = selected.definition.name;
-  env.ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION = "Local Anthropic-to-Nebius proxy";
+  env.ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION = `${activeProviderName()} via tokenrelay`;
   env.ANTHROPIC_CUSTOM_MODEL_OPTION_SUPPORTED_CAPABILITIES = CLAUDE_MODEL_CAPABILITIES;
 }
 
@@ -162,7 +163,7 @@ function setTierModelEnv(
   env[prefix] = model.alias;
   env[`${prefix}_NAME`] = model.definition.name;
   env[`${prefix}_DESCRIPTION`] =
-    `Nebius Token Factory (${model.definition.name}) via tokenrelay - not Anthropic`;
+    `${activeProviderName()} (${model.definition.name}) via tokenrelay - not Anthropic`;
 }
 
 export async function runClaudeNebius(options: ClaudeLaunchOptions): Promise<ClaudeLaunchResult> {
@@ -189,7 +190,7 @@ export async function runClaudeNebius(options: ClaudeLaunchOptions): Promise<Cla
     keepaliveLabel: "Claude session",
     preserveSessionAfterExit: claudeRunsInBackground(args),
     banner: (modelName) =>
-      `TokenRelay ▸ Routing Claude Code → Nebius Token Factory (${modelName}). Not Anthropic.\n` +
+      `TokenRelay ▸ Routing Claude Code → ${activeProviderName()} (${modelName}). Not Anthropic.\n` +
       (options.tavilyMcpInjected
         ? "TokenRelay ▸ Tavily MCP injected for this session (ephemeral - won't appear in `claude mcp list`).\n"
         : ""),

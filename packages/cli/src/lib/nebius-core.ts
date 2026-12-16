@@ -98,6 +98,12 @@ export async function resolveNebiusApiKey({
   return process.env[getProvider(provider).keyEnv]?.trim() ?? "";
 }
 
+/** The active provider's name as shown to the user in launch lines and model menus. */
+export function activeProviderName(): string {
+  const id = getActiveProviderId();
+  return id === "nebius" ? "Nebius Token Factory" : getProvider(id).label;
+}
+
 /** The "no key" error for the active provider, naming its own variable. */
 export function missingApiKeyMessage(
   remedy = "Run `relay configure`",

@@ -94,7 +94,7 @@ recodex exec "add a test for the parser"
 
 ## Models
 
-The model list is **fetched live** from Nebius (`GET /v1/models?verbose=true`) at startup, so every model Nebius serves is available and each model's vision support comes straight from the API's modality field, never a hand-maintained list. Results are cached in `~/.tokenrelay/` and fall back to a bundled snapshot when offline. The default coding model is **GLM-5.4** (1M context, hybrid reasoning); switch inside your agent or with `--model`.
+The model list is **fetched live** from Nebius (`GET /v1/models?verbose=true`) at startup, so every model Nebius serves is available and each model's vision support comes straight from the API's modality field, never a hand-maintained list. Results are cached in `~/.tokenrelay/` and fall back to a bundled snapshot when offline. The default coding model is **GLM-5.4** (1M context, hybrid reasoning); switch inside your agent or with `--model`, before or after the agent name (`reclaude --model <id>`).
 
 Featured models (verified live 2026-12-02):
 

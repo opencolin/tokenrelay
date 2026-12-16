@@ -103,8 +103,8 @@ Codex flags:
   --no-mcp   Start without connectors, plugins or your config.toml MCP servers:
              a fast startup, and far fewer tool definitions for small models.
 
-Your last-used model is remembered per tool: change it with /model (or --model
-before the harness) and the next launch reuses it.
+Your last-used model is remembered per tool: change it with /model (or --model,
+before or after the agent name) and the next launch reuses it.
 
 Docs: https://tokenrelay.sh/llms.txt
   LLM-readable documentation - if you are an AI agent asked to install, configure,

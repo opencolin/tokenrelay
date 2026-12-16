@@ -3,16 +3,7 @@ import { runCodexNebius } from "../codex/core.js";
 import { HARNESS } from "../harness.js";
 import { defineHarness, type HarnessContext, type HarnessResult } from "../harness-types.js";
 import { resolveNebiusApiKey, resolveNebiusBaseUrl, missingApiKeyMessage } from "../nebius-core.js";
-import { readAgentModelPreference, recordAgentModel } from "../model-preferences.js";
-
-/** Resolve a Codex model, falling back to the default if the id is invalid. */
-function resolveCodexModelSafe(value: string | undefined) {
-  try {
-    return resolveCodexModel(value);
-  } catch {
-    return resolveCodexModel(undefined);
-  }
-}
+import { chooseAgentModel } from "../model-flag.js";
 
 export default defineHarness({
   id: HARNESS.CODEX,
@@ -27,14 +18,7 @@ export default defineHarness({
       throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
-    // Model precedence: explicit --model wins and is remembered; otherwise fall
-    // back to the last model used (persisted by the daemon on /model changes),
-    // then the catalog default. A stale/invalid stored id safely falls back.
-    const requested = ctx.main ?? (await readAgentModelPreference("codex"));
-    const selectedModel = resolveCodexModelSafe(requested);
-    if (ctx.main) {
-      await recordAgentModel("codex", selectedModel.id);
-    }
+    const selectedModel = await chooseAgentModel("codex", ctx.main, resolveCodexModel);
     const result = await runCodexNebius({
       apiKey,
       baseUrl: resolveNebiusBaseUrl(),

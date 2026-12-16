@@ -10,7 +10,9 @@ import {
   readCodexUserConfig,
 } from "./user-config.js";
 import { TAVILY_MCP_BASE_URL, resolveTavilyMcpKey } from "../tavily-mcp-key.js";
+import { getActiveProviderId } from "@tokenrelay/models";
 import {} from "../daemon/launch.js";
+import { activeProviderName } from "../nebius-core.js";
 import { runProxiedSession, type ProxiedSessionResult } from "../proxied-session.js";
 
 export type CodexLaunchOptions = {
@@ -91,7 +93,7 @@ export async function runCodexNebius(options: CodexLaunchOptions): Promise<Codex
     keepaliveLabel: "Codex session",
     ...(tavilyMcpInjected ? { extraRegistration: { tavilyMcpInjected: true } } : {}),
     banner: (modelName) =>
-      `TokenRelay ▸ Routing Codex → Nebius Token Factory (${modelName}). Not OpenAI.\n` +
+      `TokenRelay ▸ Routing Codex → ${activeProviderName()} (${modelName}).${getActiveProviderId() === "openai" ? "" : " Not OpenAI."}\n` +
       (tavilyMcpInjected
         ? "TokenRelay ▸ Tavily MCP injected for this session (ephemeral - won't appear in `codex mcp list`).\n"
         : ""),

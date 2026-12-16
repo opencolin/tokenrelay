@@ -4,6 +4,9 @@ import { OPENCODE_DEFAULT_MODEL, OPENCODE_PROVIDER_ID } from "../opencode/defaul
 import { buildOpencodeConfigJson, buildOpencodeEnv } from "../opencode/core.js";
 import { resolveNebiusApiKey, missingApiKeyMessage } from "../nebius-core.js";
 import { resolveTavilyMcpKey } from "../tavily-mcp-key.js";
+import { getDefaultModel } from "@tokenrelay/models";
+import { resolveCodexModel } from "../codex/defaults.js";
+import { warnUnknownModel } from "../model-flag.js";
 import { defineHarness } from "../harness-types.js";
 import { HARNESS } from "../harness.js";
 import type { HarnessContext, HarnessResult } from "../harness-types.js";
@@ -32,6 +35,29 @@ function opencodeArgsWithoutModelOverrides(args: string[]): string[] {
   return sanitized;
 }
 
+/**
+ * The model id OpenCode starts on. Also accepts OpenCode's own provider/model
+ * form (`nebius/<id>`), which is how its picker writes the ids.
+ */
+export function resolveOpencodeModelId(requested: string | undefined): string {
+  if (!requested) {
+    return OPENCODE_DEFAULT_MODEL;
+  }
+  const prefix = `${OPENCODE_PROVIDER_ID}/`;
+  const candidates = requested.startsWith(prefix)
+    ? [requested, requested.slice(prefix.length)]
+    : [requested];
+  for (const candidate of candidates) {
+    try {
+      return resolveCodexModel(candidate).id;
+    } catch {
+      // Not served under this spelling.
+    }
+  }
+  warnUnknownModel(requested, getDefaultModel().name);
+  return OPENCODE_DEFAULT_MODEL;
+}
+
 export default defineHarness({
   id: HARNESS.OPENCODE,
   label: "OpenCode",
@@ -45,7 +71,7 @@ export default defineHarness({
       throw new Error(missingApiKeyMessage("Pass --api-key"));
     }
 
-    const modelId = ctx.main ?? OPENCODE_DEFAULT_MODEL;
+    const modelId = resolveOpencodeModelId(ctx.main);
     // Tavily MCP auto-inject: OpenCode talks straight to Nebius (no relay
     // proxy, no emulated web_search), so the injected Tavily server is its
     // only live-web path. Config-only; the key resolves from the environment.
