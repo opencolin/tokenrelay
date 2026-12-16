@@ -1,0 +1,47 @@
+README.md
+  s_9a8adeb22ce7e0::t_7d48f2466c7bc2 97
+packages/cli/src/bin/tokenrelay.ts
+  s_9a8adeb22ce7e0::t_6cfcd367c6737d 7,409-413
+packages/cli/src/lib/claude/core.ts
+  s_9a8adeb22ce7e0::t_40a42cc3212382 10,153,166,193
+packages/cli/src/lib/codex/catalog.ts
+  s_9a8adeb22ce7e0::t_96536081dd328e 2,63
+packages/cli/src/lib/codex/core.ts
+  s_9a8adeb22ce7e0::t_b5d2115556f71a 13,15,96
+packages/cli/src/lib/commands/global.ts
+  s_9a8adeb22ce7e0::t_5b8c2a3d07b6d0 106-107
+packages/cli/src/lib/harnesses/claude.ts
+  s_9a8adeb22ce7e0::t_5bc891b057c87a 11,26
+packages/cli/src/lib/harnesses/codex.ts
+  s_9a8adeb22ce7e0::t_aa236285eb79fa 6,21
+packages/cli/src/lib/harnesses/opencode.ts
+  s_9a8adeb22ce7e0::t_0b37eb358ade63 7-9,38-60,74
+packages/cli/src/lib/harnesses/pi.ts
+  s_9a8adeb22ce7e0::t_a6f0b75d9042e8 9-14,136
+packages/cli/src/lib/model-flag.ts
+  s_9a8adeb22ce7e0::t_6aa8b7cd0ce72f 1-99
+packages/cli/src/lib/nebius-core.ts
+  s_9a8adeb22ce7e0::t_a38561843c6aa3 101-106
+packages/cli/src/lib/opencode/core.ts
+  s_9a8adeb22ce7e0::t_7a7f76741ac18b 1-5,100
+packages/cli/src/lib/proxied-session.ts
+  s_9a8adeb22ce7e0::t_9856c814747161 14,203
+packages/tests/src/model-flag.test.ts
+  s_9a8adeb22ce7e0::t_834a87b09b4b39 1-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a49852b44fdf68e459bf9dccc28ffcfb2dbb219f",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
