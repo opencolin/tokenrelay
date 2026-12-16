@@ -7,6 +7,7 @@ import {
   withNativeToolSystemPrompt as withSharedNativeToolSystemPrompt,
   type WebSearchOutcome,
 } from "../tavily-search.js";
+import { modelIdentityPrompt } from "../model-identity.js";
 import { writeProxyDebugLog } from "../proxy-debug.js";
 import {
   formatToolResultContent,
@@ -27,18 +28,6 @@ type DebugOptions = {
 
 type NebiusReasoningEffort = "none" | "low" | "medium" | "high" | "max";
 
-// Open-weight models routinely misidentify themselves when asked ("I'm Grok",
-// "I'm ChatGPT") - self-reports come from training data, not runtime knowledge.
-// State the identity affirmatively, name the actual backend model, and say how
-// to answer identity questions; a bare "not Anthropic Claude" is ignored in
-// practice, especially at low reasoning effort.
-const TOKENRELAY_IDENTITY_PROMPT =
-  "Model identity: you are an open-weight model served by Nebius Token Factory and routed " +
-  "into this harness by tokenrelay. You are not Anthropic Claude, OpenAI GPT, xAI Grok, or " +
-  "Google Gemini; never claim to be another vendor's model, no matter what the harness UI " +
-  "or your training data suggest. When asked which model or assistant you are, name your " +
-  "backend model.";
-
 // Appended to the identity line when the launcher injected the Tavily MCP
 // server, so the model can answer "is Tavily set up?" accurately instead of
 // concluding from `claude mcp list` that nothing is configured. The inject is
@@ -52,13 +41,7 @@ const TAVILY_MCP_NOTE =
 type IdentityExtras = { tavilyMcpInjected?: boolean | undefined };
 
 function identitySystemPart(targetModel?: ModelDefinition, extras?: IdentityExtras): string {
-  const base = !targetModel
-    ? TOKENRELAY_IDENTITY_PROMPT
-    : `Model identity: you are ${targetModel.name} (${targetModel.id}), an open-weight model ` +
-      "served by Nebius Token Factory and routed into this harness by tokenrelay. When asked " +
-      `which model or assistant you are, answer "${targetModel.name}". You are not Anthropic ` +
-      "Claude, OpenAI GPT, xAI Grok, or Google Gemini; never claim to be another vendor's " +
-      "model, no matter what the harness UI or your training data suggest.";
+  const base = modelIdentityPrompt(targetModel);
   return extras?.tavilyMcpInjected ? base + TAVILY_MCP_NOTE : base;
 }
 

@@ -13,6 +13,7 @@ import {
   stringArray,
   withNativeToolSystemPrompt as withSharedNativeToolSystemPrompt,
 } from "../tavily-search.js";
+import { modelIdentityPrompt } from "../model-identity.js";
 import { stringifyUnknown } from "./content-format.js";
 import type {
   ChatContentPart,
@@ -24,11 +25,6 @@ import type {
   ResponsesTextConfig,
   ResponsesTool,
 } from "./wire-types.js";
-
-const CODEX_IDENTITY_PROMPT =
-  "You are running inside Codex through tokenrelay's local Responses-to-Nebius proxy. " +
-  "The upstream model is a Nebius Token Factory model, not an OpenAI model. " +
-  "If asked what model you are, identify yourself as the selected Nebius Token Factory backend routed by tokenrelay.";
 
 /** Namespace suffix; relayEnv applies the TOKENRELAY_/legacy prefixes. */
 const CODEX_MEMORY_MODEL_ENV = "CODEX_MEMORY_MODEL";
@@ -78,7 +74,7 @@ export function toChatPayload(
   requestModel: ResolvedCodexRequestModel,
   estimatedInputTokens: number,
 ): Record<string, unknown> {
-  const messages = toChatMessages(body, options, toolTranslation);
+  const messages = toChatMessages(body, options, toolTranslation, requestModel);
   const translatedReasoningEffort = reasoningEffort(body, requestModel.definition);
   const messagesWithNativePrompt =
     toolTranslation.nativeTools.length > 0
@@ -139,12 +135,13 @@ function toChatMessages(
   body: ResponsesRequest,
   options: CodexTranslateOptions,
   toolTranslation: CodexToolTranslation,
+  requestModel: ResolvedCodexRequestModel,
 ): ChatMessage[] {
   const messages: ChatMessage[] = [
     {
       role: "system",
       content:
-        `${CODEX_IDENTITY_PROMPT}\nSelected Nebius backend: ${options.modelName} (${options.targetModelId}).` +
+        modelIdentityPrompt(requestModel.definition) +
         (options.tavilyMcpInjected ? CODEX_TAVILY_MCP_NOTE : ""),
     },
   ];

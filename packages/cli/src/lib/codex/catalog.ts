@@ -100,7 +100,11 @@ export function toCodexModelCatalogEntry(
     comp_hash: null,
     effective_context_window_percent: Math.round(100 / CODEX_TOKENIZER_MISMATCH_RATIO),
     experimental_supported_tools: [],
-    input_modalities: model.definition.modalities.input,
+    // Codex refuses to start on an input type it does not know ("pdf", "video"),
+    // which other providers list. Text and images are what the proxy translates.
+    input_modalities: model.definition.modalities.input.filter(
+      (type) => type === "text" || type === "image",
+    ),
     supports_search_tool: false,
     use_responses_lite: false,
   };

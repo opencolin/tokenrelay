@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { ModelDefinition } from "@tokenrelay/models";
+import { getActiveProviderId, getProvider, type ModelDefinition } from "@tokenrelay/models";
 import { stableHash } from "../stable-hash.js";
 import { getClaudeSupportedModels } from "./defaults.js";
 import { APPROX_CHARS_PER_TOKEN, jsonByteLength, safeClaudeInputLimit } from "./context-budget.js";
@@ -63,7 +63,7 @@ export function claudeModelResponse(model: ResolvedClaudeModel): Record<string, 
     id: model.alias,
     type: "model",
     object: "model",
-    display_name: `Nebius ${model.definition.name}`,
+    display_name: `${getProvider(getActiveProviderId()).label} ${model.definition.name}`,
     max_input_tokens: safeClaudeInputLimit(model.definition),
     max_tokens: model.definition.limit.output,
     created_at: "2026-06-16T00:00:00Z",
