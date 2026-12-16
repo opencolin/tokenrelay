@@ -11,7 +11,7 @@
 set -eu
 
 REPO="opencolin/magpie"
-TAG="${IXIO_VERSION:-v0.1.0-ixio.1}"
+TAG="${IXIO_VERSION:-v0.1.0-ixio.3}"
 BIN_DIR="${IXIO_BIN_DIR:-$HOME/.local/bin}"
 
 say() { printf '%s\n' "$*"; }
@@ -61,4 +61,4 @@ case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
   *) say "Add it to your PATH:  export PATH=\"$BIN_DIR:\$PATH\"" ;;
 esac
-say "Next: ixio provider add aisa <key>   (or trustedrouter), then ixio help"
+say "Next: ixio provider add aisa <key>   (or trustedrouter), then ixio claude run"

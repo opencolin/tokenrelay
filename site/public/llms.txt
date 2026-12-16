@@ -343,7 +343,9 @@ relay daemon stop
 ## Ixio (beta)
 
 A second engine: our fork of the open-source Magpie gateway, command line only (macOS, Linux).
-Adds AIsa and TrustedRouter providers, AIsa's tool server and a `sandbox_run` tool (Luxor, E2B, Daytona,
-Docker). Keeps its files in ~/.config/ixio and does not update itself.
+Add providers once, then `ixio claude run` starts its gateway and opens Claude Code on them (your own
+`claude` is left alone). Adds AIsa and TrustedRouter providers, AIsa's tool server and a `sandbox_run`
+tool (Luxor, E2B, Daytona, Docker) that is on by default. Keeps its files in ~/.config/ixio, serves on
+port 3435 and does not update itself.
 Install: `curl -fsSL https://tokenrelay.sh/ixio/install.sh | sh`
 Source and releases: https://github.com/opencolin/magpie

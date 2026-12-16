@@ -207,12 +207,12 @@ function IxioSection() {
       <Eyebrow>Ixio · beta</Eyebrow>
       <Heading>A second engine, built on Magpie.</Heading>
       <Lede>
-        Ixio is our fork of the open-source <Code>magpie</Code> gateway. It sits between your agents
-        and every model plan you pay for, with AIsa and TrustedRouter built in, AIsa&apos;s tools,
-        and a cloud-sandbox tool any agent can call. It runs beside Token Relay and beside Magpie
-        itself, and keeps its files in <Code>~/.config/ixio</Code>.
+        Ixio is our fork of the open-source <Code>magpie</Code> gateway. Add the model plans you pay
+        for once, then start Claude Code on any of them with one command. AIsa and TrustedRouter are
+        built in, with AIsa&apos;s tools and a cloud-sandbox tool any agent can call. It runs beside
+        Token Relay and beside Magpie itself, and keeps its files in <Code>~/.config/ixio</Code>.
       </Lede>
-      <div className="mt-7 grid gap-3.5 md:grid-cols-3">
+      <div className="mt-7 grid gap-3.5 md:grid-cols-2">
         <Card title="Install" command="curl -fsSL https://tokenrelay.sh/ixio/install.sh | sh">
           Command-line build for macOS and Linux. The installer checks the download against its
           published checksum.
@@ -220,17 +220,24 @@ function IxioSection() {
         <Card title="Add a provider" command="ixio provider add aisa <key>">
           Also <Code>trustedrouter</Code>, Nebius and the other presets Magpie ships with.
         </Card>
-        <Card title="Sandbox tool" command="ixio plugin add ./community-plugins/tools-sandbox">
+        <Card title="Start Claude Code" command="ixio claude run">
+          Starts Ixio&apos;s gateway if it isn&apos;t running, then opens Claude Code on your
+          providers. Your own <Code>claude</Code> is left alone. Run <Code>ixio</Code> by itself for
+          a screen that picks each agent&apos;s model; press g there to start Claude Code.
+        </Card>
+        <Card title="Sandbox tool" tag="on by default">
           Gives agents <Code>sandbox_run</Code>: one command in a throwaway Luxor, E2B, Daytona or
-          Docker sandbox.
+          Docker sandbox. Set a provider key such as <Code>LUXOR_API_KEY</Code>, or use local
+          Docker.
         </Card>
       </div>
       <Note>
         Beta. Command line only, not code-signed, and it does not update itself: reinstall to get a
-        newer build. Sharing and the plugin market still use Magpie&apos;s own services.{" "}
+        newer build. It serves on port 3435, so Magpie can keep 3425. Sharing and the plugin market
+        still use Magpie&apos;s own services.{" "}
         <a
           className="underline decoration-white/30 underline-offset-2 hover:decoration-white/70"
-          href="https://github.com/opencolin/magpie/releases/tag/v0.1.0-ixio.1"
+          href="https://github.com/opencolin/magpie/releases/tag/v0.1.0-ixio.3"
         >
           Release and source
         </a>
