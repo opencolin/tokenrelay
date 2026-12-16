@@ -339,3 +339,11 @@ relay daemon stop
 - [This LLM docs file](https://tokenrelay.sh/llms.txt): the file you are reading now
 - [Nebius Token Factory API keys](https://tokenfactory.nebius.com/?modals=create-api-key): get a key to route traffic
 - [llms.txt specification](https://llmstxt.org): the convention this file follows
+
+## Ixio (beta)
+
+A second engine: our fork of the open-source Magpie gateway, command line only (macOS, Linux).
+Adds AIsa and TrustedRouter providers, AIsa's tool server and a `sandbox_run` tool (Luxor, E2B, Daytona,
+Docker). Keeps its files in ~/.config/ixio and does not update itself.
+Install: `curl -fsSL https://tokenrelay.sh/ixio/install.sh | sh`
+Source and releases: https://github.com/opencolin/magpie

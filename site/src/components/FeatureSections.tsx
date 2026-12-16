@@ -42,6 +42,7 @@ export const featureLinks = (edition: Edition) =>
     edition === "any" ? { href: "#providers", label: "Providers" } : null,
     isProviderEdition(edition) ? null : { href: "#sandboxes", label: "Sandboxes" },
     { href: "#tools", label: "Tools" },
+    edition === "any" ? { href: "#ixio", label: "Ixio" } : null,
     edition === "any" ? { href: "#events", label: "Events" } : null,
     edition === "any" ? { href: "#projects", label: "Projects" } : null,
   ].filter((l): l is { href: string; label: string } => l !== null);
@@ -52,6 +53,7 @@ export function FeatureSections({ edition }: Readonly<{ edition: Edition }>) {
       {edition === "any" ? <ProvidersSection /> : null}
       {isProviderEdition(edition) ? null : <SandboxesSection />}
       <ToolsSection />
+      {edition === "any" ? <IxioSection /> : null}
     </>
   );
 }
@@ -194,6 +196,44 @@ function ToolsSection() {
       <Note>
         The Tavily key is optional. Without one, a search returns a clear message instead of failing
         silently. <DocsLink hash="web-search">Web search docs</DocsLink>
+      </Note>
+    </section>
+  );
+}
+
+function IxioSection() {
+  return (
+    <section className="mt-20 scroll-mt-6" id="ixio">
+      <Eyebrow>Ixio · beta</Eyebrow>
+      <Heading>A second engine, built on Magpie.</Heading>
+      <Lede>
+        Ixio is our fork of the open-source <Code>magpie</Code> gateway. It sits between your agents
+        and every model plan you pay for, with AIsa and TrustedRouter built in, AIsa&apos;s tools,
+        and a cloud-sandbox tool any agent can call. It runs beside Token Relay and beside Magpie
+        itself, and keeps its files in <Code>~/.config/ixio</Code>.
+      </Lede>
+      <div className="mt-7 grid gap-3.5 md:grid-cols-3">
+        <Card title="Install" command="curl -fsSL tokenrelay.sh/ixio/install.sh | sh">
+          Command-line build for macOS and Linux. The installer checks the download against its
+          published checksum.
+        </Card>
+        <Card title="Add a provider" command="ixio provider add aisa <key>">
+          Also <Code>trustedrouter</Code>, Nebius and the other presets Magpie ships with.
+        </Card>
+        <Card title="Sandbox tool" command="ixio plugin add ./community-plugins/tools-sandbox">
+          Gives agents <Code>sandbox_run</Code>: one command in a throwaway Luxor, E2B, Daytona or
+          Docker sandbox.
+        </Card>
+      </div>
+      <Note>
+        Beta. Command line only, not code-signed, and it does not update itself: reinstall to get a
+        newer build. Sharing and the plugin market still use Magpie&apos;s own services.{" "}
+        <a
+          className="underline decoration-white/30 underline-offset-2 hover:decoration-white/70"
+          href="https://github.com/opencolin/magpie/releases/tag/v0.1.0-ixio.1"
+        >
+          Release and source
+        </a>
       </Note>
     </section>
   );
