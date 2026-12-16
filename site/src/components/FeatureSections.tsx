@@ -205,12 +205,12 @@ function IxioSection() {
   return (
     <section className="mt-20 scroll-mt-6" id="ixio">
       <Eyebrow>Ixio · beta</Eyebrow>
-      <Heading>A second engine, built on Magpie.</Heading>
+      <Heading>A second engine for all your model plans.</Heading>
       <Lede>
-        Ixio is our fork of the open-source <Code>magpie</Code> gateway. Add the model plans you pay
-        for once, then start Claude Code on any of them with one command. AIsa and TrustedRouter are
-        built in, with AIsa&apos;s tools and a cloud-sandbox tool any agent can call. It runs beside
-        Token Relay and beside Magpie itself, and keeps its files in <Code>~/.config/ixio</Code>.
+        Ixio is our fork of an open-source gateway. Add the model plans you pay for once, then start
+        Claude Code on any of them with one command. AIsa and TrustedRouter are built in, with
+        AIsa&apos;s tools and a cloud-sandbox tool any agent can call. It runs beside Token Relay
+        and keeps its files in <Code>~/.config/ixio</Code>.
       </Lede>
       <div className="mt-7 grid gap-3.5 md:grid-cols-2">
         <Card title="Install" command="curl -fsSL https://tokenrelay.sh/ixio/install.sh | sh">
@@ -218,7 +218,7 @@ function IxioSection() {
           published checksum.
         </Card>
         <Card title="Add a provider" command="ixio provider add aisa <key>">
-          Also <Code>trustedrouter</Code>, Nebius and the other presets Magpie ships with.
+          Also <Code>trustedrouter</Code>, Nebius and the other built-in presets.
         </Card>
         <Card title="Start Claude Code" command="ixio claude run">
           Starts Ixio&apos;s gateway if it isn&apos;t running, then opens Claude Code on your
@@ -233,8 +233,8 @@ function IxioSection() {
       </div>
       <Note>
         Beta. Command line only, not code-signed, and it does not update itself: reinstall to get a
-        newer build. It serves on port 3435, so Magpie can keep 3425. Sharing and the plugin market
-        still use Magpie&apos;s own services.{" "}
+        newer build. It serves on port 3435. Sharing and the plugin market still use the original
+        project&apos;s own services.{" "}
         <a
           className="underline decoration-white/30 underline-offset-2 hover:decoration-white/70"
           href="https://github.com/opencolin/magpie/releases/tag/v0.1.0-ixio.3"
