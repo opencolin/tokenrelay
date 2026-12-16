@@ -213,7 +213,7 @@ function IxioSection() {
         itself, and keeps its files in <Code>~/.config/ixio</Code>.
       </Lede>
       <div className="mt-7 grid gap-3.5 md:grid-cols-3">
-        <Card title="Install" command="curl -fsSL tokenrelay.sh/ixio/install.sh | sh">
+        <Card title="Install" command="curl -fsSL https://tokenrelay.sh/ixio/install.sh | sh">
           Command-line build for macOS and Linux. The installer checks the download against its
           published checksum.
         </Card>
