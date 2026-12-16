@@ -1,0 +1,29 @@
+packages/cli/src/lib/claude/translate-request.ts
+  s_9a8adeb22ce7e0::t_9b43a6bf21a25f 10,44
+packages/cli/src/lib/claude/translate-response.ts
+  s_9a8adeb22ce7e0::t_35d884879b3b72 2,66
+packages/cli/src/lib/codex/catalog.ts
+  s_9a8adeb22ce7e0::t_a223898878fe7a 103-107
+packages/cli/src/lib/codex/translate-request.ts
+  s_9a8adeb22ce7e0::t_2cd820448db50d 16,77,138,144
+packages/cli/src/lib/model-identity.ts
+  s_9a8adeb22ce7e0::t_cfc87ce40fd307 1-70
+packages/tests/src/model-identity.test.ts
+  s_9a8adeb22ce7e0::t_4dd42962d477fd 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a4a1cd1a51f40a07351eb6a63d4c0aba10cffd6",
+  "prompts": {},
+  "sessions": {
+    "s_9a8adeb22ce7e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f1d71ef3-9b8d-4ba7-a88e-e76c6f44d39c",
+        "model": "unknown"
+      },
+      "human_author": "opencolin <colin@lowenberg.org>"
+    }
+  }
+}
