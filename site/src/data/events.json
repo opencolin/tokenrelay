@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:24:14.536Z",
+  "updatedAt": "2026-12-19T15:02:10.785Z",
   "sources": [
     {
       "id": "nebius",
@@ -24,19 +24,19 @@
   ],
   "events": [
     {
-      "id": "nebius:webinar-faster-physical-ai-workflows",
-      "title": "Faster physical AI workflows: How Sereact is shortening the learning loop with Nebius",
-      "url": "https://nebius.com/events/webinar-faster-physical-ai-workflows",
-      "start": "2026-12-17T23:00:00.000Z",
-      "end": "2026-12-18T22:59:59.000Z",
+      "id": "luma:evt-3Lf4ubfMCUikKJJ",
+      "title": "Nebius AI Builder Hackathon",
+      "url": "https://luma.com/nebius-1gx4",
+      "start": "2026-12-18T18:00:00.000Z",
+      "end": "2027-03-11T20:00:00.000Z",
       "day": "2026-12-18",
-      "endDay": "2026-12-18",
+      "endDay": "2027-03-11",
+      "time": "1:00 PM EST",
       "online": false,
-      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
-      "type": "Webinar",
-      "description": "Join Nebius and Sereact, the German robotics company behind the Cortex robot brain, to see how agent-driven workflows replace that glue code.",
+      "image": "https://images.lumacdn.com/uploads/wh/5871de67-3b98-4fd8-9a83-932bed6bf4dd.png",
+      "host": "Nebius Developer Community",
       "sources": [
-        "nebius"
+        "nebius-community"
       ]
     },
     {

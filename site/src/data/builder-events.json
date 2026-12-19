@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:49:59.730Z",
+  "updatedAt": "2026-12-19T15:02:11.230Z",
   "sources": [
     {
       "id": "buildweek",
@@ -14,361 +14,20 @@
   ],
   "events": [
     {
-      "id": "buildweek:3901b958a1ac45ee",
-      "title": "Agent Marketplace Winterhack",
-      "url": "https://builder.aws.com/connect/event/cbdb8f4d-eee9-3e1a-aa6c-75b3e775eb8e",
-      "start": "2026-12-18T17:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
+      "id": "buildweek:12935a1fe2097620",
+      "title": "Make-A-Present",
+      "url": "https://luma.com/aux3ddx5",
+      "start": "2026-12-19T17:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
       "time": "9:00 AM PT",
       "location": "San Francisco",
       "online": false,
       "host": "aicollective.com",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:3f71c837722bea17",
-      "title": "AgentVerse Winterhack (Christmas Edition) | 5K+ Prizes",
-      "url": "https://luma.com/finch-yeg0",
-      "start": "2026-12-18T17:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "9:30 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "AWS Builder Loft, Finch ai, Fetch.ai Innovation Lab",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:71b9284c4297c4ca",
-      "title": "SGLang × Snowflake Meetup",
-      "url": "https://luma.com/lt8l5qot",
-      "start": "2026-12-18T21:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "1:00 PM PT",
-      "location": "Menlo Park",
-      "online": false,
-      "host": "Boxin Jiang, Silicon Valley AI Hub, LMSYS Org",
-      "type": "Talk",
-      "topics": [
-        "AI",
-        "Infrastructure",
-        "Engineering"
-      ],
-      "lat": 37.5,
-      "lon": -122.2,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:e29fea9335ebdce6",
-      "title": "Build Lean, Scale Global Panel: Beyond the Build – From First Users to Global Funding",
-      "url": "https://luma.com/partnr-hlc7",
-      "start": "2026-12-18T23:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "3:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "HackList SF",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "Fundraising / Investing",
-        "International / Expansion"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:4fae7b394150ee7b",
-      "title": "Hack the Hood 2026 Winter Graduation",
-      "url": "https://luma.com/irs6opuj",
-      "start": "2026-12-19T00:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "4:00 PM PT",
-      "location": "Oakland",
-      "online": false,
-      "host": "HackList SF",
-      "type": "Hackathon",
-      "topics": [
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.3,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:8b6784259ac1c951",
-      "title": "Scrappy Founders - Xmas Party",
-      "url": "https://luma.com/avz477fn",
-      "start": "2026-12-19T01:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "5:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Denis Belyavsky, Alena Beliauskaya, Sarina",
-      "type": "Social",
-      "topics": [
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.5,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:7afc84214554e87d",
-      "title": "Circuit Launch Unboxed & Brew Review: Year-End Robotics Hurrah",
-      "url": "https://luma.com/wqg5pjkv",
-      "start": "2026-12-19T01:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "5:30 PM PT",
-      "location": "Mountain View",
-      "online": false,
-      "host": "Circuit Launch, Dhruv Diddi, Axis Connect",
-      "type": "Demo day",
-      "topics": [
-        "Hardware",
-        "Engineering"
-      ],
-      "lat": 37.4,
-      "lon": -122,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:2a6ff275bf2a1f82",
-      "title": "Vibe Night Demos (#34)",
-      "url": "https://luma.com/sfvibehouse-tau-robotics",
-      "start": "2026-12-19T02:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Sahin Boydas",
-      "type": "Demo day",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.7,
-      "lon": -122.5,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:51206a43d08e019e",
-      "title": "Machine Consciousness Salon: On the ethics of giving and taking consciousness from AI",
-      "url": "https://luma.com/wxx8px10",
-      "start": "2026-12-19T02:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI",
-        "Deep Tech"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:544b694a77279aae",
-      "title": "Hacker's Book Club",
-      "url": "https://luma.com/awxsf5c4",
-      "start": "2026-12-19T02:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:00 PM PT",
-      "location": "Santa Clara",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Hackathon",
-      "topics": [
-        "Engineering"
-      ],
-      "lat": 37.5,
-      "lon": -121.9,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:b26b2d9cb6a98d12",
-      "title": "Ugly Sweater Robot Holiday Party @ Mission Robotics",
-      "url": "https://luma.com/mission-ugly-sweater",
-      "start": "2026-12-19T02:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Mattie Fairchild, Lisa Cheng, Catalyst Bay",
-      "type": "Social",
-      "topics": [
-        "Hardware",
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:58259b0bef6b0ae9",
-      "title": "Open House / Open Build / Open Repair Projects Workshop",
-      "url": "https://luma.com/nju0m86j",
-      "start": "2026-12-19T02:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:30 PM PT",
-      "location": "Oakland",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "Hardware",
-        "Engineering"
-      ],
-      "lat": 37.7,
-      "lon": -122.2,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:987b289804b24f5f",
-      "title": "Founders Gingerbread Competition",
-      "url": "https://luma.com/rpiji4aq",
-      "start": "2026-12-19T02:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
       "type": "Talk",
       "topics": [
         "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:66ae2b051b6c5e26",
-      "title": "An Exclusive Evening With SpikedAI",
-      "url": "https://luma.com/hddcmqk6",
-      "start": "2026-12-19T03:00:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "7:00 PM PT",
-      "location": "Palo Alto",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.4,
-      "lon": -122.1,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:8b4c7a023aa068b1",
-      "title": "Models of One: A Post-NeurIPS Mixer for Personalization AI Folks",
-      "url": "https://luma.com/noi3gm5n",
-      "start": "2026-12-19T03:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "7:30 PM PT",
-      "location": "San Mateo",
-      "online": false,
-      "host": "CC, Ariel Cheng, Fafa",
-      "type": "Social",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.6,
-      "lon": -122.3,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:d2b539880955a8a1",
-      "title": "Startup Dinner Club: Canadian Founders in SF 🌉",
-      "url": "https://luma.com/kmioywqt",
-      "start": "2026-12-19T03:30:00.000Z",
-      "end": "2026-12-19T07:59:00.000Z",
-      "day": "2026-12-18",
-      "endDay": "2026-12-18",
-      "time": "7:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Startup Dinner Club, Sahar Mor (Bond AI)",
-      "type": "Demo day",
-      "topics": [
-        "International / Expansion"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -399,6 +58,48 @@
       ]
     },
     {
+      "id": "buildweek:7adad76a826fec1f",
+      "title": "Canvassing for AI Safety",
+      "url": "https://luma.com/safeai-tzah",
+      "start": "2026-12-19T19:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
+      "time": "11:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:b4636fcddcd95afb",
+      "title": "Weekly New Founders Meetup: Welcome to SF",
+      "url": "https://luma.com/r6vokdtz",
+      "start": "2026-12-19T19:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
+      "time": "11:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "Other"
+      ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:382ea304575fcbea",
       "title": "Top AI Researchers Roundtable & Rooftop BBQ Party",
       "url": "https://luma.com/ljb84rpk",
@@ -422,6 +123,75 @@
       ]
     },
     {
+      "id": "buildweek:4215842e59a0724a",
+      "title": "chat-snack-demo! Come try our new AI phone!!",
+      "url": "https://luma.com/nwkx5qlo",
+      "start": "2026-12-19T23:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
+      "time": "3:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Hardware",
+        "B2C / Consumer"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:adad2590de07a87f",
+      "title": "Robotics Workshop: Build Your Own Robot",
+      "url": "https://www.meetup.com/aesthetic-intelligence-circle-ai-art-creativity/events/317769792",
+      "start": "2026-12-19T23:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
+      "time": "3:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "Hardware",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:2d79dfe9cff23b7b",
+      "title": "Emerging Ai Social Network Meetup!",
+      "url": "https://luma.com/tqbwcuet",
+      "start": "2026-12-20T00:00:00.000Z",
+      "end": "2026-12-20T07:59:00.000Z",
+      "day": "2026-12-19",
+      "endDay": "2026-12-19",
+      "time": "4:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Prince E.",
+      "type": "Social",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:2612d22c79c00db9",
       "title": "Accelr8 | Dinner + Demo Night",
       "url": "https://luma.com/accelr8-2irb",
@@ -435,7 +205,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing"
+        "Fundraising / Investing",
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -481,6 +252,29 @@
       "topics": [
         "AI",
         "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:9c73a6caf4c14c06",
+      "title": "bye bye arc browser",
+      "url": "https://luma.com/byearc",
+      "start": "2026-12-22T02:00:00.000Z",
+      "end": "2026-12-22T07:59:00.000Z",
+      "day": "2026-12-21",
+      "endDay": "2026-12-21",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "ash, Kay Zeng",
+      "type": "Demo day",
+      "topics": [
+        "Engineering",
+        "B2C / Consumer"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -630,7 +424,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing"
+        "Fundraising / Investing",
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -705,8 +500,32 @@
       ]
     },
     {
+      "id": "buildweek:102e948da794f71f",
+      "title": "Retro Gaming with Voice AI: Build your own interactive fiction game",
+      "url": "https://luma.com/r2wpqpe0",
+      "start": "2027-01-07T02:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "dana, Deepgram Events, Sahar Mor (Bond AI)",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Gaming",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:ad775339645c9b69",
-      "title": "Builders, Brands and Beers: A Seamate Night @CES 2027",
+      "title": "Builders, Brands and Beers: Seamate Night @CES 2027",
       "url": "https://luma.com/seamate-c874",
       "start": "2027-01-07T02:30:00.000Z",
       "end": "2027-01-07T07:59:00.000Z",
@@ -979,6 +798,30 @@
       ]
     },
     {
+      "id": "buildweek:55aa86191e9937f0",
+      "title": "From Models to Medicine: Shaping the Future of Drug Discovery & Development (AI4S)",
+      "url": "https://luma.com/jni2esp9",
+      "start": "2027-01-13T00:00:00.000Z",
+      "end": "2027-01-13T07:59:00.000Z",
+      "day": "2027-01-12",
+      "endDay": "2027-01-12",
+      "time": "4:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Alvin Jogasuria, Sahar Mor (Bond AI), Patrick",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech",
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:c3a63d693888e1e0",
       "title": "⚕ HealthTech Week ⚕ Startup Pitch Competition (@JPM) with MedStartr & Synexis",
       "url": "https://luma.com/HT27Pitch",
@@ -994,6 +837,29 @@
       "topics": [
         "Healthcare / Healthtech",
         "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:ba33b49fa9f0a6fa",
+      "title": "Intro to Voice: Build Your First Voice Agent",
+      "url": "https://luma.com/cd364hjg",
+      "start": "2027-01-14T02:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "dana, Sahar Mor (Bond AI), Deepgram Events",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1108,7 +974,7 @@
       "host": "Donna Te, Tim He (Flex), Sarina",
       "type": "Talk",
       "topics": [
-        "Other"
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
