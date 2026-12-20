@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:02:11.230Z",
+  "updatedAt": "2026-12-20T15:17:36.313Z",
   "sources": [
     {
       "id": "buildweek",
@@ -14,153 +14,20 @@
   ],
   "events": [
     {
-      "id": "buildweek:12935a1fe2097620",
-      "title": "Make-A-Present",
-      "url": "https://luma.com/aux3ddx5",
-      "start": "2026-12-19T17:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "9:00 AM PT",
+      "id": "buildweek:9abbe6fd6183e357",
+      "title": "Above the Fog Salon No. 03 · AI Builders",
+      "url": "https://luma.com/hst28lxz",
+      "start": "2026-12-20T18:30:00.000Z",
+      "end": "2026-12-21T07:59:00.000Z",
+      "day": "2026-12-20",
+      "endDay": "2026-12-20",
+      "time": "10:30 AM PT",
       "location": "San Francisco",
       "online": false,
       "host": "aicollective.com",
       "type": "Talk",
-      "topics": [
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:9ae9d2c45e68b83f",
-      "title": "Bay Area AI War Room - SF Edition - Saturday, 10:00 AM",
-      "url": "https://www.meetup.com/bay-area-artificial-war-room/events/313150528/",
-      "start": "2026-12-19T18:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "10:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:7adad76a826fec1f",
-      "title": "Canvassing for AI Safety",
-      "url": "https://luma.com/safeai-tzah",
-      "start": "2026-12-19T19:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "11:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:b4636fcddcd95afb",
-      "title": "Weekly New Founders Meetup: Welcome to SF",
-      "url": "https://luma.com/r6vokdtz",
-      "start": "2026-12-19T19:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "11:00 AM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "Other"
-      ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:382ea304575fcbea",
-      "title": "Top AI Researchers Roundtable & Rooftop BBQ Party",
-      "url": "https://luma.com/ljb84rpk",
-      "start": "2026-12-19T23:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "3:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Dr. Paul Fang, Apera AI",
-      "type": "Social",
       "topics": [
         "AI",
-        "Deep Tech"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:4215842e59a0724a",
-      "title": "chat-snack-demo! Come try our new AI phone!!",
-      "url": "https://luma.com/nwkx5qlo",
-      "start": "2026-12-19T23:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "3:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Demo day",
-      "topics": [
-        "AI",
-        "Hardware",
-        "B2C / Consumer"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:adad2590de07a87f",
-      "title": "Robotics Workshop: Build Your Own Robot",
-      "url": "https://www.meetup.com/aesthetic-intelligence-circle-ai-art-creativity/events/317769792",
-      "start": "2026-12-19T23:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "3:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "Hardware",
         "Engineering"
       ],
       "lat": 37.8,
@@ -170,23 +37,24 @@
       ]
     },
     {
-      "id": "buildweek:2d79dfe9cff23b7b",
-      "title": "Emerging Ai Social Network Meetup!",
-      "url": "https://luma.com/tqbwcuet",
-      "start": "2026-12-20T00:00:00.000Z",
-      "end": "2026-12-20T07:59:00.000Z",
-      "day": "2026-12-19",
-      "endDay": "2026-12-19",
-      "time": "4:00 PM PT",
-      "location": "San Francisco",
+      "id": "buildweek:efbf1e0b4a13e052",
+      "title": "Breaking Models AI Security",
+      "url": "https://luma.com/udhuy8vi",
+      "start": "2026-12-20T22:30:00.000Z",
+      "end": "2026-12-21T07:59:00.000Z",
+      "day": "2026-12-20",
+      "endDay": "2026-12-20",
+      "time": "2:30 PM PT",
+      "location": "Santa Clara",
       "online": false,
-      "host": "Prince E.",
-      "type": "Social",
+      "host": "aicollective.com",
+      "type": "Demo day",
       "topics": [
-        "AI"
+        "AI",
+        "Cybersecurity"
       ],
-      "lat": 37.8,
-      "lon": -122.4,
+      "lat": 37.5,
+      "lon": -121.9,
       "sources": [
         "buildweek"
       ]
@@ -205,8 +73,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing",
-        "AI"
+        "AI",
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -260,6 +128,76 @@
       ]
     },
     {
+      "id": "buildweek:5318ff65a15912c4",
+      "title": "ImagineArt | MultiModel Content Christmas Party",
+      "url": "https://luma.com/imagin-xsae",
+      "start": "2026-12-22T01:00:00.000Z",
+      "end": "2026-12-22T07:59:00.000Z",
+      "day": "2026-12-21",
+      "endDay": "2026-12-21",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Creators"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:0b1a7f0e43f19202",
+      "title": "Degrees of Freedom: Embodied AI Builders Night",
+      "url": "https://luma.com/mission-915y",
+      "start": "2026-12-22T02:00:00.000Z",
+      "end": "2026-12-22T07:59:00.000Z",
+      "day": "2026-12-21",
+      "endDay": "2026-12-21",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Hardware"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:9575f6c7d9003871",
+      "title": "AI Filmmaking - Level 1: Create Your Own AI Film in a Series of Workshops (for Beginners)",
+      "url": "https://luma.com/ger99pkr",
+      "start": "2026-12-22T02:00:00.000Z",
+      "end": "2026-12-22T07:59:00.000Z",
+      "day": "2026-12-21",
+      "endDay": "2026-12-21",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Media / Entertainment",
+        "Creators"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:9c73a6caf4c14c06",
       "title": "bye bye arc browser",
       "url": "https://luma.com/byearc",
@@ -278,6 +216,28 @@
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:51005d1beaaec180",
+      "title": "Christmas Party Edition Of The Future Of Compilers And Programming Languages (Session 4)",
+      "url": "https://luma.com/vs04jkuu",
+      "start": "2026-12-22T03:00:00.000Z",
+      "end": "2026-12-22T07:59:00.000Z",
+      "day": "2026-12-21",
+      "endDay": "2026-12-21",
+      "time": "7:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.5,
       "sources": [
         "buildweek"
       ]
@@ -424,8 +384,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing",
-        "AI"
+        "AI",
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -808,7 +768,7 @@
       "time": "4:00 PM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "Alvin Jogasuria, Sahar Mor (Bond AI), Patrick",
+      "host": "Alvin Jogasuria, Sahar Mor (Bond AI), Lori Ellis",
       "type": "Talk",
       "topics": [
         "AI",
@@ -974,7 +934,8 @@
       "host": "Donna Te, Tim He (Flex), Sarina",
       "type": "Talk",
       "topics": [
-        "Fundraising / Investing"
+        "Fundraising / Investing",
+        "Other"
       ],
       "lat": 37.8,
       "lon": -122.4,
