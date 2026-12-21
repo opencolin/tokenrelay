@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:17:35.062Z",
+  "updatedAt": "2026-12-21T19:09:13.699Z",
   "sources": [
     {
       "id": "nebius",
@@ -59,6 +59,22 @@
       "lon": 18.1,
       "sources": [
         "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-bQ4keLmEzpBaBFC",
+      "title": "AI Founders Dinner",
+      "url": "https://luma.com/nebius-2qep",
+      "start": "2027-01-21T18:30:00.000Z",
+      "end": "2027-01-21T21:30:00.000Z",
+      "day": "2027-01-21",
+      "endDay": "2027-01-21",
+      "time": "6:30 PM GMT",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/05/ce7fdd18-e5b2-4755-af2b-9481959efc2e.png",
+      "host": "Nebius for Startups",
+      "sources": [
+        "nebius-startups"
       ]
     },
     {
