@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:24:20.889Z",
+  "updatedAt": "2026-12-23T09:23:47.435Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,140 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:816908f376c12b66",
-      "title": "AI Workflow Lalbe: Practical Work Design",
-      "url": "https://www.eventbrite.com/e/tickets-2005950136858",
-      "start": "2026-12-22T21:30:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "1:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:5945f9501ad1f34d",
-      "title": "ARENA (Technical AI Safety) Study Group",
-      "url": "https://luma.com/wn0cvtvh",
-      "start": "2026-12-23T01:30:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "5:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:b10783ca809e3377",
-      "title": "Physical AI Holiday Meetup - Paper review: real2worlds2real",
-      "url": "https://luma.com/kdx0fth5",
-      "start": "2026-12-23T02:00:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "6:00 PM PT",
-      "location": "Fremont",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI",
-        "Hardware"
-      ],
-      "lat": 37.5,
-      "lon": -121.9,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:4c0b223599dfed68",
-      "title": "Meetup: Academics pivoting to AIS (PhD) - Gauging interest",
-      "url": "https://luma.com/aisafety-academics",
-      "start": "2026-12-23T02:30:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:bbbf4c696fcb1d74",
-      "title": "Short Timelines Impact Night: Reach-out-athon to Frontier Lab Friends",
-      "url": "https://luma.com/aisafety-j26o",
-      "start": "2026-12-23T02:30:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:81115f494b4319a7",
-      "title": "Hardware Hack Night & Fixit Clinic",
-      "url": "https://luma.com/wriyhhpc",
-      "start": "2026-12-23T03:30:00.000Z",
-      "end": "2026-12-23T07:59:00.000Z",
-      "day": "2026-12-22",
-      "endDay": "2026-12-22",
-      "time": "7:30 PM PT",
-      "location": "Oakland",
-      "online": false,
-      "host": "HackList SF",
-      "type": "Hackathon",
-      "topics": [
-        "Hardware",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.3,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:92ab8f4313ac3b70",
       "title": "Investor Connect: Pitch & Deal Flow Night | San Francisco",
@@ -162,6 +28,74 @@
       "topics": [
         "Fundraising / Investing"
       ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:6cd97b4b7fdae30d",
+      "title": "Milo’s AI Coffee Club",
+      "url": "https://www.meetup.com/milos-ai-meetups/events/kjpfcvyjcqbgc",
+      "start": "2026-12-23T16:30:00.000Z",
+      "end": "2026-12-24T07:59:00.000Z",
+      "day": "2026-12-23",
+      "endDay": "2026-12-23",
+      "time": "8:30 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:6ea63e189a6977d5",
+      "title": "Personal AI Agents Builders Meetup # 8",
+      "url": "https://luma.com/gj3ji3ow",
+      "start": "2026-12-24T00:00:00.000Z",
+      "end": "2026-12-24T07:59:00.000Z",
+      "day": "2026-12-23",
+      "endDay": "2026-12-23",
+      "time": "4:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:4b89f4df633efc4a",
+      "title": "Connecting with ai founders, VCs and angels",
+      "url": "https://luma.com/1zpw79rw",
+      "start": "2026-12-24T02:00:00.000Z",
+      "end": "2026-12-24T07:59:00.000Z",
+      "day": "2026-12-23",
+      "endDay": "2026-12-23",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -230,6 +164,28 @@
       ]
     },
     {
+      "id": "buildweek:9cf2af10caaad633",
+      "title": "AI & Tech Networking Event by Ascent Valley",
+      "url": "https://www.eventbrite.com/e/tickets-2004494255277",
+      "start": "2026-12-24T03:00:00.000Z",
+      "end": "2026-12-24T07:59:00.000Z",
+      "day": "2026-12-23",
+      "endDay": "2026-12-23",
+      "time": "7:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:2c74002102763880",
       "title": "Get paired with someone new",
       "url": "https://luma.com/ggt6s20a",
@@ -266,8 +222,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "AI",
-        "Fundraising / Investing"
+        "Fundraising / Investing",
+        "B2B"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -355,7 +311,7 @@
       "time": "5:30 PM PT",
       "location": "Bay Area",
       "online": false,
-      "host": "Amer Yahya, TechEquity Ai, Sahar Mor (Bond AI)",
+      "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
         "AI"
@@ -379,7 +335,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming"
+        "Gaming",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -676,7 +633,8 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Healthcare / Healthtech"
+        "Healthcare / Healthtech",
+        "Deep Tech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1092,6 +1050,30 @@
         "Healthcare / Healthtech",
         "AI",
         "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:4c1f82f289244165",
+      "title": "Agent Failures to Deployed Fixes: How to Automate the Loop with Harness & Lumoz AI",
+      "url": "https://luma.com/ubjxejr1",
+      "start": "2027-01-27T01:30:00.000Z",
+      "end": "2027-01-27T07:59:00.000Z",
+      "day": "2027-01-26",
+      "endDay": "2027-01-26",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Vipul Shah, AWS Builder Loft, Michael Buck",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Engineering",
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
