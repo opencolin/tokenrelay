@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:23:47.435Z",
+  "updatedAt": "2026-12-24T09:23:15.530Z",
   "sources": [
     {
       "id": "buildweek",
@@ -14,173 +14,46 @@
   ],
   "events": [
     {
-      "id": "buildweek:92ab8f4313ac3b70",
-      "title": "Investor Connect: Pitch & Deal Flow Night | San Francisco",
-      "url": "https://eventbrite.com/e/investor-connect-pitch-deal-flow-night-san-francisco-tickets-2004494251265",
-      "start": "2026-12-23T08:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Ascent Valley",
-      "type": "Demo day",
-      "topics": [
-        "Fundraising / Investing"
-      ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:6cd97b4b7fdae30d",
-      "title": "Milo’s AI Coffee Club",
-      "url": "https://www.meetup.com/milos-ai-meetups/events/kjpfcvyjcqbgc",
-      "start": "2026-12-23T16:30:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "8:30 AM PT",
-      "location": "San Francisco",
+      "id": "buildweek:62c8a9988aeaabf8",
+      "title": "Generative AI Social",
+      "url": "https://www.meetup.com/gen-ai/events/btzsbvyjcqbgc",
+      "start": "2026-12-25T03:00:00.000Z",
+      "end": "2026-12-25T07:59:00.000Z",
+      "day": "2026-12-24",
+      "endDay": "2026-12-24",
+      "time": "7:00 PM PT",
+      "location": "Mountain View",
       "online": false,
       "host": "aicollective.com",
       "type": "Social",
       "topics": [
         "AI"
       ],
-      "lat": 37.8,
-      "lon": -122.4,
+      "lat": 37.4,
+      "lon": -122.1,
       "sources": [
         "buildweek"
       ]
     },
     {
-      "id": "buildweek:6ea63e189a6977d5",
-      "title": "Personal AI Agents Builders Meetup # 8",
-      "url": "https://luma.com/gj3ji3ow",
-      "start": "2026-12-24T00:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "4:00 PM PT",
-      "location": "San Francisco",
+      "id": "buildweek:8b240f1012362d65",
+      "title": "Christmas Rooftop party | AI&Robotics Industry Mixer, BBQ,hotpot,board game",
+      "url": "https://luma.com/azrwv0av",
+      "start": "2026-12-27T03:00:00.000Z",
+      "end": "2026-12-27T07:59:00.000Z",
+      "day": "2026-12-26",
+      "endDay": "2026-12-26",
+      "time": "7:00 PM PT",
+      "location": "Santa Clara",
       "online": false,
       "host": "aicollective.com",
       "type": "Social",
       "topics": [
         "AI",
-        "Engineering"
+        "Hardware"
       ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:4b89f4df633efc4a",
-      "title": "Connecting with ai founders, VCs and angels",
-      "url": "https://luma.com/1zpw79rw",
-      "start": "2026-12-24T02:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI",
-        "Fundraising / Investing"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:e84563d23bc96a5a",
-      "title": "AI Tech & Startup Night — San Francisco",
-      "url": "https://luma.com/l3hjobxa",
-      "start": "2026-12-24T02:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "6:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "NomadGlobalHub",
-      "type": "Demo day",
-      "topics": [
-        "AI",
-        "Fundraising / Investing"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:3236e4311986dceb",
-      "title": "Startup & Business Networking in San Francisco",
-      "url": "https://eventbrite.com/e/startup-business-networking-in-san-francisco-tickets-2004494256280",
-      "start": "2026-12-24T03:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Startup Ascent",
-      "type": "Social",
-      "topics": [
-        "Other"
-      ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:6deacdf51fd69e56",
-      "title": "Startup Pitch Events in San Francisco: 5 Founders on Stage",
-      "url": "https://eventbrite.com/e/startup-pitch-events-in-san-francisco-5-founders-on-stage-tickets-2004494253271",
-      "start": "2026-12-24T03:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Ascent Valley",
-      "type": "Demo day",
-      "topics": [
-        "Fundraising / Investing"
-      ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:9cf2af10caaad633",
-      "title": "AI & Tech Networking Event by Ascent Valley",
-      "url": "https://www.eventbrite.com/e/tickets-2004494255277",
-      "start": "2026-12-24T03:00:00.000Z",
-      "end": "2026-12-24T07:59:00.000Z",
-      "day": "2026-12-23",
-      "endDay": "2026-12-23",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
+      "lat": 37.4,
+      "lon": -121.9,
       "sources": [
         "buildweek"
       ]
@@ -199,11 +72,34 @@
       "host": "John Lins, Sahar Mor (Bond AI), Women in AI Club",
       "type": "Hackathon",
       "topics": [
-        "AI",
-        "Women-focused"
+        "Women-focused",
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:ad697d7e433544a5",
+      "title": "Breaking Models AI Security",
+      "url": "https://luma.com/x568umh4",
+      "start": "2026-12-27T22:30:00.000Z",
+      "end": "2026-12-28T07:59:00.000Z",
+      "day": "2026-12-27",
+      "endDay": "2026-12-27",
+      "time": "2:30 PM PT",
+      "location": "Santa Clara",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Cybersecurity"
+      ],
+      "lat": 37.4,
+      "lon": -122,
       "sources": [
         "buildweek"
       ]
@@ -223,7 +119,7 @@
       "type": "Demo day",
       "topics": [
         "Fundraising / Investing",
-        "B2B"
+        "Other"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -250,6 +146,29 @@
       ],
       "lat": 37.8,
       "lon": -122.3,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:4e8cca899129ca72",
+      "title": "Bay Area Voice AI Happy Hour: Paper Reading and Tech Share",
+      "url": "https://luma.com/9l4oz604",
+      "start": "2027-01-01T02:30:00.000Z",
+      "end": "2027-01-01T07:59:00.000Z",
+      "day": "2026-12-31",
+      "endDay": "2026-12-31",
+      "time": "6:30 PM PT",
+      "location": "Santa Clara",
+      "online": false,
+      "host": "Hacker Dojo, Wei Chu",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
+      "lat": 37.4,
+      "lon": -122,
       "sources": [
         "buildweek"
       ]
@@ -314,8 +233,32 @@
       "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
-        "AI"
+        "AI",
+        "Other"
       ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:a3d837fb094a52b1",
+      "title": "Hardware Hack Night & Fixit Clinic",
+      "url": "https://luma.com/56g1004g",
+      "start": "2027-01-06T03:30:00.000Z",
+      "end": "2027-01-06T07:59:00.000Z",
+      "day": "2027-01-05",
+      "endDay": "2027-01-05",
+      "time": "7:30 PM PT",
+      "location": "Oakland",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Hackathon",
+      "topics": [
+        "Hardware",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.3,
       "sources": [
         "buildweek"
       ]
@@ -841,7 +784,6 @@
       "host": "Donna Te, Tim He (Flex), Sarina",
       "type": "Talk",
       "topics": [
-        "Fundraising / Investing",
         "Other"
       ],
       "lat": 37.8,
@@ -911,8 +853,8 @@
       "host": "Roohbani Kaur, Astitva Sharma, Haris Bjelevac",
       "type": "Talk",
       "topics": [
-        "SaaS",
-        "B2B"
+        "B2B",
+        "SaaS"
       ],
       "lat": 37.8,
       "lon": -122.4,

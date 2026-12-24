@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T19:09:13.699Z",
+  "updatedAt": "2026-12-24T09:23:14.409Z",
   "sources": [
     {
       "id": "nebius",
@@ -24,6 +24,23 @@
   ],
   "events": [
     {
+      "id": "nebius:webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
+      "title": "NVFP4 weights, 16-bit activations: low-precision RL for LLMs",
+      "url": "https://nebius.com/events/webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
+      "start": "2027-01-05T22:00:00.000Z",
+      "end": "2027-01-06T21:59:59.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "location": "Online",
+      "online": true,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "description": "Ziang walks through the W4A16 recipe, including details not covered in earlier talks, and briefly covers GPU delta weight sync.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
       "id": "luma:evt-HVEhfNCMDAoqBpR",
       "title": "Grok Bot x Grok Build Hackathon Kochi",
       "url": "https://luma.com/spacexsi-kochi1",
@@ -40,6 +57,23 @@
       "lon": 76.4,
       "sources": [
         "tavily"
+      ]
+    },
+    {
+      "id": "nebius:webinar-nebius-science-paper-club-fp8-reinforcement-learning",
+      "title": "FP8 reinforcement learning for LLMs: why full-pipeline runs break",
+      "url": "https://nebius.com/events/webinar-nebius-science-paper-club-fp8-reinforcement-learning",
+      "start": "2027-01-19T22:00:00.000Z",
+      "end": "2027-01-20T21:59:59.000Z",
+      "day": "2027-01-20",
+      "endDay": "2027-01-20",
+      "location": "Online",
+      "online": true,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "description": "Join Fanchao Chen (University of Wisconsin–Madison) as he presents \"Towards Full Pipeline FP8 Reinforcement Learning for LLMs.\"",
+      "sources": [
+        "nebius"
       ]
     },
     {
