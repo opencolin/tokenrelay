@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:23:15.530Z",
+  "updatedAt": "2026-12-25T09:24:27.768Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,28 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:62c8a9988aeaabf8",
-      "title": "Generative AI Social",
-      "url": "https://www.meetup.com/gen-ai/events/btzsbvyjcqbgc",
-      "start": "2026-12-25T03:00:00.000Z",
-      "end": "2026-12-25T07:59:00.000Z",
-      "day": "2026-12-24",
-      "endDay": "2026-12-24",
-      "time": "7:00 PM PT",
-      "location": "Mountain View",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI"
-      ],
-      "lat": 37.4,
-      "lon": -122.1,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:8b240f1012362d65",
       "title": "Christmas Rooftop party | AI&Robotics Industry Mixer, BBQ,hotpot,board game",
@@ -72,8 +50,8 @@
       "host": "John Lins, Sahar Mor (Bond AI), Women in AI Club",
       "type": "Hackathon",
       "topics": [
-        "Women-focused",
-        "AI"
+        "AI",
+        "Women-focused"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -118,8 +96,7 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing",
-        "Other"
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -197,6 +174,29 @@
       ]
     },
     {
+      "id": "buildweek:cf788b1bf89c7d73",
+      "title": "Imagine Space #1: Free Office Day at ImagineArt SF",
+      "url": "https://luma.com/imagin-53ke",
+      "start": "2027-01-04T18:00:00.000Z",
+      "end": "2027-01-05T07:59:00.000Z",
+      "day": "2027-01-04",
+      "endDay": "2027-01-04",
+      "time": "10:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "ImagineArt",
+      "type": "Talk",
+      "topics": [
+        "Creators",
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:23cd01e9d2da0872",
       "title": "Launch of the Efficient Intelligence Lab",
       "url": "https://luma.com/674mvt1t",
@@ -233,9 +233,30 @@
       "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
-        "AI",
-        "Other"
+        "AI"
       ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:867b377476838567",
+      "title": "Project-a-thon: Short Timelines",
+      "url": "https://luma.com/aisafety-iq97",
+      "start": "2027-01-06T02:30:00.000Z",
+      "end": "2027-01-06T07:59:00.000Z",
+      "day": "2027-01-05",
+      "endDay": "2027-01-05",
+      "time": "6:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Talk",
+      "topics": [
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -264,6 +285,52 @@
       ]
     },
     {
+      "id": "buildweek:ea364f45dc442ce3",
+      "title": "CNS repurposing in the age of AI",
+      "url": "https://luma.com/7zlsrmvu",
+      "start": "2027-01-07T00:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "4:00 PM PT",
+      "location": "Palo Alto",
+      "online": false,
+      "host": "Priyal Sheth, Jackie Huie",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech"
+      ],
+      "lat": 37.4,
+      "lon": -122.2,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:655ece0ae4dfa1f9",
+      "title": "Bay Area Frontier Research Club #36 | The Intelligence Explosion: Autonomous AI Research & RSI (dinner + research discussion @ SignalFire)",
+      "url": "https://luma.com/the-jqj5",
+      "start": "2027-01-07T01:30:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Kristopher Floyd, Mitchell Yee, Gana Rajasegaran",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:102e948da794f71f",
       "title": "Retro Gaming with Voice AI: Build your own interactive fiction game",
       "url": "https://luma.com/r2wpqpe0",
@@ -280,6 +347,29 @@
         "AI",
         "Gaming",
         "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:e22b78c15216c1c7",
+      "title": "SF In-Person Meeting",
+      "url": "https://luma.com/6r3cbgix",
+      "start": "2027-01-07T02:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Stop The AI Race",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Other"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -356,6 +446,98 @@
       ]
     },
     {
+      "id": "buildweek:b836859648c52e65",
+      "title": "AI Security Meetup: LLM Jacking + Happy Hour",
+      "url": "https://luma.com/t6hjjvt2",
+      "start": "2027-01-07T23:00:00.000Z",
+      "end": "2027-01-08T07:59:00.000Z",
+      "day": "2027-01-07",
+      "endDay": "2027-01-07",
+      "time": "3:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Kilian Congard",
+      "type": "Social",
+      "topics": [
+        "Cybersecurity",
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:9f9e6fae7da660e8",
+      "title": "DIY Bracelet & Stress Ball Night for Women in AI",
+      "url": "https://luma.com/emergent-3009",
+      "start": "2027-01-08T02:00:00.000Z",
+      "end": "2027-01-08T07:59:00.000Z",
+      "day": "2027-01-07",
+      "endDay": "2027-01-07",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Emergent Team, VisibleBuilders, Women in AI Team",
+      "type": "Talk",
+      "topics": [
+        "Women-focused",
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:f20e52200c5ba8f3",
+      "title": "Bring Your Task: Free Hands-On AI Automation Workshop for Professionals, Founders and Business Owners",
+      "url": "https://luma.com/48utt8jc",
+      "start": "2027-01-08T02:00:00.000Z",
+      "end": "2027-01-08T07:59:00.000Z",
+      "day": "2027-01-07",
+      "endDay": "2027-01-07",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Lex Mustafin",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "B2B"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:7dfdf87f9443003d",
+      "title": "AI Automation Agency Meetup: builders demo AI automations",
+      "url": "https://luma.com/cqxyhby2",
+      "start": "2027-01-08T03:30:00.000Z",
+      "end": "2027-01-08T07:59:00.000Z",
+      "day": "2027-01-07",
+      "endDay": "2027-01-07",
+      "time": "7:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Lex Mustafin",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "B2B"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:32ecf9d547fa3ec1",
       "title": "Agentic AI Hackathon 3.0",
       "url": "https://luma.com/4yopi5px",
@@ -402,6 +584,29 @@
       ]
     },
     {
+      "id": "buildweek:fd7d4aef56c2fd95",
+      "title": "⚕ HealthTech Week 2027 Passport & Expo Hall Access (1/13-15)⚕@ JPM",
+      "url": "https://luma.com/HTW27",
+      "start": "2027-01-09T16:00:00.000Z",
+      "end": "2027-01-10T07:59:00.000Z",
+      "day": "2027-01-09",
+      "endDay": "2027-01-09",
+      "time": "8:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Hackathon",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:0ae387e76099fb0e",
       "title": "Robotics Inference Hackathon (General Instinct x Manifest Ventures)",
       "url": "https://luma.com/b8615otm",
@@ -412,7 +617,7 @@
       "time": "9:00 AM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "Sophia Tabibian, Mary Lee, Bill Jiao",
+      "host": "HackList SF",
       "type": "Hackathon",
       "topics": [
         "Hardware",
@@ -495,7 +700,7 @@
     },
     {
       "id": "buildweek:bca3e7634dd1e301",
-      "title": "⚕ HealthTech Week ⚕ VIP Reception @ Equinox Sports Club SF (@JPM)",
+      "title": "⚕ HealthTech Week VIP Reception (@JPM) ⚕",
       "url": "https://luma.com/HT27VIP",
       "start": "2027-01-12T01:00:00.000Z",
       "end": "2027-01-12T07:59:00.000Z",
@@ -534,6 +739,29 @@
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:4ea389279d870a35",
+      "title": "Women & Non Binary Hack and do whatever night",
+      "url": "https://luma.com/a613ivl5",
+      "start": "2027-01-12T03:00:00.000Z",
+      "end": "2027-01-12T07:59:00.000Z",
+      "day": "2027-01-11",
+      "endDay": "2027-01-11",
+      "time": "7:00 PM PT",
+      "location": "Oakland",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Hackathon",
+      "topics": [
+        "Women-focused",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.3,
       "sources": [
         "buildweek"
       ]
@@ -601,6 +829,29 @@
       "topics": [
         "Healthcare / Healthtech",
         "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:75ba36df2d3bd052",
+      "title": "Sergey Levine: Long Horizon Sessions",
+      "url": "https://luma.com/artifi-lwfv",
+      "start": "2027-01-13T01:30:00.000Z",
+      "end": "2027-01-13T07:59:00.000Z",
+      "day": "2027-01-12",
+      "endDay": "2027-01-12",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Tom Kennedy, Jack Henchy",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Deep Tech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -853,8 +1104,8 @@
       "host": "Roohbani Kaur, Astitva Sharma, Haris Bjelevac",
       "type": "Talk",
       "topics": [
-        "B2B",
-        "SaaS"
+        "SaaS",
+        "B2B"
       ],
       "lat": 37.8,
       "lon": -122.4,
