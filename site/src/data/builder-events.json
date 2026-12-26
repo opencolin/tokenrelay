@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:24:27.768Z",
+  "updatedAt": "2026-12-26T09:22:59.717Z",
   "sources": [
     {
       "id": "buildweek",
@@ -96,7 +96,8 @@
       "host": "Daniel Morgan, Pat Santiago, Victoria",
       "type": "Demo day",
       "topics": [
-        "Fundraising / Investing"
+        "Fundraising / Investing",
+        "Other"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -128,6 +129,29 @@
       ]
     },
     {
+      "id": "buildweek:24dc3b6b92046e33",
+      "title": "Beyond Chatbots: Building AI Agents with Long-Term Memory",
+      "url": "https://www.eventbrite.com/e/tickets-2006013803286",
+      "start": "2026-12-30T23:30:00.000Z",
+      "end": "2026-12-31T07:59:00.000Z",
+      "day": "2026-12-30",
+      "endDay": "2026-12-30",
+      "time": "3:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:4e8cca899129ca72",
       "title": "Bay Area Voice AI Happy Hour: Paper Reading and Tech Share",
       "url": "https://luma.com/9l4oz604",
@@ -141,8 +165,7 @@
       "host": "Hacker Dojo, Wei Chu",
       "type": "Social",
       "topics": [
-        "AI",
-        "Engineering"
+        "AI"
       ],
       "lat": 37.4,
       "lon": -122,
@@ -345,8 +368,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming",
-        "Engineering"
+        "Gaming"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -653,6 +675,53 @@
       ]
     },
     {
+      "id": "buildweek:3d45bdbd3cd15944",
+      "title": "Bay Area Life Science Hikers- January 2027 Edition",
+      "url": "https://luma.com/8918wluo",
+      "start": "2027-01-10T17:00:00.000Z",
+      "end": "2027-01-11T07:59:00.000Z",
+      "day": "2027-01-10",
+      "endDay": "2027-01-10",
+      "time": "9:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "matt donne, John Saunders, Hudson Horn",
+      "type": "Talk",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.5,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:b30f6a38ed82348f",
+      "title": "Robotics & Hardware Show and Tell: Builders in Physical AI",
+      "url": "https://luma.com/jxtyut72",
+      "start": "2027-01-10T20:00:00.000Z",
+      "end": "2027-01-11T07:59:00.000Z",
+      "day": "2027-01-10",
+      "endDay": "2027-01-10",
+      "time": "12:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "House of 434",
+      "type": "Talk",
+      "topics": [
+        "Hardware",
+        "AI",
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:a8fc3f0cef20981a",
       "title": "Springboard Longevity Demo Day",
       "url": "https://luma.com/vqh4jj6p",
@@ -860,6 +929,29 @@
       ]
     },
     {
+      "id": "buildweek:0297bb24dc5321b2",
+      "title": "Legal AI Vibe Lab #7: Agents, Workflows, and the Future of Legal Work",
+      "url": "https://luma.com/legal-ai",
+      "start": "2027-01-14T02:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "SF Vibe House",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "B2B"
+      ],
+      "lat": 37.7,
+      "lon": -122.5,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:ba33b49fa9f0a6fa",
       "title": "Intro to Voice: Build Your First Voice Agent",
       "url": "https://luma.com/cd364hjg",
@@ -922,6 +1014,30 @@
         "AI",
         "Engineering",
         "Infrastructure"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:6bb7d0eb73c3dffb",
+      "title": "AI Meets Private Markets",
+      "url": "https://luma.com/ai-meets-private-markets-sf-2026",
+      "start": "2027-01-15T01:30:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Persona Community",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Fundraising / Investing",
+        "Fintech"
       ],
       "lat": 37.8,
       "lon": -122.4,
