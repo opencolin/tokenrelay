@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T09:22:59.717Z",
+  "updatedAt": "2026-12-27T09:23:00.039Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,29 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:8b240f1012362d65",
-      "title": "Christmas Rooftop party | AI&Robotics Industry Mixer, BBQ,hotpot,board game",
-      "url": "https://luma.com/azrwv0av",
-      "start": "2026-12-27T03:00:00.000Z",
-      "end": "2026-12-27T07:59:00.000Z",
-      "day": "2026-12-26",
-      "endDay": "2026-12-26",
-      "time": "7:00 PM PT",
-      "location": "Santa Clara",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Social",
-      "topics": [
-        "AI",
-        "Hardware"
-      ],
-      "lat": 37.4,
-      "lon": -121.9,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:2c74002102763880",
       "title": "Get paired with someone new",
@@ -165,10 +142,57 @@
       "host": "Hacker Dojo, Wei Chu",
       "type": "Social",
       "topics": [
-        "AI"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.4,
       "lon": -122,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:a7197b355a6fbac4",
+      "title": "chat-snack-demo! Come try our new AI phone!!",
+      "url": "https://luma.com/8hc59mnz",
+      "start": "2027-01-02T22:00:00.000Z",
+      "end": "2027-01-03T07:59:00.000Z",
+      "day": "2027-01-02",
+      "endDay": "2027-01-02",
+      "time": "2:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Mila Laub",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Hardware",
+        "B2C / Consumer"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:696136874c6aa796",
+      "title": "Above the Fog Salon No. 04 · AI Builders",
+      "url": "https://luma.com/ptiklnv4",
+      "start": "2027-01-03T18:30:00.000Z",
+      "end": "2027-01-04T07:59:00.000Z",
+      "day": "2027-01-03",
+      "endDay": "2027-01-03",
+      "time": "10:30 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "James Huang",
+      "type": "Talk",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -184,7 +208,7 @@
       "time": "5:00 PM PT",
       "location": "Oakland",
       "online": false,
-      "host": "the MADE (museum of art and digital entertainment), Rachel Heleva, Adrian Freed",
+      "host": "Rachel Heleva, Adrian Freed",
       "type": "Hackathon",
       "topics": [
         "Hardware",
@@ -368,7 +392,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming"
+        "Gaming",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -570,7 +595,7 @@
       "time": "9:30 AM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "Aviral, AWS Builder Loft",
+      "host": "HackList SF",
       "type": "Hackathon",
       "topics": [
         "AI",
@@ -990,6 +1015,29 @@
       "topics": [
         "Hardware",
         "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:75d8b390ce02a82b",
+      "title": "JPM Wrap-Up: Healthtech Climb & Co-Work with Stripe HealthTech Community & Xmartlabs",
+      "url": "https://luma.com/mmc1piwa",
+      "start": "2027-01-14T23:00:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "3:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Xmartlabs, Sahar Mor (Bond AI)",
+      "type": "Talk",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Fintech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1474,6 +1522,29 @@
       "topics": [
         "Other"
       ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:7c3873738d32598b",
+      "title": "PlatformCon Live Day - San Francisco",
+      "url": "https://luma.com/platformcon-sf27",
+      "start": "2027-02-24T17:00:00.000Z",
+      "end": "2027-02-25T07:59:00.000Z",
+      "day": "2027-02-24",
+      "endDay": "2027-02-24",
+      "time": "9:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Platform Engineering",
+      "type": "Talk",
+      "topics": [
+        "Engineering",
+        "Infrastructure"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
