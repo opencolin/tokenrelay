@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:23:00.039Z",
+  "updatedAt": "2026-12-28T09:26:40.496Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,75 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:2c74002102763880",
-      "title": "Get paired with someone new",
-      "url": "https://luma.com/ggt6s20a",
-      "start": "2026-12-27T22:00:00.000Z",
-      "end": "2026-12-28T07:59:00.000Z",
-      "day": "2026-12-27",
-      "endDay": "2026-12-27",
-      "time": "2:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "John Lins, Sahar Mor (Bond AI), Women in AI Club",
-      "type": "Hackathon",
-      "topics": [
-        "AI",
-        "Women-focused"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:ad697d7e433544a5",
-      "title": "Breaking Models AI Security",
-      "url": "https://luma.com/x568umh4",
-      "start": "2026-12-27T22:30:00.000Z",
-      "end": "2026-12-28T07:59:00.000Z",
-      "day": "2026-12-27",
-      "endDay": "2026-12-27",
-      "time": "2:30 PM PT",
-      "location": "Santa Clara",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Demo day",
-      "topics": [
-        "AI",
-        "Cybersecurity"
-      ],
-      "lat": 37.4,
-      "lon": -122,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:57ad2fa8b48ac656",
-      "title": "Accelr8 | Dinner + Demo Night",
-      "url": "https://luma.com/accelr8-0zf3",
-      "start": "2026-12-28T03:00:00.000Z",
-      "end": "2026-12-28T07:59:00.000Z",
-      "day": "2026-12-27",
-      "endDay": "2026-12-27",
-      "time": "7:00 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "Daniel Morgan, Pat Santiago, Victoria",
-      "type": "Demo day",
-      "topics": [
-        "Fundraising / Investing",
-        "Other"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:6e9ca3f0d6b11bb6",
       "title": "Hardware Hack Night & Fixit Clinic",
@@ -171,6 +102,29 @@
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:7c82e18b6346acbc",
+      "title": "Breaking Models AI Security",
+      "url": "https://luma.com/wjptvz5v",
+      "start": "2027-01-02T22:30:00.000Z",
+      "end": "2027-01-03T07:59:00.000Z",
+      "day": "2027-01-02",
+      "endDay": "2027-01-02",
+      "time": "2:30 PM PT",
+      "location": "Santa Clara",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Cybersecurity"
+      ],
+      "lat": 37.5,
+      "lon": -121.9,
       "sources": [
         "buildweek"
       ]
@@ -392,8 +346,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming",
-        "Engineering"
+        "Gaming"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -977,6 +930,29 @@
       ]
     },
     {
+      "id": "buildweek:87fd4d494d091369",
+      "title": "Agent Resolutions: A HealthTech Happy Hour",
+      "url": "https://luma.com/yqji5kmv",
+      "start": "2027-01-14T02:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Kelly, Brian Plamondon, David Khaydatov",
+      "type": "Social",
+      "topics": [
+        "Healthcare / Healthtech",
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:ba33b49fa9f0a6fa",
       "title": "Intro to Voice: Build Your First Voice Agent",
       "url": "https://luma.com/cd364hjg",
@@ -1036,8 +1012,30 @@
       "host": "Xmartlabs, Sahar Mor (Bond AI)",
       "type": "Talk",
       "topics": [
-        "Healthcare / Healthtech",
-        "Fintech"
+        "Healthcare / Healthtech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:6b3b953b8f250735",
+      "title": "The Seed to Series A Growth Playbook",
+      "url": "https://luma.com/growthplaybook",
+      "start": "2027-01-15T00:30:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "4:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Kathy Wang, Mabel Liang, Sahar Mor (Bond AI)",
+      "type": "Talk",
+      "topics": [
+        "GTM",
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1060,8 +1058,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Engineering",
-        "Infrastructure"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1255,6 +1252,29 @@
       ]
     },
     {
+      "id": "buildweek:80f02f3edbede5c4",
+      "title": "Harpreet Arora (Head of AI Infrastructure, Vercel) on open weight models in the enterprise",
+      "url": "https://luma.com/baseten-97ef",
+      "start": "2027-01-20T02:00:00.000Z",
+      "end": "2027-01-20T07:59:00.000Z",
+      "day": "2027-01-19",
+      "endDay": "2027-01-19",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Baseten",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Infrastructure"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:d16dc54eb00e86cc",
       "title": "B2B SaaS Founders dinner",
       "url": "https://luma.com/sprintoflex-dinnerparty",
@@ -1268,8 +1288,8 @@
       "host": "Roohbani Kaur, Astitva Sharma, Haris Bjelevac",
       "type": "Talk",
       "topics": [
-        "SaaS",
-        "B2B"
+        "B2B",
+        "SaaS"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1542,6 +1562,28 @@
       "topics": [
         "Engineering",
         "Infrastructure"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:2c281a7a298ecf68",
+      "title": "AgenticCon - San Francisco",
+      "url": "https://luma.com/agenticcon-sf",
+      "start": "2027-02-25T17:00:00.000Z",
+      "end": "2027-02-26T07:59:00.000Z",
+      "day": "2027-02-25",
+      "endDay": "2027-02-25",
+      "time": "9:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Bond AI SF",
+      "type": "Talk",
+      "topics": [
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,

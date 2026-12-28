@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:23:14.409Z",
+  "updatedAt": "2026-12-28T09:26:39.843Z",
   "sources": [
     {
       "id": "nebius",
@@ -24,6 +24,22 @@
   ],
   "events": [
     {
+      "id": "luma:evt-jYdDddmY6Nknkfb",
+      "title": "Hack The New Year 2027",
+      "url": "https://luma.com/w63qnqzi",
+      "start": "2026-12-30T04:30:00.000Z",
+      "end": "2027-01-01T12:00:00.000Z",
+      "day": "2026-12-30",
+      "endDay": "2027-01-01",
+      "time": "10:00 AM GMT+5:30",
+      "online": false,
+      "image": "https://images.lumacdn.com/gallery-images/image-gen/invites/campsite-2026-11-09-invite-11.png",
+      "host": "Personal",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
       "id": "nebius:webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
       "title": "NVFP4 weights, 16-bit activations: low-precision RL for LLMs",
       "url": "https://nebius.com/events/webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
@@ -41,6 +57,25 @@
       ]
     },
     {
+      "id": "luma:evt-MiJIIngJ0skGGKX",
+      "title": "🔮 South Miami Tech Tuesdays",
+      "url": "https://luma.com/meokflzg",
+      "start": "2027-01-05T23:00:00.000Z",
+      "end": "2027-01-06T02:00:00.000Z",
+      "day": "2027-01-05",
+      "endDay": "2027-01-05",
+      "time": "6:00 PM EST",
+      "location": "South Miami, Florida",
+      "online": false,
+      "image": "https://images.lumacdn.com/api-uploads/lg/7e6e5795-d2a9-4079-b41d-a7cc560d4f7e.png",
+      "host": "Purple Horizons",
+      "lat": 25.7,
+      "lon": -80.3,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
       "id": "luma:evt-HVEhfNCMDAoqBpR",
       "title": "Grok Bot x Grok Build Hackathon Kochi",
       "url": "https://luma.com/spacexsi-kochi1",
@@ -55,6 +90,82 @@
       "host": "SpaceXSI for Kochi, India",
       "lat": 10,
       "lon": 76.4,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-3HK3Q8H6fvHuWMi",
+      "title": "Builders & Brews: Hack Edition Kuala Lumpur",
+      "url": "https://luma.com/builders-jxhs",
+      "start": "2027-01-16T02:00:00.000Z",
+      "end": "2027-01-16T07:00:00.000Z",
+      "day": "2027-01-16",
+      "endDay": "2027-01-16",
+      "time": "10:00 AM GMT+8",
+      "location": "Petaling Jaya, Malaysia",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/n7/33450bf6-b353-4438-9019-f01ee81ad584.jpg",
+      "host": "Builders & Brews",
+      "lat": 3.1,
+      "lon": 101.6,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-xftfcEYWUeMkcfi",
+      "title": "Zynd GTM Agents Hackathon - ₹10 Lakh Prize Pool",
+      "url": "https://luma.com/dz50bvgp",
+      "start": "2027-01-16T04:30:00.000Z",
+      "end": "2027-01-17T07:30:00.000Z",
+      "day": "2027-01-16",
+      "endDay": "2027-01-17",
+      "time": "10:00 AM GMT+5:30",
+      "location": "Delhi Division, India",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/ti/4b9f91ad-a165-4ee6-bc63-1f56eaabae0e.png",
+      "host": "Personal",
+      "lat": 28.7,
+      "lon": 77.1,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-irNiQj3O8QNXoZA",
+      "title": "Builders & Brews: Hack Edition Copenhagen",
+      "url": "https://luma.com/builders-w4ot",
+      "start": "2027-01-16T09:00:00.000Z",
+      "end": "2027-01-16T15:00:00.000Z",
+      "day": "2027-01-16",
+      "endDay": "2027-01-16",
+      "time": "10:00 AM GMT+1",
+      "location": "København, Denmark",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/wi/cf8dbc95-a9e9-441e-9e54-c51295bb7431.jpg",
+      "host": "Builders & Brews",
+      "lat": 55.7,
+      "lon": 12.6,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-YFgC8flG8fJAblV",
+      "title": "Builders & Brews: Hack Edition Helsinki",
+      "url": "https://luma.com/builders-q9vb",
+      "start": "2027-01-18T12:00:00.000Z",
+      "end": "2027-01-18T16:00:00.000Z",
+      "day": "2027-01-18",
+      "endDay": "2027-01-18",
+      "time": "2:00 PM GMT+2",
+      "location": "Helsinki, Finland",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/ee/467154cb-15c0-4a51-8e22-0e0cbf694905.png",
+      "host": "Builders & Brews",
+      "lat": 60.2,
+      "lon": 24.9,
       "sources": [
         "tavily"
       ]
@@ -112,6 +223,44 @@
       ]
     },
     {
+      "id": "luma:evt-HoikX3uzyPv99xj",
+      "title": "Builders & Brews: Hack Edition San Francisco",
+      "url": "https://luma.com/builders-fuc1",
+      "start": "2027-01-22T02:00:00.000Z",
+      "end": "2027-01-22T05:00:00.000Z",
+      "day": "2027-01-21",
+      "endDay": "2027-01-21",
+      "time": "6:00 PM PST",
+      "location": "San Francisco, CA",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/pp/39af3271-f9a0-4b0d-81f2-7fca57f73d24.png",
+      "host": "Builders & Brews",
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-1vaVIl3CSo3IeKE",
+      "title": "Builders & Brews: Hack Edition London",
+      "url": "https://luma.com/builders-nx5e",
+      "start": "2027-01-22T18:30:00.000Z",
+      "end": "2027-01-22T21:30:00.000Z",
+      "day": "2027-01-22",
+      "endDay": "2027-01-22",
+      "time": "6:30 PM GMT",
+      "location": "London, United Kingdom",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/t6/163955c2-a67b-4b78-ab49-15a593ffa8da.png",
+      "host": "Builders & Brews",
+      "lat": 51.5,
+      "lon": -0.1,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
       "id": "luma:evt-CsdVnuCiSDSYdXS",
       "title": "/goal-cup: The Championship of Prompting",
       "url": "https://luma.com/pykrqpf1",
@@ -128,6 +277,60 @@
       ]
     },
     {
+      "id": "luma:evt-G24oUQeZhkwu5k6",
+      "title": "Builders & Brews: Hack Edition Taipei",
+      "url": "https://luma.com/builders-ffh0",
+      "start": "2027-01-23T05:00:00.000Z",
+      "end": "2027-01-23T10:00:00.000Z",
+      "day": "2027-01-23",
+      "endDay": "2027-01-23",
+      "time": "1:00 PM GMT+8",
+      "location": "Huasheng Village, Taiwan",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/cn/9df1afc4-aebe-450d-9401-ddada2802486.png",
+      "host": "Builders & Brews",
+      "lat": 25,
+      "lon": 121.6,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-BFz8tEUCxuoQLbm",
+      "title": "Builders & Brews: Hack Edition Delhi",
+      "url": "https://luma.com/builders-csht",
+      "start": "2027-01-23T05:30:00.000Z",
+      "end": "2027-01-23T10:30:00.000Z",
+      "day": "2027-01-23",
+      "endDay": "2027-01-23",
+      "time": "11:00 AM GMT+5:30",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/oq/804170e1-aecf-43da-a92b-484e96431f78.png",
+      "host": "Builders & Brews",
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-xDuEQlKiivBZb3o",
+      "title": "Builders & Brews: Hack Edition Kolkata",
+      "url": "https://luma.com/builders-c8by",
+      "start": "2027-01-23T09:30:00.000Z",
+      "end": "2027-01-23T12:30:00.000Z",
+      "day": "2027-01-23",
+      "endDay": "2027-01-23",
+      "time": "3:00 PM GMT+5:30",
+      "location": "New Town, India",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/le/9301ddab-caaf-44e7-b611-ccf865f9ee3d.png",
+      "host": "Builders & Brews",
+      "lat": 22.6,
+      "lon": 88.5,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
       "id": "luma:calev-hTz4BYd7TURSgKi",
       "title": "SunnyHacks",
       "url": "https://sunnyhacks-jan-2027.devpost.com/",
@@ -137,6 +340,25 @@
       "endDay": "2027-01-31",
       "time": "10:00 AM EST",
       "online": false,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-G7OeOxNouZ2RGJG",
+      "title": "Builders & Brews: Hack Edition Toulouse",
+      "url": "https://luma.com/builders-7rno",
+      "start": "2027-01-26T17:00:00.000Z",
+      "end": "2027-01-26T20:30:00.000Z",
+      "day": "2027-01-26",
+      "endDay": "2027-01-26",
+      "time": "6:00 PM GMT+1",
+      "location": "Toulouse, France",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/k2/59223d23-eb53-4554-8caf-7f5a0bfe7a7e.png",
+      "host": "Builders & Brews",
+      "lat": 43.6,
+      "lon": 1.4,
       "sources": [
         "tavily"
       ]
