@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:26:40.496Z",
+  "updatedAt": "2026-12-29T09:24:23.836Z",
   "sources": [
     {
       "id": "buildweek",
@@ -286,6 +286,29 @@
       ]
     },
     {
+      "id": "buildweek:0978e7a85237ffad",
+      "title": "Imagine Space #3: Free Office Day at ImagineArt SF",
+      "url": "https://luma.com/dotprb0z",
+      "start": "2027-01-06T18:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "10:00 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "ImagineArt",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Creators"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:ea364f45dc442ce3",
       "title": "CNS repurposing in the age of AI",
       "url": "https://luma.com/7zlsrmvu",
@@ -346,7 +369,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming"
+        "Gaming",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -884,6 +908,29 @@
       ]
     },
     {
+      "id": "buildweek:333b1289b40a2d39",
+      "title": "Multiplayer AI for Healthcare | JPM 2027",
+      "url": "https://luma.com/promptql-multiplayer-healthcare",
+      "start": "2027-01-13T01:30:00.000Z",
+      "end": "2027-01-13T07:59:00.000Z",
+      "day": "2027-01-12",
+      "endDay": "2027-01-12",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Laura Cruickshanks",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:75ba36df2d3bd052",
       "title": "Sergey Levine: Long Horizon Sessions",
       "url": "https://luma.com/artifi-lwfv",
@@ -1012,7 +1059,8 @@
       "host": "Xmartlabs, Sahar Mor (Bond AI)",
       "type": "Talk",
       "topics": [
-        "Healthcare / Healthtech"
+        "Healthcare / Healthtech",
+        "Fintech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1035,6 +1083,7 @@
       "type": "Talk",
       "topics": [
         "GTM",
+        "SaaS",
         "Fundraising / Investing"
       ],
       "lat": 37.8,
@@ -1058,7 +1107,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Engineering"
+        "Engineering",
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1266,7 +1316,8 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Infrastructure"
+        "Infrastructure",
+        "B2B"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1435,6 +1486,30 @@
       ]
     },
     {
+      "id": "buildweek:c132a2c49389ae11",
+      "title": "Demo Night @ WorkOS (January)",
+      "url": "https://luma.com/2cvltrtd",
+      "start": "2027-01-26T01:30:00.000Z",
+      "end": "2027-01-26T07:59:00.000Z",
+      "day": "2027-01-25",
+      "endDay": "2027-01-25",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "WorkOS, Michael Grinich",
+      "type": "Demo day",
+      "topics": [
+        "SaaS",
+        "B2B",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:4c1f82f289244165",
       "title": "Agent Failures to Deployed Fixes: How to Automate the Loop with Harness & Lumoz AI",
       "url": "https://luma.com/ubjxejr1",
@@ -1451,6 +1526,30 @@
         "AI",
         "Engineering",
         "Infrastructure"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:ad93d54dd0acf043",
+      "title": "AI in Private Capital",
+      "url": "https://luma.com/j1zsu373",
+      "start": "2027-01-29T01:30:00.000Z",
+      "end": "2027-01-29T07:59:00.000Z",
+      "day": "2027-01-28",
+      "endDay": "2027-01-28",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "House of 434",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Fundraising / Investing",
+        "Fintech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1583,7 +1682,8 @@
       "host": "Bond AI SF",
       "type": "Talk",
       "topics": [
-        "AI"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,

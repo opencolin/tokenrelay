@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T09:26:39.843Z",
+  "updatedAt": "2026-12-29T09:24:23.344Z",
   "sources": [
     {
       "id": "nebius",
@@ -40,23 +40,6 @@
       ]
     },
     {
-      "id": "nebius:webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
-      "title": "NVFP4 weights, 16-bit activations: low-precision RL for LLMs",
-      "url": "https://nebius.com/events/webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
-      "start": "2027-01-05T22:00:00.000Z",
-      "end": "2027-01-06T21:59:59.000Z",
-      "day": "2027-01-06",
-      "endDay": "2027-01-06",
-      "location": "Online",
-      "online": true,
-      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
-      "type": "Webinar",
-      "description": "Ziang walks through the W4A16 recipe, including details not covered in earlier talks, and briefly covers GPU delta weight sync.",
-      "sources": [
-        "nebius"
-      ]
-    },
-    {
       "id": "luma:evt-MiJIIngJ0skGGKX",
       "title": "🔮 South Miami Tech Tuesdays",
       "url": "https://luma.com/meokflzg",
@@ -73,6 +56,23 @@
       "lon": -80.3,
       "sources": [
         "tavily"
+      ]
+    },
+    {
+      "id": "nebius:webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
+      "title": "NVFP4 weights, 16-bit activations: low-precision RL for LLMs",
+      "url": "https://nebius.com/events/webinar-nebius-science-paper-club-nvfp4-w4a16-reinforcement-learning",
+      "start": "2027-01-05T23:00:00.000Z",
+      "end": "2027-01-06T22:59:59.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "location": "Online",
+      "online": true,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "description": "Ziang walks through the W4A16 recipe, including details not covered in earlier talks, and briefly covers GPU delta weight sync.",
+      "sources": [
+        "nebius"
       ]
     },
     {
@@ -103,12 +103,12 @@
       "day": "2027-01-16",
       "endDay": "2027-01-16",
       "time": "10:00 AM GMT+8",
-      "location": "Petaling Jaya, Malaysia",
+      "location": "Kuala Lumpur, Malaysia",
       "online": false,
-      "image": "https://images.lumacdn.com/uploads/n7/33450bf6-b353-4438-9019-f01ee81ad584.jpg",
+      "image": "https://images.lumacdn.com/uploads/b7/a9b5590c-bd4b-48a6-b37d-e841569c7c92.jpg",
       "host": "Builders & Brews",
       "lat": 3.1,
-      "lon": 101.6,
+      "lon": 101.7,
       "sources": [
         "tavily"
       ]
@@ -188,6 +188,23 @@
       ]
     },
     {
+      "id": "nebius:webinar-hybrid-ai-infrastructure",
+      "title": "Hybrid AI infrastructure: where should AI workloads run?",
+      "url": "https://nebius.com/events/webinar-hybrid-ai-infrastructure",
+      "start": "2027-01-20T23:00:00.000Z",
+      "end": "2027-01-21T22:59:59.000Z",
+      "day": "2027-01-21",
+      "endDay": "2027-01-21",
+      "location": "Online",
+      "online": true,
+      "image": "https://assets.nebius.com/assets/1612cb37-f2ca-4c9f-9d06-cedb10af1988/webinar%20%281%29.jpg?cache-buster=2025-09-11T12:29:15.796Z",
+      "type": "Webinar",
+      "description": "A Forrester analyst and three infrastructure leaders discuss hybrid AI infrastructure: how to decide which research and AI workloads belong on-premises, in public cloud or with a specialized provider.",
+      "sources": [
+        "nebius"
+      ]
+    },
+    {
       "id": "luma:evt-8Tbmx4pkJPnw1K0",
       "title": "Cancer Pulse Hackathon",
       "url": "https://luma.com/tpucw5lg",
@@ -220,25 +237,6 @@
       "host": "Nebius for Startups",
       "sources": [
         "nebius-startups"
-      ]
-    },
-    {
-      "id": "luma:evt-HoikX3uzyPv99xj",
-      "title": "Builders & Brews: Hack Edition San Francisco",
-      "url": "https://luma.com/builders-fuc1",
-      "start": "2027-01-22T02:00:00.000Z",
-      "end": "2027-01-22T05:00:00.000Z",
-      "day": "2027-01-21",
-      "endDay": "2027-01-21",
-      "time": "6:00 PM PST",
-      "location": "San Francisco, CA",
-      "online": false,
-      "image": "https://images.lumacdn.com/uploads/pp/39af3271-f9a0-4b0d-81f2-7fca57f73d24.png",
-      "host": "Builders & Brews",
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "tavily"
       ]
     },
     {
@@ -359,6 +357,25 @@
       "host": "Builders & Brews",
       "lat": 43.6,
       "lon": 1.4,
+      "sources": [
+        "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-HoikX3uzyPv99xj",
+      "title": "Builders & Brews: Hack Edition San Francisco",
+      "url": "https://luma.com/builders-fuc1",
+      "start": "2027-01-29T02:00:00.000Z",
+      "end": "2027-01-29T05:00:00.000Z",
+      "day": "2027-01-28",
+      "endDay": "2027-01-28",
+      "time": "6:00 PM PST",
+      "location": "San Francisco, CA",
+      "online": false,
+      "image": "https://images.lumacdn.com/uploads/uh/d89c46c3-af63-49a4-87e2-7775fe7e5afb.png",
+      "host": "Builders & Brews",
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "tavily"
       ]
