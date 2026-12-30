@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:24:23.836Z",
+  "updatedAt": "2026-12-30T09:24:42.343Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,29 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:6e9ca3f0d6b11bb6",
-      "title": "Hardware Hack Night & Fixit Clinic",
-      "url": "https://luma.com/08tivqwt",
-      "start": "2026-12-30T03:30:00.000Z",
-      "end": "2026-12-30T07:59:00.000Z",
-      "day": "2026-12-29",
-      "endDay": "2026-12-29",
-      "time": "7:30 PM PT",
-      "location": "Oakland",
-      "online": false,
-      "host": "HackList SF",
-      "type": "Hackathon",
-      "topics": [
-        "Hardware",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.3,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:24dc3b6b92046e33",
       "title": "Beyond Chatbots: Building AI Agents with Long-Term Memory",
@@ -73,8 +50,7 @@
       "host": "Hacker Dojo, Wei Chu",
       "type": "Social",
       "topics": [
-        "AI",
-        "Engineering"
+        "AI"
       ],
       "lat": 37.4,
       "lon": -122,
@@ -287,7 +263,7 @@
     },
     {
       "id": "buildweek:0978e7a85237ffad",
-      "title": "Imagine Space #3: Free Office Day at ImagineArt SF",
+      "title": "[SOLD OUT] Imagine Space #3: Free Office Day at ImagineArt SF",
       "url": "https://luma.com/dotprb0z",
       "start": "2027-01-06T18:00:00.000Z",
       "end": "2027-01-07T07:59:00.000Z",
@@ -301,6 +277,50 @@
       "topics": [
         "AI",
         "Creators"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:24ab475af0e30ad2",
+      "title": "Co-work at Homebrew Club – Open House New Year Edition!",
+      "url": "https://luma.com/71rj2ya1",
+      "start": "2027-01-06T20:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "12:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Erick Davidson",
+      "type": "Talk",
+      "topics": [
+        "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:d8f66b5373c7b19e",
+      "title": "Personal AI Agents Builders Meetup # 10",
+      "url": "https://luma.com/jgwbs29d",
+      "start": "2027-01-07T00:00:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "4:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Kaushik Immadisetty",
+      "type": "Talk",
+      "topics": [
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -369,8 +389,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming",
-        "Engineering"
+        "Gaming"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -508,6 +527,29 @@
       "topics": [
         "Women-focused",
         "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:cb56cc627d5303fb",
+      "title": "Agent-Led Growth Dinner No. 02: Getting Picked in 2027",
+      "url": "https://luma.com/nrhyrtlj",
+      "start": "2027-01-08T02:00:00.000Z",
+      "end": "2027-01-08T07:59:00.000Z",
+      "day": "2027-01-07",
+      "endDay": "2027-01-07",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "The Prompting Company",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "GTM"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -724,6 +766,29 @@
       ]
     },
     {
+      "id": "buildweek:38531a5e6ab0a3b9",
+      "title": "The Scientific AI Forum: From Biological Models to Research Practice",
+      "url": "https://luma.com/nebius-ht15",
+      "start": "2027-01-11T01:00:00.000Z",
+      "end": "2027-01-11T07:59:00.000Z",
+      "day": "2027-01-10",
+      "endDay": "2027-01-10",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Nebius Events",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:a8fc3f0cef20981a",
       "title": "Springboard Longevity Demo Day",
       "url": "https://luma.com/vqh4jj6p",
@@ -875,8 +940,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Healthcare / Healthtech",
-        "Deep Tech"
+        "Healthcare / Healthtech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -946,6 +1010,30 @@
       "topics": [
         "AI",
         "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:369af301fcf27625",
+      "title": "AI x Health Pitch Night",
+      "url": "https://luma.com/prwzdibc",
+      "start": "2027-01-14T01:30:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Treehub",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech",
+        "Fundraising / Investing"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1033,7 +1121,7 @@
       "time": "9:00 AM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "Camila Lamoratta, Shannon Bradshaw, Alyssa Demirjian",
+      "host": "HackList SF",
       "type": "Hackathon",
       "topics": [
         "Hardware",
@@ -1083,7 +1171,30 @@
       "type": "Talk",
       "topics": [
         "GTM",
-        "SaaS",
+        "Fundraising / Investing",
+        "SaaS"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:4b965194d7017e64",
+      "title": "⚕ HealthTech Week Pitch Competition – Finalist Run-off, Awards, & Reception ⚕ (@JPM) with MedStartr & Synexis",
+      "url": "https://luma.com/pitchfinals27",
+      "start": "2027-01-15T01:00:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "The Healthcare Community",
+      "type": "Demo day",
+      "topics": [
+        "Healthcare / Healthtech",
         "Fundraising / Investing"
       ],
       "lat": 37.8,
@@ -1107,8 +1218,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Engineering",
-        "Infrastructure"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1405,7 +1515,7 @@
       "time": "6:00 PM PT",
       "location": "San Francisco",
       "online": false,
-      "host": "TatianaSF com",
+      "host": "Builders 4 San Francisco",
       "type": "Demo day",
       "topics": [
         "Fundraising / Investing"
@@ -1510,6 +1620,28 @@
       ]
     },
     {
+      "id": "buildweek:7bca24898c319607",
+      "title": "🚀 Deep Tech Breakthrough Summit | Space + Bio",
+      "url": "https://luma.com/fbldeeptech",
+      "start": "2027-01-27T01:00:00.000Z",
+      "end": "2027-01-27T07:59:00.000Z",
+      "day": "2027-01-26",
+      "endDay": "2027-01-26",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Breakthrough Lab",
+      "type": "Demo day",
+      "topics": [
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:4c1f82f289244165",
       "title": "Agent Failures to Deployed Fixes: How to Automate the Loop with Harness & Lumoz AI",
       "url": "https://luma.com/ubjxejr1",
@@ -1524,8 +1656,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Engineering",
-        "Infrastructure"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1572,6 +1703,29 @@
       "type": "Social",
       "topics": [
         "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:634e229d2021e9d2",
+      "title": "Builders & Brews: Hack Edition San Francisco",
+      "url": "https://luma.com/builders-fuc1",
+      "start": "2027-01-29T02:00:00.000Z",
+      "end": "2027-01-29T07:59:00.000Z",
+      "day": "2027-01-28",
+      "endDay": "2027-01-28",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Tavily Events, Courtney Ko, AI Valley",
+      "type": "Hackathon",
+      "topics": [
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1682,8 +1836,7 @@
       "host": "Bond AI SF",
       "type": "Talk",
       "topics": [
-        "AI",
-        "Engineering"
+        "AI"
       ],
       "lat": 37.8,
       "lon": -122.4,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:24:23.344Z",
+  "updatedAt": "2026-12-30T09:24:41.809Z",
   "sources": [
     {
       "id": "nebius",
@@ -92,6 +92,25 @@
       "lon": 76.4,
       "sources": [
         "tavily"
+      ]
+    },
+    {
+      "id": "luma:evt-Rm31xHu7lLTaZFN",
+      "title": "Nebius LIFT: AI Dinner",
+      "url": "https://luma.com/zynig8z3",
+      "start": "2027-01-12T02:00:00.000Z",
+      "end": "2027-01-12T04:30:00.000Z",
+      "day": "2027-01-11",
+      "endDay": "2027-01-11",
+      "time": "6:00 PM PST",
+      "location": "San Francisco, CA",
+      "online": false,
+      "image": "https://images.lumacdn.com/gallery-images/uk/866279ef-86c3-45a5-bdaf-816eb6d3754f.png",
+      "host": "Nebius for Startups",
+      "lat": 37.8,
+      "lon": -122.5,
+      "sources": [
+        "nebius-startups"
       ]
     },
     {
@@ -394,6 +413,38 @@
       "type": "Webinar",
       "sources": [
         "nebius"
+      ]
+    },
+    {
+      "id": "luma:evt-UhXCE3eu7BGc7MJ",
+      "title": "Nebius LIFT: Seoul AI Researcher Dinner w/ Sazze Partners",
+      "url": "https://luma.com/5qxwzqmw",
+      "start": "2027-02-23T09:00:00.000Z",
+      "end": "2027-02-23T11:30:00.000Z",
+      "day": "2027-02-23",
+      "endDay": "2027-02-23",
+      "time": "6:00 PM GMT+9",
+      "online": false,
+      "image": "https://images.lumacdn.com/gallery-images/uk/866279ef-86c3-45a5-bdaf-816eb6d3754f.png",
+      "host": "Nebius for Startups",
+      "sources": [
+        "nebius-startups"
+      ]
+    },
+    {
+      "id": "luma:evt-KPUJBnL7Pu9tnsA",
+      "title": "Nebius LIFT: Tokyo AI Dinner",
+      "url": "https://luma.com/p6kjvldk",
+      "start": "2027-02-25T09:00:00.000Z",
+      "end": "2027-02-25T11:30:00.000Z",
+      "day": "2027-02-25",
+      "endDay": "2027-02-25",
+      "time": "6:00 PM GMT+9",
+      "online": false,
+      "image": "https://images.lumacdn.com/gallery-images/uk/866279ef-86c3-45a5-bdaf-816eb6d3754f.png",
+      "host": "Nebius for Startups",
+      "sources": [
+        "nebius-startups"
       ]
     },
     {
