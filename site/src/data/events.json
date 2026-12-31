@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:24:41.809Z",
+  "updatedAt": "2026-12-31T09:23:52.378Z",
   "sources": [
     {
       "id": "nebius",
@@ -23,22 +23,6 @@
     }
   ],
   "events": [
-    {
-      "id": "luma:evt-jYdDddmY6Nknkfb",
-      "title": "Hack The New Year 2027",
-      "url": "https://luma.com/w63qnqzi",
-      "start": "2026-12-30T04:30:00.000Z",
-      "end": "2027-01-01T12:00:00.000Z",
-      "day": "2026-12-30",
-      "endDay": "2027-01-01",
-      "time": "10:00 AM GMT+5:30",
-      "online": false,
-      "image": "https://images.lumacdn.com/gallery-images/image-gen/invites/campsite-2026-11-09-invite-11.png",
-      "host": "Personal",
-      "sources": [
-        "tavily"
-      ]
-    },
     {
       "id": "luma:evt-MiJIIngJ0skGGKX",
       "title": "🔮 South Miami Tech Tuesdays",

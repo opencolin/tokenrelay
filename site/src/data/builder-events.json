@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T09:24:42.343Z",
+  "updatedAt": "2026-12-31T09:23:53.519Z",
   "sources": [
     {
       "id": "buildweek",
@@ -14,29 +14,6 @@
   ],
   "events": [
     {
-      "id": "buildweek:24dc3b6b92046e33",
-      "title": "Beyond Chatbots: Building AI Agents with Long-Term Memory",
-      "url": "https://www.eventbrite.com/e/tickets-2006013803286",
-      "start": "2026-12-30T23:30:00.000Z",
-      "end": "2026-12-31T07:59:00.000Z",
-      "day": "2026-12-30",
-      "endDay": "2026-12-30",
-      "time": "3:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "aicollective.com",
-      "type": "Talk",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
       "id": "buildweek:4e8cca899129ca72",
       "title": "Bay Area Voice AI Happy Hour: Paper Reading and Tech Share",
       "url": "https://luma.com/9l4oz604",
@@ -50,7 +27,8 @@
       "host": "Hacker Dojo, Wei Chu",
       "type": "Social",
       "topics": [
-        "AI"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.4,
       "lon": -122,
@@ -197,6 +175,53 @@
       ]
     },
     {
+      "id": "buildweek:14117ba894aa61e5",
+      "title": "Your 2027,The Movie: AI Film Challenge",
+      "url": "https://luma.com/osi8pp0w",
+      "start": "2027-01-05T23:30:00.000Z",
+      "end": "2027-01-06T07:59:00.000Z",
+      "day": "2027-01-05",
+      "endDay": "2027-01-05",
+      "time": "3:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Redd, Pollo AI",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Media / Entertainment",
+        "Creators"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:e81ef5f95579df6c",
+      "title": "The Ageless Brain: Livewired for Longevity Ft. Dr. David Eagleman",
+      "url": "https://luma.com/theagelessbrain",
+      "start": "2027-01-06T01:00:00.000Z",
+      "end": "2027-01-06T07:59:00.000Z",
+      "day": "2027-01-05",
+      "endDay": "2027-01-05",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:72674b592da2f34e",
       "title": "MIL Launch Mixer",
       "url": "https://luma.com/p7wn7bw4",
@@ -210,7 +235,8 @@
       "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
-        "AI"
+        "AI",
+        "Fundraising / Investing"
       ],
       "sources": [
         "buildweek"
@@ -389,7 +415,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming"
+        "Gaming",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -940,7 +967,8 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Healthcare / Healthtech"
+        "Healthcare / Healthtech",
+        "Deep Tech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1010,6 +1038,29 @@
       "topics": [
         "AI",
         "Deep Tech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:b83ac006dea860ec",
+      "title": "Longitude Labs AI × Drug Discovery Happy Hour",
+      "url": "https://luma.com/4acfxl8l",
+      "start": "2027-01-13T01:30:00.000Z",
+      "end": "2027-01-13T07:59:00.000Z",
+      "day": "2027-01-12",
+      "endDay": "2027-01-12",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Colton Moraine, John Ling, Remington Gack",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Healthcare / Healthtech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1218,7 +1269,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Engineering"
+        "Engineering",
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1656,10 +1708,34 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Engineering"
+        "Engineering",
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:0a92e71da725682d",
+      "title": "SF Pitch Night 🚀 (w. The AI Collective & Atlassian)",
+      "url": "https://luma.com/sfpitchnightjan27",
+      "start": "2027-01-29T01:30:00.000Z",
+      "end": "2027-01-29T07:59:00.000Z",
+      "day": "2027-01-28",
+      "endDay": "2027-01-28",
+      "time": "5:30 PM PT",
+      "location": "Mountain View",
+      "online": false,
+      "host": "The AI Collective, Michael Agustin, Vik Ghai",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
+      "lat": 37.4,
+      "lon": -122.1,
       "sources": [
         "buildweek"
       ]
@@ -1836,7 +1912,8 @@
       "host": "Bond AI SF",
       "type": "Talk",
       "topics": [
-        "AI"
+        "AI",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
