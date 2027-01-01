@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:23:53.519Z",
+  "updatedAt": "2027-01-01T09:24:21.376Z",
   "sources": [
     {
       "id": "buildweek",
@@ -13,29 +13,6 @@
     }
   ],
   "events": [
-    {
-      "id": "buildweek:4e8cca899129ca72",
-      "title": "Bay Area Voice AI Happy Hour: Paper Reading and Tech Share",
-      "url": "https://luma.com/9l4oz604",
-      "start": "2027-01-01T02:30:00.000Z",
-      "end": "2027-01-01T07:59:00.000Z",
-      "day": "2026-12-31",
-      "endDay": "2026-12-31",
-      "time": "6:30 PM PT",
-      "location": "Santa Clara",
-      "online": false,
-      "host": "Hacker Dojo, Wei Chu",
-      "type": "Social",
-      "topics": [
-        "AI",
-        "Engineering"
-      ],
-      "lat": 37.4,
-      "lon": -122,
-      "sources": [
-        "buildweek"
-      ]
-    },
     {
       "id": "buildweek:a7197b355a6fbac4",
       "title": "chat-snack-demo! Come try our new AI phone!!",
@@ -124,6 +101,29 @@
       ],
       "lat": 37.8,
       "lon": -122.3,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:8dc3064a274c627f",
+      "title": "Accelr8 | Dinner + Demo Night",
+      "url": "https://luma.com/accelr8-jan3",
+      "start": "2027-01-04T03:00:00.000Z",
+      "end": "2027-01-04T07:59:00.000Z",
+      "day": "2027-01-03",
+      "endDay": "2027-01-03",
+      "time": "7:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Daniel Morgan, Pat Santiago, Victoria",
+      "type": "Demo day",
+      "topics": [
+        "Fundraising / Investing",
+        "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -235,31 +235,8 @@
       "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
-        "AI",
-        "Fundraising / Investing"
+        "AI"
       ],
-      "sources": [
-        "buildweek"
-      ]
-    },
-    {
-      "id": "buildweek:867b377476838567",
-      "title": "Project-a-thon: Short Timelines",
-      "url": "https://luma.com/aisafety-iq97",
-      "start": "2027-01-06T02:30:00.000Z",
-      "end": "2027-01-06T07:59:00.000Z",
-      "day": "2027-01-05",
-      "endDay": "2027-01-05",
-      "time": "6:30 PM PT",
-      "location": "San Francisco",
-      "online": false,
-      "host": "HackList SF",
-      "type": "Talk",
-      "topics": [
-        "Engineering"
-      ],
-      "lat": 37.8,
-      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -283,6 +260,28 @@
       ],
       "lat": 37.8,
       "lon": -122.3,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:12ea697a1423a4b0",
+      "title": "Milo’s AI Coffee Club",
+      "url": "https://www.meetup.com/milos-ai-meetups/events/317871774",
+      "start": "2027-01-06T16:30:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "8:30 AM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Social",
+      "topics": [
+        "AI"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
@@ -415,8 +414,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming",
-        "Engineering"
+        "Gaming"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -440,6 +438,28 @@
       "topics": [
         "AI",
         "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:458e8d200b74bfbf",
+      "title": "Meetup: Short Timelines",
+      "url": "https://luma.com/aisafety-iq97",
+      "start": "2027-01-07T02:30:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "6:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "HackList SF",
+      "type": "Talk",
+      "topics": [
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -967,8 +987,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Healthcare / Healthtech",
-        "Deep Tech"
+        "Healthcare / Healthtech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1269,8 +1288,7 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Engineering",
-        "Infrastructure"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1478,8 +1496,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Infrastructure",
-        "B2B"
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1501,8 +1518,8 @@
       "host": "Roohbani Kaur, Astitva Sharma, Haris Bjelevac",
       "type": "Talk",
       "topics": [
-        "B2B",
-        "SaaS"
+        "SaaS",
+        "B2B"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1708,8 +1725,7 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Engineering",
-        "Infrastructure"
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1726,7 +1742,7 @@
       "day": "2027-01-28",
       "endDay": "2027-01-28",
       "time": "5:30 PM PT",
-      "location": "Mountain View",
+      "location": "San Francisco",
       "online": false,
       "host": "The AI Collective, Michael Agustin, Vik Ghai",
       "type": "Demo day",
@@ -1734,8 +1750,8 @@
         "AI",
         "Fundraising / Investing"
       ],
-      "lat": 37.4,
-      "lon": -122.1,
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]

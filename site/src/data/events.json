@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:23:52.378Z",
+  "updatedAt": "2027-01-01T09:24:20.294Z",
   "sources": [
     {
       "id": "nebius",
@@ -139,11 +139,11 @@
       "id": "luma:evt-irNiQj3O8QNXoZA",
       "title": "Builders & Brews: Hack Edition Copenhagen",
       "url": "https://luma.com/builders-w4ot",
-      "start": "2027-01-16T09:00:00.000Z",
+      "start": "2027-01-16T12:00:00.000Z",
       "end": "2027-01-16T15:00:00.000Z",
       "day": "2027-01-16",
       "endDay": "2027-01-16",
-      "time": "10:00 AM GMT+1",
+      "time": "1:00 PM GMT+1",
       "location": "København, Denmark",
       "online": false,
       "image": "https://images.lumacdn.com/uploads/wi/cf8dbc95-a9e9-441e-9e54-c51295bb7431.jpg",
