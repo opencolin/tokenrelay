@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:24:21.376Z",
+  "updatedAt": "2027-01-02T09:22:43.540Z",
   "sources": [
     {
       "id": "buildweek",
@@ -235,7 +235,8 @@
       "host": "Amer Yahya, Equitech AI, Sahar Mor (Bond AI)",
       "type": "Social",
       "topics": [
-        "AI"
+        "AI",
+        "Other"
       ],
       "sources": [
         "buildweek"
@@ -377,6 +378,29 @@
       ]
     },
     {
+      "id": "buildweek:e49430dd12114e21",
+      "title": "AI and Data for Science",
+      "url": "https://marlowe-research.stanford.edu/events/ai4science",
+      "start": "2027-01-07T00:30:00.000Z",
+      "end": "2027-01-07T07:59:00.000Z",
+      "day": "2027-01-06",
+      "endDay": "2027-01-06",
+      "time": "4:30 PM PT",
+      "location": "Palo Alto",
+      "online": false,
+      "host": "aicollective.com",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Deep Tech"
+      ],
+      "lat": 37.4,
+      "lon": -122.2,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:655ece0ae4dfa1f9",
       "title": "Bay Area Frontier Research Club #36 | The Intelligence Explosion: Autonomous AI Research & RSI (dinner + research discussion @ SignalFire)",
       "url": "https://luma.com/the-jqj5",
@@ -414,7 +438,8 @@
       "type": "Demo day",
       "topics": [
         "AI",
-        "Gaming"
+        "Gaming",
+        "Engineering"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -987,7 +1012,8 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Healthcare / Healthtech"
+        "Healthcare / Healthtech",
+        "Deep Tech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1088,6 +1114,51 @@
       ]
     },
     {
+      "id": "buildweek:638d0c2775d8f10d",
+      "title": "Healthcare Data Economy Happy Hour",
+      "url": "https://luma.com/ufbvjl5o",
+      "start": "2027-01-13T03:00:00.000Z",
+      "end": "2027-01-13T07:59:00.000Z",
+      "day": "2027-01-12",
+      "endDay": "2027-01-12",
+      "time": "7:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Healthcare AI Guy Media, Jeff Tang",
+      "type": "Social",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Other"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:00a41bfe64b4af2f",
+      "title": "CDD Vault Happy Hour during JPM Week: Co-sponsored by Lilly TuneLab",
+      "url": "https://luma.com/cddvault-ruxv",
+      "start": "2027-01-14T01:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "CDD Vault - Upcoming Events",
+      "type": "Social",
+      "topics": [
+        "Healthcare / Healthtech"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
       "id": "buildweek:369af301fcf27625",
       "title": "AI x Health Pitch Night",
       "url": "https://luma.com/prwzdibc",
@@ -1130,6 +1201,47 @@
       ],
       "lat": 37.7,
       "lon": -122.5,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:1f21886ec9f83699",
+      "title": "AI Tech & Startup Night — San Francisco",
+      "url": "https://eventbrite.com/e/ai-tech-startup-night-san-francisco-tickets-2007732577185",
+      "start": "2027-01-14T02:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Nomad Global Hub",
+      "type": "Demo day",
+      "topics": [
+        "AI",
+        "Other"
+      ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:7ce58d1a49019e2b",
+      "title": "Investor Connect: Pitch & Networking — San Francisco",
+      "url": "https://eventbrite.com/e/investor-connect-pitch-networking-san-francisco-tickets-2007732582200",
+      "start": "2027-01-14T02:00:00.000Z",
+      "end": "2027-01-14T07:59:00.000Z",
+      "day": "2027-01-13",
+      "endDay": "2027-01-13",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Nomad Global Hub",
+      "type": "Demo day",
+      "topics": [
+        "Fundraising / Investing"
+      ],
       "sources": [
         "buildweek"
       ]
@@ -1241,8 +1353,30 @@
       "type": "Talk",
       "topics": [
         "GTM",
-        "Fundraising / Investing",
-        "SaaS"
+        "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:e9c0d3b7af20054b",
+      "title": "Health Omics Innovation Lab & Mixer @ JPM",
+      "url": "https://luma.com/HealthOmicsInnovation",
+      "start": "2027-01-15T00:30:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "4:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "MelanInScience, Aliza, Asako Hayase",
+      "type": "Social",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Deep Tech"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1287,8 +1421,8 @@
       "host": "Temporal Team, WorkOS, Sahar Mor (Bond AI)",
       "type": "Demo day",
       "topics": [
-        "AI",
-        "Engineering"
+        "Engineering",
+        "Infrastructure"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1335,6 +1469,50 @@
       "type": "Demo day",
       "topics": [
         "AI",
+        "Engineering"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:de0bbd48fc4aed63",
+      "title": "AI Happy Hour: Meet SF's Founders, Investors & Operators",
+      "url": "https://eventbrite.com/e/ai-happy-hour-meet-sfs-founders-investors-operators-fixfounders-bay-tickets-2005536734360",
+      "start": "2027-01-15T01:30:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "5:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Founder Institute San Francisco, Founders Bay",
+      "type": "Social",
+      "topics": [
+        "AI",
+        "Fundraising / Investing"
+      ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:cd9c373df5b3d329",
+      "title": "Stripe Developer Meetup (Downtown) San Francisco January 2027",
+      "url": "https://luma.com/stripe-sf",
+      "start": "2027-01-15T02:00:00.000Z",
+      "end": "2027-01-15T07:59:00.000Z",
+      "day": "2027-01-14",
+      "endDay": "2027-01-14",
+      "time": "6:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "StripeDevelopers, World",
+      "type": "Talk",
+      "topics": [
+        "Fintech",
         "Engineering"
       ],
       "lat": 37.8,
@@ -1496,7 +1674,8 @@
       "type": "Talk",
       "topics": [
         "AI",
-        "Infrastructure"
+        "Infrastructure",
+        "B2B"
       ],
       "lat": 37.8,
       "lon": -122.4,
@@ -1522,6 +1701,49 @@
         "B2B"
       ],
       "lat": 37.8,
+      "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:06bf7541ed85819a",
+      "title": "SF Startups, Investors, Professionals: Pitch & Networking Event",
+      "url": "https://eventbrite.com/e/sf-startups-investors-professionals-pitch-networking-event-tickets-2005638943069",
+      "start": "2027-01-20T03:00:00.000Z",
+      "end": "2027-01-20T07:59:00.000Z",
+      "day": "2027-01-19",
+      "endDay": "2027-01-19",
+      "time": "7:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "eventbrite.com",
+      "type": "Demo day",
+      "topics": [
+        "Fundraising / Investing"
+      ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:3c31e5d33280ad1e",
+      "title": "Qwensday SF",
+      "url": "https://luma.com/sprkf0b5",
+      "start": "2027-01-20T21:30:00.000Z",
+      "end": "2027-01-21T07:59:00.000Z",
+      "day": "2027-01-20",
+      "endDay": "2027-01-20",
+      "time": "1:30 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Steve Wang, Qwen",
+      "type": "Talk",
+      "topics": [
+        "AI",
+        "Engineering"
+      ],
+      "lat": 37.7,
       "lon": -122.4,
       "sources": [
         "buildweek"
@@ -1660,6 +1882,26 @@
       ],
       "lat": 37.8,
       "lon": -122.4,
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:27f52d08186e6052",
+      "title": "SF HealthTech, MedTech Networking & Pitch Event",
+      "url": "https://eventbrite.com/e/sf-healthtech-medtech-networking-pitch-event-tickets-2005772705155",
+      "start": "2027-01-25T08:00:00.000Z",
+      "end": "2027-01-26T07:59:00.000Z",
+      "day": "2027-01-25",
+      "endDay": "2027-01-25",
+      "location": "San Francisco",
+      "online": false,
+      "host": "Business Founders Group",
+      "type": "Demo day",
+      "topics": [
+        "Healthcare / Healthtech",
+        "Fundraising / Investing"
+      ],
       "sources": [
         "buildweek"
       ]
@@ -1887,6 +2129,29 @@
       "topics": [
         "Other"
       ],
+      "sources": [
+        "buildweek"
+      ]
+    },
+    {
+      "id": "buildweek:0ad81c79259d1d90",
+      "title": "9Zero Climate Tech Pitch Night",
+      "url": "https://luma.com/tfe6i4q2",
+      "start": "2027-02-10T01:00:00.000Z",
+      "end": "2027-02-10T07:59:00.000Z",
+      "day": "2027-02-09",
+      "endDay": "2027-02-09",
+      "time": "5:00 PM PT",
+      "location": "San Francisco",
+      "online": false,
+      "host": "9Zero, Ian Vensel, Laura Knaub",
+      "type": "Demo day",
+      "topics": [
+        "Climate",
+        "Fundraising / Investing"
+      ],
+      "lat": 37.8,
+      "lon": -122.4,
       "sources": [
         "buildweek"
       ]
